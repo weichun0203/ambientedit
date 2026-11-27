@@ -85,12 +85,8 @@
             width: 600px;
         }
         
-        /* Fix for FontAwesome vertical alignment in html2canvas */
-        .fa-icon-fix {
-            display: inline-block;
-            line-height: 1 !important;
-            vertical-align: middle;
-            text-align: center;
+        #preview-title {
+            overflow-wrap: anywhere;
         }
         
         /* Loading Overlay */
@@ -299,10 +295,9 @@
 
                             <div class="flex flex-row items-center gap-6 my-4">
                                 <div class="bg-white/40 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm border border-white/50">
-                                    <!-- Updated Icon Structure for alignment stability -->
-                                    <i id="preview-main-icon" class="fa-solid fa-ticket text-3xl opacity-80 fa-icon-fix leading-none"></i>
+                                    <i id="preview-main-icon" class="fa-solid fa-ticket text-3xl opacity-80 leading-none"></i>
                                 </div>
-                                <div class="flex-1">
+                                <div class="flex-1 min-w-0">
                                     <h2 id="preview-title" class="text-4xl font-serif text-brand-ink leading-none tracking-tight">兌換券標題</h2>
                                     <p class="text-[10px] font-black opacity-30 mt-2 tracking-[0.3em] uppercase">Voucher Invitation</p>
                                 </div>
@@ -595,54 +590,106 @@
 
         window.addEventListener('resize', resizePreview);
 
+        function drawVoucherHeading(canvas, ticket, title, icon, scale) {
+            const context = canvas.getContext('2d');
+            const origin = ticket.getBoundingClientRect();
+            const titleStyle = getComputedStyle(title);
+            const iconStyle = getComputedStyle(icon, '::before');
+            const badge = icon.parentElement.getBoundingClientRect();
+            const range = document.createRange();
+            const titleText = title.firstChild;
+            const lines = new Map();
+            let offset = 0;
+
+            // Read the wrapped lines from the same DOM layout used by the preview.
+            for (const character of titleText.data) {
+                range.setStart(titleText, offset);
+                offset += character.length;
+                range.setEnd(titleText, offset);
+                const bounds = range.getBoundingClientRect();
+                const line = lines.get(bounds.top);
+                if (line) {
+                    line.text += character;
+                    line.left = Math.min(line.left, bounds.left);
+                } else {
+                    lines.set(bounds.top, { text: character, left: bounds.left });
+                }
+            }
+
+            // A zero-height inline box exposes the browser's alphabetic baseline.
+            const probe = document.createElement('span');
+            probe.style.cssText = 'position:absolute; visibility:hidden; white-space:pre; overflow-wrap:normal;';
+            const sample = document.createTextNode('');
+            const baseline = document.createElement('span');
+            baseline.style.cssText = 'display:inline-block; width:0; height:0; vertical-align:baseline;';
+            probe.append(sample, baseline);
+            title.appendChild(probe);
+
+            context.save();
+            try {
+                // html2canvas leaves its own transform on the context for the offscreen clone.
+                context.setTransform(scale, 0, 0, scale, 0, 0);
+                context.textBaseline = 'alphabetic';
+                context.textAlign = 'left';
+                context.globalAlpha = 1;
+                context.font = `${titleStyle.fontStyle} ${titleStyle.fontWeight} ${titleStyle.fontSize} ${titleStyle.fontFamily}`;
+                context.fillStyle = titleStyle.color;
+                context.letterSpacing = titleStyle.letterSpacing;
+                for (const [top, line] of lines) {
+                    sample.data = line.text;
+                    range.selectNodeContents(sample);
+                    const baselineOffset = baseline.getBoundingClientRect().top - range.getBoundingClientRect().top;
+                    context.fillText(line.text, line.left - origin.left, top - origin.top + baselineOffset);
+                }
+
+                const glyph = iconStyle.content.slice(1, -1);
+                context.letterSpacing = '0px';
+                context.font = `${iconStyle.fontWeight} ${iconStyle.fontSize} ${iconStyle.fontFamily}`;
+                context.fillStyle = iconStyle.color;
+                context.globalAlpha = Number(getComputedStyle(icon).opacity);
+                const metrics = context.measureText(glyph);
+                const x = badge.left - origin.left + (badge.width + metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+                const y = badge.top - origin.top + (badge.height + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+                context.fillText(glyph, x, y);
+            } finally {
+                context.restore();
+                probe.remove();
+            }
+        }
+
         async function generateVoucherCanvas() {
-            elements.loading.style.display = 'flex';
-            
             const captureArea = document.getElementById('capture-container');
-            const source = document.getElementById('ticket-container');
-            
-            captureArea.innerHTML = '';
-            const clone = source.cloneNode(true);
-            
-            clone.style.transform = 'none';
-            clone.style.position = 'relative';
-            clone.style.margin = '0';
-            clone.style.boxShadow = 'none';
-            
-            captureArea.appendChild(clone);
-            
-            await document.fonts.ready;
-            
-            // Give icon a moment to settle style-wise if needed
-            await new Promise(resolve => setTimeout(resolve, 50));
+            const clone = document.getElementById('ticket-container').cloneNode(true);
+            const title = clone.querySelector('#preview-title');
+            const icon = clone.querySelector('#preview-main-icon');
+            const scale = 2;
+            elements.loading.style.display = 'flex';
 
             try {
+                clone.style.boxShadow = 'none';
+                captureArea.replaceChildren(clone);
+                await document.fonts.ready;
+
+                // Leave both boxes in the layout and render their glyphs with native text metrics.
+                title.style.visibility = 'hidden';
+                icon.style.visibility = 'hidden';
                 const canvas = await html2canvas(clone, {
-                    scale: 2,
+                    scale,
                     backgroundColor: null,
                     useCORS: true,
                     allowTaint: true,
                     logging: false,
                     width: 600,
-                    height: 288,
-                    // Force text rendering to be precise
-                    onclone: (clonedDoc) => {
-                        const icons = clonedDoc.querySelectorAll('.fa-icon-fix');
-                        icons.forEach(icon => {
-                            icon.style.lineHeight = '1';
-                            icon.style.display = 'inline-block';
-                            icon.style.textAlign = 'center';
-                        });
-                    }
+                    height: 288
                 });
-                
-                captureArea.innerHTML = '';
-                elements.loading.style.display = 'none';
+                drawVoucherHeading(canvas, clone, title, icon, scale);
                 return canvas;
             } catch (err) {
                 console.error('Generation failed:', err);
-                elements.loading.style.display = 'none';
                 return null;
+            } finally {
+                captureArea.replaceChildren();
+                elements.loading.style.display = 'none';
             }
         }
 

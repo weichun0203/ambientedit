@@ -590,23 +590,20 @@
 
         window.addEventListener('resize', resizePreview);
 
-        function drawVoucherHeading(canvas, ticket, title, icon, scale) {
-            const context = canvas.getContext('2d');
-            const origin = ticket.getBoundingClientRect();
-            const titleStyle = getComputedStyle(title);
-            const iconStyle = getComputedStyle(icon, '::before');
-            const badge = icon.parentElement.getBoundingClientRect();
+        function drawVoucherText(context, element, origin) {
+            const style = getComputedStyle(element);
             const range = document.createRange();
-            const titleText = title.firstChild;
+            const text = element.firstChild;
             const lines = new Map();
             let offset = 0;
 
             // Read the wrapped lines from the same DOM layout used by the preview.
-            for (const character of titleText.data) {
-                range.setStart(titleText, offset);
+            for (const character of text.data) {
+                range.setStart(text, offset);
                 offset += character.length;
-                range.setEnd(titleText, offset);
+                range.setEnd(text, offset);
                 const bounds = range.getBoundingClientRect();
+                if (!bounds.width && /\s/.test(character)) continue;
                 const line = lines.get(bounds.top);
                 if (line) {
                     line.text += character;
@@ -623,8 +620,28 @@
             const baseline = document.createElement('span');
             baseline.style.cssText = 'display:inline-block; width:0; height:0; vertical-align:baseline;';
             probe.append(sample, baseline);
-            title.appendChild(probe);
+            element.appendChild(probe);
 
+            try {
+                context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                context.fillStyle = style.color;
+                context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+                for (const [top, line] of lines) {
+                    sample.data = line.text;
+                    range.selectNodeContents(sample);
+                    const baselineOffset = baseline.getBoundingClientRect().top - range.getBoundingClientRect().top;
+                    context.fillText(line.text, line.left - origin.left, top - origin.top + baselineOffset);
+                }
+            } finally {
+                probe.remove();
+            }
+        }
+
+        function drawVoucherContent(canvas, ticket, textElements, icon, scale) {
+            const context = canvas.getContext('2d');
+            const origin = ticket.getBoundingClientRect();
+            const iconStyle = getComputedStyle(icon, '::before');
+            const badge = icon.parentElement.getBoundingClientRect();
             context.save();
             try {
                 // html2canvas leaves its own transform on the context for the offscreen clone.
@@ -632,14 +649,8 @@
                 context.textBaseline = 'alphabetic';
                 context.textAlign = 'left';
                 context.globalAlpha = 1;
-                context.font = `${titleStyle.fontStyle} ${titleStyle.fontWeight} ${titleStyle.fontSize} ${titleStyle.fontFamily}`;
-                context.fillStyle = titleStyle.color;
-                context.letterSpacing = titleStyle.letterSpacing;
-                for (const [top, line] of lines) {
-                    sample.data = line.text;
-                    range.selectNodeContents(sample);
-                    const baselineOffset = baseline.getBoundingClientRect().top - range.getBoundingClientRect().top;
-                    context.fillText(line.text, line.left - origin.left, top - origin.top + baselineOffset);
+                for (const element of textElements) {
+                    drawVoucherText(context, element, origin);
                 }
 
                 const glyph = iconStyle.content.slice(1, -1);
@@ -653,14 +664,13 @@
                 context.fillText(glyph, x, y);
             } finally {
                 context.restore();
-                probe.remove();
             }
         }
 
         async function generateVoucherCanvas() {
             const captureArea = document.getElementById('capture-container');
             const clone = document.getElementById('ticket-container').cloneNode(true);
-            const title = clone.querySelector('#preview-title');
+            const textElements = clone.querySelectorAll('#preview-title, #preview-desc');
             const icon = clone.querySelector('#preview-main-icon');
             const scale = 2;
             elements.loading.style.display = 'flex';
@@ -670,8 +680,8 @@
                 captureArea.replaceChildren(clone);
                 await document.fonts.ready;
 
-                // Leave both boxes in the layout and render their glyphs with native text metrics.
-                title.style.visibility = 'hidden';
+                // Keep the original layout while drawing the text and icon with native metrics.
+                for (const element of textElements) element.style.visibility = 'hidden';
                 icon.style.visibility = 'hidden';
                 const canvas = await html2canvas(clone, {
                     scale,
@@ -682,7 +692,7 @@
                     width: 600,
                     height: 288
                 });
-                drawVoucherHeading(canvas, clone, title, icon, scale);
+                drawVoucherContent(canvas, clone, textElements, icon, scale);
                 return canvas;
             } catch (err) {
                 console.error('Generation failed:', err);

@@ -204,6 +204,36 @@
         <lastmod>2026-08-13</lastmod>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://www.ambientedit.com/articles/</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://www.ambientedit.com/articles/compound-interest-guide.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.ambientedit.com/articles/mandala-chart-guide.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.ambientedit.com/articles/five-love-languages.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.ambientedit.com/privacy.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.5</priority>
+    </url>
+
 </urlset>
 
 

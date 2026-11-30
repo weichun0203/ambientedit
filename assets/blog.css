@@ -1,0 +1,124 @@
+:root {
+  --cream: #f7f3ee;
+  --cream-dark: #ede7df;
+  --rose: #d4a59a;
+  --rose-light: #e8c4bc;
+  --rose-dark: #b8877b;
+  --charcoal: #2c2826;
+  --charcoal-soft: #4a4240;
+  --gray: #8a8280;
+  --gray-light: #c8c0bc;
+  --card-bg: rgba(255,255,255,0.85);
+  --shadow-md: 0 6px 28px rgba(44,40,38,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Serif TC', 'Georgia', serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--rose-dark); }
+img { max-width: 100%; height: auto; }
+
+/* nav */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(247,243,238,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cream-dark);
+}
+.site-nav .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--charcoal); font-weight: 600; letter-spacing: .08em; }
+.site-nav .logo img { width: 30px; height: 30px; border-radius: 8px; }
+.site-nav ul { list-style: none; display: flex; gap: 22px; }
+.site-nav ul a { text-decoration: none; color: var(--charcoal-soft); font-size: 14px; letter-spacing: .06em; }
+.site-nav ul a:hover, .site-nav ul a.active { color: var(--rose-dark); }
+
+/* layout */
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* breadcrumb */
+.breadcrumb { font-size: 13px; color: var(--gray); margin: 28px 0 12px; }
+.breadcrumb a { color: var(--gray); text-decoration: none; }
+.breadcrumb a:hover { color: var(--rose-dark); }
+
+/* blog index */
+.blog-hero { text-align: center; padding: 64px 20px 32px; }
+.blog-hero .eyebrow { font-size: 12px; letter-spacing: .3em; color: var(--rose-dark); text-transform: uppercase; }
+.blog-hero h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 600; letter-spacing: .1em; margin: 10px 0 12px; }
+.blog-hero p { color: var(--charcoal-soft); max-width: 520px; margin: 0 auto; }
+.cat-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 36px; }
+.cat-filter button {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 6px 18px; border-radius: 999px;
+  border: 1px solid var(--gray-light); background: transparent; color: var(--charcoal-soft);
+}
+.cat-filter button.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; padding-bottom: 40px; }
+.post-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--card-bg); border-radius: var(--radius); padding: 26px;
+  text-decoration: none; color: inherit; box-shadow: var(--shadow-md);
+  transition: transform .2s ease;
+}
+.post-card:hover { transform: translateY(-3px); }
+.post-card .icon { font-size: 30px; color: var(--rose-dark); }
+.post-card h2 { font-size: 19px; font-weight: 600; line-height: 1.5; }
+.post-card p { font-size: 14px; color: var(--charcoal-soft); line-height: 1.8; }
+.post-card .meta { margin-top: auto; font-size: 12px; color: var(--gray); }
+.tag { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--rose-light); color: var(--charcoal); }
+
+/* article */
+article header { margin-bottom: 28px; }
+article h1 { font-size: clamp(26px, 5.4vw, 36px); line-height: 1.45; font-weight: 600; margin: 12px 0; }
+article .meta { font-size: 13px; color: var(--gray); }
+article .lead { font-size: 17px; color: var(--charcoal-soft); margin: 20px 0; padding-left: 16px; border-left: 3px solid var(--rose); }
+article h2 { font-size: 23px; font-weight: 600; margin: 44px 0 14px; line-height: 1.5; }
+article h3 { font-size: 18px; font-weight: 600; margin: 28px 0 10px; }
+article p { margin: 0 0 18px; font-size: 16.5px; }
+article ul, article ol { margin: 0 0 18px 1.4em; }
+article li { margin-bottom: 8px; }
+article table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; background: #fff; border-radius: var(--radius-sm); overflow: hidden; }
+article th, article td { padding: 10px 12px; border-bottom: 1px solid var(--cream-dark); text-align: left; }
+article th { background: var(--cream-dark); font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+.callout { background: #fff; border-radius: var(--radius-sm); padding: 18px 20px; margin: 22px 0; box-shadow: var(--shadow-md); }
+.callout strong { color: var(--rose-dark); }
+.toc { background: var(--cream-dark); border-radius: var(--radius-sm); padding: 18px 22px; margin: 26px 0; font-size: 15px; }
+.toc b { display: block; margin-bottom: 6px; }
+.toc ol { margin: 0 0 0 1.2em; }
+.toc a { text-decoration: none; }
+.tool-cta {
+  display: flex; align-items: center; gap: 16px; margin: 32px 0;
+  background: var(--charcoal); color: var(--cream); border-radius: var(--radius); padding: 22px 24px; text-decoration: none;
+}
+.tool-cta i { font-size: 34px; color: var(--rose-light); }
+.tool-cta span { display: block; font-size: 13px; color: var(--gray-light); }
+.tool-cta b { font-size: 18px; font-weight: 600; }
+.faq details { background: #fff; border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 10px 0 0; }
+.related { margin: 48px 0 20px; }
+.related h2 { font-size: 20px; margin-bottom: 14px; }
+
+/* ads */
+.ad-slot { margin: 0; text-align: center; }
+.ad-slot:not(:empty) { margin: 30px 0; }
+
+/* footer */
+.site-footer { margin-top: 60px; padding: 36px 20px; background: var(--charcoal); color: var(--gray-light); text-align: center; font-size: 13px; }
+.site-footer a { color: var(--gray-light); margin: 0 8px; }
+
+@media (max-width: 640px) {
+  .site-nav { padding: 12px 16px; }
+  .site-nav ul { gap: 14px; }
+  .site-nav ul li.hide-sm { display: none; }
+  .wrap, .wrap-wide { padding: 0 16px; }
+  .post-card { padding: 22px; }
+}

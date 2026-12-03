@@ -1,0 +1,15 @@
+# Fix legacy & renamed tool routes (301 Permanent Redirect)
+/flowchart.html /flow-chart 301
+/flowchart /flow-chart 301
+/flowchart/ /flow-chart 301
+/love-styles.html /love-style 301
+/love-languages /love-language 301
+/a4-generator /text-poster 301
+/tasks /daily-task 301
+
+# Course World & legacy lesson aliases
+/course-world /courses/ 301
+/course-world/ /courses/ 301
+/lesson /courses/ 301
+/lesson/ /courses/ 301
+/lesson/* /courses/:splat 301

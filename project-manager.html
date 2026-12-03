@@ -2,8 +2,26 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>常溫專案進度管理｜Ambient Project Tracker</title>
+    <meta name="description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <link rel="canonical" href="https://ambientedit.com/project-manager">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫專案進度管理｜Ambient Project Tracker">
+    <meta property="og:description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <meta property="og:url" content="https://ambientedit.com/project-manager">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫專案進度管理｜Ambient Project Tracker">
+    <meta name="twitter:description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
@@ -25,7 +43,7 @@
       "provider": {
         "@type": "Organization",
         "name": "常溫編集所 Ambient Edit Studio",
-        "url": "https://weichun0203.github.io/ambientedit/"
+        "url": "https://ambientedit.com/project-manager"
       }
     }
     </script>
@@ -136,16 +154,17 @@
                 <div class="max-w-6xl mx-auto flex flex-col gap-3 md:gap-4">
                     
                     <!-- 頂部導覽列：手機版漢堡選單 與 返回首頁按鈕 -->
-                    <div class="flex items-center justify-between w-full">
-                        <!-- 手機版漢堡按鈕 -->
-                        <button onclick="toggleSidebar()" class="md:hidden p-1.5 -ml-1.5 rounded-lg text-brand-ink border border-brand-sand bg-white shadow-sm hover:bg-brand-paper transition-colors shrink-0">
-                            <i data-lucide="menu" class="w-5 h-5"></i>
-                        </button>
-                        <!-- 電腦版左側佔位 (確保按鈕始終靠右) -->
-                        <div class="hidden md:block"></div>
+                    <div class="flex items-center justify-between w-full gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <!-- 手機版漢堡按鈕 -->
+                            <button onclick="toggleSidebar()" aria-label="開啟專案列表選單" class="md:hidden p-2 -ml-1 rounded-lg text-brand-ink border border-brand-sand bg-white shadow-sm hover:bg-brand-paper transition-colors shrink-0">
+                                <i data-lucide="menu" class="w-5 h-5"></i>
+                            </button>
+                            <h1 class="text-xs md:text-sm font-serif font-bold tracking-[0.16em] text-brand-sage truncate">常溫專案進度管理</h1>
+                        </div>
 
                         <!-- 返回常溫首頁按鈕 (已優化手機版尺寸並移至導覽列) -->
-                        <a href="https://weichun0203.github.io/ambientedit/" 
+                        <a href="/" 
                            class="group inline-flex items-center px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/50 backdrop-blur-sm shrink-0"
                            aria-label="返回常溫首頁"
                            style="text-decoration: none;"> 

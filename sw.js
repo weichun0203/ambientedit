@@ -1,53 +1,65 @@
-// 定義快取的名稱與版本，未來如果網站有大更新，可以更改版本號 (例如改為 v2)
-const CACHE_NAME = 'ambient-toolbox-v4';
+const CACHE_NAME = 'ambient-toolbox-v9';
 
-// 告訴管家有哪些檔案是必須要「記住」的 (離線時需要用到的資源)
-// 這裡使用相對路徑 './'，以確保在 GitHub Pages 上能順利運作
 const urlsToCache = [
-  '/index.html',
+  '/',
   '/manifest.json',
+  '/assets/blog.css',
+  '/assets/course-world.css',
+  '/assets/course-world.js',
   '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png'
+  '/assets/icons/icon-512.png',
+  '/assets/og-cover.png'
 ];
 
-// 1. 安裝階段 (Install)：當使用者第一次開啟網頁時，管家會把上述檔案存進手機快取中
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('常溫快取已開啟');
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
 });
 
-// 2. 攔截請求階段 (Fetch)：當使用者瀏覽網頁時，管家會先檢查有沒有快取過
 self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // 如果在快取中找到了，就直接給使用者看 (實現離線存取與秒開)
-        if (response) {
+  if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  const accept = event.request.headers.get('accept') || '';
+  const isCodeOrDoc =
+    event.request.mode === 'navigate' ||
+    accept.includes('text/html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.json');
+
+  // HTML / CSS / JS 採用 Network-First，確保樣式與內容更新即時生效，離線時退回快取
+  if (isCodeOrDoc) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
           return response;
-        }
-        // 如果沒找到，就透過網路正常抓取
-        return fetch(event.request);
-      })
+        })
+        .catch(() => caches.match(event.request).then(res => res || caches.match('/')))
+    );
+    return;
+  }
+
+  // 圖片與圖示資源採用 Cache-First 加速載入
+  event.respondWith(
+    caches.match(event.request).then(response => response || fetch(event.request))
   );
 });
 
-// 3. 啟動與清理階段 (Activate)：如果我們更新了 CACHE_NAME 版本，管家會把舊的記憶清掉，釋放空間
 self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys().then(cacheNames =>
+      Promise.all(
+        cacheNames
+          .filter(cacheName => cacheName !== CACHE_NAME)
+          .map(cacheName => caches.delete(cacheName))
+      )
+    ).then(() => self.clients.claim())
   );
 });

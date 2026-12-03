@@ -16,6 +16,23 @@
 
     <!-- Meta Tags -->
     <meta name="description" content="常溫編集所專屬退休金投資規劃計算機，透過精準數據推演與4%法則，為未來的理想生活勾勒清晰的財務藍圖。">
+    <link rel="canonical" href="https://ambientedit.com/retirement">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫退休金投資規劃計算機｜Ambient Retirement Planner">
+    <meta property="og:description" content="常溫編集所專屬退休金投資規劃計算機，透過精準數據推演與4%法則，為未來的理想生活勾勒清晰的財務藍圖。">
+    <meta property="og:url" content="https://ambientedit.com/retirement">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫退休金投資規劃計算機｜Ambient Retirement Planner">
+    <meta name="twitter:description" content="常溫編集所專屬退休金投資規劃計算機，透過精準數據推演與4%法則，為未來的理想生活勾勒清晰的財務藍圖。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     <meta name="keywords" content="常溫編集所, 退休金計算, 財務自由, FIRE, 投資規劃, 4%法則">
     <meta name="author" content="常溫編集所 Ambient Edit Studio">
 
@@ -25,7 +42,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "常溫退休金投資規劃計算機",
-      "url": "https://weichun0203.github.io/ambientedit/",
+      "url": "https://ambientedit.com/retirement",
       "description": "透過精準的數據推演與4%法則，為未來的理想生活勾勒清晰的財務藍圖。",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
@@ -46,7 +63,7 @@
     
     <!-- Chart.js & Icons -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 
     <!-- Tailwind Config for Brand Identity -->
     <script>
@@ -105,7 +122,7 @@
             position: absolute;
             z-index: 50;
             width: max-content;
-            max-width: 280px;
+            max-width: min(260px, calc(100vw - 3rem));
         }
         .tooltip-trigger:hover + .tooltip-content,
         .tooltip-trigger:focus + .tooltip-content,
@@ -127,22 +144,32 @@
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-brand-sage selection:text-white pb-20">
 
-    <header class="max-w-7xl mx-auto px-4 md:px-8 pt-12 pb-6">
-        <!-- Interactive Layout: Centered Title, Right-aligned button -->
-        <div class="relative flex flex-col items-center justify-end border-b border-brand-sand pb-8 mb-8 mt-4 min-h-[120px]">
+    <header class="max-w-7xl mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4 md:pb-6">
+        <!-- Responsive Header: Top bar on mobile, centered title + right button on desktop -->
+        <div class="relative flex flex-col items-center justify-end border-b border-brand-sand pb-6 md:pb-8 mb-6 md:mb-8 mt-2 md:mt-4 min-h-[100px] md:min-h-[120px]">
             
-            <div class="text-center z-10 w-full px-20">
-                <p class="text-brand-sage text-sm tracking-[0.2em] mb-3 font-sans font-medium uppercase">常溫編集所 Ambient Edit Studio</p>
-                <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brand-ink mb-4">退休金投資規劃計算機 Pro</h1>
-                <p class="text-brand-ink/70 font-sans text-sm md:text-base tracking-wide max-w-xl mx-auto">透過精準的數據推演，為未來的理想生活勾勒清晰的藍圖。</p>
+            <div class="w-full flex items-center justify-between md:justify-center mb-3 md:mb-0">
+                <p class="text-brand-sage text-xs sm:text-sm tracking-[0.15em] md:tracking-[0.2em] md:mb-3 font-sans font-medium uppercase">常溫編集所 Ambient Edit Studio</p>
+
+                <a href="/" 
+                   class="md:hidden group inline-flex items-center px-3 py-1.5 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm bg-white/70 backdrop-blur-sm shrink-0"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-wider text-brand-sage">常溫首頁</span>
+                </a>
             </div>
 
-            <!-- "返回常溫首頁" Button aligned to bottom-right of the title group -->
-            <div class="absolute right-0 bottom-8 z-20">
-                <a href="https://weichun0203.github.io/ambientedit/" 
+            <div class="text-center z-10 w-full px-1 md:px-28">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brand-ink mb-3 md:mb-4 leading-snug">退休金投資規劃計算機 Pro</h1>
+                <p class="text-brand-ink/70 font-sans text-sm md:text-base tracking-wide max-w-xl mx-auto leading-relaxed">透過精準的數據推演，為未來的理想生活勾勒清晰的藍圖。</p>
+            </div>
+
+            <!-- Desktop "返回常溫首頁" Button aligned to bottom-right -->
+            <div class="hidden md:block absolute right-0 bottom-8 z-20">
+                <a href="/" 
                    class="group inline-flex items-center px-4 py-2.5 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/50 backdrop-blur-sm cursor-pointer"
                    aria-label="返回常溫首頁">
-                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors duration-300 text-lg"></i>
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors duration-300 text-lg" aria-hidden="true"></i>
                     <span class="ml-2 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors duration-300">
                         常溫首頁
                     </span>
@@ -152,11 +179,11 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 md:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
             
             <!-- Left Sidebar (Inputs) -->
             <div class="lg:col-span-4 xl:col-span-3 space-y-6">
-                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/50 p-6 sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
+                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/50 p-5 sm:p-6 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
                     <div class="flex items-center gap-2 mb-6 pb-4 border-b border-brand-sand">
                         <i class="ph ph-sliders text-xl text-brand-sage"></i>
                         <h3 class="font-serif font-bold text-lg text-brand-ink tracking-wide">參數設定</h3>
@@ -324,7 +351,7 @@
                 </div>
 
                 <!-- Visualization Tab & Area -->
-                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/50 p-6">
+                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/50 p-4 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
                         <div class="flex items-center gap-2">
                             <i class="ph ph-trend-up text-xl text-brand-sage" id="view-icon"></i>
@@ -349,7 +376,7 @@
 
                     <!-- Chart Container -->
                     <div id="view-chart" class="block">
-                        <div class="h-[400px] w-full relative">
+                        <div class="h-[280px] sm:h-[380px] md:h-[400px] w-full relative">
                             <canvas id="projectionChart"></canvas>
                         </div>
                         <div class="mt-6 flex flex-col items-center gap-3 text-xs text-brand-ink/60">
@@ -461,11 +488,11 @@
                 &copy; 2026 常溫編集所 Ambient Edit Studio.
             </p>
             <div class="flex items-center gap-4">
-                <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-paper border border-brand-sand flex items-center justify-center text-brand-ink/60 hover:text-[#00B900] hover:border-[#00B900] transition-colors shadow-sm">
-                    <i class="ph ph-chat-circle-dots text-xl"></i>
+                <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" aria-label="加入常溫編集所 LINE 官方帳號" class="w-10 h-10 rounded-full bg-brand-paper border border-brand-sand flex items-center justify-center text-brand-ink/60 hover:text-[#00B900] hover:border-[#00B900] transition-colors shadow-sm">
+                    <i class="ph ph-chat-circle-dots text-xl" aria-hidden="true"></i>
                 </a>
-                <a href="https://www.instagram.com/ambientedit_?igsh=ajJseGdpc3dnaTJw" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-paper border border-brand-sand flex items-center justify-center text-brand-ink/60 hover:text-[#E1306C] hover:border-[#E1306C] transition-colors shadow-sm">
-                    <i class="ph ph-instagram-logo text-xl"></i>
+                <a href="https://www.instagram.com/ambientedit_?igsh=ajJseGdpc3dnaTJw" target="_blank" rel="noopener noreferrer" aria-label="前往常溫編集所 Instagram" class="w-10 h-10 rounded-full bg-brand-paper border border-brand-sand flex items-center justify-center text-brand-ink/60 hover:text-[#E1306C] hover:border-[#E1306C] transition-colors shadow-sm">
+                    <i class="ph ph-instagram-logo text-xl" aria-hidden="true"></i>
                 </a>
             </div>
         </div>

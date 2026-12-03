@@ -13,6 +13,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>常溫A4圖片產生器｜Ambient A4 Poster Generator</title>
     <meta name="description" content="常溫編集所開發的 A4 文字圖片產生器。自動排版、調整字級並匯出高畫質圖片，讓製作海報或公告變得超級簡單。">
+    <link rel="canonical" href="https://ambientedit.com/text-poster">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫A4圖片產生器｜Ambient A4 Poster Generator">
+    <meta property="og:description" content="常溫編集所開發的 A4 文字圖片產生器。自動排版、調整字級並匯出高畫質圖片，讓製作海報或公告變得超級簡單。">
+    <meta property="og:url" content="https://ambientedit.com/text-poster">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫A4圖片產生器｜Ambient A4 Poster Generator">
+    <meta name="twitter:description" content="常溫編集所開發的 A4 文字圖片產生器。自動排版、調整字級並匯出高畫質圖片，讓製作海報或公告變得超級簡單。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     <meta name="keywords" content="常溫編集所, A4產生器, 文字圖片, 排版工具, 設計工具">
     <meta name="author" content="常溫編集所 Ambient Edit Studio">
 
@@ -22,14 +39,14 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "常溫 A4 文字圖片產生器",
-      "url": "https://weichun0203.github.io/ambientedit/a4-generator",
+      "url": "https://ambientedit.com/text-poster",
       "description": "自動排版、調整字級並匯出高畫質 A4 圖片的線上工具。",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "All",
       "publisher": {
         "@type": "Organization",
         "name": "常溫編集所 Ambient Edit Studio",
-        "url": "https://weichun0203.github.io/ambientedit/"
+        "url": "https://ambientedit.com/text-poster"
       }
     }
     </script>
@@ -119,7 +136,7 @@
         }
     </style>
 </head>
-<body class="h-screen w-full flex flex-col overflow-hidden relative selection:bg-brand-sage selection:text-white">
+<body class="min-h-screen md:h-screen w-full flex flex-col md:overflow-hidden relative selection:bg-brand-sage selection:text-white">
 
     <!-- 客製化訊息提示框 (取代 alert) -->
     <div id="toastMessage" class="fixed top-6 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-brand-ink text-brand-paper rounded-full shadow-soft opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
@@ -129,33 +146,33 @@
         <span id="toastText" class="text-sm font-medium tracking-wide">訊息提示</span>
     </div>
 
-    <header class="w-full px-6 md:px-12 py-8 border-b border-brand-sand bg-brand-paper/80 backdrop-blur-md flex justify-between items-end shrink-0 z-20">
+    <header class="w-full px-4 sm:px-6 md:px-12 py-5 md:py-8 border-b border-brand-sand bg-brand-paper/80 backdrop-blur-md flex justify-between items-start sm:items-end gap-3 shrink-0 z-20">
         <!-- 主標題群組 (左側對齊) -->
-        <div class="flex flex-col gap-1">
-            <span class="text-brand-sage text-xs font-serif tracking-[0.2em] uppercase font-bold">常溫編集所 Ambient Edit Studio</span>
-            <h1 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink tracking-wide">A4 文字圖片產生器</h1>
-            <p class="text-brand-ink/60 text-sm mt-1 font-light tracking-wide">自動排版、調整字級並匯出高畫質圖片</p>
+        <div class="flex flex-col gap-1 min-w-0">
+            <span class="text-brand-sage text-[10px] sm:text-xs font-serif tracking-[0.16em] sm:tracking-[0.2em] uppercase font-bold">常溫編集所 Ambient Edit Studio</span>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-brand-ink tracking-wide">A4 文字圖片產生器</h1>
+            <p class="text-brand-ink/60 text-xs sm:text-sm mt-1 font-light tracking-wide">自動排版、調整字級並匯出高畫質圖片</p>
         </div>
         
-        <!-- 返回首頁按鈕 (右側，與標題底部對齊 items-end) -->
-        <a href="https://weichun0203.github.io/ambientedit/" 
-           class="group inline-flex items-center px-5 py-2.5 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/50 backdrop-blur-sm mb-1"
+        <!-- 返回首頁按鈕 -->
+        <a href="/" 
+           class="group inline-flex items-center px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/50 backdrop-blur-sm shrink-0"
            aria-label="返回常溫首頁"
            style="text-decoration: none;">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-sage group-hover:text-brand-ink transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                 <polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
-            <span class="ml-2 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors duration-300">
+            <span class="ml-1.5 sm:ml-2 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors duration-300">
                 常溫首頁
             </span>
         </a>
     </header>
 
-    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+    <main class="flex-1 flex flex-col md:flex-row md:overflow-hidden">
         
         <!-- 左側控制面板 -->
-        <aside class="w-full md:w-80 lg:w-96 bg-brand-paper/50 border-r border-brand-sand h-full flex flex-col overflow-y-auto shrink-0 relative z-10">
+        <aside class="w-full md:w-80 lg:w-96 bg-brand-paper/50 border-b md:border-b-0 md:border-r border-brand-sand md:h-full flex flex-col md:overflow-y-auto shrink-0 relative z-10">
             <div class="p-6 md:p-8 flex-1 flex flex-col gap-8">
                 
                 <!-- 文字輸入區 -->
@@ -227,7 +244,7 @@
             </div>
         </aside>
 
-        <section class="flex-1 bg-transparent h-full flex flex-col justify-center items-center p-6 md:p-12 relative overflow-hidden">
+        <section class="flex-1 bg-transparent md:h-full flex flex-col justify-center items-center p-6 md:p-12 relative md:overflow-hidden">
             
             <!-- 狀態提示 -->
             <div id="statusBadge" class="absolute top-6 px-4 py-1.5 bg-white/80 border border-brand-sand text-brand-sage text-xs font-bold tracking-widest rounded-full backdrop-blur-sm shadow-sm opacity-0 transition-opacity duration-300 z-20 flex items-center gap-2">

@@ -87,7 +87,7 @@
 }
 
 /* ==========================================================================
-   Unified Sticky Top Bar (.cw-bar) & Prototype Role Strip (.cw-proto)
+   Unified Sticky Top Bar (.cw-bar)
    ========================================================================== */
 .cw-bar {
   position: sticky;
@@ -304,30 +304,6 @@
   border: 2px solid var(--surface);
 }
 
-/* Prototype Role Preview Strip */
-.cw-proto {
-  border-bottom: 1px dashed var(--line);
-  background: var(--surface2);
-  color: var(--mute);
-  font-family: var(--f-body);
-}
-.cw-proto-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 6px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: calc(12px * var(--fz));
-}
-.cw-proto .cw-seg button {
-  padding: 3px 11px;
-  font-size: calc(12px * var(--fz));
-  white-space: nowrap;
-}
-
 /* Paywall Lock Panel (.cw-lockp) */
 .cw-lockp {
   border: 1.5px dashed var(--warn);
@@ -495,11 +471,6 @@ html.cw-classroom .topbar-chapter {
 }
 
 /* Classroom Sidebar & Topbar adjustments with Global Bar above */
-@media (min-width: 769px) {
-  html.cw-has-sidebar .cw-proto {
-    margin-left: 280px;
-  }
-}
 html.cw-classroom #sidebar {
   top: 57px !important;
   height: calc(100vh - 57px) !important;
@@ -679,11 +650,6 @@ html.cw-classroom #nav {
   .cw-nav a { padding: 5px 8px; font-size: 12.5px; }
   html.cw-classroom #sidebar { top: 0 !important; height: 100vh !important; z-index: 700 !important; }
   html.cw-classroom #cw-backdrop { z-index: 650 !important; }
-}
-@media (max-width: 560px) {
-  .cw-proto-inner { padding: 6px 12px; gap: 6px; }
-  .cw-proto .cw-seg { width: 100%; }
-  .cw-proto .cw-seg button { padding: 4px 4px; font-size: 11.5px; }
 }
 
 .cw-trial-banner {

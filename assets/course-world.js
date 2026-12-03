@@ -8,8 +8,10 @@
 (function () {
   'use strict';
 
-  var STATE_KEY = 'ambient-cw-state-v1';
+  var STATE_KEY = 'ambient-cw-prod-v1';
   var PREF_KEY = 'ambient-cw-prefs-v1';
+  var SUPER_ADMIN = 'weichun0203@gmail.com';
+  try { localStorage.removeItem('ambient-cw-state-v1'); } catch (e) {}
 
   var CW_COURSES = [
     // --- 投資理財 (18) ---
@@ -58,94 +60,48 @@
   var DEFAULT_SITE_PRICE = 1980;
   CW_COURSES.forEach(function (c) { c.defaultPrice = c.price; });
 
-  var SAMPLE_MEMBERS = [
-    {
-      e: 'member@example.com',
-      note: '即時同步本機閱讀紀錄',
-      plan: '單課會員',
-      own: ['stock-technical-analysis-course', 'marketing-plan-guide', 'invest-starter'],
-      pr: { 'stock-technical-analysis-course': 40, 'marketing-plan-guide': 20, 'invest-starter': 30 },
-      last: '剛剛（線上）'
-    },
-    {
-      e: 'vip@example.com',
-      note: '',
-      plan: '全站年費',
-      own: ['全部'],
-      pr: {
-        'stock-technical-analysis-case-studies': 85,
-        'shorts-editing-hook-guide': 62,
-        'execution-mastery': 100,
-        'stock-technical-analysis-course': 100,
-        'tw-stock-swing-trading': 45,
-        'gas_line_systems': 20
-      },
-      last: '今天'
-    },
-    {
-      e: 'amy.lin@example.com',
-      note: '',
-      plan: '全站年費',
-      own: ['全部'],
-      pr: {
-        'invest-starter': 100,
-        'personal-finance': 100,
-        'invest-begin': 91,
-        'invest-inter': 55,
-        'invest-adv': 18
-      },
-      last: '昨天'
-    },
-    {
-      e: 'k.chen@example.com',
-      note: '',
-      plan: '單課會員',
-      own: ['shorts-editing-hook-guide', 'gas_line_systems', 'video-hook-design-course'],
-      pr: {
-        'shorts-editing-hook-guide': 77,
-        'gas_line_systems': 30,
-        'video-hook-design-course': 0
-      },
-      last: '3 天前'
-    },
-    {
-      e: 'wang.ming@example.com',
-      note: '',
-      plan: '單課會員',
-      own: ['execution-mastery', 'project-management-course'],
-      pr: {
-        'execution-mastery': 50,
-        'project-management-course': 80
-      },
-      last: '5 天前'
-    }
-  ];
-
-  // --- Persistent State ---
+  // --- Persistent Production State ---
   var S = {
     role: 'guest', // 'guest' | 'member' | 'vip' | 'admin'
     email: '',
-    owned: ['stock-technical-analysis-course', 'marketing-plan-guide'],
+    owned: [],
     site: false,
-    P: { 'stock-technical-analysis-course': [1, 1, 1, 1], 'invest-starter': [1, 1, 1] },
+    P: {},
+    memberProgress: {},
+    members: [
+      { e: SUPER_ADMIN, role: 'admin', plan: '總管理員', own: ['全部'], last: '尚未登入' }
+    ],
     offIds: [],
     prices: {},
     sitePrice: DEFAULT_SITE_PRICE,
-    wl: ['member@example.com', 'vip@example.com', 'admin@example.com', 'amy.lin@example.com', 'weichun0203@gmail.com'],
-    pay: true
+    wl: [SUPER_ADMIN],
+    pay: false,
+    checkoutUrl: ''
   };
 
   try {
     var saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
     if (saved) {
-      ['role', 'email', 'owned', 'site', 'P', 'offIds', 'prices', 'sitePrice', 'wl', 'pay'].forEach(function (k) {
+      ['role', 'email', 'owned', 'site', 'P', 'memberProgress', 'members', 'offIds', 'prices', 'sitePrice', 'wl', 'pay', 'checkoutUrl'].forEach(function (k) {
         if (saved[k] !== undefined) S[k] = saved[k];
       });
     }
   } catch (e) {}
 
   if (!S.prices || typeof S.prices !== 'object') S.prices = {};
+  if (!S.P || typeof S.P !== 'object') S.P = {};
+  if (!S.memberProgress || typeof S.memberProgress !== 'object') S.memberProgress = {};
+  if (!Array.isArray(S.wl)) S.wl = [SUPER_ADMIN];
+  if (S.wl.indexOf(SUPER_ADMIN) < 0) S.wl.unshift(SUPER_ADMIN);
+  if (!Array.isArray(S.members)) S.members = [];
+  if (!S.members.some(function (m) { return m.e === SUPER_ADMIN; })) {
+    S.members.unshift({ e: SUPER_ADMIN, role: 'admin', plan: '總管理員', own: ['全部'], last: '系統管理員' });
+  }
   if (typeof S.sitePrice !== 'number' || isNaN(S.sitePrice) || S.sitePrice < 0) S.sitePrice = DEFAULT_SITE_PRICE;
+  if (S.role === 'admin' && S.email !== SUPER_ADMIN) {
+    S.role = 'guest';
+    S.email = '';
+  }
 
   // Sync offIds and custom prices to CW_COURSES
   CW_COURSES.forEach(function (c) {
@@ -162,10 +118,13 @@
       if (c.price !== c.defaultPrice) customPrices[c.id] = c.price;
     });
     S.prices = customPrices;
+    if (S.wl.indexOf(SUPER_ADMIN) < 0) S.wl.unshift(SUPER_ADMIN);
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify({
         role: S.role, email: S.email, owned: S.owned, site: S.site,
-        P: S.P, offIds: S.offIds, prices: S.prices, sitePrice: S.sitePrice, wl: S.wl, pay: S.pay
+        P: S.P, memberProgress: S.memberProgress, members: S.members,
+        offIds: S.offIds, prices: S.prices, sitePrice: S.sitePrice,
+        wl: S.wl, pay: S.pay, checkoutUrl: S.checkoutUrl
       }));
     } catch (e) {}
   }
@@ -235,14 +194,17 @@
   function canReadChapter(c, chIdx, chArr) {
     return chIdx <= freeMaxIndex(chArr) || owns(c);
   }
-  function getDoneChapters(c) {
-    if (!c) return 0;
-    var arr = S.P[c.id] || [];
+  function getDoneChaptersFromMap(progMap, c) {
+    if (!c || !progMap) return 0;
+    var arr = progMap[c.id] || [];
     var done = 0;
     for (var i = 0; i < c.chCount; i++) {
       if (arr[i]) done++;
     }
     return done;
+  }
+  function getDoneChapters(c) {
+    return getDoneChaptersFromMap(S.P, c);
   }
   function getProg(c) {
     if (!c) return 0;
@@ -268,30 +230,85 @@
     saveState();
     notify();
   }
-  function getAdminMembers() {
-    return SAMPLE_MEMBERS.map(function (m, idx) {
-      var isLiveSync = idx === 0;
-      var isAll = m.own[0] === '全部' || (isLiveSync && S.site);
-      var ownedSet = {};
-      if (!isAll) {
-        m.own.forEach(function (id) { ownedSet[id] = true; });
-        if (isLiveSync) {
-          S.owned.forEach(function (id) { ownedSet[id] = true; });
-          Object.keys(S.P || {}).forEach(function (id) { ownedSet[id] = true; });
-        }
+  function upsertMember(rawEmail, planType, courseIds) {
+    var em = String(rawEmail || '').trim().toLowerCase();
+    if (!em || em === SUPER_ADMIN) return false;
+    if (S.wl.indexOf(em) < 0) S.wl.push(em);
+
+    var existing = S.members.find(function (m) { return m.e === em; });
+    var isSite = planType === 'site';
+    var nextOwn = isSite ? ['全部'] : (Array.isArray(courseIds) ? courseIds.filter(Boolean) : []);
+
+    if (existing) {
+      if (isSite) {
+        existing.plan = '全站年費';
+        existing.role = 'vip';
+        existing.own = ['全部'];
+      } else {
+        existing.plan = '單課會員';
+        existing.role = 'member';
+        var merged = existing.own[0] === '全部' ? [] : existing.own.slice();
+        nextOwn.forEach(function (cid) {
+          if (merged.indexOf(cid) < 0) merged.push(cid);
+        });
+        existing.own = merged;
       }
+    } else {
+      S.members.push({
+        e: em,
+        role: isSite ? 'vip' : 'member',
+        plan: isSite ? '全站年費' : '單課會員',
+        own: nextOwn,
+        last: '尚未登入'
+      });
+    }
+    saveState();
+    notify();
+    return true;
+  }
+  function removeMember(rawEmail) {
+    var em = String(rawEmail || '').trim().toLowerCase();
+    if (!em || em === SUPER_ADMIN) return false;
+    S.wl = S.wl.filter(function (x) { return x !== em; });
+    S.members = S.members.filter(function (m) { return m.e !== em; });
+    if (S.email === em) logout();
+    else {
+      saveState();
+      notify();
+    }
+    return true;
+  }
+  function getAdminMembers() {
+    // Ensure every email in S.wl has a member record
+    S.wl.forEach(function (em) {
+      if (!S.members.some(function (m) { return m.e === em; })) {
+        S.members.push({
+          e: em,
+          role: em === SUPER_ADMIN ? 'admin' : 'member',
+          plan: em === SUPER_ADMIN ? '總管理員' : '單課會員',
+          own: em === SUPER_ADMIN ? ['全部'] : [],
+          last: '尚未登入'
+        });
+      }
+    });
+
+    return S.members.map(function (m) {
+      var isCurrent = S.email === m.e;
+      var pMap = isCurrent ? S.P : (S.memberProgress[m.e] || {});
+      var isAll = m.e === SUPER_ADMIN || (m.own && m.own[0] === '全部');
+      var ownedSet = {};
+      if (!isAll && Array.isArray(m.own)) {
+        m.own.forEach(function (id) { ownedSet[id] = true; });
+      }
+      Object.keys(pMap).forEach(function (id) { ownedSet[id] = true; });
 
       var courseStats = [];
       CW_COURSES.forEach(function (c) {
-        var livePct = isLiveSync && S.P[c.id] ? getProg(c) : null;
-        var liveDone = isLiveSync && S.P[c.id] ? getDoneChapters(c) : null;
-        var hasRecord = m.pr[c.id] !== undefined || livePct !== null;
-        if (!isAll && !ownedSet[c.id] && !hasRecord) return;
-
-        var pct = livePct !== null ? Math.max(m.pr[c.id] || 0, livePct) : (m.pr[c.id] || 0);
-        var doneCh = liveDone !== null && livePct >= (m.pr[c.id] || 0)
-          ? liveDone
-          : Math.round((pct / 100) * c.chCount);
+        var doneCh = getDoneChaptersFromMap(pMap, c);
+        var pct = Math.min(100, Math.round((doneCh / Math.max(1, c.chCount)) * 100));
+        var hasRecord = doneCh > 0;
+        if (!isAll && !ownedSet[c.id] && !hasRecord && c.price > 0) return;
+        if (!isAll && !ownedSet[c.id] && !hasRecord && c.price === 0) return;
 
         courseStats.push({
           id: c.id,
@@ -300,11 +317,10 @@
           pct: pct,
           doneCh: doneCh,
           totalCh: c.chCount,
-          started: pct > 0 || m.pr[c.id] !== undefined || livePct !== null
+          started: doneCh > 0
         });
       });
 
-      // Sort: in-progress & completed first (desc by pct), then unstarted
       courseStats.sort(function (a, b) {
         if (a.started !== b.started) return a.started ? -1 : 1;
         return b.pct - a.pct;
@@ -318,13 +334,14 @@
 
       return {
         e: m.e,
-        note: m.note || '',
-        plan: (isLiveSync && S.site) ? '全站年費' : m.plan,
+        isSuperAdmin: m.e === SUPER_ADMIN,
+        plan: m.e === SUPER_ADMIN ? '總管理員' : (isAll ? '全站年費' : '單課會員'),
         isAll: isAll,
-        last: m.last,
+        own: m.own || [],
+        last: isCurrent ? '目前在線' : (m.last || '尚未登入'),
         avgPct: avgPct,
         completedCount: completedCount,
-        startedCount: activeCourses.filter(function (cs) { return cs.pct > 0; }).length,
+        startedCount: courseStats.filter(function (cs) { return cs.pct > 0; }).length,
         courseStats: courseStats
       };
     });
@@ -332,6 +349,13 @@
   function markChapterDone(courseId, chIdx) {
     if (!S.P[courseId]) S.P[courseId] = [];
     S.P[courseId][chIdx] = 1;
+    if (S.email) {
+      if (!S.memberProgress[S.email]) S.memberProgress[S.email] = {};
+      if (!S.memberProgress[S.email][courseId]) S.memberProgress[S.email][courseId] = [];
+      S.memberProgress[S.email][courseId][chIdx] = 1;
+      var rec = S.members.find(function (m) { return m.e === S.email; });
+      if (rec) rec.last = new Date().toLocaleDateString('zh-TW');
+    }
     saveState();
   }
   function statusPillHTML(c) {
@@ -349,7 +373,7 @@
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
   }
 
-  // --- Role Switching ---
+  // --- Auth & Session ---
   var listeners = [];
   function onChange(fn) { listeners.push(fn); }
   function notify() {
@@ -357,20 +381,67 @@
     listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
 
-  function setRole(role, customEmail) {
-    S.role = role;
-    if (role === 'guest') {
-      S.email = '';
-    } else if (role === 'admin') {
-      S.email = customEmail || 'admin@example.com';
-    } else if (role === 'vip') {
+  function loginWithEmail(rawEmail) {
+    var v = String(rawEmail || '').trim().toLowerCase();
+    if (!v) return false;
+
+    if (v === SUPER_ADMIN) {
+      S.role = 'admin';
+      S.email = SUPER_ADMIN;
       S.site = true;
-      S.email = customEmail || 'vip@example.com';
-    } else {
-      S.site = false;
-      S.email = customEmail || 'member@example.com';
-      if (!S.owned.length) S.owned = ['stock-technical-analysis-course', 'marketing-plan-guide'];
+      S.owned = [];
+      if (!S.memberProgress[SUPER_ADMIN]) S.memberProgress[SUPER_ADMIN] = {};
+      // Merge any guest trial progress read right before logging in
+      Object.keys(S.P).forEach(function (cid) {
+        if (!S.memberProgress[SUPER_ADMIN][cid]) S.memberProgress[SUPER_ADMIN][cid] = [];
+        (S.P[cid] || []).forEach(function (done, idx) {
+          if (done) S.memberProgress[SUPER_ADMIN][cid][idx] = 1;
+        });
+      });
+      S.P = S.memberProgress[SUPER_ADMIN];
+      var admRec = S.members.find(function (m) { return m.e === SUPER_ADMIN; });
+      if (admRec) admRec.last = new Date().toLocaleDateString('zh-TW');
+      saveState();
+      notify();
+      return true;
     }
+
+    if (S.wl.indexOf(v) < 0) return false;
+
+    var rec = S.members.find(function (m) { return m.e === v; });
+    if (!rec) {
+      rec = { e: v, role: 'member', plan: '單課會員', own: [], last: new Date().toLocaleDateString('zh-TW') };
+      S.members.push(rec);
+    } else {
+      rec.last = new Date().toLocaleDateString('zh-TW');
+    }
+
+    var isSite = rec.own && rec.own[0] === '全部';
+    S.email = v;
+    S.site = isSite;
+    S.role = isSite ? 'vip' : 'member';
+    S.owned = isSite ? [] : (rec.own || []).slice();
+
+    if (!S.memberProgress[v]) S.memberProgress[v] = {};
+    Object.keys(S.P).forEach(function (cid) {
+      if (!S.memberProgress[v][cid]) S.memberProgress[v][cid] = [];
+      (S.P[cid] || []).forEach(function (done, idx) {
+        if (done) S.memberProgress[v][cid][idx] = 1;
+      });
+    });
+    S.P = S.memberProgress[v];
+
+    saveState();
+    notify();
+    return true;
+  }
+
+  function logout() {
+    S.role = 'guest';
+    S.email = '';
+    S.owned = [];
+    S.site = false;
+    S.P = {};
     saveState();
     notify();
   }
@@ -401,29 +472,33 @@
 
   function openLoginModal(afterCourse) {
     openModal(
-      '<h3>登入常溫課程天地</h3>' +
-      '<p>使用已開通白名單 Email 或 Google 帳號登入，跨裝置同步閱讀權限與章節進度。</p>' +
-      '<button type="button" class="cw-btn" id="cw-google-btn" style="justify-content:center;min-height:42px;">G 使用 Google 帳號快速登入</button>' +
-      '<div style="text-align:center;font-size:12px;color:var(--mute)">— 或使用 Email 登入 —</div>' +
-      '<form id="cw-login-form" style="display:grid;gap:10px">' +
-      '  <label for="cw-em" style="font-size:12.5px;color:var(--mute)">白名單 Email（可測試 member@example.com / vip@example.com / admin@example.com）</label>' +
-      '  <input class="cw-field" id="cw-em" type="email" value="member@example.com" required>' +
+      '<h3>會員登入 · 常溫課程天地</h3>' +
+      '<p>請輸入已授權開通之電子信箱登入，即可解鎖您的專屬課程並自動記錄各章節學習進度。</p>' +
+      '<form id="cw-login-form" style="display:grid;gap:12px">' +
+      '  <label for="cw-em" style="font-size:12.5px;color:var(--mute)">註冊／授權電子信箱（Email）</label>' +
+      '  <input class="cw-field" id="cw-em" type="email" placeholder="請輸入您的 Email 信箱" autocomplete="email" required>' +
       '  <div id="cw-lerr" class="cw-err"></div>' +
       '  <button type="submit" class="cw-btn pri" style="justify-content:center;min-height:42px;">登入課程天地</button>' +
       '</form>' +
-      '<button type="button" class="cw-btn sm" id="cw-m-close" style="justify-self:end">取消</button>',
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;font-size:12.5px;color:var(--mute)">' +
+      '  <span>尚未開通課程權限？<a href="#" id="cw-login-to-buy" style="color:var(--accent);font-weight:600">查看開通方案 →</a></span>' +
+      '  <button type="button" class="cw-btn sm" id="cw-m-close">取消</button>' +
+      '</div>',
       function () {
-        document.getElementById('cw-google-btn').onclick = function () {
-          closeModal();
-          setRole('member', 'member@example.com');
-          toast('已使用 Google 登入會員帳號');
-          if (afterCourse && !owns(afterCourse)) openBuyModal(afterCourse);
-        };
+        var emInput = document.getElementById('cw-em');
+        if (emInput) emInput.focus();
+        var toBuy = document.getElementById('cw-login-to-buy');
+        if (toBuy) {
+          toBuy.onclick = function (ev) {
+            ev.preventDefault();
+            openBuyModal(afterCourse || null);
+          };
+        }
         document.getElementById('cw-login-form').onsubmit = function (e) {
           e.preventDefault();
           var v = document.getElementById('cw-em').value.trim().toLowerCase();
-          if (S.wl.indexOf(v) < 0) {
-            document.getElementById('cw-lerr').innerHTML = '此信箱尚未加入開通白名單。<a href="#" id="cw-to-buy">了解課程開通方案 →</a>';
+          if (!loginWithEmail(v)) {
+            document.getElementById('cw-lerr').innerHTML = '此信箱尚未開通課程權限。<a href="#" id="cw-to-buy">了解課程開通方案 →</a>';
             document.getElementById('cw-to-buy').onclick = function (ev) {
               ev.preventDefault();
               openBuyModal(afterCourse || null);
@@ -431,10 +506,7 @@
             return;
           }
           closeModal();
-          if (v.indexOf('admin') === 0) setRole('admin', v);
-          else if (v.indexOf('vip') === 0) setRole('vip', v);
-          else setRole('member', v);
-          toast('歡迎回來，' + v);
+          toast(v === SUPER_ADMIN ? '歡迎回來，總管理員 ' + v : '歡迎回來，' + v);
         };
       }
     );
@@ -446,37 +518,28 @@
       : '';
     var siteOpt = '<label class="cw-pick"><input type="radio" name="cw-pl" value="site"' + (singleOpt ? '' : ' checked') + '> <span><b>全站年費會員（最划算）</b><br><small style="color:var(--mute)">一次解鎖全部 32 堂專業課程＋未來新課免費看</small></span><b>' + nt(S.sitePrice) + ' / 年</b></label>';
 
+    var hasOnlineCheckout = S.pay && S.checkoutUrl && /^https?:\/\//i.test(S.checkoutUrl);
+
     openModal(
       '<h3>開通付費課程權限</h3>' +
       singleOpt +
       siteOpt +
-      (S.pay
-        ? '<div class="cw-note">支援綠界科技 ECPay（信用卡／ATM／超商代碼）自動開通，付款完成即刻解鎖全部章節。</div>'
-        : '<div class="cw-note">線上自動金流目前關閉中（管理者可於「後台 → 付款設定」開啟）。請透過官方 LINE@（@890mvlvl）聯繫人工加入白名單開通。</div>') +
+      (hasOnlineCheckout
+        ? '<div class="cw-note">點擊下方按鈕前往線上安全結帳，完成付款後系統將為您的信箱開通全章節閱讀權限。</div>'
+        : '<div class="cw-note">請選擇欲開通方案，點擊下方按鈕透過常溫官方 LINE@（@890mvlvl）聯繫客服辦理開通；授權完成後即可使用您的 Email 直接登入上課。</div>') +
       '<div style="display:grid;gap:8px">' +
-      '  <button type="button" class="cw-btn pri" id="cw-pay-btn" style="justify-content:center;min-height:42px;"' + (S.pay ? '' : ' disabled') + '>前往綠界安全結帳（預覽點擊即開通）</button>' +
-      '  <a class="cw-btn" href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" style="justify-content:center">聯繫常溫 LINE@ 人工開通 ↗</a>' +
+      (hasOnlineCheckout
+        ? '  <a class="cw-btn pri" href="' + S.checkoutUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="justify-content:center;min-height:42px;">前往線上安全結帳開通 ↗</a>' +
+          '  <a class="cw-btn" href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" style="justify-content:center">聯繫常溫官方 LINE@ 客服 ↗</a>'
+        : '  <a class="cw-btn pri" href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" style="justify-content:center;min-height:42px;">前往常溫官方 LINE@ 辦理開通 ↗</a>') +
+      '  <button type="button" class="cw-btn" id="cw-already-paid-btn" style="justify-content:center">已完成開通？點此輸入信箱登入</button>' +
       '</div>' +
       '<button type="button" class="cw-btn sm" id="cw-m-close" style="justify-self:end">關閉</button>',
       function () {
-        var payBtn = document.getElementById('cw-pay-btn');
-        if (payBtn) {
-          payBtn.onclick = function () {
-            if (S.role === 'guest') {
-              S.role = 'member';
-              S.email = 'member@example.com';
-            }
-            var plan = document.querySelector('input[name="cw-pl"]:checked').value;
-            if (plan === 'site') {
-              S.site = true;
-              S.role = S.role === 'admin' ? 'admin' : 'vip';
-            } else if (course && S.owned.indexOf(course.id) < 0) {
-              S.owned.push(course.id);
-            }
-            saveState();
-            closeModal();
-            toast(plan === 'site' ? '🎉 已開通全站年費會員，全院 32 堂課皆可無限學習！' : '🎉 已成功開通「' + course.t + '」！');
-            notify();
+        var loginLink = document.getElementById('cw-already-paid-btn');
+        if (loginLink) {
+          loginLink.onclick = function () {
+            openLoginModal(course || null);
           };
         }
       }
@@ -520,23 +583,7 @@
     barEl.id = 'cw-global-bar';
     barEl.innerHTML = '<div class="cw-bar-inner" id="cw-bar-inner"></div>';
 
-    var protoEl = document.createElement('div');
-    protoEl.className = 'cw-proto';
-    protoEl.id = 'cw-proto-bar';
-    protoEl.innerHTML =
-      '<div class="cw-proto-inner">' +
-      '  <span>🔑 角色權限即時預覽（體驗第 1 章免費試讀、付費解鎖、我的學習與後台管理）</span>' +
-      '  <span class="cw-seg" id="cw-role-seg" role="group" aria-label="預覽身分切換">' +
-      '    <button type="button" data-r="guest">訪客（試讀）</button>' +
-      '    <button type="button" data-r="member">單課會員</button>' +
-      '    <button type="button" data-r="vip">全站會員</button>' +
-      '    <button type="button" data-r="admin">管理者（後台）</button>' +
-      '  </span>' +
-      '</div>';
-
-    var first = document.body.firstChild;
-    document.body.insertBefore(protoEl, first);
-    document.body.insertBefore(barEl, protoEl);
+    document.body.insertBefore(barEl, document.body.firstChild);
     renderGlobalChrome();
 
     document.addEventListener('click', function (e) {
@@ -579,8 +626,10 @@
 
     var courseBadge = (!isPortalIndex && currentCourse) ? statusPillHTML(currentCourse) : '';
     var authHTML = S.role === 'guest'
-      ? '<button type="button" class="cw-btn pri sm" id="cw-login-btn">登入 / 開通</button>'
-      : '<div class="cw-who"><b>' + (S.email || 'member@example.com') + '</b><button type="button" class="cw-btn sm" id="cw-logout-btn">登出</button></div>';
+      ? '<button type="button" class="cw-btn pri sm" id="cw-login-btn">會員登入</button>'
+      : '<div class="cw-who">' +
+        (S.role === 'admin' ? '<span class="cw-pill own">總管理員</span>' : '') +
+        '<b>' + S.email + '</b><button type="button" class="cw-btn sm" id="cw-logout-btn">登出</button></div>';
 
     // 100% Unified "回常溫首頁" button on EVERY page!
     var homeBtnHTML = '<a class="cw-btn sm" href="/">🏠 常溫首頁</a>';
@@ -598,7 +647,7 @@
     if (loginBtn) loginBtn.onclick = function () { openLoginModal(currentCourse); };
 
     var logoutBtn = document.getElementById('cw-logout-btn');
-    if (logoutBtn) logoutBtn.onclick = function () { setRole('guest'); toast('已登出帳號'); };
+    if (logoutBtn) logoutBtn.onclick = function () { logout(); toast('已登出帳號'); };
 
     var prefBtn = document.getElementById('cw-pref-btn');
     var pp = document.getElementById('cw-pp');
@@ -617,12 +666,6 @@
         };
       });
     }
-
-    document.querySelectorAll('#cw-role-seg button').forEach(function (b) {
-      var r = b.getAttribute('data-r');
-      b.setAttribute('aria-pressed', String(S.role === r));
-      b.onclick = function () { setRole(r); };
-    });
 
     applyPrefs();
   }
@@ -927,7 +970,7 @@
   // Expose public API for /courses/index.html Portal
   window.CourseWorld = {
     COURSES: CW_COURSES,
-    MEMBERS: SAMPLE_MEMBERS,
+    SUPER_ADMIN: SUPER_ADMIN,
     DEFAULT_SITE_PRICE: DEFAULT_SITE_PRICE,
     S: S,
     PR: PR,
@@ -938,12 +981,15 @@
     getDoneChapters: getDoneChapters,
     getProg: getProg,
     getAdminMembers: getAdminMembers,
+    upsertMember: upsertMember,
+    removeMember: removeMember,
     setCoursePrice: setCoursePrice,
     setSitePrice: setSitePrice,
     resetAllPrices: resetAllPrices,
     statusPillHTML: statusPillHTML,
     saveState: saveState,
-    setRole: setRole,
+    loginWithEmail: loginWithEmail,
+    logout: logout,
     openLoginModal: openLoginModal,
     openBuyModal: openBuyModal,
     toast: toast,

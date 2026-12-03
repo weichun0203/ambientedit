@@ -770,7 +770,7 @@
           '  <div class="course-grid">' + cardsHTML + '</div>' +
           '</section>' +
 
-          (S.site || S.role === 'vip'
+          (S.site || S.role === 'vip' || S.role === 'admin'
             ? ''
             : '<section class="plan-banner"><div><span class="eyebrow">All-Access Pass</span><h3>全站年費會員 · ' + CW.nt(S.sitePrice) + ' / 年</h3><p class="muted">一次開通全部 32 堂投資理財、行銷企劃、短影音與職場課程，未來新課上架自動免費加入；亦可單堂永久購買。</p></div><button type="button" class="cw-btn pri" id="bottom-plan-btn">了解開通方案</button></section>');
 
@@ -869,10 +869,10 @@
           return c.on && (CW.owns(c) && (c.price > 0 || CW.getProg(c) > 0));
         });
         var planText = S.role === 'admin'
-          ? '管理者帳號（全院 32 堂課程與管理後台完整權限）'
+          ? '總管理員帳號（' + S.email + ' · 全院 32 堂課程與管理後台完整權限）'
           : (S.site || S.role === 'vip')
             ? '全站年費會員（全部 32 堂付費與免費課程皆已解鎖）'
-            : '單課會員（已開通 ' + S.owned.length + ' 堂付費課程，另含 6 堂免費公開課）';
+            : '單課會員（已開通 ' + S.owned.length + ' 堂付費課程，另含免費公開課）';
 
         mainEl.innerHTML =
           '<section class="view-section">' +
@@ -894,7 +894,7 @@
               }).join('')
             : '<div class="info-box"><p class="muted">目前尚無學習紀錄，快從課程總覽挑選第一堂課開始吧！</p></div>') +
           '  </div>' +
-          (S.site || S.role === 'vip'
+          (S.site || S.role === 'vip' || S.role === 'admin'
             ? ''
             : '<div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="cw-btn pri" id="me-upgrade-btn">升級全站年費會員 · ' + CW.nt(S.sitePrice) + '</button><a class="cw-btn" href="#home">探索更多課程</a></div>') +
           '</section>';
@@ -910,21 +910,24 @@
             '<section class="view-section">' +
             '  <div class="cw-lockp">' +
                  CW.ICON.lock +
-            '    <h3>僅限管理者進入課程天地後台</h3>' +
-            '    <p>請點擊上方預覽列切換為「管理者（後台）」，或以 admin@example.com 登入即可檢視課程上架開關、白名單與綠界金流設定。</p>' +
-            '    <button type="button" class="cw-btn pri" id="adm-switch-btn">切換為管理者預覽後台</button>' +
+            '    <h3>僅限總管理員進入課程天地後台</h3>' +
+            '    <p>此區域為常溫編集所課程天地管理後台，請以總管理員信箱登入後操作。</p>' +
+            '    <div class="cw-lock-actions">' +
+            '      <button type="button" class="cw-btn pri" id="adm-login-btn">總管理員登入</button>' +
+            '      <a class="cw-btn" href="#home">返回課程總覽</a>' +
+            '    </div>' +
             '  </div>' +
             '</section>';
-          document.getElementById('adm-switch-btn').onclick = function () { CW.setRole('admin'); };
+          document.getElementById('adm-login-btn').onclick = function () { CW.openLoginModal(null); };
           return;
         }
 
         var tabs = [
           ['ov', '營運總覽'],
           ['co', '課程與定價管理 (32)'],
-          ['me', '會員學習進度'],
-          ['wl', '登入白名單 (' + S.wl.length + ')'],
-          ['st', '綠界金流與架構設定']
+          ['me', '學員個別完成率'],
+          ['wl', '學員授權與白名單 (' + S.wl.length + ')'],
+          ['st', '金流與開通設定']
         ];
 
         var onCount = CW.COURSES.filter(function (c) { return c.on; }).length;
@@ -1044,7 +1047,7 @@
             '    </select>' +
             ((UI.admMemQ || UI.admMemCourse !== 'all') ? '<button type="button" class="cw-btn sm" id="adm-mem-reset">清除篩選</button>' : '') +
             '  </div>' +
-            '  <span class="muted" style="font-size:12px">💡 您在本機試讀或完成的章節會即時同步至第一筆學員紀錄</span>' +
+            '  <button type="button" class="cw-btn sm" id="adm-go-wl-btn">＋ 新增授權學員</button>' +
             '</div>' +
             '<div class="stu-list">' +
             (filteredMembers.length
@@ -1065,8 +1068,7 @@
                     '  <div class="stu-head">' +
                     '    <div class="stu-id">' +
                     '      <b>' + m.e + '</b>' +
-                    '      <span class="cw-pill ' + (m.isAll ? 'own' : 'paid') + '">' + m.plan + '</span>' +
-                    (m.note ? '<span class="cw-pill free">' + m.note + '</span>' : '') +
+                    '      <span class="cw-pill ' + (m.isSuperAdmin || m.isAll ? 'own' : 'paid') + '">' + m.plan + '</span>' +
                     '    </div>' +
                     '    <div class="stu-meta">' +
                     '      <span class="num">已完課 <b>' + m.completedCount + '</b> 堂</span>' +
@@ -1075,21 +1077,23 @@
                     '    </div>' +
                     '  </div>' +
                     '  <div class="stu-courses">' +
-                         visibleCourses.map(function (cs) {
-                           var statusClass = cs.pct >= 100 ? 'done' : cs.pct > 0 ? 'ing' : 'zero';
-                           var statusText = cs.pct >= 100 ? '100% ✓ 已完課' : cs.pct > 0 ? cs.pct + '% 學習中' : '0% 尚未開始';
-                           return (
-                             '<div class="stu-c-row">' +
-                             '  <div class="stu-c-title"><a href="/courses/' + cs.id + '">' + cs.t + '</a><span class="stu-c-cat">' + cs.cat + '</span></div>' +
-                             '  <span class="muted num" style="font-size:calc(12.5px*var(--fz));white-space:nowrap">已完成 ' + cs.doneCh + ' / ' + cs.totalCh + ' 章</span>' +
-                             '  <div class="stu-c-bar">' + progBar(cs.pct) + '</div>' +
-                             '  <span class="stu-pct ' + statusClass + '">' + statusText + '</span>' +
-                             '</div>'
-                           );
-                         }).join('') +
+                         (visibleCourses.length
+                           ? visibleCourses.map(function (cs) {
+                               var statusClass = cs.pct >= 100 ? 'done' : cs.pct > 0 ? 'ing' : 'zero';
+                               var statusText = cs.pct >= 100 ? '100% ✓ 已完課' : cs.pct > 0 ? cs.pct + '% 學習中' : '0% 尚未開始';
+                               return (
+                                 '<div class="stu-c-row">' +
+                                 '  <div class="stu-c-title"><a href="/courses/' + cs.id + '">' + cs.t + '</a><span class="stu-c-cat">' + cs.cat + '</span></div>' +
+                                 '  <span class="muted num" style="font-size:calc(12.5px*var(--fz));white-space:nowrap">已完成 ' + cs.doneCh + ' / ' + cs.totalCh + ' 章</span>' +
+                                 '  <div class="stu-c-bar">' + progBar(cs.pct) + '</div>' +
+                                 '  <span class="stu-pct ' + statusClass + '">' + statusText + '</span>' +
+                                 '</div>'
+                               );
+                             }).join('')
+                           : '<div style="padding:12px 0;color:var(--mute);font-size:calc(13px*var(--fz))">目前尚未開始閱讀章節。</div>') +
                     (hiddenUnstartedCount > 0
                       ? '<div style="padding-top:10px"><button type="button" class="cw-btn sm" data-exp-mem="' + m.e + '">' +
-                        (isExpanded ? '收合未開始課程 ▴' : '展開其餘 ' + hiddenUnstartedCount + ' 堂未開始課程完成率（全站 32 堂）▾') +
+                        (isExpanded ? '收合未開始課程 ▴' : '展開檢視全部 32 堂課完成率明細（含 ' + hiddenUnstartedCount + ' 堂未開始）▾') +
                         '</button></div>'
                       : '') +
                     '  </div>' +
@@ -1100,33 +1104,64 @@
             '</div>';
         } else if (UI.adminTab === 'wl') {
           bodyHTML =
-            '<form class="wl-form" id="wl-add-form">' +
-            '  <input class="cw-field" id="wl-email-input" type="email" placeholder="輸入要授權開通的學員 Email" required>' +
-            '  <button type="submit" class="cw-btn pri">新增白名單</button>' +
-            '</form>' +
+            '<div class="adm-toolbar">' +
+            '  <form id="wl-add-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%">' +
+            '    <input class="cw-field" id="wl-email-input" type="email" style="flex:1 1 220px;max-width:300px" placeholder="輸入要開通授權的學員 Email" required>' +
+            '    <select class="cw-field" id="wl-plan-select" style="width:auto;min-width:240px" aria-label="選擇授權方案">' +
+            '      <option value="site">🌟 全站年費會員（解鎖全部 32 堂課）</option>' +
+                   CW.COURSES.filter(function (c) { return c.price > 0; }).map(function (c) {
+                     return '<option value="course:' + c.id + '">📘 單課開通：' + c.t + ' (' + CW.nt(c.price) + ')</option>';
+                   }).join('') +
+            '    </select>' +
+            '    <button type="submit" class="cw-btn pri">新增／追加授權</button>' +
+            '  </form>' +
+            '</div>' +
             '<div class="table-wrap"><table class="cw-table">' +
-            '  <tr><th>授權登入 Email</th><th style="text-align:right">操作</th></tr>' +
-               S.wl.map(function (em, idx) {
-                 return '<tr><td>' + em + '</td><td style="text-align:right"><button type="button" class="cw-btn sm" data-rm-wl="' + idx + '">移除</button></td></tr>';
+            '  <tr><th>授權登入 Email</th><th>身分方案</th><th>已授權課程範圍</th><th style="text-align:right">操作</th></tr>' +
+               adminMembers.map(function (m) {
+                 var scopeText = m.isSuperAdmin
+                   ? '全站 32 堂課＋總管理員後台'
+                   : m.isAll
+                     ? '全站 32 堂課程無限暢學'
+                     : (m.own && m.own.length
+                         ? m.own.map(function (cid) { var co = CW.getCourse(cid); return co ? co.t : cid; }).join('、')
+                         : '免費公開課');
+                 return (
+                   '<tr>' +
+                   '  <td><b>' + m.e + '</b></td>' +
+                   '  <td><span class="cw-pill ' + (m.isSuperAdmin || m.isAll ? 'own' : 'paid') + '">' + m.plan + '</span></td>' +
+                   '  <td class="muted">' + scopeText + '</td>' +
+                   '  <td style="text-align:right">' +
+                   (m.isSuperAdmin
+                     ? '<span class="muted" style="font-size:12px">系統保護</span>'
+                     : '<button type="button" class="cw-btn sm" data-rm-wl="' + m.e + '">移除授權</button>') +
+                   '  </td>' +
+                   '</tr>'
+                 );
                }).join('') +
             '</table></div>';
         } else {
           bodyHTML =
             '<div class="two-col">' +
             '  <div class="info-box">' +
-            '    <h3>綠界科技 ECPay 線上金流開關</h3>' +
-            '    <p class="muted" style="margin-bottom:16px;font-size:calc(13.5px*var(--fz))">關閉時結帳視窗將引導學員透過常溫官方 LINE@ 聯繫人工開通白名單；開啟時可直接體驗線上付款自動開通流程。</p>' +
-            '    <div style="display:flex;align-items:center;gap:12px">' +
-            '      <button type="button" class="cw-switch" id="adm-pay-toggle" role="switch" aria-checked="' + S.pay + '" aria-label="啟用綠界付款"></button>' +
-            '      <b>' + (S.pay ? '已啟用線上結帳開通' : '目前為人工白名單開通模式') + '</b>' +
+            '    <h3>線上結帳連結與開通方式設定</h3>' +
+            '    <p class="muted" style="margin-bottom:14px;font-size:calc(13.5px*var(--fz))">預設引導學員透過常溫官方 LINE@（@890mvlvl）聯繫辦理開通；若您備有綠界收款連結、賣貨便或藍新金流網址，可開啟下方開關並填入結帳連結。</p>' +
+            '    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' +
+            '      <button type="button" class="cw-switch" id="adm-pay-toggle" role="switch" aria-checked="' + S.pay + '" aria-label="啟用線上結帳連結"></button>' +
+            '      <b>' + (S.pay ? '已啟用線上結帳按鈕' : '目前使用官方 LINE@ 聯繫開通') + '</b>' +
+            '    </div>' +
+            '    <label for="adm-checkout-url" style="display:block;font-size:12.5px;color:var(--mute);margin-bottom:6px">線上結帳網址（https://...）</label>' +
+            '    <div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '      <input type="url" id="adm-checkout-url" class="cw-field" style="flex:1" placeholder="https://p.ecpay.com.tw/..." value="' + (S.checkoutUrl || '').replace(/"/g, '&quot;') + '">' +
+            '      <button type="button" class="cw-btn pri" id="adm-save-checkout-url">儲存網址</button>' +
             '    </div>' +
             '  </div>' +
             '  <div class="info-box">' +
-            '    <h3>Cloudflare 正式商轉雲端架構建議</h3>' +
+            '    <h3>總管理員與雲端資料庫擴充說明</h3>' +
             '    <ul>' +
-            '      <li>前端靜態課程與入口：Cloudflare Pages（已整合於 ambientedit.com/courses/）</li>' +
-            '      <li>會員驗證與白名單儲存：Cloudflare Workers + D1 SQLite 資料庫</li>' +
-            '      <li>自動金流開通：Workers 接收綠界 ReturnURL Webhook 自動寫入會員權限</li>' +
+            '      <li>系統總管理員：<b>' + CW.SUPER_ADMIN + '</b>（受系統保護不可移除）</li>' +
+            '      <li>前端靜態課程與入口：Cloudflare Pages（ambientedit.com/courses/）</li>' +
+            '      <li>跨裝置雲端同步擴充：後續可串接 Cloudflare Workers + D1 SQLite 資料庫與綠界 ReturnURL Webhook 自動寫入白名單</li>' +
             '    </ul>' +
             '  </div>' +
             '</div>';
@@ -1287,24 +1322,44 @@
             }
           };
         });
+        var goWlBtn = document.getElementById('adm-go-wl-btn');
+        if (goWlBtn) {
+          goWlBtn.onclick = function () {
+            UI.adminTab = 'wl';
+            renderAdmin();
+          };
+        }
+
         var wf = document.getElementById('wl-add-form');
         if (wf) {
           wf.onsubmit = function (e) {
             e.preventDefault();
             var v = document.getElementById('wl-email-input').value.trim().toLowerCase();
-            if (v && S.wl.indexOf(v) < 0) {
-              S.wl.push(v);
-              CW.saveState();
-              CW.toast('已將 ' + v + ' 加入白名單');
-              renderAdmin();
+            var planVal = document.getElementById('wl-plan-select').value;
+            if (!v) return;
+            if (v === CW.SUPER_ADMIN) {
+              CW.toast('此信箱已是系統總管理員');
+              return;
             }
+            if (planVal === 'site') {
+              CW.upsertMember(v, 'site', []);
+              CW.toast('✅ 已授權 ' + v + ' 為全站年費會員');
+            } else if (planVal.indexOf('course:') === 0) {
+              var cid = planVal.replace('course:', '');
+              var co = CW.getCourse(cid);
+              CW.upsertMember(v, 'single', [cid]);
+              CW.toast('✅ 已為 ' + v + ' 開通《' + (co ? co.t : cid) + '》');
+            }
+            renderAdmin();
           };
         }
         document.querySelectorAll('[data-rm-wl]').forEach(function (b) {
           b.onclick = function () {
-            S.wl.splice(Number(b.getAttribute('data-rm-wl')), 1);
-            CW.saveState();
-            renderAdmin();
+            var em = b.getAttribute('data-rm-wl');
+            if (CW.removeMember(em)) {
+              CW.toast('已移除 ' + em + ' 的授權');
+              renderAdmin();
+            }
           };
         });
         var pt = document.getElementById('adm-pay-toggle');
@@ -1312,7 +1367,17 @@
           pt.onclick = function () {
             S.pay = !S.pay;
             CW.saveState();
-            CW.toast(S.pay ? '已開啟綠界線上付款' : '已切換為人工聯繫開通');
+            CW.toast(S.pay ? '已開啟線上結帳按鈕' : '已切換為官方 LINE@ 聯繫開通');
+            renderAdmin();
+          };
+        }
+        var saveUrlBtn = document.getElementById('adm-save-checkout-url');
+        var checkoutUrlInput = document.getElementById('adm-checkout-url');
+        if (saveUrlBtn && checkoutUrlInput) {
+          saveUrlBtn.onclick = function () {
+            S.checkoutUrl = checkoutUrlInput.value.trim();
+            CW.saveState();
+            CW.toast('✅ 已儲存線上結帳網址');
             renderAdmin();
           };
         }

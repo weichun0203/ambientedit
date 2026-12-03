@@ -1,11 +1,11 @@
-const CACHE_NAME = 'ambient-toolbox-v10';
+const CACHE_NAME = 'ambient-toolbox-v11';
 
 const urlsToCache = [
   '/',
   '/manifest.json',
   '/assets/blog.css',
-  '/assets/course-world.css',
-  '/assets/course-world.js',
+  '/assets/course-world-prod.css',
+  '/assets/course-world-prod.js',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
   '/assets/og-cover.png'
@@ -14,7 +14,15 @@ const urlsToCache = [
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(
+        urlsToCache.map(url =>
+          fetch(url, { cache: 'no-cache' }).then(res => {
+            if (res && res.ok) return cache.put(url, res);
+          }).catch(() => {})
+        )
+      )
+    )
   );
 });
 
@@ -30,10 +38,10 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.json');
 
-  // HTML / CSS / JS 採用 Network-First，確保樣式與內容更新即時生效，離線時退回快取
+  // HTML / CSS / JS 採用 Network-First + no-cache 重新驗證，確保正式站更新即時生效
   if (isCodeOrDoc) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then(response => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
@@ -41,7 +49,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request).then(res => res || caches.match('/')))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then(res => res || caches.match('/')))
     );
     return;
   }

@@ -100,7 +100,7 @@ select,input[type=number],input[type=search]{font-size:16px;min-height:48px;max-
  .toolbar>select{width:100%!important}.row.mobile-stretch>button{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>  <link rel="stylesheet" href="/assets/course-world.css">
+</style>  <link rel="stylesheet" href="/assets/course-world-prod.css?v=20261203p">
 </head>
 <body>
 
@@ -219,5 +219,5 @@ document.addEventListener('change',e=>{if(e.target.id==='browse-bank'){browseBan
 document.addEventListener('submit',e=>{if(e.target.id==='search-form'){e.preventDefault();browseSearch=$('#search').value.trim();browsePage=0;browse();}});
 $('#import-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>30000000)throw Error('too large');const d=JSON.parse(await f.text());if(!validateData(d))throw Error('bad schema');if(confirm(`已驗證備份：${d.history.length}次測驗、${Object.keys(d.stats).length}題紀錄。確定取代目前全部資料？`)){unreadableRaw=null;db=d;save();go('home');tick();}}catch(err){alert('無法匯入：請使用本工具匯出的有效JSON備份，檔案不得大於30MB。現有資料未變更。');}e.target.value='';});
 setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});window.addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;try{const d=e.newValue===null?EMPTY():JSON.parse(e.newValue);if(!validateData(d))return;unreadableRaw=null;db=d;inlineAnswers={};if(view==='quiz'&&!db.active)view='home';render();tick();}catch{}});render();tick();
-</script>  <script src="/assets/course-world.js"></script>
+</script>  <script src="/assets/course-world-prod.js?v=20261203p"></script>
 </body></html>

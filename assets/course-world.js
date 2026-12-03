@@ -12,6 +12,11 @@
   var PREF_KEY = 'ambient-cw-prefs-v1';
   var SUPER_ADMIN = 'weichun0203@gmail.com';
   try { localStorage.removeItem('ambient-cw-state-v1'); } catch (e) {}
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.update(); });
+    }).catch(function () {});
+  }
 
   var CW_COURSES = [
     // --- 投資理財 (18) ---

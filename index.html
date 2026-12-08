@@ -732,35 +732,108 @@
     .filter-bar-wrap {
       position: relative;
       border-bottom: 1px solid var(--cream-dark);
+      width: 100%;
+      min-width: 0;
     }
+    .filter-bar-wrap::before,
     .filter-bar-wrap::after {
       content: '';
       position: absolute;
-      right: 0;
       top: 0;
-      bottom: 14px;
-      width: 28px;
-      background: linear-gradient(90deg, rgba(247,243,238,0) 0%, rgba(247,243,238,0.95) 100%);
+      bottom: 12px;
+      width: 44px;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
     }
+    .filter-bar-wrap::before {
+      left: 0;
+      background: linear-gradient(270deg, rgba(247,243,238,0) 0%, rgba(247,243,238,0.98) 65%);
+    }
+    .filter-bar-wrap::after {
+      right: 0;
+      background: linear-gradient(90deg, rgba(247,243,238,0) 0%, rgba(247,243,238,0.98) 65%);
+    }
+    .filter-bar-wrap.can-scroll-left::before { opacity: 1; }
+    .filter-bar-wrap.can-scroll-right::after { opacity: 1; }
+
+    .filter-scroll-btn {
+      position: absolute;
+      top: calc(50% - 6px);
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--cream-dark);
+      background: #ffffff;
+      color: var(--charcoal);
+      box-shadow: 0 3px 10px rgba(44,40,38,0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-scroll-btn:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+      border-color: var(--charcoal);
+    }
+    .filter-scroll-btn.prev { left: 2px; }
+    .filter-scroll-btn.next { right: 2px; }
+    .filter-bar-wrap.can-scroll-left .filter-scroll-btn.prev,
+    .filter-bar-wrap.can-scroll-right .filter-scroll-btn.next {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
     .filter-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
+      width: 100%;
       overflow-x: auto;
-      padding: 2px 28px 14px 2px;
-      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      padding: 2px 4px 12px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gray-light) transparent;
     }
-    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-bar.is-scrollable { cursor: grab; }
+    .filter-bar.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+      scroll-behavior: auto;
+    }
+    .filter-bar::-webkit-scrollbar { height: 4px; }
+    .filter-bar::-webkit-scrollbar-track { background: transparent; }
+    .filter-bar::-webkit-scrollbar-thumb {
+      background: rgba(184,135,123,0.35);
+      border-radius: 999px;
+    }
+    .filter-bar::-webkit-scrollbar-thumb:hover {
+      background: var(--rose-dark);
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .filter-bar { scrollbar-width: none; }
+      .filter-bar::-webkit-scrollbar { display: none; }
+    }
     .filter-btn {
       min-height: 38px;
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 20px;
       border: 1px solid var(--cream-dark);
       background: rgba(255,255,255,0.65);
       color: var(--charcoal-soft);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
@@ -1325,7 +1398,10 @@
           <i class="ph ph-x" aria-hidden="true"></i>
         </button>
       </div>
-      <div class="filter-bar-wrap">
+      <div class="filter-bar-wrap" id="filter-bar-wrap">
+        <button type="button" class="filter-scroll-btn prev" id="filter-scroll-prev" aria-label="向左捲動分類">
+          <i class="ph ph-caret-left" aria-hidden="true"></i>
+        </button>
         <div class="filter-bar" id="filter-buttons" role="tablist" aria-label="工具類別篩選">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部</button>
           <button type="button" class="filter-btn" data-filter="Invest" role="tab" aria-selected="false">Invest 理財</button>
@@ -1338,6 +1414,9 @@
           <button type="button" class="filter-btn" data-filter="Design" role="tab" aria-selected="false">Design 設計</button>
           <button type="button" class="filter-btn" data-filter="Game" role="tab" aria-selected="false">Game 互動</button>
         </div>
+        <button type="button" class="filter-scroll-btn next" id="filter-scroll-next" aria-label="向右捲動分類">
+          <i class="ph ph-caret-right" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
 
@@ -1816,10 +1895,82 @@
     const searchClear = document.getElementById('search-clear');
     const emptyResetBtn = document.getElementById('empty-reset-btn');
     const countEl = document.getElementById('tools-count');
+    const filterBarWrap = document.getElementById('filter-bar-wrap');
+    const filterBar = document.getElementById('filter-buttons');
+    const filterPrevBtn = document.getElementById('filter-scroll-prev');
+    const filterNextBtn = document.getElementById('filter-scroll-next');
     const filterBtns = Array.from(document.querySelectorAll('#filter-buttons .filter-btn'));
 
     let currentFilter = 'all';
     let currentSearch = '';
+    let isDraggingFilter = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartScrollLeft = 0;
+
+    function updateFilterScrollState() {
+      const maxScroll = Math.max(0, filterBar.scrollWidth - filterBar.clientWidth);
+      const canLeft = filterBar.scrollLeft > 3;
+      const canRight = maxScroll > 3 && filterBar.scrollLeft < maxScroll - 3;
+      filterBarWrap.classList.toggle('can-scroll-left', canLeft);
+      filterBarWrap.classList.toggle('can-scroll-right', canRight);
+      filterBar.classList.toggle('is-scrollable', maxScroll > 3);
+    }
+
+    filterBar.addEventListener('scroll', updateFilterScrollState, { passive: true });
+    window.addEventListener('resize', updateFilterScrollState, { passive: true });
+
+    filterPrevBtn.addEventListener('click', () => {
+      filterBar.scrollBy({ left: -Math.max(180, filterBar.clientWidth * 0.55), behavior: 'smooth' });
+    });
+
+    filterNextBtn.addEventListener('click', () => {
+      filterBar.scrollBy({ left: Math.max(180, filterBar.clientWidth * 0.55), behavior: 'smooth' });
+    });
+
+    // Mouse wheel vertical -> horizontal translation when category bar overflows
+    filterBar.addEventListener('wheel', e => {
+      const maxScroll = filterBar.scrollWidth - filterBar.clientWidth;
+      if (maxScroll <= 3) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const goingRight = e.deltaY > 0 && filterBar.scrollLeft < maxScroll - 1;
+        const goingLeft = e.deltaY < 0 && filterBar.scrollLeft > 1;
+        if (goingRight || goingLeft) {
+          e.preventDefault();
+          filterBar.scrollLeft += e.deltaY;
+        }
+      }
+    }, { passive: false });
+
+    // Mouse click-and-drag horizontal scrolling on desktop
+    filterBar.addEventListener('mousedown', e => {
+      if (e.button !== 0 || filterBar.scrollWidth <= filterBar.clientWidth + 3) return;
+      isDraggingFilter = true;
+      dragMoved = false;
+      dragStartX = e.pageX;
+      dragStartScrollLeft = filterBar.scrollLeft;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDraggingFilter) return;
+      const dx = e.pageX - dragStartX;
+      if (Math.abs(dx) > 5) {
+        dragMoved = true;
+        filterBar.classList.add('is-dragging');
+      }
+      if (dragMoved) {
+        filterBar.scrollLeft = dragStartScrollLeft - dx;
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDraggingFilter) return;
+      isDraggingFilter = false;
+      filterBar.classList.remove('is-dragging');
+      if (dragMoved) {
+        setTimeout(() => { dragMoved = false; }, 0);
+      }
+    });
 
     function applyFilter() {
       const q = currentSearch;
@@ -1843,16 +1994,31 @@
     }
 
     filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', e => {
+        if (dragMoved) {
+          e.preventDefault();
+          return;
+        }
         currentFilter = btn.dataset.filter;
         filterBtns.forEach(b => {
           const active = b === btn;
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
         });
+        const targetLeft = btn.offsetLeft - (filterBar.clientWidth / 2) + (btn.offsetWidth / 2);
+        filterBar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         applyFilter();
       });
     });
+
+    updateFilterScrollState();
+    window.addEventListener('load', updateFilterScrollState);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateFilterScrollState).catch(() => {});
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateFilterScrollState).observe(filterBar);
+    }
 
     searchInput.addEventListener('input', e => {
       currentSearch = e.target.value.toLowerCase().trim();

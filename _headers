@@ -6,6 +6,9 @@
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
 /courses/*
   Cache-Control: public, max-age=0, must-revalidate
 

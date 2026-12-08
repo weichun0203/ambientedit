@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ambientedit.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -274,6 +274,16 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://ambientedit.com/brand-moodboard</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/buy-vs-rent</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ambientedit.com/car-purchase</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
@@ -316,6 +326,11 @@
   <url>
     <loc>https://ambientedit.com/flow-chart</loc>
     <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/freelance-quote</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -399,6 +414,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ambientedit.com/subscription-audit</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ambientedit.com/taiwanese-food</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
@@ -426,6 +446,11 @@
   <url>
     <loc>https://ambientedit.com/time-value-of-money</loc>
     <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/wheel-of-life</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

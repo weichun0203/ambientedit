@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生平衡輪・月度常溫生活健檢｜八大維度雷達圖與 IG 限動復盤卡</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2F079YMSFW');
+    </script>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="常溫編集所免費線上人生平衡輪（Wheel of Life）月度生活健檢工具。透過八大生命維度滑桿即時繪製雷達圖，覺察生活失衡缺口、取得溫柔微行動靈感，並一鍵匯出 9:16 IG 限動與手機桌布質感復盤卡。">
+    <link rel="canonical" href="https://ambientedit.com/wheel-of-life">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="人生平衡輪・月度常溫生活健檢｜Ambient Wheel of Life">
+    <meta property="og:description" content="每個月給自己五分鐘留白，為身心、財務、職涯與關係打上溫柔刻度，匯出專屬 9:16 常溫生活復盤圖卡。">
+    <meta property="og:url" content="https://ambientedit.com/wheel-of-life">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="人生平衡輪・月度常溫生活健檢｜Ambient Wheel of Life">
+    <meta name="twitter:description" content="八大生活維度雷達圖自我覺察工具，支援歷史紀錄封存與 9:16 IG 限動質感復盤圖卡匯出。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta name="keywords" content="人生平衡輪, Wheel of Life, 月度復盤, 自我覺察, 生命之輪, 目標規劃, IG限動圖卡, 常溫編集所">
+    <meta name="author" content="常溫編集所 Ambient Edit Studio">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "人生平衡輪・月度常溫生活健檢",
+      "alternateName": "Ambient Wheel of Life Reflection Tool",
+      "url": "https://ambientedit.com/wheel-of-life",
+      "description": "透過八大生活維度雷達圖進行月度自我覺察與平衡評估，並匯出 9:16 質感生活復盤圖卡。",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <!-- Tailwind & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#fdfbf7',
+                            ink: '#4a4a4a',
+                            sage: '#8da399',
+                            clay: '#d4a59a',
+                            sand: '#e6e2dd'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        float: '0 10px 30px -5px rgba(141, 163, 153, 0.14)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #4a4a4a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e6e2dd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8da399; }
+
+        .brand-input { transition: all 0.25s ease; }
+        .brand-input:focus {
+            border-color: #8da399;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        input[type="range"].life-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #e6e2dd;
+            outline: none;
+        }
+        input[type="range"].life-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8da399;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].life-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-sage selection:text-white pb-16">
+
+    <!-- Header -->
+    <header class="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-brand-sand pb-6 gap-4">
+            <div>
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">
+                    常溫編集所 Ambient Edit Studio ｜ 自我覺察與生活校準
+                </p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-brand-ink tracking-wide leading-snug">
+                    人生平衡輪・月度常溫生活健檢
+                </h1>
+                <p class="text-brand-ink/70 mt-2.5 text-sm md:text-base max-w-2xl leading-relaxed">
+                    生活不需要每個面向都拿到滿分，圓潤而平穩的輪子才能走得長遠。每個月給自己五分鐘留白，看見當下的真實輪廓與想溫柔照顧的角落。
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
+                <button type="button" id="btn-export-story"
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-brand-clay/50 bg-brand-clay/10 hover:bg-brand-clay hover:text-white text-brand-ink transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-instagram-logo text-base mr-1.5" aria-hidden="true"></i>
+                    匯出 9:16 限動復盤卡
+                </button>
+                <a href="/"
+                   class="group inline-flex items-center px-4 py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/70 backdrop-blur-sm"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors">
+                        常溫首頁
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-4 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Left Column: 8 Dimension Sliders -->
+            <section class="lg:col-span-5 space-y-5">
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-brand-sand/60 mb-4">
+                        <div>
+                            <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                                <i class="ph ph-sliders-horizontal text-brand-sage text-lg"></i>
+                                八大生活維度直覺評分
+                            </h2>
+                            <p class="text-[11px] text-brand-ink/50 mt-0.5">1 分為亟需照顧，7-8 分即是很舒服的常溫狀態</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <label for="targetLine" class="text-brand-ink/60">理想基準線：</label>
+                            <select id="targetLine" class="bg-brand-paper border border-brand-sand rounded-lg px-2 py-1 font-mono text-xs text-brand-clay font-bold">
+                                <option value="7">7 分（舒心）</option>
+                                <option value="8" selected>8 分（常溫理想）</option>
+                                <option value="9">9 分（充盈）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="sliders-container" class="space-y-4"></div>
+                </div>
+
+                <!-- Monthly Snapshot Archive -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-brand-sand/60">
+                        <h3 class="font-serif font-bold text-sm text-brand-ink flex items-center gap-1.5">
+                            <i class="ph ph-bookmarks text-brand-clay text-base"></i>
+                            月度紀錄封存盒（儲存在本機瀏覽器）
+                        </h3>
+                        <button type="button" id="btn-save-snapshot"
+                                class="px-3 py-1 rounded-full bg-brand-ink hover:bg-brand-sage text-brand-paper text-[11px] font-bold tracking-wider transition-colors cursor-pointer">
+                            ＋ 封存本月刻度
+                        </button>
+                    </div>
+                    <div id="snapshots-list" class="space-y-2 max-h-[180px] overflow-y-auto text-xs"></div>
+                </div>
+            </section>
+
+            <!-- Right Column: Radar Chart, Balance Diagnosis & Micro-Action Card -->
+            <section class="lg:col-span-7 space-y-6">
+
+                <!-- Radar & Metrics Card -->
+                <div class="bg-white rounded-2xl shadow-float border border-brand-sand/80 p-5 sm:p-7">
+                    <div class="grid grid-cols-3 gap-3 pb-5 border-b border-brand-sand/60 mb-5">
+                        <div class="bg-brand-paper/80 p-3.5 rounded-xl border border-brand-sand/60 text-center">
+                            <div class="text-[11px] text-brand-ink/55 mb-1">整體生活平均分</div>
+                            <div class="text-2xl font-serif font-bold text-brand-ink tabular-nums" id="metric-avg">6.8 <span class="text-xs font-sans font-normal text-brand-ink/45">/ 10</span></div>
+                        </div>
+                        <div class="bg-brand-paper/80 p-3.5 rounded-xl border border-brand-sand/60 text-center">
+                            <div class="text-[11px] text-brand-ink/55 mb-1">圓潤平衡穩定度</div>
+                            <div class="text-2xl font-serif font-bold text-brand-sage tabular-nums" id="metric-harmony">82%</div>
+                        </div>
+                        <div class="bg-brand-paper/80 p-3.5 rounded-xl border border-brand-sand/60 text-center">
+                            <div class="text-[11px] text-brand-ink/55 mb-1">當下生活溫度狀態</div>
+                            <div class="text-base sm:text-lg font-serif font-bold text-brand-clay mt-1" id="metric-status">溫潤穩定</div>
+                        </div>
+                    </div>
+
+                    <div class="h-[320px] sm:h-[360px] w-full relative">
+                        <canvas id="wheelChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Micro-Action & Reflection Card -->
+                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/70 p-5 sm:p-7 space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-clay block mb-1.5">Gentle Calibration</span>
+                        <h2 class="font-serif font-bold text-lg text-brand-ink" id="gap-headline">本月最值得溫柔照顧的兩個角落</h2>
+                        <p class="text-xs text-brand-ink/65 mt-1 leading-relaxed" id="gap-desc"></p>
+                    </div>
+
+                    <!-- Clickable Micro-Action Prompts -->
+                    <div>
+                        <span class="text-xs font-medium text-brand-ink/70 block mb-2">點選一句有共鳴的「常溫微行動靈感」，或寫下您自己的本月承諾：</span>
+                        <div id="suggestions-wrap" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <label for="monthLabel" class="text-xs font-medium text-brand-ink/75 block mb-1">復盤月份／標題</label>
+                            <input type="text" id="monthLabel" value="2026.12 常溫月記"
+                                   class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs font-medium text-brand-ink">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="commitmentNote" class="text-xs font-medium text-brand-ink/75 block mb-1">這個月，我想溫柔調整的一件小事（將印製於匯出圖卡）</label>
+                            <input type="text" id="commitmentNote" placeholder="例如：每週留一個晚上不滑手機，替自己泡杯熱茶早點睡。"
+                                   class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- SEO Editorial Guide -->
+        <section class="mt-20 pt-14 border-t border-brand-sand max-w-4xl mx-auto">
+            <header class="text-center mb-10">
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">Ambient Self-Reflection</p>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink">為什麼「平衡」比「滿分」更能帶來長久的幸福？</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-brand-ink/80 leading-relaxed">
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">1. 凹凸不平的輪子最耗費力氣</h3>
+                    <p>當職涯衝到 9 分，身心健康與獨處留白卻掉到 3 分時，生活就像一顆有缺口的輪子，轉動起來顛簸而疲憊。把 3 分拉回 5 分，往往比把 9 分推向 10 分更能立即改善幸福感。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">2. 一次只選一個最小微行動</h3>
+                    <p>月底復盤最忌諱一口氣立下十個嚴苛目標。挑出目前分數最低的一個角落，設定一件「不用靠意志力也能做到」的小事，改變就會安靜地發生。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">3. 接納人生不同季節的傾斜</h3>
+                    <p>創業初期、育兒階段或備考期間，平衡輪自然會暫時向某處傾斜。定期記錄並不是為了苛責自己，而是提醒自己在忙碌過後，記得把溫柔還給被忽略的面向。</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-20 pt-8 pb-4 border-t border-brand-sand text-center">
+        <div class="flex justify-center items-center gap-8 mb-5">
+            <a href="/" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">常溫工具箱</a>
+            <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">LINE@ 官方帳號</a>
+            <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">Instagram</a>
+        </div>
+        <p class="text-xs text-brand-ink/50 tracking-wider font-light">© 2026 常溫編集所 Ambient Edit Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ambient_wheel_of_life_v1';
+
+            const DIMENSIONS = [
+                {
+                    key: 'health',
+                    name: '身心健康',
+                    hint: '睡眠品質、體能活力與飲食節奏',
+                    actions: ['每晚睡前 30 分鐘放下手機，讓神經溫柔降溫', '每週安排兩次散步或伸展 20 分鐘，不求強度只求舒展']
+                },
+                {
+                    key: 'finance',
+                    name: '財務安全',
+                    hint: '緊急預備金、收支掌控與投資安心感',
+                    actions: ['發薪日先自動轉出 10% 存入安心預備金帳戶', '花 10 分鐘盤點並退訂一項幾乎沒在用的自動扣款']
+                },
+                {
+                    key: 'career',
+                    name: '職涯成就',
+                    hint: '工作掌控感、專業價值與成就回饋',
+                    actions: ['每天早上只寫下「今天最重要的一件事」並優先完成', '替這個月完成的一項小成果做紀錄，肯定自己的累積']
+                },
+                {
+                    key: 'romance',
+                    name: '親密關係',
+                    hint: '與伴侶或重要他人的深度情感連結',
+                    actions: ['本週安排一次不看手機的晚餐，專心聽對方說說話', '主動向在乎的人說出一句具體的感謝與欣賞']
+                },
+                {
+                    key: 'social',
+                    name: '家庭朋友',
+                    hint: '家人陪伴與讓自己放鬆的溫暖交友圈',
+                    actions: ['傳一則簡短訊息關心一位好久不見的老朋友', '週末留一頓飯的時間陪家人聊天，不談工作與煩惱']
+                },
+                {
+                    key: 'growth',
+                    name: '自我成長',
+                    hint: '閱讀吸收、新知探索與思維拓展',
+                    actions: ['每天通勤或睡前讀 10 頁一直想讀卻沒翻開的書', '挑一堂感興趣的線上課，無壓力地看完第一章節']
+                },
+                {
+                    key: 'ritual',
+                    name: '生活儀式感',
+                    hint: '居住空間美感、興趣嗜好與日常小確幸',
+                    actions: ['整理書桌的一個小角落，擺上喜歡的香氛或植物', '週末早晨替自己手沖一杯咖啡，慢慢吃完一頓早餐']
+                },
+                {
+                    key: 'solitude',
+                    name: '獨處與平靜',
+                    hint: '不被打擾的留白時間與內在情緒安定度',
+                    actions: ['每週在行事曆上預留 1 小時「完全空白」的獨處時段', '感到焦慮時先深呼吸三次，寫下腦中盤旋的三個念頭']
+                }
+            ];
+
+            const now = new Date();
+            const defaultMonth = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')} 常溫月記`;
+
+            let state = {
+                targetLine: 8,
+                monthLabel: defaultMonth,
+                commitmentNote: '每晚睡前 30 分鐘放下手機，替自己留一段安靜降溫的空白。',
+                scores: {
+                    health: 6,
+                    finance: 7,
+                    career: 7,
+                    romance: 7,
+                    social: 6,
+                    growth: 8,
+                    ritual: 6,
+                    solitude: 5
+                },
+                snapshots: []
+            };
+
+            let radarChart = null;
+
+            function saveState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.scores) {
+                        state = {
+                            ...state,
+                            ...parsed,
+                            scores: { ...state.scores, ...parsed.scores },
+                            snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
+                        };
+                    }
+                } catch (e) {}
+            }
+
+            function renderSliders() {
+                const container = document.getElementById('sliders-container');
+                container.innerHTML = DIMENSIONS.map(d => {
+                    const val = state.scores[d.key] ?? 6;
+                    return `
+                        <div class="p-3 rounded-xl bg-brand-paper/60 border border-brand-sand/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <div>
+                                    <span class="text-xs font-bold text-brand-ink">${d.name}</span>
+                                    <span class="text-[11px] text-brand-ink/45 ml-1.5 hidden sm:inline">${d.hint}</span>
+                                </div>
+                                <span class="font-mono font-bold text-sm text-brand-sage" id="val-${d.key}">${val} / 10</span>
+                            </div>
+                            <input type="range" min="1" max="10" step="1" value="${val}" data-dim="${d.key}" class="life-slider w-full">
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('input[data-dim]').forEach(slider => {
+                    slider.addEventListener('input', e => {
+                        const key = e.target.dataset.dim;
+                        const val = parseInt(e.target.value, 10);
+                        state.scores[key] = val;
+                        document.getElementById(`val-${key}`).textContent = `${val} / 10`;
+                        updateAnalysis();
+                    });
+                });
+            }
+
+            function renderRadarChart() {
+                const ctx = document.getElementById('wheelChart').getContext('2d');
+                const labels = DIMENSIONS.map(d => d.name);
+                const currentData = DIMENSIONS.map(d => state.scores[d.key]);
+                const targetData = DIMENSIONS.map(() => state.targetLine);
+
+                if (radarChart) radarChart.destroy();
+
+                radarChart = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: '當下真實狀態',
+                                data: currentData,
+                                backgroundColor: 'rgba(141, 163, 153, 0.24)',
+                                borderColor: '#8da399',
+                                pointBackgroundColor: '#8da399',
+                                pointBorderColor: '#ffffff',
+                                pointRadius: 4,
+                                borderWidth: 2.5
+                            },
+                            {
+                                label: `理想常溫基準（${state.targetLine} 分）`,
+                                data: targetData,
+                                backgroundColor: 'rgba(212, 165, 154, 0.04)',
+                                borderColor: '#d4a59a',
+                                borderDash: [5, 5],
+                                pointRadius: 0,
+                                borderWidth: 1.8
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                min: 0,
+                                max: 10,
+                                ticks: {
+                                    stepSize: 2,
+                                    backdropColor: 'transparent',
+                                    color: '#8a8280',
+                                    font: { size: 10 }
+                                },
+                                grid: {
+                                    color: 'rgba(230, 226, 221, 0.8)'
+                                },
+                                angleLines: {
+                                    color: 'rgba(230, 226, 221, 0.8)'
+                                },
+                                pointLabels: {
+                                    color: '#4a4a4a',
+                                    font: {
+                                        family: '"Noto Serif TC", serif',
+                                        size: 13,
+                                        weight: '600'
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    color: '#4a4a4a',
+                                    font: { family: '"Noto Sans TC", sans-serif', size: 12 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderSnapshots() {
+                const listEl = document.getElementById('snapshots-list');
+                if (!state.snapshots.length) {
+                    listEl.innerHTML = `<p class="text-brand-ink/45 py-3 text-center">尚無封存紀錄，調整完滑桿後可點擊右上角封存本月狀態。</p>`;
+                    return;
+                }
+
+                listEl.innerHTML = state.snapshots.map(snap => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-paper border border-brand-sand/70">
+                        <div>
+                            <span class="font-bold text-brand-ink">${snap.label}</span>
+                            <span class="text-brand-sage font-mono ml-2">均分 ${snap.avg}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-load="${snap.id}" class="text-brand-sage hover:text-brand-ink font-bold">載入</button>
+                            <button type="button" data-del="${snap.id}" class="text-brand-ink/35 hover:text-brand-clay">刪除</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                listEl.querySelectorAll('button[data-load]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const snap = state.snapshots.find(s => s.id === btn.dataset.load);
+                        if (snap) {
+                            state.scores = { ...snap.scores };
+                            state.monthLabel = snap.label;
+                            state.commitmentNote = snap.note || '';
+                            document.getElementById('monthLabel').value = state.monthLabel;
+                            document.getElementById('commitmentNote').value = state.commitmentNote;
+                            renderSliders();
+                            updateAnalysis();
+                        }
+                    });
+                });
+
+                listEl.querySelectorAll('button[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.snapshots = state.snapshots.filter(s => s.id !== btn.dataset.del);
+                        saveState();
+                        renderSnapshots();
+                    });
+                });
+            }
+
+            function getStats() {
+                const vals = DIMENSIONS.map(d => state.scores[d.key]);
+                const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+                const variance = vals.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / vals.length;
+                const stdDev = Math.sqrt(variance);
+                // Max theoretical stdDev on 1..10 is 4.5 -> map to 0..100% harmony
+                const harmony = Math.max(0, Math.min(100, Math.round((1 - stdDev / 3.8) * 100)));
+
+                let status = '常溫舒心';
+                if (avg >= 7.5 && harmony >= 78) status = '豐盛圓潤';
+                else if (harmony < 62) status = '高低傾斜';
+                else if (avg < 5.2) status = '需要充電';
+                else status = '溫潤穩定';
+
+                const sorted = [...DIMENSIONS].sort((a, b) => state.scores[a.key] - state.scores[b.key]);
+                return { avg, harmony, status, lowestTwo: sorted.slice(0, 2) };
+            }
+
+            function updateAnalysis() {
+                state.targetLine = parseInt(document.getElementById('targetLine').value, 10) || 8;
+                state.monthLabel = document.getElementById('monthLabel').value.trim() || defaultMonth;
+                state.commitmentNote = document.getElementById('commitmentNote').value;
+                saveState();
+
+                const stats = getStats();
+                document.getElementById('metric-avg').innerHTML = `${stats.avg.toFixed(1)} <span class="text-xs font-sans font-normal text-brand-ink/45">/ 10</span>`;
+                document.getElementById('metric-harmony').textContent = `${stats.harmony}%`;
+                document.getElementById('metric-status').textContent = stats.status;
+
+                const [low1, low2] = stats.lowestTwo;
+                document.getElementById('gap-headline').textContent = `本月最值得溫柔照顧的角落：「${low1.name}」與「${low2.name}」`;
+                document.getElementById('gap-desc').textContent =
+                    `目前「${low1.name}（${state.scores[low1.key]}分）」與「${low2.name}（${state.scores[low2.key]}分）」相對較低。不需要急著大幅改變，只要從下方挑一件微小的日常行動，就能讓生活的輪子轉得更輕盈。`;
+
+                const suggestions = [...low1.actions, ...low2.actions];
+                const wrap = document.getElementById('suggestions-wrap');
+                wrap.innerHTML = suggestions.map(text => `
+                    <button type="button" data-suggest="${text}"
+                            class="text-left px-3 py-1.5 rounded-xl border border-brand-sand bg-brand-paper hover:border-brand-clay hover:bg-white text-xs text-brand-ink/80 transition-all cursor-pointer">
+                        ✦ ${text}
+                    </button>
+                `).join('');
+
+                wrap.querySelectorAll('button[data-suggest]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const txt = btn.dataset.suggest;
+                        document.getElementById('commitmentNote').value = txt;
+                        state.commitmentNote = txt;
+                        saveState();
+                    });
+                });
+
+                renderRadarChart();
+            }
+
+            // Export 1080x1920 (9:16 IG Story / Wallpaper) PNG Card
+            function exportStoryCard() {
+                const stats = getStats();
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1920;
+                const ctx = canvas.getContext('2d');
+
+                // Paper background
+                ctx.fillStyle = '#fdfbf7';
+                ctx.fillRect(0, 0, 1080, 1920);
+
+                // Subtle editorial border
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(54, 54, 972, 1812);
+
+                // Header
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('常溫編集所 AMBIENT EDIT STUDIO', 540, 148);
+
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 54px "Noto Serif TC", serif';
+                ctx.fillText('人生平衡輪・常溫生活健檢', 540, 226);
+
+                // Month pill
+                ctx.fillStyle = '#f3ece4';
+                ctx.beginPath();
+                ctx.roundRect(370, 264, 340, 54, 27);
+                ctx.fill();
+                ctx.fillStyle = '#986357';
+                ctx.font = '700 24px "Noto Sans TC", sans-serif';
+                ctx.fillText(state.monthLabel || defaultMonth, 540, 300);
+
+                // Draw Custom Octagon Radar on Canvas
+                const cx = 540;
+                const cy = 760;
+                const maxR = 300;
+                const count = DIMENSIONS.length;
+
+                function polar(idx, radius) {
+                    const angle = (Math.PI * 2 * idx) / count - Math.PI / 2;
+                    return {
+                        x: cx + Math.cos(angle) * radius,
+                        y: cy + Math.sin(angle) * radius
+                    };
+                }
+
+                // Concentric octagons (2, 4, 6, 8, 10)
+                [2, 4, 6, 8, 10].forEach(level => {
+                    const r = (level / 10) * maxR;
+                    ctx.beginPath();
+                    for (let i = 0; i < count; i++) {
+                        const pt = polar(i, r);
+                        if (i === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.closePath();
+                    ctx.strokeStyle = level === state.targetLine ? '#d4a59a' : '#e6e2dd';
+                    ctx.lineWidth = level === state.targetLine ? 2.5 : 1.5;
+                    if (level === state.targetLine) ctx.setLineDash([8, 6]);
+                    else ctx.setLineDash([]);
+                    ctx.stroke();
+                });
+                ctx.setLineDash([]);
+
+                // Axis spokes
+                for (let i = 0; i < count; i++) {
+                    const pt = polar(i, maxR);
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(pt.x, pt.y);
+                    ctx.strokeStyle = '#e6e2dd';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+
+                // User Score Polygon
+                ctx.beginPath();
+                DIMENSIONS.forEach((d, i) => {
+                    const r = ((state.scores[d.key] || 1) / 10) * maxR;
+                    const pt = polar(i, r);
+                    if (i === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                });
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(141, 163, 153, 0.30)';
+                ctx.fill();
+                ctx.strokeStyle = '#8da399';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // Dots & Labels around Octagon
+                DIMENSIONS.forEach((d, i) => {
+                    const score = state.scores[d.key] || 1;
+                    const pt = polar(i, (score / 10) * maxR);
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+                    ctx.fillStyle = '#8da399';
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    const lblPt = polar(i, maxR + 62);
+                    ctx.fillStyle = '#4a4a4a';
+                    ctx.font = '700 25px "Noto Serif TC", serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(d.name, lblPt.x, lblPt.y - 6);
+                    ctx.fillStyle = '#8da399';
+                    ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                    ctx.fillText(`${score} / 10`, lblPt.x, lblPt.y + 24);
+                });
+
+                // 3 KPI Summary Pills
+                const kpiY = 1205;
+                const kpis = [
+                    { label: '生活平均溫度', val: `${stats.avg.toFixed(1)} 分` },
+                    { label: '圓潤平衡穩定度', val: `${stats.harmony}%` },
+                    { label: '本月狀態註記', val: stats.status }
+                ];
+                kpis.forEach((k, idx) => {
+                    const bx = 102 + idx * 300;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = '#e6e2dd';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, kpiY, 276, 140, 20);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#8a8280';
+                    ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(k.label, bx + 138, kpiY + 50);
+
+                    ctx.fillStyle = idx === 2 ? '#986357' : '#4a4a4a';
+                    ctx.font = '700 34px "Noto Serif TC", serif';
+                    ctx.fillText(k.val, bx + 138, kpiY + 105);
+                });
+
+                // Monthly Micro-Commitment Box
+                ctx.fillStyle = '#2c2826';
+                ctx.beginPath();
+                ctx.roundRect(102, 1395, 876, 275, 26);
+                ctx.fill();
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#e8c4bc';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.fillText('✦ 這個月，我想溫柔調整的一件小事', 148, 1456);
+
+                const noteText = (state.commitmentNote || '給生活留一點空白，慢慢走也很好。').trim();
+                ctx.fillStyle = '#fdfbf7';
+                ctx.font = '600 32px "Noto Serif TC", serif';
+                const line1 = noteText.slice(0, 22);
+                const line2 = noteText.slice(22, 44);
+                ctx.fillText(line1, 148, 1525);
+                if (line2) ctx.fillText(line2, 148, 1575);
+
+                ctx.fillStyle = '#bdb4b0';
+                ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                ctx.fillText(`重點照顧角落：${stats.lowestTwo[0].name} ＆ ${stats.lowestTwo[1].name}`, 148, 1630);
+
+                // Footer
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                ctx.fillText('ambientedit.com/wheel-of-life ｜ 常溫，一種剛剛好的生活溫度', 540, 1785);
+
+                const link = document.createElement('a');
+                link.download = 'ambient-wheel-of-life-story.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadState();
+                document.getElementById('targetLine').value = String(state.targetLine);
+                document.getElementById('monthLabel').value = state.monthLabel;
+                document.getElementById('commitmentNote').value = state.commitmentNote;
+
+                renderSliders();
+                renderSnapshots();
+                updateAnalysis();
+
+                document.getElementById('targetLine').addEventListener('change', updateAnalysis);
+                document.getElementById('monthLabel').addEventListener('input', updateAnalysis);
+                document.getElementById('commitmentNote').addEventListener('input', updateAnalysis);
+
+                document.getElementById('btn-save-snapshot').addEventListener('click', () => {
+                    const stats = getStats();
+                    state.snapshots.unshift({
+                        id: 'snap-' + Date.now(),
+                        label: state.monthLabel || defaultMonth,
+                        avg: stats.avg.toFixed(1),
+                        scores: { ...state.scores },
+                        note: state.commitmentNote
+                    });
+                    state.snapshots = state.snapshots.slice(0, 24);
+                    saveState();
+                    renderSnapshots();
+                });
+
+                document.getElementById('btn-export-story').addEventListener('click', exportStoryCard);
+            });
+        })();
+    </script>
+</body>
+</html>

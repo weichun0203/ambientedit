@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常溫買房 vs. 租房存股決策計算機｜含房貸寬限期與升息壓力測試</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2F079YMSFW');
+    </script>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="常溫編集所免費線上買房 vs. 租房存股決策計算機。採用雙向差額定期定額公平比較模型，結合台灣新青安／一般房貸寬限期跳升與升息壓力測試滑桿，幫您釐清居住選擇與長期淨資產藍圖。">
+    <link rel="canonical" href="https://ambientedit.com/buy-vs-rent">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫買房 vs. 租房存股決策計算機｜含房貸寬限期與升息壓力測試">
+    <meta property="og:description" content="該買房背房貸，還是租房把頭期款拿去存股？結合寬限期後月付金跳升與升息壓力測試，為理想居住生活找到安穩的財務刻度。">
+    <meta property="og:url" content="https://ambientedit.com/buy-vs-rent">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫買房 vs. 租房存股決策計算機｜Ambient Buy vs Rent Calculator">
+    <meta name="twitter:description" content="採用雙向差額投資模型，結合寬限期與升息壓力測試，理性比較買房自住與租房存股 30 年後的真實淨資產。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta name="keywords" content="買房租房比較, 買房還是存股, 房貸寬限期試算, 新青安房貸計算, 升息壓力測試, 房貸收支比, 常溫編集所, 理財計算機">
+    <meta name="author" content="常溫編集所 Ambient Edit Studio">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "常溫買房 vs. 租房存股決策計算機",
+      "alternateName": "Ambient Buy vs Rent & Grace Period Stress Calculator",
+      "url": "https://ambientedit.com/buy-vs-rent",
+      "description": "結合房貸寬限期跳升、升息壓力測試與差額定期定額存股模型的居住財務決策工具。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <!-- Tailwind CSS & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#fdfbf7',
+                            ink: '#4a4a4a',
+                            sage: '#8da399',
+                            clay: '#d4a59a',
+                            sand: '#e6e2dd'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        float: '0 10px 30px -5px rgba(141, 163, 153, 0.14)',
+                        innerSoft: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #4a4a4a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e6e2dd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8da399; }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .brand-input {
+            transition: all 0.25s ease;
+        }
+        .brand-input:focus {
+            border-color: #8da399;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: #4a4a4a;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            font-weight: 700;
+        }
+
+        .preset-chip.active {
+            background-color: #4a4a4a;
+            color: #fdfbf7;
+            border-color: #4a4a4a;
+        }
+
+        input[type="range"].brand-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #e6e2dd;
+            outline: none;
+        }
+        input[type="range"].brand-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8da399;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].clay-slider::-webkit-slider-thumb {
+            background: #d4a59a;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-sage selection:text-white pb-16">
+
+    <!-- Header -->
+    <header class="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-brand-sand pb-6 gap-4">
+            <div>
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">
+                    常溫編集所 Ambient Edit Studio ｜ 居住與資產決策
+                </p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-brand-ink tracking-wide leading-snug">
+                    買房 vs. 租房存股決策計算機
+                </h1>
+                <p class="text-brand-ink/70 mt-2.5 text-sm md:text-base max-w-2xl leading-relaxed">
+                    安居的踏實感與資產的流動性，不必憑直覺焦慮猜測。結合「雙向差額存股模型」與「寬限期升息壓力測試」，找出最貼合您生活溫度的選擇。
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
+                <button type="button" id="btn-export-card"
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-brand-clay/50 bg-brand-clay/10 hover:bg-brand-clay hover:text-white text-brand-ink transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-download-simple text-base mr-1.5" aria-hidden="true"></i>
+                    匯出決策小卡
+                </button>
+                <a href="/"
+                   class="group inline-flex items-center px-4 py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/70 backdrop-blur-sm"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors">
+                        常溫首頁
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Scenario Bar -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-brand-ink/50 font-medium mr-1 flex items-center gap-1">
+                    <i class="ph ph-sparkle text-brand-clay"></i> 情境快速帶入：
+                </span>
+                <button type="button" data-preset="qingAn" class="preset-chip px-3 py-1.5 rounded-full border border-brand-sand bg-white/70 hover:border-brand-sage text-xs font-medium text-brand-ink transition-all">
+                    新青安首購（1,500萬 / 40年 / 寬限5年）
+                </button>
+                <button type="button" data-preset="metro" class="preset-chip px-3 py-1.5 rounded-full border border-brand-sand bg-white/70 hover:border-brand-sage text-xs font-medium text-brand-ink transition-all">
+                    都會通勤小宅（2,000萬 / 30年 / 寬限3年）
+                </button>
+                <button type="button" data-preset="steady" class="preset-chip px-3 py-1.5 rounded-full border border-brand-sand bg-white/70 hover:border-brand-sage text-xs font-medium text-brand-ink transition-all">
+                    穩健自住換屋（1,600萬 / 30年 / 無寬限）
+                </button>
+            </div>
+            <button type="button" id="btn-reset" class="text-xs text-brand-ink/50 hover:text-brand-clay underline underline-offset-4 transition-colors">
+                重設為預設值
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-4 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Left Column: Input Parameters -->
+            <aside class="lg:col-span-4 space-y-5">
+
+                <!-- Group 0: 基本評估基準 -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <i class="ph ph-compass text-lg text-brand-sage"></i>
+                            基本收入與評估期
+                        </h2>
+                        <span class="text-[11px] text-brand-ink/40 font-mono">STEP 01</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="monthlyIncome" class="text-xs font-medium text-brand-ink/80 block mb-1.5">家庭／個人月淨收入</label>
+                                <div class="relative">
+                                    <input type="number" id="monthlyIncome" value="85000" min="10000" step="1000"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="evalYears" class="text-xs font-medium text-brand-ink/80 block mb-1.5">比較評估年期</label>
+                                <div class="relative">
+                                    <input type="number" id="evalYears" value="30" min="5" max="45" step="1"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">年</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 1: 方案 A 買房自住 -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-sage"></span>
+                            方案 A：買房自住設定
+                        </h2>
+                        <span class="text-xs font-mono text-brand-sage font-bold" id="lbl-loan-summary">貸款 1,200 萬</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="housePriceWan" class="text-xs font-medium text-brand-ink/80 block mb-1.5">房屋總價</label>
+                                <div class="relative">
+                                    <input type="number" id="housePriceWan" value="1500" min="100" step="50"
+                                           class="brand-input w-full p-2.5 pr-10 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">萬元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="downPaymentPct" class="text-xs font-medium text-brand-ink/80 block mb-1.5">自備頭期款比例</label>
+                                <div class="relative">
+                                    <input type="number" id="downPaymentPct" value="20" min="5" max="90" step="1"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="initialFeeWan" class="text-xs font-medium text-brand-ink/80 block mb-1.5">裝潢＋契稅仲介規費</label>
+                                <div class="relative">
+                                    <input type="number" id="initialFeeWan" value="80" min="0" step="5"
+                                           class="brand-input w-full p-2.5 pr-10 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">萬元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="monthlyHolding" class="text-xs font-medium text-brand-ink/80 block mb-1.5">月管理費＋稅金修繕</label>
+                                <div class="relative">
+                                    <input type="number" id="monthlyHolding" value="4500" min="0" step="500"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">元</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label for="loanYears" class="text-xs font-medium text-brand-ink/80 block mb-1.5">貸款年限</label>
+                                <div class="relative">
+                                    <input type="number" id="loanYears" value="30" min="5" max="40" step="5"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-xs text-brand-ink/40 pointer-events-none">年</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="graceYears" class="text-xs font-medium text-brand-ink/80 block mb-1.5">寬限期</label>
+                                <div class="relative">
+                                    <input type="number" id="graceYears" value="3" min="0" max="10" step="1"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-xs text-brand-ink/40 pointer-events-none">年</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="loanRate" class="text-xs font-medium text-brand-ink/80 block mb-1.5">房貸利率</label>
+                                <div class="relative">
+                                    <input type="number" id="loanRate" value="2.185" min="0.5" max="10" step="0.05"
+                                           class="brand-input w-full p-2.5 pr-6 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-2 top-2.5 text-xs text-brand-ink/40 pointer-events-none">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="houseGrowthRate" class="text-xs font-medium text-brand-ink/80">預估房價年均漲幅</label>
+                                <span class="text-xs font-mono font-bold text-brand-sage" id="val-houseGrowth">2.5%</span>
+                            </div>
+                            <input type="range" id="houseGrowthRate" min="-1" max="7" step="0.1" value="2.5" class="brand-slider w-full">
+                            <div class="flex justify-between text-[10px] text-brand-ink/40 mt-1">
+                                <span>保守 0%</span>
+                                <span>溫和通膨 2.5%</span>
+                                <span>積極 5%+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: 方案 B 租房＋差額存股 -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-clay"></span>
+                            方案 B：租房＋差額存股
+                        </h2>
+                        <span class="text-[11px] text-brand-clay font-medium">同額現金流對決</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="monthlyRent" class="text-xs font-medium text-brand-ink/80 block mb-1.5">同等條件起始月租</label>
+                                <div class="relative">
+                                    <input type="number" id="monthlyRent" value="26000" min="3000" step="1000"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="rentGrowthRate" class="text-xs font-medium text-brand-ink/80 block mb-1.5">房租年均漲幅</label>
+                                <div class="relative">
+                                    <input type="number" id="rentGrowthRate" value="2.0" min="0" max="10" step="0.2"
+                                           class="brand-input w-full p-2.5 pr-8 bg-brand-paper border border-brand-sand rounded-xl font-mono text-sm text-brand-ink">
+                                    <span class="absolute right-3 top-2.5 text-xs text-brand-ink/40 pointer-events-none">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="investReturnRate" class="text-xs font-medium text-brand-ink/80">存股／ETF 年化報酬率（含息再投入）</label>
+                                <span class="text-xs font-mono font-bold text-brand-clay" id="val-investReturn">6.5%</span>
+                            </div>
+                            <input type="range" id="investReturnRate" min="1" max="12" step="0.1" value="6.5" class="brand-slider clay-slider w-full">
+                            <div class="flex justify-between text-[10px] text-brand-ink/40 mt-1">
+                                <span>定存債券 2.5%</span>
+                                <span>穩健配置 6.5%</span>
+                                <span>市值型 ETF 8.5%+</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-brand-paper border border-brand-sand/80 text-xs text-brand-ink/70 leading-relaxed">
+                            <strong class="text-brand-ink font-medium">公平比較原則：</strong>
+                            租房方第 1 天即把「頭期款＋裝潢稅費」投入存股；之後每月若「買房總支出 &gt; 房租」，租房方將差額定期定額買股；反之若後期「房租 &gt; 買房支出」，買房方也會將省下的差額以同報酬率存股。
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Results, Stress Test & Charts -->
+            <section class="lg:col-span-8 space-y-6">
+
+                <!-- Top 4 KPI Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- KPI 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                        <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                            <span>買房初期需備現金</span>
+                            <i class="ph ph-wallet text-brand-sage text-base"></i>
+                        </div>
+                        <div class="text-2xl font-serif font-bold text-brand-ink tabular-nums" id="kpi-initial-cash">$380 萬</div>
+                        <div class="text-[11px] text-brand-ink/50 mt-1" id="kpi-initial-detail">頭期 300 萬＋裝潢規費 80 萬</div>
+                    </div>
+
+                    <!-- KPI 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                        <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                            <span>寬限期後每月總支出</span>
+                            <i class="ph ph-trend-up text-brand-clay text-base"></i>
+                        </div>
+                        <div class="text-2xl font-serif font-bold text-brand-ink tabular-nums" id="kpi-post-grace">$52,854</div>
+                        <div class="text-[11px] text-brand-clay font-medium mt-1" id="kpi-grace-jump">較寬限期跳升 +$26,504 / 月</div>
+                    </div>
+
+                    <!-- KPI 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                        <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                            <span id="kpi-buy-title">30 年後買房總淨值</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-sage"></span>
+                        </div>
+                        <div class="text-2xl font-serif font-bold text-brand-sage tabular-nums" id="kpi-buy-networth">$3,146 萬</div>
+                        <div class="text-[11px] text-brand-ink/50 mt-1" id="kpi-buy-detail">房產淨值＋後期差額存股</div>
+                    </div>
+
+                    <!-- KPI 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                        <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                            <span id="kpi-rent-title">30 年後租房存股淨值</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-clay"></span>
+                        </div>
+                        <div class="text-2xl font-serif font-bold text-brand-clay tabular-nums" id="kpi-rent-networth">$3,412 萬</div>
+                        <div class="text-[11px] text-brand-ink/50 mt-1" id="kpi-rent-detail">初期本金＋差額定期定額</div>
+                    </div>
+                </div>
+
+                <!-- Grace Period & Interest Rate Hike Stress Test Panel -->
+                <div class="bg-white rounded-2xl shadow-float border border-brand-sand/80 overflow-hidden relative">
+                    <div class="h-1.5 w-full bg-brand-sage transition-colors duration-300" id="stress-top-bar"></div>
+                    <div class="p-5 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-brand-sand/60">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-shield-warning text-xl text-brand-clay"></i>
+                                    <h2 class="font-serif font-bold text-lg text-brand-ink">寬限期跳升 ＆ 央行升息壓力測試</h2>
+                                </div>
+                                <p class="text-xs text-brand-ink/60 mt-1">預演「寬限期結束」加上「未來升息循環」時的每月現金流占月收入比例（房貸負擔率）</p>
+                            </div>
+                            <span id="stress-status-badge" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-sage/15 text-brand-sage">
+                                <span class="w-2 h-2 rounded-full bg-current"></span>
+                                <span id="stress-status-text">常溫舒適（&lt;35%）</span>
+                            </span>
+                        </div>
+
+                        <!-- Rate Hike Slider & Quick Buttons -->
+                        <div class="mt-5 bg-brand-paper/80 p-4 rounded-xl border border-brand-sand/70">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <label for="rateHike" class="text-xs font-bold text-brand-ink flex items-center gap-1.5">
+                                    模擬未來升息幅度：
+                                    <span class="font-mono text-sm text-brand-clay" id="lbl-hike-rate">+0.000%（測試利率 2.185%）</span>
+                                </label>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" data-hike="0" class="hike-btn px-2.5 py-1 rounded-md border border-brand-sand bg-white text-[11px] font-mono hover:border-brand-sage transition-colors">目前</button>
+                                    <button type="button" data-hike="0.125" class="hike-btn px-2.5 py-1 rounded-md border border-brand-sand bg-white text-[11px] font-mono hover:border-brand-sage transition-colors">+半碼</button>
+                                    <button type="button" data-hike="0.25" class="hike-btn px-2.5 py-1 rounded-md border border-brand-sand bg-white text-[11px] font-mono hover:border-brand-sage transition-colors">+1碼</button>
+                                    <button type="button" data-hike="0.5" class="hike-btn px-2.5 py-1 rounded-md border border-brand-sand bg-white text-[11px] font-mono hover:border-brand-sage transition-colors">+2碼</button>
+                                    <button type="button" data-hike="1.0" class="hike-btn px-2.5 py-1 rounded-md border border-brand-sand bg-white text-[11px] font-mono hover:border-brand-sage transition-colors">+4碼 (1%)</button>
+                                </div>
+                            </div>
+                            <input type="range" id="rateHike" min="0" max="2" step="0.125" value="0" class="brand-slider clay-slider w-full">
+                        </div>
+
+                        <!-- 3-Stage Cashflow Comparison -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                            <div class="p-4 rounded-xl bg-brand-paper/60 border border-brand-sand/60">
+                                <div class="text-[11px] font-bold text-brand-ink/50 tracking-wider mb-1" id="stage1-title">階段一：寬限期內（只繳息＋持有費）</div>
+                                <div class="text-xl font-serif font-bold text-brand-ink tabular-nums" id="stage1-pay">$26,350 <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span></div>
+                                <div class="text-xs text-brand-ink/60 mt-1">占月收入 <strong class="font-mono text-brand-ink" id="stage1-ratio">31.0%</strong></div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-brand-paper/60 border border-brand-sand/60">
+                                <div class="text-[11px] font-bold text-brand-ink/50 tracking-wider mb-1">階段二：寬限期後（原利率本息＋持有費）</div>
+                                <div class="text-xl font-serif font-bold text-brand-ink tabular-nums" id="stage2-pay">$52,854 <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span></div>
+                                <div class="text-xs text-brand-ink/60 mt-1">占月收入 <strong class="font-mono text-brand-ink" id="stage2-ratio">62.2%</strong></div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-brand-clay/10 border border-brand-clay/30">
+                                <div class="text-[11px] font-bold text-brand-clay tracking-wider mb-1">階段三：寬限期後 ＋ 升息壓力測試</div>
+                                <div class="text-xl font-serif font-bold text-brand-clay tabular-nums" id="stage3-pay">$52,854 <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span></div>
+                                <div class="text-xs text-brand-ink/70 mt-1">占月收入 <strong class="font-mono text-brand-clay" id="stage3-ratio">62.2%</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Debt-to-Income Visual Bar -->
+                        <div class="mt-5">
+                            <div class="flex justify-between text-xs text-brand-ink/60 mb-1.5">
+                                <span>壓力測試後居住支出負擔率（含房貸本息＋管理稅費）</span>
+                                <span class="font-mono font-bold text-brand-ink" id="dti-bar-label">62.2%</span>
+                            </div>
+                            <div class="w-full h-3 bg-brand-sand/50 rounded-full overflow-hidden relative">
+                                <div id="dti-bar-fill" class="h-full rounded-full bg-brand-sage transition-all duration-300" style="width: 35%"></div>
+                                <div class="absolute top-0 bottom-0 left-[35%] border-l border-dashed border-brand-ink/40" title="35% 理想舒適上限"></div>
+                                <div class="absolute top-0 bottom-0 left-[50%] border-l border-dashed border-brand-ink/40" title="50% 警戒緊繃線"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-brand-ink/45 mt-1 font-mono">
+                                <span>0%</span>
+                                <span>35% 理想生活線</span>
+                                <span>50% 現金流警戒線</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Yearly Table Card -->
+                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/70 p-5 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="font-serif font-bold text-lg text-brand-ink">長期資產軌跡與現金流推演</h2>
+                            <p class="text-xs text-brand-ink/55 mt-0.5">切換檢視「累積淨資產差距」、「每月居住支出變化」或「逐年數據明細」</p>
+                        </div>
+
+                        <div class="inline-flex bg-brand-paper p-1 rounded-xl border border-brand-sand self-start">
+                            <button type="button" data-tab="networth" class="tab-btn active px-3 py-1.5 rounded-lg text-xs text-brand-ink/70 transition-all">
+                                淨資產曲線
+                            </button>
+                            <button type="button" data-tab="cashflow" class="tab-btn px-3 py-1.5 rounded-lg text-xs text-brand-ink/70 transition-all">
+                                每月支出對比
+                            </button>
+                            <button type="button" data-tab="table" class="tab-btn px-3 py-1.5 rounded-lg text-xs text-brand-ink/70 transition-all">
+                                逐年明細表
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chart View -->
+                    <div id="panel-chart" class="w-full h-[320px] sm:h-[370px] relative">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+
+                    <!-- Table View -->
+                    <div id="panel-table" class="hidden overflow-x-auto max-h-[420px] overflow-y-auto border border-brand-sand/60 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-brand-paper sticky top-0 z-10 border-b border-brand-sand text-brand-ink/70">
+                                <tr>
+                                    <th class="py-3 px-3.5 font-bold whitespace-nowrap">年度</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">買房月支出</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">當年月租金</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">房屋市值</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">剩餘房貸</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap text-brand-sage">方案A 買房總淨值</th>
+                                    <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap text-brand-clay">方案B 租房存股淨值</th>
+                                    <th class="py-3 px-3.5 font-bold text-center whitespace-nowrap">領先方案</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-tbody" class="divide-y divide-brand-sand/40 font-mono"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ambient Editor's Insight -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-6 sm:p-7">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-clay">Ambient Editor's Insight</span>
+                        <span class="h-px flex-grow bg-brand-sand"></span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-brand-ink mb-3" id="insight-headline">正在為您梳理居住決策洞察...</h3>
+                    <div class="text-sm text-brand-ink/80 leading-relaxed space-y-2.5 pl-4 border-l-4 border-brand-clay" id="insight-body">
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- SEO Editorial Guide Section -->
+        <section class="mt-20 pt-14 border-t border-brand-sand max-w-4xl mx-auto">
+            <header class="text-center mb-10">
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">Ambient Living Guide</p>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink">買房還是租房存股？三個常被忽略的真實財務刻度</h2>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-brand-ink/80 leading-relaxed">
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-sage"></span>
+                        1. 寬限期不是折扣，而是延後攤還
+                    </h3>
+                    <p>
+                        使用 3 至 5 年寬限期能大幅降低初期入住門檻，但本金會壓縮在剩餘年限內攤還。建議在簽約前先確認「寬限期結束＋升息 1 至 2 碼」後的月付金不超過家庭月淨收入的 40%，才能保留日常生活的餘裕。
+                    </p>
+                </article>
+
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-clay"></span>
+                        2. 租房勝出的前提是「紀律投資差額」
+                    </h3>
+                    <p>
+                        許多試算顯示「租房＋存股」長期淨值可觀，但關鍵前提是：未買房省下的頭期款、裝潢費與每月房貸差額，必須真正進入長期複利市場，而非在不知不覺中轉化為短期消費。
+                    </p>
+                </article>
+
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-sage"></span>
+                        3. 數字之外的「安定感折現值」
+                    </h3>
+                    <p>
+                        自有住宅提供免於搬遷的安定感與空間改造自由；租屋則保留隨職涯與人生階段靈活遷徙的彈性。當兩方案長期淨值差距不大時，請放心把決定權交還給您嚮往的生活方式。
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-20 pt-8 pb-4 border-t border-brand-sand text-center">
+        <div class="flex justify-center items-center gap-8 mb-5">
+            <a href="/" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">
+                常溫工具箱
+            </a>
+            <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">
+                LINE@ 官方帳號
+            </a>
+            <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">
+                Instagram
+            </a>
+        </div>
+        <p class="text-xs text-brand-ink/50 tracking-wider font-light">
+            © 2026 常溫編集所 Ambient Edit Studio. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ambient_buy_vs_rent_v1';
+
+            const DEFAULTS = {
+                monthlyIncome: 85000,
+                evalYears: 30,
+                housePriceWan: 1500,
+                downPaymentPct: 20,
+                initialFeeWan: 80,
+                monthlyHolding: 4500,
+                loanYears: 30,
+                graceYears: 3,
+                loanRate: 2.185,
+                houseGrowthRate: 2.5,
+                monthlyRent: 26000,
+                rentGrowthRate: 2.0,
+                investReturnRate: 6.5,
+                rateHike: 0
+            };
+
+            const PRESETS = {
+                qingAn: {
+                    monthlyIncome: 80000,
+                    evalYears: 30,
+                    housePriceWan: 1500,
+                    downPaymentPct: 20,
+                    initialFeeWan: 75,
+                    monthlyHolding: 4200,
+                    loanYears: 40,
+                    graceYears: 5,
+                    loanRate: 2.185,
+                    houseGrowthRate: 2.5,
+                    monthlyRent: 25000,
+                    rentGrowthRate: 2.0,
+                    investReturnRate: 6.5,
+                    rateHike: 0.25
+                },
+                metro: {
+                    monthlyIncome: 110000,
+                    evalYears: 30,
+                    housePriceWan: 2000,
+                    downPaymentPct: 20,
+                    initialFeeWan: 100,
+                    monthlyHolding: 5500,
+                    loanYears: 30,
+                    graceYears: 3,
+                    loanRate: 2.25,
+                    houseGrowthRate: 2.8,
+                    monthlyRent: 33000,
+                    rentGrowthRate: 2.0,
+                    investReturnRate: 7.0,
+                    rateHike: 0.25
+                },
+                steady: {
+                    monthlyIncome: 95000,
+                    evalYears: 30,
+                    housePriceWan: 1600,
+                    downPaymentPct: 25,
+                    initialFeeWan: 90,
+                    monthlyHolding: 4800,
+                    loanYears: 30,
+                    graceYears: 0,
+                    loanRate: 2.20,
+                    houseGrowthRate: 2.5,
+                    monthlyRent: 28000,
+                    rentGrowthRate: 2.0,
+                    investReturnRate: 6.5,
+                    rateHike: 0
+                }
+            };
+
+            const FIELD_IDS = Object.keys(DEFAULTS);
+            let currentTab = 'networth';
+            let chartInstance = null;
+            let latestResult = null;
+
+            function formatWan(num) {
+                const wan = num / 10000;
+                if (Math.abs(wan) >= 10000) {
+                    return (wan / 10000).toFixed(2) + ' 億';
+                }
+                return Math.round(wan).toLocaleString('en-US') + ' 萬';
+            }
+
+            function formatMoney(num) {
+                return '$' + Math.round(num).toLocaleString('en-US');
+            }
+
+            function calcAmortizedMonthly(principal, annualRatePct, months) {
+                if (principal <= 0 || months <= 0) return 0;
+                const r = (annualRatePct / 100) / 12;
+                if (r === 0) return principal / months;
+                const factor = Math.pow(1 + r, months);
+                return (principal * r * factor) / (factor - 1);
+            }
+
+            function getInputs() {
+                const s = {};
+                FIELD_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    const val = parseFloat(el.value);
+                    s[id] = Number.isFinite(val) ? val : DEFAULTS[id];
+                });
+                // Guard rails
+                s.evalYears = Math.min(45, Math.max(5, Math.round(s.evalYears)));
+                s.loanYears = Math.min(45, Math.max(5, Math.round(s.loanYears)));
+                s.graceYears = Math.min(s.loanYears - 1, Math.max(0, Math.round(s.graceYears)));
+                s.downPaymentPct = Math.min(95, Math.max(5, s.downPaymentPct));
+                s.monthlyIncome = Math.max(1000, s.monthlyIncome);
+                return s;
+            }
+
+            function setInputs(data) {
+                FIELD_IDS.forEach(id => {
+                    if (data[id] !== undefined) {
+                        document.getElementById(id).value = data[id];
+                    }
+                });
+            }
+
+            function saveState(s) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+                } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    setInputs({ ...DEFAULTS, ...parsed });
+                } catch (e) {}
+            }
+
+            function simulate(s) {
+                const housePrice = s.housePriceWan * 10000;
+                const downPayment = housePrice * (s.downPaymentPct / 100);
+                const initialFee = s.initialFeeWan * 10000;
+                const initialCash = downPayment + initialFee;
+                const loanPrincipal = Math.max(0, housePrice - downPayment);
+
+                const totalLoanMonths = s.loanYears * 12;
+                const graceMonths = s.graceYears * 12;
+                const repayMonths = Math.max(1, totalLoanMonths - graceMonths);
+
+                const monthlyLoanRate = (s.loanRate / 100) / 12;
+                const graceLoanPay = loanPrincipal * monthlyLoanRate;
+                const postGraceLoanPay = calcAmortizedMonthly(loanPrincipal, s.loanRate, repayMonths);
+
+                // Stress test calculations
+                const stressedRate = s.loanRate + s.rateHike;
+                const stressedPostGraceLoanPay = calcAmortizedMonthly(loanPrincipal, stressedRate, repayMonths);
+
+                const stage1Total = graceMonths > 0 ? (graceLoanPay + s.monthlyHolding) : (postGraceLoanPay + s.monthlyHolding);
+                const stage2Total = postGraceLoanPay + s.monthlyHolding;
+                const stage3Total = stressedPostGraceLoanPay + s.monthlyHolding;
+
+                // Month-by-month simulation across evalYears
+                const totalSimMonths = s.evalYears * 12;
+                const monthlyInvestRate = Math.pow(1 + (s.investReturnRate / 100), 1 / 12) - 1;
+
+                let remainingLoan = loanPrincipal;
+                let rentPortfolio = initialCash; // Renters invest initial lump sum on Day 1
+                let buySidePortfolio = 0;        // Buyers invest monthly savings once mortgage < rent
+
+                const yearlyRows = [];
+                let crossoverYear = null;
+                let prevBuyAhead = null;
+
+                for (let m = 1; m <= totalSimMonths; m++) {
+                    const yearIdx = Math.floor((m - 1) / 12); // 0-based year
+
+                    // Mortgage payment for month m
+                    let mortgagePay = 0;
+                    if (m <= totalLoanMonths && remainingLoan > 0.5) {
+                        const interest = remainingLoan * monthlyLoanRate;
+                        if (m <= graceMonths) {
+                            mortgagePay = interest;
+                        } else {
+                            mortgagePay = postGraceLoanPay;
+                            const principalPaid = Math.min(remainingLoan, Math.max(0, mortgagePay - interest));
+                            remainingLoan -= principalPaid;
+                        }
+                    } else {
+                        remainingLoan = 0;
+                    }
+
+                    // Holding cost grows mildly at half of rent inflation (maintenance/management adjustments)
+                    const holdingCost = s.monthlyHolding * Math.pow(1 + (s.rentGrowthRate / 100) * 0.5, yearIdx);
+                    const buyMonthlyOutflow = mortgagePay + holdingCost;
+
+                    // Rent grows annually by rentGrowthRate
+                    const rentMonthlyOutflow = s.monthlyRent * Math.pow(1 + (s.rentGrowthRate / 100), yearIdx);
+
+                    // Compound existing portfolios for 1 month
+                    rentPortfolio *= (1 + monthlyInvestRate);
+                    buySidePortfolio *= (1 + monthlyInvestRate);
+
+                    // Invest positive monthly cashflow difference so both lifestyles spend identical cash out-of-pocket
+                    const diff = buyMonthlyOutflow - rentMonthlyOutflow;
+                    if (diff > 0) {
+                        rentPortfolio += diff;
+                    } else if (diff < 0) {
+                        buySidePortfolio += Math.abs(diff);
+                    }
+
+                    if (m % 12 === 0) {
+                        const y = m / 12;
+                        const houseValue = housePrice * Math.pow(1 + (s.houseGrowthRate / 100), y);
+                        const homeEquity = houseValue - remainingLoan;
+                        const buyNetWorth = homeEquity + buySidePortfolio;
+                        const rentNetWorth = rentPortfolio;
+                        const buyAhead = buyNetWorth >= rentNetWorth;
+
+                        if (prevBuyAhead !== null && buyAhead !== prevBuyAhead && crossoverYear === null) {
+                            crossoverYear = y;
+                        }
+                        prevBuyAhead = buyAhead;
+
+                        yearlyRows.push({
+                            year: y,
+                            buyMonthly: buyMonthlyOutflow,
+                            rentMonthly: rentMonthlyOutflow,
+                            houseValue,
+                            remainingLoan,
+                            buySidePortfolio,
+                            buyNetWorth,
+                            rentNetWorth
+                        });
+                    }
+                }
+
+                const finalRow = yearlyRows[yearlyRows.length - 1];
+
+                return {
+                    inputs: s,
+                    housePrice,
+                    downPayment,
+                    initialFee,
+                    initialCash,
+                    loanPrincipal,
+                    graceMonths,
+                    graceLoanPay,
+                    postGraceLoanPay,
+                    stressedRate,
+                    stage1Total,
+                    stage2Total,
+                    stage3Total,
+                    yearlyRows,
+                    finalRow,
+                    crossoverYear
+                };
+            }
+
+            function renderChart(res) {
+                const ctx = document.getElementById('mainChart').getContext('2d');
+                const labels = res.yearlyRows.map(r => `第 ${r.year} 年`);
+
+                let datasets = [];
+                if (currentTab === 'networth') {
+                    datasets = [
+                        {
+                            label: '方案 A：買房自住總淨值（房產淨值＋後期差額存股）',
+                            data: res.yearlyRows.map(r => Math.round(r.buyNetWorth / 10000)),
+                            borderColor: '#8da399',
+                            backgroundColor: 'rgba(141, 163, 153, 0.14)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.32,
+                            pointRadius: 2,
+                            pointHoverRadius: 5
+                        },
+                        {
+                            label: '方案 B：租房＋差額存股總淨值',
+                            data: res.yearlyRows.map(r => Math.round(r.rentNetWorth / 10000)),
+                            borderColor: '#d4a59a',
+                            backgroundColor: 'rgba(212, 165, 154, 0.10)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.32,
+                            pointRadius: 2,
+                            pointHoverRadius: 5
+                        }
+                    ];
+                } else {
+                    datasets = [
+                        {
+                            label: '方案 A：買房每月總支出（房貸＋管理稅費）',
+                            data: res.yearlyRows.map(r => Math.round(r.buyMonthly)),
+                            borderColor: '#8da399',
+                            backgroundColor: 'rgba(141, 163, 153, 0.15)',
+                            borderWidth: 2.5,
+                            stepped: false,
+                            fill: false,
+                            tension: 0.18,
+                            pointRadius: 2
+                        },
+                        {
+                            label: '方案 B：租房每月租金支出',
+                            data: res.yearlyRows.map(r => Math.round(r.rentMonthly)),
+                            borderColor: '#d4a59a',
+                            backgroundColor: 'rgba(212, 165, 154, 0.15)',
+                            borderWidth: 2.5,
+                            borderDash: [5, 4],
+                            fill: false,
+                            tension: 0.18,
+                            pointRadius: 2
+                        }
+                    ];
+                }
+
+                const unitSuffix = currentTab === 'networth' ? ' 萬' : ' 元/月';
+
+                if (chartInstance) {
+                    chartInstance.destroy();
+                }
+
+                chartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: { labels, datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                align: 'start',
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    color: '#4a4a4a',
+                                    font: { family: '"Noto Sans TC", sans-serif', size: 12 }
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(44, 40, 38, 0.94)',
+                                titleFont: { family: '"Noto Sans TC", sans-serif', size: 12 },
+                                bodyFont: { family: '"Noto Sans TC", sans-serif', size: 12 },
+                                padding: 12,
+                                cornerRadius: 10,
+                                callbacks: {
+                                    label: function (context) {
+                                        return ` ${context.dataset.label.split('（')[0]}：${context.parsed.y.toLocaleString('en-US')}${unitSuffix}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: '#8a8280',
+                                    maxTicksLimit: 10,
+                                    font: { size: 11 }
+                                }
+                            },
+                            y: {
+                                grid: { color: 'rgba(230, 226, 221, 0.6)' },
+                                ticks: {
+                                    color: '#8a8280',
+                                    font: { size: 11 },
+                                    callback: function (value) {
+                                        return value.toLocaleString('en-US') + (currentTab === 'networth' ? '萬' : '');
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderTable(res) {
+                const tbody = document.getElementById('yearly-tbody');
+                let html = '';
+                res.yearlyRows.forEach(r => {
+                    const buyWins = r.buyNetWorth >= r.rentNetWorth;
+                    const diffWan = Math.abs(r.buyNetWorth - r.rentNetWorth) / 10000;
+                    const badge = buyWins
+                        ? `<span class="px-2 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-sans font-bold text-[11px]">買房 +${Math.round(diffWan).toLocaleString()}萬</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-brand-clay/15 text-brand-clay font-sans font-bold text-[11px]">租房 +${Math.round(diffWan).toLocaleString()}萬</span>`;
+
+                    html += `
+                        <tr class="hover:bg-brand-paper/80 transition-colors">
+                            <td class="py-2.5 px-3.5 font-sans font-medium text-brand-ink">第 ${r.year} 年</td>
+                            <td class="py-2.5 px-3.5 text-right text-brand-ink">${formatMoney(r.buyMonthly)}</td>
+                            <td class="py-2.5 px-3.5 text-right text-brand-ink/80">${formatMoney(r.rentMonthly)}</td>
+                            <td class="py-2.5 px-3.5 text-right text-brand-ink/70">${formatWan(r.houseValue)}</td>
+                            <td class="py-2.5 px-3.5 text-right text-brand-ink/60">${formatWan(r.remainingLoan)}</td>
+                            <td class="py-2.5 px-3.5 text-right font-bold text-brand-sage">${formatWan(r.buyNetWorth)}</td>
+                            <td class="py-2.5 px-3.5 text-right font-bold text-brand-clay">${formatWan(r.rentNetWorth)}</td>
+                            <td class="py-2.5 px-3.5 text-center">${badge}</td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+
+            function updateUI() {
+                const s = getInputs();
+                saveState(s);
+                const res = simulate(s);
+                latestResult = res;
+
+                // Sync range labels & loan summary
+                document.getElementById('lbl-loan-summary').textContent = `貸款 ${formatWan(res.loanPrincipal)}`;
+                document.getElementById('val-houseGrowth').textContent = `${s.houseGrowthRate.toFixed(1)}%`;
+                document.getElementById('val-investReturn').textContent = `${s.investReturnRate.toFixed(1)}%`;
+                document.getElementById('lbl-hike-rate').textContent = `+${s.rateHike.toFixed(3)}%（測試利率 ${res.stressedRate.toFixed(3)}%）`;
+
+                // KPI 1: Initial cash
+                document.getElementById('kpi-initial-cash').textContent = '$' + formatWan(res.initialCash);
+                document.getElementById('kpi-initial-detail').textContent = `頭期 ${formatWan(res.downPayment)}＋裝潢規費 ${formatWan(res.initialFee)}`;
+
+                // KPI 2: Post-grace monthly
+                document.getElementById('kpi-post-grace').textContent = formatMoney(res.stage2Total);
+                const jump = res.stage2Total - res.stage1Total;
+                if (s.graceYears > 0 && jump > 0) {
+                    document.getElementById('kpi-grace-jump').textContent = `過寬限期跳升 +${formatMoney(jump)} / 月`;
+                } else {
+                    document.getElementById('kpi-grace-jump').textContent = `無寬限期跳升（本息均攤＋管理費）`;
+                }
+
+                // KPI 3 & 4: Final Net Worth
+                document.getElementById('kpi-buy-title').textContent = `${s.evalYears} 年後買房總淨值`;
+                document.getElementById('kpi-rent-title').textContent = `${s.evalYears} 年後租房存股淨值`;
+                document.getElementById('kpi-buy-networth').textContent = '$' + formatWan(res.finalRow.buyNetWorth);
+                document.getElementById('kpi-rent-networth').textContent = '$' + formatWan(res.finalRow.rentNetWorth);
+
+                // Stress Test Stages
+                document.getElementById('stage1-title').textContent = s.graceYears > 0
+                    ? `階段一：前 ${s.graceYears} 年寬限期（只繳息＋持有費）`
+                    : '階段一：無寬限期（起始本息＋持有費）';
+
+                const r1 = (res.stage1Total / s.monthlyIncome) * 100;
+                const r2 = (res.stage2Total / s.monthlyIncome) * 100;
+                const r3 = (res.stage3Total / s.monthlyIncome) * 100;
+
+                document.getElementById('stage1-pay').innerHTML = `${formatMoney(res.stage1Total)} <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span>`;
+                document.getElementById('stage1-ratio').textContent = `${r1.toFixed(1)}%`;
+
+                document.getElementById('stage2-pay').innerHTML = `${formatMoney(res.stage2Total)} <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span>`;
+                document.getElementById('stage2-ratio').textContent = `${r2.toFixed(1)}%`;
+
+                document.getElementById('stage3-pay').innerHTML = `${formatMoney(res.stage3Total)} <span class="text-xs font-sans font-normal text-brand-ink/50">/月</span>`;
+                document.getElementById('stage3-ratio').textContent = `${r3.toFixed(1)}%`;
+
+                // Stress Status Badge & Bar
+                const barFill = document.getElementById('dti-bar-fill');
+                const topBar = document.getElementById('stress-top-bar');
+                const badge = document.getElementById('stress-status-badge');
+                const badgeTxt = document.getElementById('stress-status-text');
+                document.getElementById('dti-bar-label').textContent = `${r3.toFixed(1)}%`;
+                barFill.style.width = `${Math.min(100, Math.max(2, r3))}%`;
+
+                if (r3 <= 35) {
+                    barFill.className = 'h-full rounded-full bg-brand-sage transition-all duration-300';
+                    topBar.className = 'h-1.5 w-full bg-brand-sage transition-colors duration-300';
+                    badge.className = 'self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-sage/15 text-brand-sage';
+                    badgeTxt.textContent = '常溫舒適（負擔率 ≤ 35%）';
+                } else if (r3 <= 50) {
+                    barFill.className = 'h-full rounded-full bg-amber-500/80 transition-all duration-300';
+                    topBar.className = 'h-1.5 w-full bg-amber-500/80 transition-colors duration-300';
+                    badge.className = 'self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700';
+                    badgeTxt.textContent = '溫和偏緊（負擔率 35% - 50%）';
+                } else {
+                    barFill.className = 'h-full rounded-full bg-brand-clay transition-all duration-300';
+                    topBar.className = 'h-1.5 w-full bg-brand-clay transition-colors duration-300';
+                    badge.className = 'self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-clay/20 text-brand-ink';
+                    badgeTxt.textContent = '警戒緊繃（負擔率 > 50%）';
+                }
+
+                // Editor's Insight
+                const netDiff = res.finalRow.buyNetWorth - res.finalRow.rentNetWorth;
+                const absDiffWan = formatWan(Math.abs(netDiff));
+                const rentYieldRatio = ((s.monthlyRent * 12) / res.housePrice) * 100;
+                const headlineEl = document.getElementById('insight-headline');
+                const bodyEl = document.getElementById('insight-body');
+
+                if (netDiff >= 0) {
+                    headlineEl.textContent = `在您的參數下，${s.evalYears} 年後「買房自住」淨資產領先約 ${absDiffWan}`;
+                } else {
+                    headlineEl.textContent = `在您的參數下，${s.evalYears} 年後「租房＋紀律存股」淨資產領先約 ${absDiffWan}`;
+                }
+
+                let paragraphs = [];
+                paragraphs.push(
+                    `<p>目前設定的物件<strong>房價租金比（毛租金殖利率）約為 ${rentYieldRatio.toFixed(2)}%</strong>。在預估房價年成長 <strong>${s.houseGrowthRate}%</strong> 與投資年化報酬 <strong>${s.investReturnRate}%</strong> 的對比下，${netDiff >= 0 ? '房產槓桿帶來的淨值累積優於租房存股' : '將頭期款與每月差額投入資本市場的複利效應更具優勢'}${res.crossoverYear ? `（兩條資產曲線約在<strong>第 ${res.crossoverYear} 年</strong>出現黃金交叉）` : ''}。</p>`
+                );
+
+                if (s.graceYears > 0 && jump > 0) {
+                    paragraphs.push(
+                        `<p><strong>寬限期提醒：</strong>第 ${s.graceYears + 1} 年寬限期結束時，每月居住總支出將從 <strong>${formatMoney(res.stage1Total)}</strong> 跳升至 <strong>${formatMoney(res.stage2Total)}</strong>（每月多出 <strong>${formatMoney(jump)}</strong>，占目前月收入 <strong>${r2.toFixed(1)}%</strong>）。${r3 > 50 ? '疊加升息測試後已超過月收入五成，建議拉高自備款、調降總價預算，或預留至少 12 個月緊急預備金。' : '現金流仍在可承受範圍內，建議於寬限期內提前累積預備金緩衝。'}</p>`
+                    );
+                } else if (r3 > 50) {
+                    paragraphs.push(
+                        `<p><strong>現金流提醒：</strong>在壓力測試利率 <strong>${res.stressedRate.toFixed(3)}%</strong> 下，每月居住支出占月收入達 <strong>${r3.toFixed(1)}%</strong>，可能會壓縮日常儲蓄與生活品質，建議評估拉長貸款年限或下修購屋總價。</p>`
+                    );
+                } else {
+                    paragraphs.push(
+                        `<p><strong>現金流穩健度：</strong>即使計入升息壓力測試，每月居住支出占收入比仍維持在 <strong>${r3.toFixed(1)}%</strong> 的溫和水位，能兼顧居住品質與日常投資彈性。</p>`
+                    );
+                }
+
+                bodyEl.innerHTML = paragraphs.join('');
+
+                // Render active visualization
+                if (currentTab === 'table') {
+                    renderTable(res);
+                } else {
+                    renderChart(res);
+                }
+            }
+
+            // Export high-resolution editorial summary PNG via HTML5 Canvas
+            function exportSummaryCard() {
+                if (!latestResult) return;
+                const res = latestResult;
+                const s = res.inputs;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1350;
+                const ctx = canvas.getContext('2d');
+
+                // Cream paper background
+                ctx.fillStyle = '#fdfbf7';
+                ctx.fillRect(0, 0, 1080, 1350);
+
+                // Outer frame
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(48, 48, 984, 1254);
+
+                // Top accent bar
+                ctx.fillStyle = '#d4a59a';
+                ctx.fillRect(96, 110, 88, 6);
+
+                // Brand & Title
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.fillText('常溫編集所 AMBIENT EDIT STUDIO', 96, 158);
+
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 50px "Noto Serif TC", serif';
+                ctx.fillText('買房 vs. 租房存股決策摘要', 96, 232);
+
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '400 24px "Noto Sans TC", sans-serif';
+                ctx.fillText(`評估期間：${s.evalYears} 年 ｜ 房屋總價：${s.housePriceWan.toLocaleString()} 萬 ｜ 起始月租：${formatMoney(s.monthlyRent)}`, 96, 282);
+
+                // Divider
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(96, 322);
+                ctx.lineTo(984, 322);
+                ctx.stroke();
+
+                // Two main comparison boxes
+                function drawBox(x, y, w, h, bg, border) {
+                    ctx.fillStyle = bg;
+                    ctx.strokeStyle = border;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, w, h, 24);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                drawBox(96, 360, 428, 300, '#ffffff', '#8da399');
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 24px "Noto Sans TC", sans-serif';
+                ctx.fillText('方案 A｜買房自住總淨值', 132, 418);
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 54px "Noto Serif TC", serif';
+                ctx.fillText('$' + formatWan(res.finalRow.buyNetWorth), 132, 505);
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                ctx.fillText(`初期自備現金：${formatWan(res.initialCash)}`, 132, 568);
+                ctx.fillText(`房貸 ${s.loanYears} 年 / 利率 ${s.loanRate}% / 寬限 ${s.graceYears} 年`, 132, 608);
+
+                drawBox(556, 360, 428, 300, '#ffffff', '#d4a59a');
+                ctx.fillStyle = '#d4a59a';
+                ctx.font = '700 24px "Noto Sans TC", sans-serif';
+                ctx.fillText('方案 B｜租房存股總淨值', 592, 418);
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 54px "Noto Serif TC", serif';
+                ctx.fillText('$' + formatWan(res.finalRow.rentNetWorth), 592, 505);
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                ctx.fillText(`預估存股年化報酬：${s.investReturnRate}%`, 592, 568);
+                ctx.fillText(`房租年漲幅：${s.rentGrowthRate}%（差額定期定額）`, 592, 608);
+
+                // Stress Test Box
+                drawBox(96, 700, 888, 280, '#f7f3ee', '#e6e2dd');
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 28px "Noto Serif TC", serif';
+                ctx.fillText('寬限期與升息壓力測試（含管理費與持有稅費）', 136, 758);
+
+                const r1 = ((res.stage1Total / s.monthlyIncome) * 100).toFixed(1);
+                const r2 = ((res.stage2Total / s.monthlyIncome) * 100).toFixed(1);
+                const r3 = ((res.stage3Total / s.monthlyIncome) * 100).toFixed(1);
+
+                ctx.font = '400 24px "Noto Sans TC", sans-serif';
+                ctx.fillStyle = '#6b625f';
+                ctx.fillText(`• 寬限期內月支出：${formatMoney(res.stage1Total)} / 月（占月收入 ${r1}%）`, 136, 818);
+                ctx.fillText(`• 寬限期後月支出：${formatMoney(res.stage2Total)} / 月（占月收入 ${r2}%）`, 136, 868);
+                ctx.fillStyle = '#986357';
+                ctx.font = '700 24px "Noto Sans TC", sans-serif';
+                ctx.fillText(`• 升息 +${s.rateHike.toFixed(3)}% 測試月支出：${formatMoney(res.stage3Total)} / 月（占月收入 ${r3}%）`, 136, 922);
+
+                // Verdict Banner
+                const netDiff = res.finalRow.buyNetWorth - res.finalRow.rentNetWorth;
+                const winnerText = netDiff >= 0
+                    ? `${s.evalYears} 年期末「買房自住」淨資產領先約 ${formatWan(Math.abs(netDiff))}`
+                    : `${s.evalYears} 年期末「租房＋紀律存股」淨資產領先約 ${formatWan(Math.abs(netDiff))}`;
+
+                drawBox(96, 1020, 888, 140, '#2c2826', '#2c2826');
+                ctx.fillStyle = '#e8c4bc';
+                ctx.font = '700 20px "Noto Sans TC", sans-serif';
+                ctx.fillText('AMBIENT INSIGHT 決策結論', 136, 1070);
+                ctx.fillStyle = '#fdfbf7';
+                ctx.font = '700 32px "Noto Serif TC", serif';
+                ctx.fillText(winnerText, 136, 1122);
+
+                // Footer watermark
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                ctx.fillText('把複雜的計算交給程式，將時間留給生活中的美好事物。', 96, 1245);
+                ctx.fillText('ambientedit.com/buy-vs-rent', 710, 1245);
+
+                const link = document.createElement('a');
+                link.download = 'ambient-buy-vs-rent-summary.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            // Event Wiring
+            document.addEventListener('DOMContentLoaded', () => {
+                loadState();
+
+                FIELD_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    el.addEventListener('input', () => {
+                        document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+                        updateUI();
+                    });
+                });
+
+                // Preset buttons
+                document.querySelectorAll('.preset-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.dataset.preset;
+                        if (PRESETS[key]) {
+                            setInputs(PRESETS[key]);
+                            document.querySelectorAll('.preset-chip').forEach(c => c.classList.toggle('active', c === btn));
+                            updateUI();
+                        }
+                    });
+                });
+
+                // Quick Rate Hike buttons
+                document.querySelectorAll('.hike-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('rateHike').value = btn.dataset.hike;
+                        updateUI();
+                    });
+                });
+
+                // Tabs
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentTab = btn.dataset.tab;
+                        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                        const panelChart = document.getElementById('panel-chart');
+                        const panelTable = document.getElementById('panel-table');
+                        if (currentTab === 'table') {
+                            panelChart.classList.add('hidden');
+                            panelTable.classList.remove('hidden');
+                        } else {
+                            panelTable.classList.add('hidden');
+                            panelChart.classList.remove('hidden');
+                        }
+                        updateUI();
+                    });
+                });
+
+                // Reset
+                document.getElementById('btn-reset').addEventListener('click', () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    setInputs(DEFAULTS);
+                    document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+                    updateUI();
+                });
+
+                // Export PNG card
+                document.getElementById('btn-export-card').addEventListener('click', exportSummaryCard);
+
+                updateUI();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常溫訂閱制與隱形開銷斷捨離盤點器｜生命工時換算與複利機會成本</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2F079YMSFW');
+    </script>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="常溫編集所免費線上訂閱制與日常隱形開銷盤點工具。一鍵盤點影音串流、AI 軟體與每日拿鐵習慣，自動換算年度總支出、生命工時與 10 年存股複利價值，並匯出常溫斷捨離圖卡。">
+    <link rel="canonical" href="https://ambientedit.com/subscription-audit">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫訂閱制與隱形開銷斷捨離盤點器｜Ambient Subscription Audit">
+    <meta property="og:description" content="那些每月自動扣款的小額訂閱，一年悄悄交換了多少生命工時？溫柔盤點日常固定扣款，把資源留給真正心動的事物。">
+    <meta property="og:url" content="https://ambientedit.com/subscription-audit">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫訂閱制與隱形開銷斷捨離盤點器｜Ambient Subscription Audit">
+    <meta name="twitter:description" content="盤點串流訂閱與隱形小額消費，換算年度生命工時與 10 年複利價值，一鍵匯出斷捨離清單小卡。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta name="keywords" content="訂閱制管理, 訂閱盤點, 隱形開銷, 拿鐵因子, 財務斷捨離, 生命工時換算, 常溫編集所">
+    <meta name="author" content="常溫編集所 Ambient Edit Studio">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "常溫訂閱制與隱形開銷斷捨離盤點器",
+      "alternateName": "Ambient Subscription & Invisible Expense Audit",
+      "url": "https://ambientedit.com/subscription-audit",
+      "description": "盤點每月自動扣款訂閱與日常小額習慣開銷，換算年度總額、生命工時與 10 年存股複利價值。",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <!-- Tailwind & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#fdfbf7',
+                            ink: '#4a4a4a',
+                            sage: '#8da399',
+                            clay: '#d4a59a',
+                            sand: '#e6e2dd'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        float: '0 10px 30px -5px rgba(141, 163, 153, 0.14)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #4a4a4a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e6e2dd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8da399; }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        .brand-input { transition: all 0.25s ease; }
+        .brand-input:focus {
+            border-color: #8da399;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        .quick-chip { transition: all 0.2s ease; }
+        .quick-chip:hover { transform: translateY(-1px); border-color: #d4a59a; background: #ffffff; }
+        .quick-chip.added { background: #4a4a4a; color: #fdfbf7; border-color: #4a4a4a; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-sage selection:text-white pb-16">
+
+    <!-- Header -->
+    <header class="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-brand-sand pb-6 gap-4">
+            <div>
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">
+                    常溫編集所 Ambient Edit Studio ｜ 日常減法與現金流覺察
+                </p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-brand-ink tracking-wide leading-snug">
+                    訂閱制與隱形開銷「常溫斷捨離」
+                </h1>
+                <p class="text-brand-ink/70 mt-2.5 text-sm md:text-base max-w-2xl leading-relaxed">
+                    自動扣款的串流與不經意的日常習慣，在歲月裡累積成驚人的生命工時。溫柔盤點每一筆固定支出，只留下真正帶來快樂的常溫日常。
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
+                <button type="button" id="btn-export-card"
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-brand-clay/50 bg-brand-clay/10 hover:bg-brand-clay hover:text-white text-brand-ink transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-download-simple text-base mr-1.5" aria-hidden="true"></i>
+                    匯出斷捨離小卡
+                </button>
+                <a href="/"
+                   class="group inline-flex items-center px-4 py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/70 backdrop-blur-sm"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors">
+                        常溫首頁
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-4 flex-grow">
+
+        <!-- Top 4 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                    <span>盤點年度總支出（含隱形習慣）</span>
+                    <i class="ph ph-receipt text-brand-ink/50 text-base"></i>
+                </div>
+                <div class="text-2xl font-serif font-bold text-brand-ink tabular-nums" id="kpi-annual-total">$0</div>
+                <div class="text-[11px] text-brand-ink/50 mt-1" id="kpi-monthly-avg">平均每月固定流出 $0</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-brand-sand/70 shadow-soft">
+                <div class="flex items-center justify-between text-xs text-brand-ink/55 mb-1.5">
+                    <span>每年交換的生命工時</span>
+                    <i class="ph ph-hourglass-medium text-brand-sage text-base"></i>
+                </div>
+                <div class="text-2xl font-serif font-bold text-brand-ink tabular-nums" id="kpi-life-hours">0 小時</div>
+                <div class="text-[11px] text-brand-ink/50 mt-1" id="kpi-work-days">約等於每年為訂閱打工 0 個工作天</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-brand-clay/40 shadow-soft bg-gradient-to-br from-white to-brand-clay/5">
+                <div class="flex items-center justify-between text-xs text-brand-clay font-bold mb-1.5">
+                    <span>斷捨離後每年立省</span>
+                    <i class="ph ph-scissors text-brand-clay text-base"></i>
+                </div>
+                <div class="text-2xl font-serif font-bold text-brand-clay tabular-nums" id="kpi-saved-annual">$0</div>
+                <div class="text-[11px] text-brand-ink/60 mt-1" id="kpi-saved-hours">每年贖回 0 小時的自由時間</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-brand-sage/40 shadow-soft bg-gradient-to-br from-white to-brand-sage/5">
+                <div class="flex items-center justify-between text-xs text-brand-sage font-bold mb-1.5">
+                    <span>省下金額存股 10 年複利</span>
+                    <i class="ph ph-plant text-brand-sage text-base"></i>
+                </div>
+                <div class="text-2xl font-serif font-bold text-brand-sage tabular-nums" id="kpi-compound-10y">$0</div>
+                <div class="text-[11px] text-brand-ink/60 mt-1" id="kpi-compound-note">以年化報酬 7.0% 定期定額推算</div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Left Column: Settings, Quick Add & Custom Form -->
+            <aside class="lg:col-span-5 space-y-5">
+
+                <!-- Hourly Wage & Return Rate Benchmark -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <h2 class="font-serif font-bold text-base text-brand-ink mb-3.5 pb-2.5 border-b border-brand-sand/60 flex items-center gap-2">
+                        <i class="ph ph-clock-user text-lg text-brand-sage"></i>
+                        生命工時與複利換算基準
+                    </h2>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label for="monthlySalary" class="text-[11px] font-medium text-brand-ink/75 block mb-1">月淨收入</label>
+                            <div class="relative">
+                                <input type="number" id="monthlySalary" value="52000" min="1000" step="1000"
+                                       class="brand-input w-full p-2 pr-6 bg-brand-paper border border-brand-sand rounded-xl font-mono text-xs text-brand-ink">
+                                <span class="absolute right-2 top-2 text-[11px] text-brand-ink/40">元</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="workHoursMonth" class="text-[11px] font-medium text-brand-ink/75 block mb-1">月總工時（含通勤）</label>
+                            <div class="relative">
+                                <input type="number" id="workHoursMonth" value="176" min="10" max="400" step="4"
+                                       class="brand-input w-full p-2 pr-6 bg-brand-paper border border-brand-sand rounded-xl font-mono text-xs text-brand-ink">
+                                <span class="absolute right-2 top-2 text-[11px] text-brand-ink/40">時</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="annualReturn" class="text-[11px] font-medium text-brand-ink/75 block mb-1">存股年化報酬</label>
+                            <div class="relative">
+                                <input type="number" id="annualReturn" value="7.0" min="0" max="20" step="0.5"
+                                       class="brand-input w-full p-2 pr-6 bg-brand-paper border border-brand-sand rounded-xl font-mono text-xs text-brand-ink">
+                                <span class="absolute right-2 top-2 text-[11px] text-brand-ink/40">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-brand-ink/55 mt-2.5">
+                        您的真實生命時薪約為 <strong class="font-mono text-brand-sage" id="lbl-hourly-wage">$295 / 小時</strong>（每消費 $295 即交換 1 小時人生）
+                    </p>
+                </div>
+
+                <!-- Quick Pick Taiwan Common Subscriptions -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <i class="ph ph-sparkle text-lg text-brand-clay"></i>
+                            常見訂閱＆隱形習慣一鍵點選
+                        </h2>
+                        <span class="text-[11px] text-brand-ink/45">點擊加入／移除</span>
+                    </div>
+
+                    <div id="quick-chips-wrap" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Custom Add Form -->
+                <div class="bg-white/90 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <h2 class="font-serif font-bold text-base text-brand-ink mb-3.5 pb-2.5 border-b border-brand-sand/60 flex items-center gap-2">
+                        <i class="ph ph-plus-circle text-lg text-brand-sage"></i>
+                        新增自訂訂閱或日常習慣
+                    </h2>
+
+                    <form id="add-item-form" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="itemName" class="text-xs font-medium text-brand-ink/80 block mb-1">項目名稱</label>
+                                <input type="text" id="itemName" placeholder="如：Adobe CC、每週手搖飲" required
+                                       class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                            </div>
+                            <div>
+                                <label for="itemCategory" class="text-xs font-medium text-brand-ink/80 block mb-1">支出類別</label>
+                                <select id="itemCategory" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                                    <option value="影音娛樂">影音娛樂</option>
+                                    <option value="數位與AI">數位與AI</option>
+                                    <option value="日常拿鐵習慣">日常拿鐵習慣</option>
+                                    <option value="運動與生活">運動與生活</option>
+                                    <option value="學習與成長">學習與成長</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label for="itemAmount" class="text-xs font-medium text-brand-ink/80 block mb-1">單次金額</label>
+                                <div class="relative">
+                                    <input type="number" id="itemAmount" placeholder="390" min="1" required
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-xs text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-xs text-brand-ink/40">元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="itemCycle" class="text-xs font-medium text-brand-ink/80 block mb-1">扣款／發生頻率</label>
+                                <select id="itemCycle" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                                    <option value="monthly">每月一次</option>
+                                    <option value="yearly">每年一次</option>
+                                    <option value="weekly">每週一次</option>
+                                    <option value="workday">每個工作天(22天/月)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="itemJoy" class="text-xs font-medium text-brand-ink/80 block mb-1">使用心動度</label>
+                                <select id="itemJoy" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                                    <option value="high">高頻摯愛</option>
+                                    <option value="medium">偶爾使用</option>
+                                    <option value="low">幾乎遺忘</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-2.5 rounded-xl bg-brand-ink hover:bg-brand-sage text-brand-paper text-xs font-bold tracking-widest transition-colors cursor-pointer">
+                            ＋ 加入我的盤點清單
+                        </button>
+                    </form>
+                </div>
+
+            </aside>
+
+            <!-- Right Column: Audit Checklist & Visual Breakdown -->
+            <section class="lg:col-span-7 space-y-6">
+
+                <!-- Interactive Audit List -->
+                <div class="bg-white rounded-2xl shadow-float border border-brand-sand/80 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-brand-sand/60 mb-4">
+                        <div>
+                            <h2 class="font-serif font-bold text-lg text-brand-ink">我的常溫盤點清單</h2>
+                            <p class="text-xs text-brand-ink/55 mt-0.5">點擊右側開關切換「保留常溫」或「標記斷捨離」，即時預覽省下的時間與資產</p>
+                        </div>
+                        <button type="button" id="btn-reset-list" class="text-xs text-brand-ink/45 hover:text-brand-clay underline underline-offset-4">
+                            重設範例清單
+                        </button>
+                    </div>
+
+                    <div id="items-container" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                        <h3 class="font-serif font-bold text-sm text-brand-ink mb-1">年度支出結構佔比</h3>
+                        <p class="text-[11px] text-brand-ink/50 mb-3">檢視哪一類訂閱佔據最多現金流</p>
+                        <div class="h-[220px] relative">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-clay block mb-2">Ambient Reflection</span>
+                            <h3 class="font-serif font-bold text-base text-brand-ink mb-3" id="audit-insight-title">溫柔整理每一分日常預算</h3>
+                            <div class="text-xs text-brand-ink/80 leading-relaxed space-y-2.5 pl-3.5 border-l-3 border-l-4 border-brand-clay" id="audit-insight-body">
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-brand-sand/60 flex items-center justify-between text-xs">
+                            <span class="text-brand-ink/60">保留後每月理想訂閱額</span>
+                            <span class="font-serif font-bold text-lg text-brand-sage" id="lbl-kept-monthly">$0 / 月</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- SEO Editorial Guide -->
+        <section class="mt-20 pt-14 border-t border-brand-sand max-w-4xl mx-auto">
+            <header class="text-center mb-10">
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">Ambient Minimalist Finance</p>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink">不靠痛苦節儉，用「常溫三問」整理自動扣款清單</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-brand-ink/80 leading-relaxed">
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">1. 過去 30 天我打開過它幾次？</h3>
+                    <p>串流平台與工具軟體最容易陷入「總有一天會用到」的囤積心理。若過去一個月使用不到兩次，不妨先暫停訂閱，等真正想看的那一季上線再恢復。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">2. 它是帶來能量，還是純粹慣性？</h3>
+                    <p>常溫斷捨離並不是要砍掉所有咖啡與娛樂。如果每天早晨那杯拿鐵是你開啟工作的幸福儀式，請安心保留；只刪除那些「連付了錢都沒感覺」的無意識慣性。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">3. 把退訂日變成自動存股日</h3>
+                    <p>取消一筆每月 $390 的閒置訂閱後，若同步將定期定額扣款調高 $400，十年後這筆微小的減法，就會在複利中長成一趟美好的旅行基金。</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-20 pt-8 pb-4 border-t border-brand-sand text-center">
+        <div class="flex justify-center items-center gap-8 mb-5">
+            <a href="/" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">常溫工具箱</a>
+            <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">LINE@ 官方帳號</a>
+            <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">Instagram</a>
+        </div>
+        <p class="text-xs text-brand-ink/50 tracking-wider font-light">© 2026 常溫編集所 Ambient Edit Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ambient_sub_audit_v1';
+
+            const QUICK_PRESETS = [
+                { key: 'netflix', name: 'Netflix 串流', category: '影音娛樂', amount: 390, cycle: 'monthly', joy: 'medium' },
+                { key: 'spotify', name: 'Spotify Premium', category: '影音娛樂', amount: 169, cycle: 'monthly', joy: 'high' },
+                { key: 'yt', name: 'YouTube Premium', category: '影音娛樂', amount: 199, cycle: 'monthly', joy: 'high' },
+                { key: 'disney', name: 'Disney+', category: '影音娛樂', amount: 285, cycle: 'monthly', joy: 'low' },
+                { key: 'chatgpt', name: 'ChatGPT Plus', category: '數位與AI', amount: 650, cycle: 'monthly', joy: 'high' },
+                { key: 'icloud', name: 'iCloud+ 雲端空間', category: '數位與AI', amount: 90, cycle: 'monthly', joy: 'high' },
+                { key: 'canva', name: 'Canva Pro', category: '數位與AI', amount: 390, cycle: 'monthly', joy: 'medium' },
+                { key: 'gym', name: '健身房月費會籍', category: '運動與生活', amount: 1288, cycle: 'monthly', joy: 'low' },
+                { key: 'latte', name: '上班日超商拿鐵', category: '日常拿鐵習慣', amount: 55, cycle: 'workday', joy: 'medium' },
+                { key: 'boba', name: '每週兩杯手搖飲', category: '日常拿鐵習慣', amount: 130, cycle: 'weekly', joy: 'low' },
+                { key: 'delivery', name: '外送平台免運會員', category: '運動與生活', amount: 120, cycle: 'monthly', joy: 'low' }
+            ];
+
+            const DEFAULT_STATE = {
+                monthlySalary: 52000,
+                workHoursMonth: 176,
+                annualReturn: 7.0,
+                items: [
+                    { id: 'p-netflix', presetKey: 'netflix', name: 'Netflix 串流', category: '影音娛樂', amount: 390, cycle: 'monthly', joy: 'medium', cut: false },
+                    { id: 'p-yt', presetKey: 'yt', name: 'YouTube Premium', category: '影音娛樂', amount: 199, cycle: 'monthly', joy: 'high', cut: false },
+                    { id: 'p-disney', presetKey: 'disney', name: 'Disney+', category: '影音娛樂', amount: 285, cycle: 'monthly', joy: 'low', cut: true },
+                    { id: 'p-chatgpt', presetKey: 'chatgpt', name: 'ChatGPT Plus', category: '數位與AI', amount: 650, cycle: 'monthly', joy: 'high', cut: false },
+                    { id: 'p-gym', presetKey: 'gym', name: '健身房月費會籍', category: '運動與生活', amount: 1288, cycle: 'monthly', joy: 'low', cut: true },
+                    { id: 'p-latte', presetKey: 'latte', name: '上班日超商拿鐵', category: '日常拿鐵習慣', amount: 55, cycle: 'workday', joy: 'medium', cut: false },
+                    { id: 'p-boba', presetKey: 'boba', name: '每週兩杯手搖飲', category: '日常拿鐵習慣', amount: 130, cycle: 'weekly', joy: 'low', cut: true }
+                ]
+            };
+
+            let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            let chartInstance = null;
+
+            function toMonthlyCost(item) {
+                const amt = Number(item.amount) || 0;
+                switch (item.cycle) {
+                    case 'yearly': return amt / 12;
+                    case 'weekly': return (amt * 52) / 12;
+                    case 'workday': return amt * 22;
+                    default: return amt;
+                }
+            }
+
+            function cycleLabel(cycle, amount) {
+                const f = '$' + Math.round(amount).toLocaleString('en-US');
+                switch (cycle) {
+                    case 'yearly': return `${f} / 年`;
+                    case 'weekly': return `${f} / 週`;
+                    case 'workday': return `${f} / 工作日`;
+                    default: return `${f} / 月`;
+                }
+            }
+
+            function joyBadge(joy) {
+                if (joy === 'high') return { text: '高頻摯愛', cls: 'bg-brand-sage/15 text-brand-sage' };
+                if (joy === 'low') return { text: '幾乎遺忘', cls: 'bg-brand-clay/20 text-brand-ink' };
+                return { text: '偶爾使用', cls: 'bg-brand-sand/70 text-brand-ink/70' };
+            }
+
+            function calc10YearFV(monthlySave, annualRatePct) {
+                if (monthlySave <= 0) return 0;
+                const r = (annualRatePct / 100) / 12;
+                const n = 120;
+                if (r === 0) return monthlySave * n;
+                return monthlySave * ((Math.pow(1 + r, n) - 1) / r);
+            }
+
+            function saveState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.items)) {
+                        state = { ...DEFAULT_STATE, ...parsed };
+                    }
+                } catch (e) {}
+            }
+
+            function renderQuickChips() {
+                const wrap = document.getElementById('quick-chips-wrap');
+                const activeKeys = new Set(state.items.map(i => i.presetKey).filter(Boolean));
+                wrap.innerHTML = QUICK_PRESETS.map(p => {
+                    const added = activeKeys.has(p.key);
+                    return `
+                        <button type="button" data-preset="${p.key}"
+                                class="quick-chip px-3 py-1.5 rounded-full border border-brand-sand bg-brand-paper text-xs font-medium flex items-center gap-1.5 cursor-pointer ${added ? 'added' : 'text-brand-ink'}">
+                            <span>${added ? '✓' : '+'}</span>
+                            <span>${p.name}</span>
+                            <span class="opacity-60 font-mono text-[11px]">$${p.amount}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('button[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.dataset.preset;
+                        const existingIdx = state.items.findIndex(i => i.presetKey === key);
+                        if (existingIdx >= 0) {
+                            state.items.splice(existingIdx, 1);
+                        } else {
+                            const p = QUICK_PRESETS.find(x => x.key === key);
+                            if (p) {
+                                state.items.unshift({
+                                    id: 'p-' + key + '-' + Date.now(),
+                                    presetKey: p.key,
+                                    name: p.name,
+                                    category: p.category,
+                                    amount: p.amount,
+                                    cycle: p.cycle,
+                                    joy: p.joy,
+                                    cut: p.joy === 'low'
+                                });
+                            }
+                        }
+                        updateAll();
+                    });
+                });
+            }
+
+            function renderItemsList(hourlyWage) {
+                const container = document.getElementById('items-container');
+                if (state.items.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 text-brand-ink/45 text-sm border border-dashed border-brand-sand rounded-xl">
+                            目前清單是空的，可從左側點選常見訂閱或手動新增項目。
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = state.items.map(item => {
+                    const monthly = toMonthlyCost(item);
+                    const annual = monthly * 12;
+                    const hoursPerYear = hourlyWage > 0 ? (annual / hourlyWage) : 0;
+                    const badge = joyBadge(item.joy);
+
+                    return `
+                        <div class="p-3.5 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${item.cut ? 'bg-brand-clay/8 border-brand-clay/40 opacity-85' : 'bg-brand-paper/60 border-brand-sand/80 hover:bg-white'}">
+                            <div class="flex items-start gap-3">
+                                <button type="button" data-remove="${item.id}" class="mt-0.5 text-brand-ink/30 hover:text-brand-clay transition-colors" title="移除項目">
+                                    <i class="ph ph-trash text-base"></i>
+                                </button>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-bold text-sm ${item.cut ? 'line-through text-brand-ink/50' : 'text-brand-ink'}">${item.name}</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-brand-sand text-brand-ink/60">${item.category}</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${badge.cls}">${badge.text}</span>
+                                    </div>
+                                    <div class="text-xs text-brand-ink/55 mt-1 font-mono">
+                                        ${cycleLabel(item.cycle, item.amount)} · 年支出 <strong>$${Math.round(annual).toLocaleString()}</strong>（約 ${hoursPerYear.toFixed(1)} 小時工時）
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-end gap-2 shrink-0">
+                                <button type="button" data-toggle="${item.id}"
+                                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${item.cut ? 'bg-brand-clay text-white shadow-sm' : 'bg-white border border-brand-sage/60 text-brand-sage hover:bg-brand-sage hover:text-white'}">
+                                    ${item.cut ? '✂ 已列斷捨離' : '✓ 保留常溫'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('button[data-toggle]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const item = state.items.find(i => i.id === btn.dataset.toggle);
+                        if (item) {
+                            item.cut = !item.cut;
+                            updateAll();
+                        }
+                    });
+                });
+
+                container.querySelectorAll('button[data-remove]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.items = state.items.filter(i => i.id !== btn.dataset.remove);
+                        updateAll();
+                    });
+                });
+            }
+
+            function renderCategoryChart() {
+                const ctx = document.getElementById('categoryChart').getContext('2d');
+                const catMap = {};
+                state.items.forEach(item => {
+                    const annual = toMonthlyCost(item) * 12;
+                    catMap[item.category] = (catMap[item.category] || 0) + annual;
+                });
+
+                const labels = Object.keys(catMap);
+                const data = labels.map(l => Math.round(catMap[l]));
+                const colors = ['#8da399', '#d4a59a', '#c9b18c', '#7c90a0', '#b59da4'];
+
+                if (chartInstance) chartInstance.destroy();
+
+                chartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels.length ? labels : ['尚無項目'],
+                        datasets: [{
+                            data: data.length ? data : [1],
+                            backgroundColor: data.length ? colors : ['#e6e2dd'],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '62%',
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    boxWidth: 10,
+                                    color: '#4a4a4a',
+                                    font: { family: '"Noto Sans TC", sans-serif', size: 11 }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        if (!data.length) return ' 尚無資料';
+                                        return ` ${context.label}：$${context.parsed.toLocaleString()} / 年`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateAll() {
+                state.monthlySalary = Math.max(1000, parseFloat(document.getElementById('monthlySalary').value) || 52000);
+                state.workHoursMonth = Math.max(10, parseFloat(document.getElementById('workHoursMonth').value) || 176);
+                state.annualReturn = Math.max(0, parseFloat(document.getElementById('annualReturn').value) || 7.0);
+                saveState();
+
+                const hourlyWage = state.monthlySalary / state.workHoursMonth;
+                document.getElementById('lbl-hourly-wage').textContent = `$${Math.round(hourlyWage).toLocaleString()} / 小時`;
+
+                let totalMonthly = 0;
+                let savedMonthly = 0;
+                let cutCount = 0;
+
+                state.items.forEach(item => {
+                    const m = toMonthlyCost(item);
+                    totalMonthly += m;
+                    if (item.cut) {
+                        savedMonthly += m;
+                        cutCount++;
+                    }
+                });
+
+                const totalAnnual = totalMonthly * 12;
+                const savedAnnual = savedMonthly * 12;
+                const keptMonthly = totalMonthly - savedMonthly;
+
+                const totalHours = hourlyWage > 0 ? (totalAnnual / hourlyWage) : 0;
+                const workDays = totalHours / 8;
+                const savedHours = hourlyWage > 0 ? (savedAnnual / hourlyWage) : 0;
+                const fv10 = calc10YearFV(savedMonthly, state.annualReturn);
+
+                document.getElementById('kpi-annual-total').textContent = '$' + Math.round(totalAnnual).toLocaleString();
+                document.getElementById('kpi-monthly-avg').textContent = `平均每月固定流出 $${Math.round(totalMonthly).toLocaleString()}`;
+
+                document.getElementById('kpi-life-hours').textContent = `${totalHours.toFixed(1)} 小時`;
+                document.getElementById('kpi-work-days').textContent = `約等於每年為這些項目工作 ${workDays.toFixed(1)} 天`;
+
+                document.getElementById('kpi-saved-annual').textContent = '$' + Math.round(savedAnnual).toLocaleString();
+                document.getElementById('kpi-saved-hours').textContent = `每年贖回 ${savedHours.toFixed(1)} 小時的自由生命`;
+
+                document.getElementById('kpi-compound-10y').textContent = '$' + Math.round(fv10).toLocaleString();
+                document.getElementById('kpi-compound-note').textContent = `每月省 $${Math.round(savedMonthly).toLocaleString()} × 年化 ${state.annualReturn}% 推算`;
+
+                document.getElementById('lbl-kept-monthly').textContent = `$${Math.round(keptMonthly).toLocaleString()} / 月`;
+
+                // Reflection copy
+                const titleEl = document.getElementById('audit-insight-title');
+                const bodyEl = document.getElementById('audit-insight-body');
+                const salaryRatio = ((totalMonthly / state.monthlySalary) * 100).toFixed(1);
+
+                if (cutCount > 0) {
+                    titleEl.textContent = `溫柔捨去 ${cutCount} 項低頻支出，每年找回 ${savedHours.toFixed(0)} 小時自由`;
+                    bodyEl.innerHTML = `
+                        <p>您盤點的項目原先占了月收入的 <strong>${salaryRatio}%</strong>。透過標記 <strong>${cutCount} 項</strong>不再心動的開銷，每月立即釋出 <strong>$${Math.round(savedMonthly).toLocaleString()}</strong> 的現金流。</p>
+                        <p>若將這筆無痛省下的金額轉為定期定額存股（年化 ${state.annualReturn}%），10 年後將累積成 <strong>$${Math.round(fv10).toLocaleString()}</strong> 的常溫底氣。</p>
+                    `;
+                } else {
+                    titleEl.textContent = `目前所有項目皆為保留狀態（占月收入 ${salaryRatio}%）`;
+                    bodyEl.innerHTML = `
+                        <p>如果清單上的每一筆支出都能為日常帶來真實的快樂與效率，那就是最適合您的常溫配置。</p>
+                        <p>若想試算減法效果，可試著將「偶爾使用」或「幾乎遺忘」的項目點擊切換為<strong>斷捨離</strong>，觀察 10 年後的複利變化。</p>
+                    `;
+                }
+
+                renderQuickChips();
+                renderItemsList(hourlyWage);
+                renderCategoryChart();
+            }
+
+            function exportAuditCard() {
+                const hourlyWage = state.monthlySalary / state.workHoursMonth;
+                const keptItems = state.items.filter(i => !i.cut);
+                const cutItems = state.items.filter(i => i.cut);
+                const savedMonthly = cutItems.reduce((s, i) => s + toMonthlyCost(i), 0);
+                const savedAnnual = savedMonthly * 12;
+                const keptMonthly = keptItems.reduce((s, i) => s + toMonthlyCost(i), 0);
+                const savedHours = hourlyWage > 0 ? (savedAnnual / hourlyWage) : 0;
+                const fv10 = calc10YearFV(savedMonthly, state.annualReturn);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1350;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#fdfbf7';
+                ctx.fillRect(0, 0, 1080, 1350);
+
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(48, 48, 984, 1254);
+
+                ctx.fillStyle = '#d4a59a';
+                ctx.fillRect(96, 108, 88, 6);
+
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.fillText('常溫編集所 AMBIENT EDIT STUDIO', 96, 156);
+
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 48px "Noto Serif TC", serif';
+                ctx.fillText('我的常溫訂閱＆隱形開銷斷捨離', 96, 226);
+
+                // Summary highlight banner
+                ctx.fillStyle = '#2c2826';
+                ctx.beginPath();
+                ctx.roundRect(96, 275, 888, 210, 24);
+                ctx.fill();
+
+                ctx.fillStyle = '#e8c4bc';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.fillText(`本次溫柔捨去 ${cutItems.length} 項低頻開銷`, 136, 330);
+
+                ctx.fillStyle = '#fdfbf7';
+                ctx.font = '700 52px "Noto Serif TC", serif';
+                ctx.fillText(`每年立省 $${Math.round(savedAnnual).toLocaleString()}`, 136, 402);
+
+                ctx.fillStyle = '#d6ceca';
+                ctx.font = '400 23px "Noto Sans TC", sans-serif';
+                ctx.fillText(`贖回 ${savedHours.toFixed(1)} 小時生命工時 ｜ 轉存股 10 年複利約 $${Math.round(fv10).toLocaleString()}`, 136, 452);
+
+                // Two columns list: Cut vs Kept
+                function drawPanel(x, y, w, h, bg, stroke) {
+                    ctx.fillStyle = bg;
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, w, h, 22);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                drawPanel(96, 525, 428, 620, '#fff8f6', '#d4a59a');
+                ctx.fillStyle = '#986357';
+                ctx.font = '700 26px "Noto Serif TC", serif';
+                ctx.fillText(`✂ 決定斷捨離（${cutItems.length}）`, 130, 580);
+
+                ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                ctx.fillStyle = '#4a4a4a';
+                if (cutItems.length === 0) {
+                    ctx.fillStyle = '#8a8280';
+                    ctx.fillText('目前無標記斷捨離項目', 130, 640);
+                } else {
+                    cutItems.slice(0, 9).forEach((item, idx) => {
+                        const yPos = 640 + idx * 52;
+                        const m = Math.round(toMonthlyCost(item));
+                        ctx.fillStyle = '#4a4a4a';
+                        ctx.fillText(`• ${item.name.slice(0, 11)}`, 130, yPos);
+                        ctx.fillStyle = '#986357';
+                        ctx.fillText(`-$${m}/月`, 400, yPos);
+                    });
+                }
+
+                drawPanel(556, 525, 428, 620, '#ffffff', '#8da399');
+                ctx.fillStyle = '#6f877d';
+                ctx.font = '700 26px "Noto Serif TC", serif';
+                ctx.fillText(`✓ 保留常溫摯愛（${keptItems.length}）`, 590, 580);
+
+                if (keptItems.length === 0) {
+                    ctx.fillStyle = '#8a8280';
+                    ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                    ctx.fillText('尚未加入保留項目', 590, 640);
+                } else {
+                    keptItems.slice(0, 9).forEach((item, idx) => {
+                        const yPos = 640 + idx * 52;
+                        const m = Math.round(toMonthlyCost(item));
+                        ctx.fillStyle = '#4a4a4a';
+                        ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                        ctx.fillText(`• ${item.name.slice(0, 11)}`, 590, yPos);
+                        ctx.fillStyle = '#6f877d';
+                        ctx.fillText(`$${m}/月`, 865, yPos);
+                    });
+                }
+
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '700 22px "Noto Sans TC", sans-serif';
+                ctx.fillText(`保留後每月理想常溫預算：$${Math.round(keptMonthly).toLocaleString()} / 月`, 96, 1198);
+
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                ctx.fillText('只為真正帶來快樂的事物買單。', 96, 1250);
+                ctx.fillText('ambientedit.com/subscription-audit', 665, 1250);
+
+                const link = document.createElement('a');
+                link.download = 'ambient-subscription-audit.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadState();
+                document.getElementById('monthlySalary').value = state.monthlySalary;
+                document.getElementById('workHoursMonth').value = state.workHoursMonth;
+                document.getElementById('annualReturn').value = state.annualReturn;
+
+                ['monthlySalary', 'workHoursMonth', 'annualReturn'].forEach(id => {
+                    document.getElementById(id).addEventListener('input', updateAll);
+                });
+
+                document.getElementById('add-item-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const nameEl = document.getElementById('itemName');
+                    const amtEl = document.getElementById('itemAmount');
+                    const name = nameEl.value.trim();
+                    const amount = parseFloat(amtEl.value);
+                    if (!name || !amount) return;
+
+                    const joy = document.getElementById('itemJoy').value;
+                    state.items.unshift({
+                        id: 'custom-' + Date.now(),
+                        name,
+                        category: document.getElementById('itemCategory').value,
+                        amount,
+                        cycle: document.getElementById('itemCycle').value,
+                        joy,
+                        cut: joy === 'low'
+                    });
+
+                    nameEl.value = '';
+                    amtEl.value = '';
+                    updateAll();
+                });
+
+                document.getElementById('btn-reset-list').addEventListener('click', () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    document.getElementById('monthlySalary').value = state.monthlySalary;
+                    document.getElementById('workHoursMonth').value = state.workHoursMonth;
+                    document.getElementById('annualReturn').value = state.annualReturn;
+                    updateAll();
+                });
+
+                document.getElementById('btn-export-card').addEventListener('click', exportAuditCard);
+
+                updateAll();
+            });
+        })();
+    </script>
+</body>
+</html>

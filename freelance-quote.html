@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常溫自由接案真實時薪＆質感報價單產生器｜含二代健保扣繳反推與 PDF/PNG 匯出</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2F079YMSFW');
+    </script>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="常溫編集所免費線上自由接案報價與真實時薪計算工具。精算溝通修改隱形工時、軟硬體攤提與台灣勞報單 10% 扣繳＋2.11% 二代健保補充保費反推，一鍵生成紙本美學 PDF 與 PNG 專業報價單。">
+    <link rel="canonical" href="https://ambientedit.com/freelance-quote">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫自由接案真實時薪＆質感報價單產生器｜Ambient Freelance Quote">
+    <meta property="og:description" content="不再低估溝通與修改的隱形工時。精算台灣勞報單扣繳與二代健保反推底價，一鍵匯出常溫紙本美學報價單。">
+    <meta property="og:url" content="https://ambientedit.com/freelance-quote">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫自由接案真實時薪＆質感報價單產生器｜Ambient Freelance Quote">
+    <meta name="twitter:description" content="精算接案真實時薪、二代健保與所得稅扣繳反推，即時預覽並匯出 A4 PDF 與 PNG 質感報價單。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta name="keywords" content="接案報價單, 報價單產生器, 自由工作者時薪, 勞務報酬單計算, 二代健保反推, SOHO報價, 常溫編集所">
+    <meta name="author" content="常溫編集所 Ambient Edit Studio">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "常溫自由接案真實時薪＆質感報價單產生器",
+      "alternateName": "Ambient Freelance Rate & Quotation Generator",
+      "url": "https://ambientedit.com/freelance-quote",
+      "description": "自由工作者與一人工作室專屬真實時薪精算、二代健保稅務反推與高質感報價單產生工具。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#fdfbf7',
+                            ink: '#4a4a4a',
+                            sage: '#8da399',
+                            clay: '#d4a59a',
+                            sand: '#e6e2dd'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        float: '0 12px 36px -6px rgba(44, 40, 38, 0.10)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #4a4a4a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e6e2dd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8da399; }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        .brand-input { transition: all 0.25s ease; }
+        .brand-input:focus {
+            border-color: #8da399;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #quote-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 12mm !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-sage selection:text-white pb-16">
+
+    <!-- Header -->
+    <header class="no-print max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-brand-sand pb-6 gap-4">
+            <div>
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">
+                    常溫編集所 Ambient Edit Studio ｜ 一人品牌與專業訂價
+                </p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-brand-ink tracking-wide leading-snug">
+                    自由接案「真實時薪」＆質感報價單產生器
+                </h1>
+                <p class="text-brand-ink/70 mt-2.5 text-sm md:text-base max-w-2xl leading-relaxed">
+                    專業報價不只是標上數字，更是對自己時間與交付品質的溫柔尊重。先精算溝通修改與稅務後的真實底價，再一鍵生成常溫紙本美學報價單。
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0 self-end md:self-auto">
+                <button type="button" id="btn-export-png"
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-brand-clay/50 bg-brand-clay/10 hover:bg-brand-clay hover:text-white text-brand-ink transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-image text-base mr-1.5" aria-hidden="true"></i>
+                    匯出 PNG 圖卡
+                </button>
+                <button type="button" id="btn-print-pdf"
+                        class="inline-flex items-center px-4 py-2 rounded-full bg-brand-ink hover:bg-brand-sage text-brand-paper transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-printer text-base mr-1.5" aria-hidden="true"></i>
+                    列印 / 存 PDF
+                </button>
+                <a href="/"
+                   class="group inline-flex items-center px-4 py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/70 backdrop-blur-sm"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors">
+                        常溫首頁
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-4 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Left Column: Rate Calculator & Quote Editor -->
+            <aside class="no-print lg:col-span-5 space-y-5">
+
+                <!-- Step 1: True Hourly Rate & Floor Price Calculator -->
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <i class="ph ph-calculator text-brand-sage text-lg"></i>
+                            Step 1｜真實時薪與專案底價試算
+                        </h2>
+                        <button type="button" id="btn-apply-calc"
+                                class="px-3 py-1 rounded-full bg-brand-sage/15 hover:bg-brand-sage text-brand-sage hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
+                            帶入報價明細 →
+                        </button>
+                    </div>
+
+                    <div class="space-y-3.5 text-xs">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="targetMonthlyNet" class="font-medium text-brand-ink/80 block mb-1">期望月實拿淨收入</label>
+                                <div class="relative">
+                                    <input type="number" id="targetMonthlyNet" value="65000" step="5000"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">元</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="monthlyOverhead" class="font-medium text-brand-ink/80 block mb-1">每月軟硬體營運攤提</label>
+                                <div class="relative">
+                                    <input type="number" id="monthlyOverhead" value="3500" step="500"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">元</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="monthlyWorkHours" class="font-medium text-brand-ink/80 block mb-1">每月總工作時數</label>
+                                <div class="relative">
+                                    <input type="number" id="monthlyWorkHours" value="160" step="8"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">時</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="billableRatio" class="font-medium text-brand-ink/80 block mb-1">可計費工時占比（扣行政）</label>
+                                <div class="relative">
+                                    <input type="number" id="billableRatio" value="65" min="20" max="100" step="5"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label for="projectExecHours" class="font-medium text-brand-ink/80 block mb-1">本案純製作工時</label>
+                                <div class="relative">
+                                    <input type="number" id="projectExecHours" value="24" min="1" step="2"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">時</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="revisionBufferPct" class="font-medium text-brand-ink/80 block mb-1">溝通＆修改緩衝加成</label>
+                                <div class="relative">
+                                    <input type="number" id="revisionBufferPct" value="25" min="0" max="200" step="5"
+                                           class="brand-input w-full p-2.5 pr-7 bg-brand-paper border border-brand-sand rounded-xl font-mono text-brand-ink">
+                                    <span class="absolute right-2.5 top-2.5 text-brand-ink/40">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="taxMode" class="font-medium text-brand-ink/80 block mb-1">稅務與二代健保計算模式</label>
+                            <select id="taxMode" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink">
+                                <option value="labor_withhold">個人勞報單（單筆 ≥ 2 萬預扣 10% 所得稅＋2.11% 二代健保）</option>
+                                <option value="vat_5">工作室／公司發票（外加 5% 營業稅）</option>
+                                <option value="none">免扣繳／實收淨額報價</option>
+                            </select>
+                        </div>
+
+                        <!-- Instant Rate Readout -->
+                        <div class="p-3.5 rounded-xl bg-brand-paper border border-brand-sand/80 grid grid-cols-2 gap-3">
+                            <div>
+                                <span class="text-[11px] text-brand-ink/55 block">目標計費時薪（含攤提）</span>
+                                <strong class="font-serif text-base text-brand-ink font-mono" id="calc-hourly-rate">$659 / 時</strong>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-brand-clay font-bold block">含稅／含緩衝建議報價</span>
+                                <strong class="font-serif text-base text-brand-clay font-mono" id="calc-suggested-quote">$22,494</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Quotation Details Editor -->
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <i class="ph ph-file-text text-brand-clay text-lg"></i>
+                            Step 2｜編輯報價單內容
+                        </h2>
+                        <button type="button" id="btn-reset-quote" class="text-[11px] text-brand-ink/45 hover:text-brand-clay underline">
+                            重設範例
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label for="studioName" class="font-medium text-brand-ink/80 block mb-1">報價方／工作室名稱</label>
+                            <input type="text" id="studioName" value="常溫設計工作室" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                        <div>
+                            <label for="studioContact" class="font-medium text-brand-ink/80 block mb-1">聯絡資訊（Email / LINE）</label>
+                            <input type="text" id="studioContact" value="hello@ambientstudio.tw" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                        <div>
+                            <label for="clientName" class="font-medium text-brand-ink/80 block mb-1">客戶／貴司名稱</label>
+                            <input type="text" id="clientName" value="日日美好選物有限公司" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                        <div>
+                            <label for="projectName" class="font-medium text-brand-ink/80 block mb-1">專案名稱</label>
+                            <input type="text" id="projectName" value="品牌主視覺與社群模板設計" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                        <div>
+                            <label for="quoteNo" class="font-medium text-brand-ink/80 block mb-1">報價單編號</label>
+                            <input type="text" id="quoteNo" value="" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl font-mono">
+                        </div>
+                        <div>
+                            <label for="validDays" class="font-medium text-brand-ink/80 block mb-1">報價有效期限</label>
+                            <input type="text" id="validDays" value="報價日起 14 日內有效" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                    </div>
+
+                    <!-- Line Items Editor -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-brand-ink">服務品項明細</span>
+                            <button type="button" id="btn-add-line"
+                                    class="text-xs font-bold text-brand-sage hover:text-brand-ink cursor-pointer">
+                                ＋ 新增品項
+                            </button>
+                        </div>
+                        <div id="line-items-editor" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- Terms & Notes -->
+                    <div>
+                        <label for="quoteTerms" class="text-xs font-medium text-brand-ink/80 block mb-1">合作與付款條款備註</label>
+                        <textarea id="quoteTerms" rows="3"
+                                  class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-xs text-brand-ink leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Right Column: Real-Time Profit Sanity Bar & Editorial Paper Quotation -->
+            <section class="lg:col-span-7 space-y-5">
+
+                <!-- Real Hourly Profit Sanity Check Bar (No-Print) -->
+                <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-white rounded-2xl p-4 border border-brand-sand/70 shadow-soft">
+                        <span class="text-[11px] text-brand-ink/55 block mb-0.5">目前報價單總計（應收）</span>
+                        <div class="text-xl font-serif font-bold text-brand-ink font-mono" id="kpi-quote-gross">$0</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-brand-sand/70 shadow-soft">
+                        <span class="text-[11px] text-brand-ink/55 block mb-0.5">預扣稅費／健保後實拿淨額</span>
+                        <div class="text-xl font-serif font-bold text-brand-sage font-mono" id="kpi-quote-net">$0</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-brand-sand/70 shadow-soft">
+                        <span class="text-[11px] text-brand-ink/55 block mb-0.5">本案真實淨時薪（含緩衝工時）</span>
+                        <div class="text-xl font-serif font-bold text-brand-clay font-mono" id="kpi-real-hourly">$0 / 時</div>
+                    </div>
+                </div>
+
+                <!-- Paper Quotation Preview Sheet -->
+                <div id="quote-sheet" class="bg-white rounded-2xl shadow-float border border-brand-sand p-6 sm:p-10 relative overflow-hidden">
+                    <!-- Top Decorative Line -->
+                    <div class="h-1.5 w-16 bg-brand-clay mb-6"></div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 border-b border-brand-sand">
+                        <div>
+                            <p class="text-[11px] tracking-[0.24em] text-brand-sage font-bold uppercase mb-1">QUOTATION · 專案報價單</p>
+                            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-brand-ink" id="pv-project-name">品牌主視覺與社群模板設計</h2>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-brand-ink/70 space-y-1 font-mono">
+                            <div>單號：<strong class="text-brand-ink" id="pv-quote-no">AE-20261208-01</strong></div>
+                            <div>日期：<span id="pv-quote-date">2026-12-08</span></div>
+                            <div class="font-sans text-[11px] text-brand-clay" id="pv-valid-days">報價日起 14 日內有效</div>
+                        </div>
+                    </div>
+
+                    <!-- Client & Studio Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-b border-brand-sand/70 text-xs">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-brand-ink/45 font-bold block mb-1">TO · 客戶資訊</span>
+                            <div class="text-base font-serif font-bold text-brand-ink" id="pv-client-name">日日美好選物有限公司</div>
+                            <div class="text-brand-ink/60 mt-0.5">台端 / 專案負責人 鈞鑒</div>
+                        </div>
+                        <div class="sm:text-right">
+                            <span class="text-[10px] uppercase tracking-widest text-brand-ink/45 font-bold block mb-1">FROM · 報價單位</span>
+                            <div class="text-base font-serif font-bold text-brand-ink" id="pv-studio-name">常溫設計工作室</div>
+                            <div class="text-brand-ink/65 mt-0.5 font-mono" id="pv-studio-contact">hello@ambientstudio.tw</div>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="py-6">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-brand-ink/20 text-[11px] uppercase tracking-wider text-brand-ink/55">
+                                    <th class="py-2.5 pr-3 font-bold">服務項目與交付內容</th>
+                                    <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">數量</th>
+                                    <th class="py-2.5 px-3 text-right font-bold whitespace-nowrap">單價</th>
+                                    <th class="py-2.5 pl-3 text-right font-bold whitespace-nowrap">小計</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pv-items-tbody" class="divide-y divide-brand-sand/60 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Totals Block -->
+                    <div class="flex justify-end pt-2 pb-6 border-b border-brand-sand/70">
+                        <div class="w-full sm:w-72 space-y-2 text-xs">
+                            <div class="flex justify-between text-brand-ink/70">
+                                <span>服務項目小計</span>
+                                <span class="font-mono font-medium" id="pv-subtotal">$0</span>
+                            </div>
+                            <div class="flex justify-between text-brand-ink/70" id="pv-tax-row">
+                                <span id="pv-tax-label">稅務項目</span>
+                                <span class="font-mono font-medium" id="pv-tax-amount">$0</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-3 border-t border-brand-ink/20">
+                                <span class="font-serif font-bold text-sm text-brand-ink">報價總計 (TWD)</span>
+                                <span class="font-serif font-bold text-2xl text-brand-ink font-mono" id="pv-grand-total">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Signature -->
+                    <div class="pt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+                        <div class="md:col-span-8">
+                            <span class="text-[10px] uppercase tracking-widest text-brand-sage font-bold block mb-2">TERMS & NOTES · 合作條款與備註</span>
+                            <div class="text-xs text-brand-ink/75 leading-relaxed whitespace-pre-line" id="pv-terms"></div>
+                        </div>
+                        <div class="md:col-span-4 border-t border-brand-sand pt-3 text-xs text-brand-ink/50 text-right">
+                            <div>客戶確認回簽：__________________</div>
+                            <div class="mt-2 text-[11px]">日期：　　　年　　月　　日</div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- SEO Editorial Guide -->
+        <section class="no-print mt-20 pt-14 border-t border-brand-sand max-w-4xl mx-auto">
+            <header class="text-center mb-10">
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">Ambient Freelance Guide</p>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink">自由工作者訂價指南：避開三個讓接案越忙越窮的隱形陷阱</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-brand-ink/80 leading-relaxed">
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">1. 每月沒有 160 小時都能計費</h3>
+                    <p>上班族的月薪包含開會與待命，但接案者需要花 30%~40% 的時間在提案、回訊息、開帳單與作品集整理。計算目標時薪時，務必只除以「實際可計費工時（約 90~110 小時）」。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">2. 台灣勞報單 2 萬元扣繳門檻</h3>
+                    <p>以個人身分開立勞務報酬單時，單次給付達新台幣 20,000 元，業主依法須代扣 10% 所得稅（超過 20,010 元）與 2.11% 二代健保補充保費。報價前先釐清「實拿或含稅」，能避免結案時的誤會。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">3. 清楚條款是保護雙方溫度的界線</h3>
+                    <p>在報價單上明列「訂金比例」、「包含的免費微調次數」與「報價有效期限」，不僅能展現專業信任感，也能讓合作過程保持舒服不緊繃的節奏。</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print max-w-7xl w-full mx-auto px-4 md:px-8 mt-20 pt-8 pb-4 border-t border-brand-sand text-center">
+        <div class="flex justify-center items-center gap-8 mb-5">
+            <a href="/" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">常溫工具箱</a>
+            <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">LINE@ 官方帳號</a>
+            <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">Instagram</a>
+        </div>
+        <p class="text-xs text-brand-ink/50 tracking-wider font-light">© 2026 常溫編集所 Ambient Edit Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ambient_freelance_quote_v1';
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            const defaultQuoteNo = `AE-${dateStr.replace(/-/g, '')}-01`;
+
+            const DEFAULT_STATE = {
+                targetMonthlyNet: 65000,
+                monthlyOverhead: 3500,
+                monthlyWorkHours: 160,
+                billableRatio: 65,
+                projectExecHours: 24,
+                revisionBufferPct: 25,
+                taxMode: 'labor_withhold',
+                studioName: '常溫設計工作室',
+                studioContact: 'hello@ambientstudio.tw',
+                clientName: '日日美好選物有限公司',
+                projectName: '品牌主視覺與社群模板設計',
+                quoteNo: defaultQuoteNo,
+                validDays: '報價日起 14 日內有效',
+                quoteTerms: '1. 確認合作後請預付總金額 50% 作為專案啟動訂金，完稿驗收後付清 50% 尾款。\n2. 本報價包含 2 次細節微調修改；若定案後需變更核心方向，將依工時另行報價。\n3. 交付檔案為高解析度印刷／數位完稿檔（不含未授權字體與原始工程母檔買斷）。',
+                items: [
+                    { id: 'i1', title: '品牌核心主視覺設計', desc: '含色彩規範、字體標準與 2 款提案方向', qty: 1, price: 15000 },
+                    { id: 'i2', title: 'Instagram 社群圖文模板組', desc: '含貼文與限時動態共 6 款可重複套用版型', qty: 1, price: 8500 }
+                ]
+            };
+
+            let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+            function fmt(n) {
+                return '$' + Math.round(n).toLocaleString('en-US');
+            }
+
+            function saveState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.items)) {
+                        state = { ...DEFAULT_STATE, ...parsed };
+                    }
+                } catch (e) {}
+            }
+
+            function calcRateMetrics() {
+                const billableHours = Math.max(1, state.monthlyWorkHours * (state.billableRatio / 100));
+                const targetHourlyRate = (state.targetMonthlyNet + state.monthlyOverhead) / billableHours;
+                const totalProjectHours = state.projectExecHours * (1 + state.revisionBufferPct / 100);
+                const desiredNetProject = targetHourlyRate * totalProjectHours;
+
+                let suggestedGross = desiredNetProject;
+                if (state.taxMode === 'labor_withhold' && desiredNetProject >= 17600) {
+                    // Gross * (1 - 0.1211) = Net => Gross = Net / 0.8789
+                    suggestedGross = desiredNetProject / (1 - 0.1211);
+                }
+
+                return {
+                    billableHours,
+                    targetHourlyRate,
+                    totalProjectHours,
+                    desiredNetProject,
+                    suggestedGross: Math.ceil(suggestedGross / 100) * 100
+                };
+            }
+
+            function calcQuoteTotals() {
+                const subtotal = state.items.reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.price) || 0), 0);
+                let grandTotal = subtotal;
+                let netTakeHome = subtotal;
+                let taxLabel = '';
+                let taxDisplay = '';
+                let showTaxRow = false;
+
+                if (state.taxMode === 'vat_5') {
+                    const vat = Math.round(subtotal * 0.05);
+                    grandTotal = subtotal + vat;
+                    netTakeHome = subtotal;
+                    taxLabel = '營業稅 (5% 外加)';
+                    taxDisplay = fmt(vat);
+                    showTaxRow = true;
+                } else if (state.taxMode === 'labor_withhold') {
+                    grandTotal = subtotal;
+                    const nhi = subtotal >= 20000 ? Math.round(subtotal * 0.0211) : 0;
+                    const tax = subtotal > 20010 ? Math.round(subtotal * 0.10) : 0;
+                    netTakeHome = subtotal - nhi - tax;
+                    if (nhi > 0 || tax > 0) {
+                        taxLabel = '預估業主代扣（10%所得稅＋2.11%二代健保）';
+                        taxDisplay = `-${fmt(nhi + tax)}（實領 ${fmt(netTakeHome)}）`;
+                        showTaxRow = true;
+                    }
+                }
+
+                return { subtotal, grandTotal, netTakeHome, taxLabel, taxDisplay, showTaxRow };
+            }
+
+            function renderLineItemsEditor() {
+                const wrap = document.getElementById('line-items-editor');
+                wrap.innerHTML = state.items.map((item, idx) => `
+                    <div class="p-3 rounded-xl bg-brand-paper/80 border border-brand-sand/80 space-y-2 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <input type="text" data-idx="${idx}" data-field="title" value="${item.title}" placeholder="服務項目名稱"
+                                   class="brand-input flex-grow p-1.5 bg-white border border-brand-sand rounded-lg font-bold text-brand-ink">
+                            <button type="button" data-del="${idx}" class="text-brand-ink/35 hover:text-brand-clay px-1" title="刪除此項">
+                                <i class="ph ph-trash text-sm"></i>
+                            </button>
+                        </div>
+                        <input type="text" data-idx="${idx}" data-field="desc" value="${item.desc}" placeholder="規格／交付內容說明"
+                               class="brand-input w-full p-1.5 bg-white border border-brand-sand rounded-lg text-brand-ink/75">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="relative">
+                                <input type="number" data-idx="${idx}" data-field="qty" value="${item.qty}" min="1" step="1"
+                                       class="brand-input w-full p-1.5 pl-10 bg-white border border-brand-sand rounded-lg font-mono">
+                                <span class="absolute left-2.5 top-1.5 text-brand-ink/40">數量</span>
+                            </div>
+                            <div class="relative">
+                                <input type="number" data-idx="${idx}" data-field="price" value="${item.price}" min="0" step="500"
+                                       class="brand-input w-full p-1.5 pl-10 bg-white border border-brand-sand rounded-lg font-mono">
+                                <span class="absolute left-2.5 top-1.5 text-brand-ink/40">單價</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                wrap.querySelectorAll('input[data-idx]').forEach(inp => {
+                    inp.addEventListener('input', e => {
+                        const i = parseInt(e.target.dataset.idx, 10);
+                        const f = e.target.dataset.field;
+                        state.items[i][f] = (f === 'qty' || f === 'price') ? (parseFloat(e.target.value) || 0) : e.target.value;
+                        updatePreview();
+                    });
+                });
+
+                wrap.querySelectorAll('button[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (state.items.length <= 1) return;
+                        state.items.splice(parseInt(btn.dataset.del, 10), 1);
+                        renderLineItemsEditor();
+                        updatePreview();
+                    });
+                });
+            }
+
+            function syncFormFromState() {
+                [
+                    'targetMonthlyNet', 'monthlyOverhead', 'monthlyWorkHours', 'billableRatio',
+                    'projectExecHours', 'revisionBufferPct', 'taxMode', 'studioName',
+                    'studioContact', 'clientName', 'projectName', 'quoteNo', 'validDays', 'quoteTerms'
+                ].forEach(id => {
+                    document.getElementById(id).value = state[id];
+                });
+            }
+
+            function readFormToState() {
+                ['targetMonthlyNet', 'monthlyOverhead', 'monthlyWorkHours', 'billableRatio', 'projectExecHours', 'revisionBufferPct'].forEach(id => {
+                    state[id] = parseFloat(document.getElementById(id).value) || 0;
+                });
+                ['taxMode', 'studioName', 'studioContact', 'clientName', 'projectName', 'quoteNo', 'validDays', 'quoteTerms'].forEach(id => {
+                    state[id] = document.getElementById(id).value;
+                });
+            }
+
+            function updatePreview() {
+                readFormToState();
+                saveState();
+
+                const rateMetrics = calcRateMetrics();
+                const totals = calcQuoteTotals();
+
+                document.getElementById('calc-hourly-rate').textContent = `${fmt(rateMetrics.targetHourlyRate)} / 時`;
+                document.getElementById('calc-suggested-quote').textContent = fmt(rateMetrics.suggestedGross);
+
+                const realHourly = rateMetrics.totalProjectHours > 0
+                    ? (totals.netTakeHome / rateMetrics.totalProjectHours)
+                    : 0;
+
+                document.getElementById('kpi-quote-gross').textContent = fmt(totals.grandTotal);
+                document.getElementById('kpi-quote-net').textContent = fmt(totals.netTakeHome);
+                document.getElementById('kpi-real-hourly').textContent = `${fmt(realHourly)} / 時`;
+
+                // Quotation Sheet DOM
+                document.getElementById('pv-project-name').textContent = state.projectName || '未命名專案報價';
+                document.getElementById('pv-quote-no').textContent = state.quoteNo || defaultQuoteNo;
+                document.getElementById('pv-quote-date').textContent = dateStr;
+                document.getElementById('pv-valid-days').textContent = state.validDays;
+                document.getElementById('pv-client-name').textContent = state.clientName || '客戶名稱';
+                document.getElementById('pv-studio-name').textContent = state.studioName || '工作室名稱';
+                document.getElementById('pv-studio-contact').textContent = state.studioContact;
+                document.getElementById('pv-terms').textContent = state.quoteTerms;
+
+                const tbody = document.getElementById('pv-items-tbody');
+                tbody.innerHTML = state.items.map(item => {
+                    const lineTotal = (Number(item.qty) || 0) * (Number(item.price) || 0);
+                    return `
+                        <tr>
+                            <td class="py-3.5 pr-3">
+                                <div class="font-bold text-brand-ink">${item.title || '服務項目'}</div>
+                                ${item.desc ? `<div class="text-xs text-brand-ink/55 mt-0.5">${item.desc}</div>` : ''}
+                            </td>
+                            <td class="py-3.5 px-3 text-center font-mono text-brand-ink/80">${item.qty}</td>
+                            <td class="py-3.5 px-3 text-right font-mono text-brand-ink/80">${fmt(item.price)}</td>
+                            <td class="py-3.5 pl-3 text-right font-mono font-bold text-brand-ink">${fmt(lineTotal)}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                document.getElementById('pv-subtotal').textContent = fmt(totals.subtotal);
+                const taxRow = document.getElementById('pv-tax-row');
+                if (totals.showTaxRow) {
+                    taxRow.classList.remove('hidden');
+                    document.getElementById('pv-tax-label').textContent = totals.taxLabel;
+                    document.getElementById('pv-tax-amount').textContent = totals.taxDisplay;
+                } else {
+                    taxRow.classList.add('hidden');
+                }
+                document.getElementById('pv-grand-total').textContent = fmt(totals.grandTotal);
+            }
+
+            // Export Clean High-Resolution Quotation PNG via Canvas
+            function exportQuotePNG() {
+                const totals = calcQuoteTotals();
+                const itemCount = state.items.length;
+                const canvasH = Math.max(1380, 920 + itemCount * 105);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1120;
+                canvas.height = canvasH;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#fdfbf7';
+                ctx.fillRect(0, 0, 1120, canvasH);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(48, 48, 1024, canvasH - 96, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#d4a59a';
+                ctx.fillRect(104, 106, 84, 7);
+
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 20px "Noto Sans TC", sans-serif';
+                ctx.fillText('QUOTATION · 專案報價單', 104, 154);
+
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 44px "Noto Serif TC", serif';
+                ctx.fillText((state.projectName || '專案報價單').slice(0, 20), 104, 218);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                ctx.fillText(`單號：${state.quoteNo || defaultQuoteNo}`, 1016, 154);
+                ctx.fillText(`日期：${dateStr}`, 1016, 188);
+                ctx.fillStyle = '#986357';
+                ctx.fillText(state.validDays, 1016, 222);
+
+                ctx.textAlign = 'left';
+                ctx.strokeStyle = '#e6e2dd';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(104, 260);
+                ctx.lineTo(1016, 260);
+                ctx.stroke();
+
+                // Client & Studio
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '700 17px "Noto Sans TC", sans-serif';
+                ctx.fillText('TO · 客戶資訊', 104, 304);
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 28px "Noto Serif TC", serif';
+                ctx.fillText(state.clientName || '客戶名稱', 104, 346);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '700 17px "Noto Sans TC", sans-serif';
+                ctx.fillText('FROM · 報價單位', 1016, 304);
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 28px "Noto Serif TC", serif';
+                ctx.fillText(state.studioName || '工作室', 1016, 346);
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 20px "Noto Sans TC", sans-serif';
+                ctx.fillText(state.studioContact || '', 1016, 380);
+
+                ctx.textAlign = 'left';
+                ctx.beginPath();
+                ctx.moveTo(104, 415);
+                ctx.lineTo(1016, 415);
+                ctx.stroke();
+
+                // Table header
+                let y = 462;
+                ctx.fillStyle = '#8a8280';
+                ctx.font = '700 19px "Noto Sans TC", sans-serif';
+                ctx.fillText('服務項目與交付說明', 104, y);
+                ctx.textAlign = 'center';
+                ctx.fillText('數量', 680, y);
+                ctx.textAlign = 'right';
+                ctx.fillText('單價', 840, y);
+                ctx.fillText('小計', 1016, y);
+
+                y += 22;
+                ctx.beginPath();
+                ctx.moveTo(104, y);
+                ctx.lineTo(1016, y);
+                ctx.stroke();
+
+                state.items.forEach(item => {
+                    y += 52;
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#4a4a4a';
+                    ctx.font = '700 24px "Noto Sans TC", sans-serif';
+                    ctx.fillText((item.title || '服務項目').slice(0, 22), 104, y);
+
+                    ctx.textAlign = 'center';
+                    ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                    ctx.fillText(String(item.qty), 680, y);
+
+                    ctx.textAlign = 'right';
+                    ctx.fillText(fmt(item.price), 840, y);
+                    ctx.font = '700 23px "Noto Sans TC", sans-serif';
+                    ctx.fillText(fmt((Number(item.qty) || 0) * (Number(item.price) || 0)), 1016, y);
+
+                    if (item.desc) {
+                        y += 32;
+                        ctx.textAlign = 'left';
+                        ctx.fillStyle = '#8a8280';
+                        ctx.font = '400 19px "Noto Sans TC", sans-serif';
+                        ctx.fillText(item.desc.slice(0, 38), 104, y);
+                    }
+
+                    y += 22;
+                    ctx.strokeStyle = '#efeae3';
+                    ctx.beginPath();
+                    ctx.moveTo(104, y);
+                    ctx.lineTo(1016, y);
+                    ctx.stroke();
+                });
+
+                // Total Box
+                y += 55;
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 22px "Noto Sans TC", sans-serif';
+                ctx.fillText(`項目小計：${fmt(totals.subtotal)}`, 1016, y);
+
+                if (totals.showTaxRow) {
+                    y += 36;
+                    ctx.fillText(`${totals.taxLabel}：${totals.taxDisplay}`, 1016, y);
+                }
+
+                y += 58;
+                ctx.fillStyle = '#4a4a4a';
+                ctx.font = '700 38px "Noto Serif TC", serif';
+                ctx.fillText(`報價總計 TWD ${fmt(totals.grandTotal)}`, 1016, y);
+
+                // Terms
+                y += 72;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#8da399';
+                ctx.font = '700 19px "Noto Sans TC", sans-serif';
+                ctx.fillText('TERMS & NOTES · 合作條款與備註', 104, y);
+
+                ctx.fillStyle = '#6b625f';
+                ctx.font = '400 19px "Noto Sans TC", sans-serif';
+                const termLines = (state.quoteTerms || '').split('\n').slice(0, 5);
+                termLines.forEach((line, idx) => {
+                    ctx.fillText(line.slice(0, 48), 104, y + 36 + idx * 32);
+                });
+
+                ctx.fillStyle = '#a89f9b';
+                ctx.font = '400 18px "Noto Sans TC", sans-serif';
+                ctx.fillText('Generated with Ambient Edit Studio · ambientedit.com/freelance-quote', 104, canvasH - 84);
+
+                const link = document.createElement('a');
+                link.download = `${state.quoteNo || 'ambient-quotation'}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadState();
+                if (!state.quoteNo) state.quoteNo = defaultQuoteNo;
+                syncFormFromState();
+                renderLineItemsEditor();
+                updatePreview();
+
+                [
+                    'targetMonthlyNet', 'monthlyOverhead', 'monthlyWorkHours', 'billableRatio',
+                    'projectExecHours', 'revisionBufferPct', 'taxMode', 'studioName',
+                    'studioContact', 'clientName', 'projectName', 'quoteNo', 'validDays', 'quoteTerms'
+                ].forEach(id => {
+                    document.getElementById(id).addEventListener('input', updatePreview);
+                });
+
+                document.getElementById('btn-add-line').addEventListener('click', () => {
+                    state.items.push({
+                        id: 'item-' + Date.now(),
+                        title: '新增專業服務項目',
+                        desc: '服務規格與交付內容說明',
+                        qty: 1,
+                        price: 5000
+                    });
+                    renderLineItemsEditor();
+                    updatePreview();
+                });
+
+                document.getElementById('btn-apply-calc').addEventListener('click', () => {
+                    const m = calcRateMetrics();
+                    state.items = [{
+                        id: 'calc-' + Date.now(),
+                        title: state.projectName || '專案設計與製作服務',
+                        desc: `預估投入約 ${m.totalProjectHours.toFixed(0)} 小時（含前期溝通與 ${state.revisionBufferPct}% 修改緩衝）`,
+                        qty: 1,
+                        price: m.suggestedGross
+                    }];
+                    renderLineItemsEditor();
+                    updatePreview();
+                });
+
+                document.getElementById('btn-reset-quote').addEventListener('click', () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    syncFormFromState();
+                    renderLineItemsEditor();
+                    updatePreview();
+                });
+
+                document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+                document.getElementById('btn-export-png').addEventListener('click', exportQuotePNG);
+            });
+        })();
+    </script>
+</body>
+</html>

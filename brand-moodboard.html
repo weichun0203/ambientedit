@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常溫品牌色票與中文字體溫度搭配卡｜60-30-10 配色預覽與視覺規範卡匯出</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2F079YMSFW');
+    </script>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="常溫編集所免費線上品牌配色與繁體中文字體搭配預覽工具。內建六組具生活溫度的風格色票，即時預覽官網、IG 貼文與名片套用效果，支援 WCAG 對比度檢測、CSS 變數複製與品牌視覺規範卡匯出。">
+    <link rel="canonical" href="https://ambientedit.com/brand-moodboard">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+    <meta name="theme-color" content="#d4a59a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="常溫品牌色票與中文字體溫度搭配卡｜Ambient Brand Moodboard">
+    <meta property="og:description" content="為一人品牌與自媒體找到剛剛好的視覺溫度。即時預覽中文字體混排與 60-30-10 配色法則，一鍵匯出品牌視覺規範小卡。">
+    <meta property="og:url" content="https://ambientedit.com/brand-moodboard">
+    <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常溫品牌色票與中文字體溫度搭配卡｜Ambient Brand Moodboard">
+    <meta name="twitter:description" content="六組常溫風格色票、繁體中文字體氣質混排、WCAG 易讀性檢測與品牌規範 PNG 小卡匯出。">
+    <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+    <meta name="keywords" content="品牌配色工具, 色票產生器, 中文字體搭配, IG版面配色, 品牌視覺規範, Moodboard, CSS色票, 常溫編集所">
+    <meta name="author" content="常溫編集所 Ambient Edit Studio">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "常溫品牌色票與中文字體溫度搭配卡",
+      "alternateName": "Ambient Brand Color & Typography Moodboard",
+      "url": "https://ambientedit.com/brand-moodboard",
+      "description": "協助創作者與品牌主測試色彩比例與中文字體混排氣質，並匯出品牌視覺規範圖卡與 CSS 色票。",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "All",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#fdfbf7',
+                            ink: '#4a4a4a',
+                            sage: '#8da399',
+                            clay: '#d4a59a',
+                            sand: '#e6e2dd'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        float: '0 12px 36px -6px rgba(44, 40, 38, 0.10)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #4a4a4a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e6e2dd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8da399; }
+
+        .brand-input { transition: all 0.25s ease; }
+        .brand-input:focus {
+            border-color: #8da399;
+            box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 10px; }
+
+        .theme-btn.active {
+            border-color: #4a4a4a;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-sage selection:text-white pb-16">
+
+    <!-- Toast Notification -->
+    <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-brand-ink text-brand-paper text-xs font-bold tracking-wider shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        已複製到剪貼簿 ✓
+    </div>
+
+    <!-- Header -->
+    <header class="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 md:pt-12 pb-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-brand-sand pb-6 gap-4">
+            <div>
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">
+                    常溫編集所 Ambient Edit Studio ｜ 品牌視覺與字體氣質
+                </p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-brand-ink tracking-wide leading-snug">
+                    品牌色票與中文字體溫度搭配卡
+                </h1>
+                <p class="text-brand-ink/70 mt-2.5 text-sm md:text-base max-w-2xl leading-relaxed">
+                    色彩決定第一眼的溫度，字體決定說話的語氣。透過 60-30-10 配色法則與繁體中文字體混排預覽，為您的自媒體或品牌建立耐看且易讀的視覺規範。
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0 self-end md:self-auto">
+                <button type="button" id="btn-copy-css"
+                        class="inline-flex items-center px-3.5 py-2 rounded-full border border-brand-sand bg-white hover:border-brand-sage text-brand-ink transition-all text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-code text-base mr-1.5 text-brand-sage"></i>
+                    複製 CSS 色票
+                </button>
+                <button type="button" id="btn-export-guideline"
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-brand-clay/50 bg-brand-clay/10 hover:bg-brand-clay hover:text-white text-brand-ink transition-all duration-300 shadow-sm text-xs font-bold tracking-wider cursor-pointer">
+                    <i class="ph ph-download-simple text-base mr-1.5"></i>
+                    匯出視覺規範卡
+                </button>
+                <a href="/"
+                   class="group inline-flex items-center px-4 py-2 rounded-full border border-brand-sand hover:border-brand-sage hover:bg-white transition-all duration-300 shadow-sm hover:shadow-soft bg-white/70 backdrop-blur-sm"
+                   aria-label="返回常溫首頁">
+                    <i class="ph ph-house-line text-brand-sage group-hover:text-brand-ink transition-colors text-base" aria-hidden="true"></i>
+                    <span class="ml-1.5 text-xs font-bold tracking-widest text-brand-sage group-hover:text-brand-ink transition-colors">
+                        常溫首頁
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-4 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Left Column: Controls -->
+            <aside class="lg:col-span-5 space-y-5">
+
+                <!-- 1. Curated Ambient Palettes -->
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <h2 class="font-serif font-bold text-base text-brand-ink mb-3.5 pb-2.5 border-b border-brand-sand/60 flex items-center gap-2">
+                        <i class="ph ph-palette text-brand-clay text-lg"></i>
+                        1. 選擇品牌氣質預設色票
+                    </h2>
+                    <div id="themes-grid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- 2. Fine-tune 5 Color Roles -->
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5">
+                    <div class="flex items-center justify-between mb-3.5 pb-2.5 border-b border-brand-sand/60">
+                        <h2 class="font-serif font-bold text-base text-brand-ink flex items-center gap-2">
+                            <i class="ph ph-eyedropper text-brand-sage text-lg"></i>
+                            2. 微調五色角色（60-30-10）
+                        </h2>
+                        <span class="text-[11px] text-brand-ink/45">點擊色碼可複製</span>
+                    </div>
+                    <div id="color-pickers-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- 3. Typography & Brand Copy -->
+                <div class="bg-white/95 rounded-2xl shadow-soft border border-brand-sand/70 p-5 space-y-4">
+                    <h2 class="font-serif font-bold text-base text-brand-ink pb-2.5 border-b border-brand-sand/60 flex items-center gap-2">
+                        <i class="ph ph-text-aa text-brand-sage text-lg"></i>
+                        3. 中文字體混排與品牌文字
+                    </h2>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label for="fontPairing" class="font-medium text-brand-ink/80 block mb-1">標題 × 內文字體組合</label>
+                            <select id="fontPairing" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-brand-ink">
+                                <option value="editorial">人文紙本｜思源宋體標題 × 思源黑體內文（最推薦）</option>
+                                <option value="craft">日系溫潤｜古典明朝體標題 × 圓體內文</option>
+                                <option value="classic">典雅書卷｜全襯線宋體排版</option>
+                                <option value="modern">現代俐落｜全無襯線黑體排版</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="letterSpace" class="font-medium text-brand-ink/80 block mb-1">字距呼吸感</label>
+                                <select id="letterSpace" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-brand-ink">
+                                    <option value="airy">寬鬆空氣感 (0.08em)</option>
+                                    <option value="normal">常溫標準 (0.03em)</option>
+                                    <option value="tight">緊湊現代 (0em)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cornerRadius" class="font-medium text-brand-ink/80 block mb-1">圓角語彙</label>
+                                <select id="cornerRadius" class="brand-input w-full p-2.5 bg-brand-paper border border-brand-sand rounded-xl text-brand-ink">
+                                    <option value="16px">常溫圓潤 (16px)</option>
+                                    <option value="2px">紙本俐落 (2px)</option>
+                                    <option value="28px">親和柔和 (28px)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label for="brandTitle" class="font-medium text-brand-ink/80 block mb-1">品牌名稱</label>
+                                <input type="text" id="brandTitle" value="常溫選物所" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                            </div>
+                            <div>
+                                <label for="brandSub" class="font-medium text-brand-ink/80 block mb-1">英文副標</label>
+                                <input type="text" id="brandSub" value="AMBIENT LIVING GOODS" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl font-mono">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="brandSlogan" class="font-medium text-brand-ink/80 block mb-1">品牌核心標語（Slogan）</label>
+                            <input type="text" id="brandSlogan" value="在日常的器物裡，收藏剛剛好的生活溫度。" class="brand-input w-full p-2 bg-brand-paper border border-brand-sand rounded-xl">
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Right Column: Live Multi-Carrier Brand Moodboard & Contrast Check -->
+            <section class="lg:col-span-7 space-y-5">
+
+                <!-- WCAG Accessibility & 60-30-10 Proportion Bar -->
+                <div class="bg-white rounded-2xl shadow-soft border border-brand-sand/70 p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-brand-ink flex items-center gap-1.5">
+                            <i class="ph ph-eye text-brand-sage text-base"></i>
+                            配色比例尺（60% 底色 / 25% 主色 / 10% 點綴 / 5% 線框）＆ 易讀性檢測
+                        </span>
+                        <div class="flex items-center gap-2 text-xs font-mono" id="contrast-badges"></div>
+                    </div>
+
+                    <!-- Proportion Swatch Bar -->
+                    <div class="h-11 w-full rounded-xl overflow-hidden flex border border-brand-sand/80 shadow-inner" id="proportion-bar"></div>
+                </div>
+
+                <!-- Live Preview Canvas Container -->
+                <div id="moodboard-stage" class="rounded-2xl shadow-float border p-6 sm:p-8 space-y-6 transition-all duration-300">
+
+                    <!-- Carrier 1: Website Hero Section Mockup -->
+                    <div>
+                        <div class="text-[10px] font-mono uppercase tracking-widest opacity-55 mb-2">01 · WEBSITE HERO 官網首屏預覽</div>
+                        <div id="mock-hero" class="p-6 sm:p-8 border transition-all">
+                            <div class="flex items-center justify-between mb-6 pb-3 border-b" id="mock-nav">
+                                <span class="font-bold text-sm" id="mock-nav-brand">常溫選物所</span>
+                                <div class="flex items-center gap-4 text-xs opacity-75">
+                                    <span>品牌故事</span>
+                                    <span>季節選品</span>
+                                    <span id="mock-nav-pill" class="px-3 py-1 font-bold">預約體驗</span>
+                                </div>
+                            </div>
+
+                            <span id="mock-hero-sub" class="text-[11px] uppercase font-bold tracking-[0.22em] block mb-2">AMBIENT LIVING GOODS</span>
+                            <h2 id="mock-hero-title" class="text-2xl sm:text-3xl font-bold leading-snug mb-3">在日常的器物裡，收藏剛剛好的生活溫度。</h2>
+                            <p id="mock-hero-body" class="text-xs sm:text-sm opacity-80 leading-relaxed max-w-xl mb-6">
+                                好的設計不需要喧嘩。我們以溫潤的底色承載閱讀，用沉穩的主色建立識別，再以一抹點綴色指引最重要的行動。
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span id="mock-cta-primary" class="px-5 py-2.5 text-xs font-bold tracking-wider inline-block">探索本季作品 →</span>
+                                <span id="mock-cta-secondary" class="px-5 py-2.5 text-xs font-medium tracking-wider border inline-block">閱讀品牌誌</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carrier 2 & 3: IG Post Card + Editorial Name Card -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- IG Post Square -->
+                        <div>
+                            <div class="text-[10px] font-mono uppercase tracking-widest opacity-55 mb-2">02 · INSTAGRAM POST 社群貼文圖卡</div>
+                            <div id="mock-ig" class="aspect-square p-6 border flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between">
+                                    <span id="mock-ig-tag" class="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1">VOL. 01</span>
+                                    <span class="text-[11px] opacity-55 font-mono">@ambient.brand</span>
+                                </div>
+                                <div class="my-auto py-4">
+                                    <div id="mock-ig-accent-bar" class="w-10 h-1 mb-4"></div>
+                                    <h3 id="mock-ig-quote" class="text-xl font-bold leading-relaxed mb-2">在日常的器物裡，收藏剛剛好的生活溫度。</h3>
+                                    <p id="mock-ig-sub" class="text-xs opacity-70">AMBIENT LIVING GOODS</p>
+                                </div>
+                                <div class="pt-3 border-t flex justify-between items-center text-[11px] opacity-65" id="mock-ig-footer">
+                                    <span id="mock-ig-brand">常溫選物所</span>
+                                    <span>Save & Share ↗</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Editorial Business Card & Typography Specimen -->
+                        <div class="flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="text-[10px] font-mono uppercase tracking-widest opacity-55 mb-2">03 · BRAND CARD 紙本名片預覽</div>
+                                <div id="mock-card" class="p-6 border flex flex-col justify-between min-h-[168px]">
+                                    <div>
+                                        <div id="mock-card-title" class="text-lg font-bold">常溫選物所</div>
+                                        <div id="mock-card-sub" class="text-[10px] tracking-[0.2em] opacity-65 mt-0.5">AMBIENT LIVING GOODS</div>
+                                    </div>
+                                    <div class="pt-4 mt-4 border-t text-[11px] opacity-75 space-y-0.5" id="mock-card-border">
+                                        <div>Brand Director · 品牌主理人</div>
+                                        <div class="font-mono">hello@ambientedit.com</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Typography Specimen -->
+                            <div id="mock-type-box" class="p-5 border">
+                                <div class="text-[10px] font-mono uppercase tracking-widest opacity-55 mb-1.5">TYPOGRAPHY 字體層級檢視</div>
+                                <div id="mock-type-h" class="text-base font-bold mb-1">標題字體：春風溫潤，四季常溫 123</div>
+                                <div id="mock-type-p" class="text-xs opacity-80 leading-relaxed">內文字體：清晰易讀的段落呼吸感，適合長文專欄與產品說明。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </div>
+
+        <!-- SEO Editorial Guide -->
+        <section class="mt-20 pt-14 border-t border-brand-sand max-w-4xl mx-auto">
+            <header class="text-center mb-10">
+                <p class="text-xs tracking-[0.2em] text-brand-sage font-bold uppercase mb-2">Ambient Brand Aesthetics</p>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-ink">打造耐看品牌視覺的三個黃金原則</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-brand-ink/80 leading-relaxed">
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">1. 60-30-10 空間配色比例</h3>
+                    <p>將 60% 的面積留給低彩度的溫潤背景色（如米白、亞麻灰），30% 交給代表品牌性格的主色，最後只用 10% 的強調色點亮按鈕與標籤，版面就能自然呈現高級留白感。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">2. 避開純黑與純白的刺眼對比</h3>
+                    <p>純白（`#FFFFFF`）搭配純黑（`#000000`）容易產生冷硬的數位感。改用帶有一絲暖意的紙白（`#FDFBF7`）搭配深炭灰（`#3D352E`），能大幅降低長文閱讀的視覺疲勞。</p>
+                </article>
+                <article class="bg-white/70 p-6 rounded-2xl border border-brand-sand/60">
+                    <h3 class="font-serif font-bold text-base text-brand-ink mb-2">3. 襯線說故事，黑體傳遞資訊</h3>
+                    <p>繁體中文的宋體／明朝體自帶人文韻味，適合用於大標題與金句引言；而資訊密集的內文與按鈕則交給乾淨的黑體或圓體，兼顧情感張力與手機螢幕的易讀性。</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-20 pt-8 pb-4 border-t border-brand-sand text-center">
+        <div class="flex justify-center items-center gap-8 mb-5">
+            <a href="/" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">常溫工具箱</a>
+            <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">LINE@ 官方帳號</a>
+            <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener noreferrer" class="text-xs font-bold tracking-widest uppercase text-brand-sage hover:text-brand-ink transition-colors">Instagram</a>
+        </div>
+        <p class="text-xs text-brand-ink/50 tracking-wider font-light">© 2026 常溫編集所 Ambient Edit Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ambient_brand_moodboard_v1';
+
+            const PALETTE_THEMES = [
+                {
+                    id: 'ambient-paper',
+                    name: '常溫紙本',
+                    en: 'Ambient Paper',
+                    colors: { bg: '#fdfbf7', ink: '#4a4a4a', primary: '#6f877d', accent: '#c98e82', border: '#e6e2dd' }
+                },
+                {
+                    id: 'quiet-craft',
+                    name: '靜謐職人',
+                    en: 'Quiet Craft',
+                    colors: { bg: '#f4f1ea', ink: '#2c302e', primary: '#596b5e', accent: '#b38659', border: '#ddd6c9' }
+                },
+                {
+                    id: 'morning-cream',
+                    name: '晨光奶油',
+                    en: 'Morning Cream',
+                    colors: { bg: '#fffcf5', ink: '#3d352e', primary: '#9e7252', accent: '#d99679', border: '#ede3d4' }
+                },
+                {
+                    id: 'coastal-mist',
+                    name: '海霧鹽白',
+                    en: 'Coastal Mist',
+                    colors: { bg: '#f5f8fa', ink: '#25333d', primary: '#52768c', accent: '#bf8c75', border: '#dae3e8' }
+                },
+                {
+                    id: 'herbal-breath',
+                    name: '草本呼吸',
+                    en: 'Herbal Breath',
+                    colors: { bg: '#f5f7f2', ink: '#2a362d', primary: '#53735e', accent: '#c29955', border: '#dce3d8' }
+                },
+                {
+                    id: 'editorial-mono',
+                    name: '現代極簡',
+                    en: 'Editorial Mono',
+                    colors: { bg: '#fafafa', ink: '#1f1f1f', primary: '#4a4a4a', accent: '#a87459', border: '#e4e4e4' }
+                }
+            ];
+
+            const COLOR_ROLES = [
+                { key: 'bg', label: '背景紙底色 (60%)', desc: '頁面與圖卡主背景' },
+                { key: 'ink', label: '主文字墨色', desc: '標題與段落閱讀文字' },
+                { key: 'primary', label: '品牌主色 (25%)', desc: '主按鈕與核心識別' },
+                { key: 'accent', label: '點綴強調色 (10%)', desc: '徽章、引線與視覺焦點' },
+                { key: 'border', label: '輔助邊框色 (5%)', desc: '卡片分隔線與留白框' }
+            ];
+
+            const FONT_MAP = {
+                editorial: {
+                    label: 'Noto Serif TC × Noto Sans TC',
+                    heading: '"Noto Serif TC", serif',
+                    body: '"Noto Sans TC", sans-serif'
+                },
+                craft: {
+                    label: 'Shippori Mincho × Zen Maru Gothic',
+                    heading: '"Shippori Mincho", "Noto Serif TC", serif',
+                    body: '"Zen Maru Gothic", "Noto Sans TC", sans-serif'
+                },
+                classic: {
+                    label: 'Noto Serif TC 全襯線書卷',
+                    heading: '"Noto Serif TC", serif',
+                    body: '"Noto Serif TC", serif'
+                },
+                modern: {
+                    label: 'Noto Sans TC 全黑體現代',
+                    heading: '"Noto Sans TC", sans-serif',
+                    body: '"Noto Sans TC", sans-serif'
+                }
+            };
+
+            let state = {
+                themeId: 'ambient-paper',
+                colors: { ...PALETTE_THEMES[0].colors },
+                fontPairing: 'editorial',
+                letterSpace: 'airy',
+                cornerRadius: '16px',
+                brandTitle: '常溫選物所',
+                brandSub: 'AMBIENT LIVING GOODS',
+                brandSlogan: '在日常的器物裡，收藏剛剛好的生活溫度。'
+            };
+
+            function showToast(msg) {
+                const toast = document.getElementById('copy-toast');
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => toast.classList.add('opacity-0'), 1800);
+            }
+
+            function hexToRgb(hex) {
+                const clean = hex.replace('#', '');
+                const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+                const num = parseInt(full, 16);
+                return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+            }
+
+            function luminance(hex) {
+                const { r, g, b } = hexToRgb(hex);
+                const a = [r, g, b].map(v => {
+                    v /= 255;
+                    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                });
+                return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+            }
+
+            function contrastRatio(hex1, hex2) {
+                const l1 = luminance(hex1);
+                const l2 = luminance(hex2);
+                const bright = Math.max(l1, l2);
+                const dark = Math.min(l1, l2);
+                return (bright + 0.05) / (dark + 0.05);
+            }
+
+            function bestTextOn(bgHex) {
+                return contrastRatio(bgHex, '#ffffff') >= contrastRatio(bgHex, '#1f1f1f') ? '#ffffff' : '#1f1f1f';
+            }
+
+            function saveState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.colors) {
+                        state = { ...state, ...parsed, colors: { ...state.colors, ...parsed.colors } };
+                    }
+                } catch (e) {}
+            }
+
+            function renderThemesGrid() {
+                const grid = document.getElementById('themes-grid');
+                grid.innerHTML = PALETTE_THEMES.map(t => {
+                    const active = state.themeId === t.id;
+                    return `
+                        <button type="button" data-theme="${t.id}"
+                                class="theme-btn p-2.5 rounded-xl border border-brand-sand bg-brand-paper/70 hover:bg-white text-left transition-all cursor-pointer ${active ? 'active' : ''}">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-brand-ink">${t.name}</span>
+                                <span class="text-[10px] text-brand-ink/45 font-mono">${t.en.split(' ')[0]}</span>
+                            </div>
+                            <div class="flex h-4 rounded-md overflow-hidden border border-black/10">
+                                <span class="flex-[3]" style="background:${t.colors.bg}"></span>
+                                <span class="flex-[2]" style="background:${t.colors.primary}"></span>
+                                <span class="flex-[1.5]" style="background:${t.colors.accent}"></span>
+                                <span class="flex-[1.5]" style="background:${t.colors.ink}"></span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('button[data-theme]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const found = PALETTE_THEMES.find(x => x.id === btn.dataset.theme);
+                        if (found) {
+                            state.themeId = found.id;
+                            state.colors = { ...found.colors };
+                            renderThemesGrid();
+                            renderColorPickers();
+                            updateMoodboard();
+                        }
+                    });
+                });
+            }
+
+            function renderColorPickers() {
+                const list = document.getElementById('color-pickers-list');
+                list.innerHTML = COLOR_ROLES.map(r => {
+                    const hex = state.colors[r.key];
+                    return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-paper/70 border border-brand-sand/70">
+                            <div class="flex items-center gap-2.5">
+                                <input type="color" data-color="${r.key}" value="${hex}" class="w-8 h-8 rounded-lg shadow-sm">
+                                <div>
+                                    <div class="text-xs font-bold text-brand-ink">${r.label}</div>
+                                    <div class="text-[10px] text-brand-ink/50">${r.desc}</div>
+                                </div>
+                            </div>
+                            <button type="button" data-copy="${hex}"
+                                    class="px-2.5 py-1 rounded-lg bg-white border border-brand-sand hover:border-brand-sage font-mono text-xs text-brand-ink cursor-pointer">
+                                ${hex.toUpperCase()}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                list.querySelectorAll('input[data-color]').forEach(picker => {
+                    picker.addEventListener('input', e => {
+                        const key = e.target.dataset.color;
+                        state.colors[key] = e.target.value;
+                        state.themeId = 'custom';
+                        renderThemesGrid();
+                        renderColorPickers();
+                        updateMoodboard();
+                    });
+                });
+
+                list.querySelectorAll('button[data-copy]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        navigator.clipboard.writeText(btn.dataset.copy.toUpperCase()).catch(() => {});
+                        showToast(`已複製色碼 ${btn.dataset.copy.toUpperCase()}`);
+                    });
+                });
+            }
+
+            function updateMoodboard() {
+                state.fontPairing = document.getElementById('fontPairing').value;
+                state.letterSpace = document.getElementById('letterSpace').value;
+                state.cornerRadius = document.getElementById('cornerRadius').value;
+                state.brandTitle = document.getElementById('brandTitle').value || '常溫選物所';
+                state.brandSub = document.getElementById('brandSub').value || 'AMBIENT LIVING GOODS';
+                state.brandSlogan = document.getElementById('brandSlogan').value || '在日常的器物裡，收藏剛剛好的生活溫度。';
+                saveState();
+
+                const c = state.colors;
+                const fonts = FONT_MAP[state.fontPairing] || FONT_MAP.editorial;
+                const tracking = state.letterSpace === 'airy' ? '0.08em' : (state.letterSpace === 'normal' ? '0.03em' : '0em');
+                const radius = state.cornerRadius;
+
+                // Proportion bar
+                document.getElementById('proportion-bar').innerHTML = `
+                    <div style="width:60%;background:${c.bg};color:${c.ink}" class="flex items-center justify-center text-[11px] font-mono font-bold">60% ${c.bg.toUpperCase()}</div>
+                    <div style="width:25%;background:${c.primary};color:${bestTextOn(c.primary)}" class="flex items-center justify-center text-[11px] font-mono font-bold">25% ${c.primary.toUpperCase()}</div>
+                    <div style="width:10%;background:${c.accent};color:${bestTextOn(c.accent)}" class="flex items-center justify-center text-[10px] font-mono font-bold">10%</div>
+                    <div style="width:5%;background:${c.border}" title="Border ${c.border}"></div>
+                `;
+
+                // WCAG Contrast Check
+                const textContrast = contrastRatio(c.bg, c.ink);
+                const btnTextHex = bestTextOn(c.primary);
+                const btnContrast = contrastRatio(c.primary, btnTextHex);
+                const textGrade = textContrast >= 7 ? 'AAA 極佳' : (textContrast >= 4.5 ? 'AA 易讀' : '偏低需調深');
+                const textCls = textContrast >= 4.5 ? 'bg-brand-sage/15 text-brand-sage' : 'bg-brand-clay/25 text-brand-ink';
+
+                document.getElementById('contrast-badges').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-full font-bold ${textCls}">正文對比 ${textContrast.toFixed(1)}:1 (${textGrade})</span>
+                    <span class="px-2.5 py-1 rounded-full bg-brand-paper border border-brand-sand text-brand-ink/70">主色按鈕 ${btnContrast.toFixed(1)}:1</span>
+                `;
+
+                // Stage styling
+                const stage = document.getElementById('moodboard-stage');
+                stage.style.backgroundColor = c.bg;
+                stage.style.borderColor = c.border;
+                stage.style.color = c.ink;
+                stage.style.fontFamily = fonts.body;
+
+                // Hero Mockup
+                const hero = document.getElementById('mock-hero');
+                hero.style.backgroundColor = '#ffffff88';
+                hero.style.borderColor = c.border;
+                hero.style.borderRadius = radius;
+
+                document.getElementById('mock-nav').style.borderColor = c.border;
+                const navBrand = document.getElementById('mock-nav-brand');
+                navBrand.textContent = state.brandTitle;
+                navBrand.style.fontFamily = fonts.heading;
+                navBrand.style.letterSpacing = tracking;
+
+                const navPill = document.getElementById('mock-nav-pill');
+                navPill.style.backgroundColor = c.accent + '28';
+                navPill.style.color = c.ink;
+                navPill.style.borderRadius = radius;
+
+                const heroSub = document.getElementById('mock-hero-sub');
+                heroSub.textContent = state.brandSub;
+                heroSub.style.color = c.primary;
+
+                const heroTitle = document.getElementById('mock-hero-title');
+                heroTitle.textContent = state.brandSlogan;
+                heroTitle.style.fontFamily = fonts.heading;
+                heroTitle.style.letterSpacing = tracking;
+
+                const cta1 = document.getElementById('mock-cta-primary');
+                cta1.style.backgroundColor = c.primary;
+                cta1.style.color = btnTextHex;
+                cta1.style.borderRadius = radius;
+
+                const cta2 = document.getElementById('mock-cta-secondary');
+                cta2.style.borderColor = c.ink;
+                cta2.style.color = c.ink;
+                cta2.style.borderRadius = radius;
+
+                // IG Post Mockup
+                const ig = document.getElementById('mock-ig');
+                ig.style.backgroundColor = c.bg;
+                ig.style.borderColor = c.border;
+                ig.style.borderRadius = radius;
+
+                const igTag = document.getElementById('mock-ig-tag');
+                igTag.style.backgroundColor = c.accent;
+                igTag.style.color = bestTextOn(c.accent);
+                igTag.style.borderRadius = '999px';
+
+                document.getElementById('mock-ig-accent-bar').style.backgroundColor = c.primary;
+                const igQuote = document.getElementById('mock-ig-quote');
+                igQuote.textContent = state.brandSlogan;
+                igQuote.style.fontFamily = fonts.heading;
+                igQuote.style.letterSpacing = tracking;
+
+                document.getElementById('mock-ig-sub').textContent = state.brandSub;
+                document.getElementById('mock-ig-brand').textContent = state.brandTitle;
+                document.getElementById('mock-ig-footer').style.borderColor = c.border;
+
+                // Brand Card & Type Specimen
+                const card = document.getElementById('mock-card');
+                card.style.backgroundColor = c.primary;
+                card.style.color = btnTextHex;
+                card.style.borderColor = c.primary;
+                card.style.borderRadius = radius;
+
+                const cardTitle = document.getElementById('mock-card-title');
+                cardTitle.textContent = state.brandTitle;
+                cardTitle.style.fontFamily = fonts.heading;
+                cardTitle.style.letterSpacing = tracking;
+                document.getElementById('mock-card-sub').textContent = state.brandSub;
+                document.getElementById('mock-card-border').style.borderColor = btnTextHex + '33';
+
+                const typeBox = document.getElementById('mock-type-box');
+                typeBox.style.borderColor = c.border;
+                typeBox.style.borderRadius = radius;
+                typeBox.style.backgroundColor = '#ffffff66';
+                document.getElementById('mock-type-h').style.fontFamily = fonts.heading;
+                document.getElementById('mock-type-h').style.letterSpacing = tracking;
+                document.getElementById('mock-type-p').style.fontFamily = fonts.body;
+            }
+
+            function copyCSSVariables() {
+                const c = state.colors;
+                const fonts = FONT_MAP[state.fontPairing] || FONT_MAP.editorial;
+                const css = `:root {\n  --brand-bg: ${c.bg};\n  --brand-ink: ${c.ink};\n  --brand-primary: ${c.primary};\n  --brand-accent: ${c.accent};\n  --brand-border: ${c.border};\n  --font-heading: ${fonts.heading};\n  --font-body: ${fonts.body};\n  --brand-radius: ${state.cornerRadius};\n}`;
+                navigator.clipboard.writeText(css).catch(() => {});
+                showToast('已複製 CSS Variables 規範碼 ✓');
+            }
+
+            function exportGuidelineCard() {
+                const c = state.colors;
+                const fonts = FONT_MAP[state.fontPairing] || FONT_MAP.editorial;
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 1500;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = c.bg;
+                ctx.fillRect(0, 0, 1200, 1500);
+
+                ctx.strokeStyle = c.border;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(52, 52, 1096, 1396);
+
+                // Top label
+                ctx.fillStyle = c.primary;
+                ctx.font = `700 22px ${fonts.body}`;
+                ctx.fillText('BRAND VISUAL GUIDELINE · 品牌視覺色票規範卡', 108, 138);
+
+                ctx.fillStyle = c.ink;
+                ctx.font = `700 60px ${fonts.heading}`;
+                ctx.fillText(state.brandTitle.slice(0, 14), 108, 224);
+
+                ctx.fillStyle = c.primary;
+                ctx.font = `700 22px ${fonts.body}`;
+                ctx.fillText(state.brandSub.slice(0, 36), 108, 268);
+
+                // Divider
+                ctx.strokeStyle = c.border;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(108, 310);
+                ctx.lineTo(1092, 310);
+                ctx.stroke();
+
+                // 5 Color Swatches Row
+                ctx.fillStyle = c.ink;
+                ctx.font = `700 24px ${fonts.body}`;
+                ctx.fillText('01 · COLOR PALETTE 品牌五色規範', 108, 366);
+
+                const swatches = [
+                    { name: 'Background 底色', hex: c.bg, pct: '60%' },
+                    { name: 'Ink 文字墨色', hex: c.ink, pct: 'Text' },
+                    { name: 'Primary 主色', hex: c.primary, pct: '25%' },
+                    { name: 'Accent 點綴色', hex: c.accent, pct: '10%' },
+                    { name: 'Border 線框色', hex: c.border, pct: '5%' }
+                ];
+
+                swatches.forEach((sw, idx) => {
+                    const x = 108 + idx * 201;
+                    const y = 400;
+                    ctx.fillStyle = sw.hex;
+                    ctx.strokeStyle = c.border;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, 180, 180, 20);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = bestTextOn(sw.hex);
+                    ctx.font = `700 18px ${fonts.body}`;
+                    ctx.fillText(sw.pct, x + 18, y + 36);
+
+                    ctx.fillStyle = c.ink;
+                    ctx.font = `700 19px ${fonts.body}`;
+                    ctx.fillText(sw.hex.toUpperCase(), x + 4, y + 216);
+                    ctx.font = `400 16px ${fonts.body}`;
+                    ctx.fillText(sw.name, x + 4, y + 244);
+                });
+
+                // Typography Specimen Panel
+                ctx.fillStyle = '#ffffff99';
+                ctx.strokeStyle = c.border;
+                ctx.beginPath();
+                ctx.roundRect(108, 695, 984, 330, 24);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = c.primary;
+                ctx.font = `700 22px ${fonts.body}`;
+                ctx.fillText(`02 · TYPOGRAPHY 字體搭配｜${fonts.label}`, 148, 754);
+
+                ctx.fillStyle = c.ink;
+                ctx.font = `700 40px ${fonts.heading}`;
+                ctx.fillText(state.brandSlogan.slice(0, 22), 148, 830);
+
+                ctx.font = `400 24px ${fonts.body}`;
+                ctx.fillText('內文排版範例：以溫潤的底色承載閱讀，用沉穩的主色建立識別。', 148, 895);
+
+                const ratio = contrastRatio(c.bg, c.ink).toFixed(1);
+                ctx.fillStyle = c.primary;
+                ctx.font = `700 21px ${fonts.body}`;
+                ctx.fillText(`WCAG 正文易讀對比度：${ratio} : 1 ｜ 圓角規範：${state.cornerRadius}`, 148, 968);
+
+                // Brand Card Preview Banner
+                ctx.fillStyle = c.primary;
+                ctx.beginPath();
+                ctx.roundRect(108, 1075, 984, 240, 24);
+                ctx.fill();
+
+                const onPrimary = bestTextOn(c.primary);
+                ctx.fillStyle = c.accent;
+                ctx.fillRect(156, 1128, 72, 6);
+
+                ctx.fillStyle = onPrimary;
+                ctx.font = `700 38px ${fonts.heading}`;
+                ctx.fillText(`${state.brandTitle} — ${state.brandSub}`, 156, 1196);
+                ctx.font = `400 24px ${fonts.body}`;
+                ctx.fillText(state.brandSlogan.slice(0, 32), 156, 1254);
+
+                // Footer
+                ctx.fillStyle = c.ink;
+                ctx.globalAlpha = 0.55;
+                ctx.font = `400 20px ${fonts.body}`;
+                ctx.fillText('常溫編集所 Ambient Edit Studio · ambientedit.com/brand-moodboard', 108, 1396);
+                ctx.globalAlpha = 1;
+
+                const link = document.createElement('a');
+                link.download = 'ambient-brand-guideline-card.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadState();
+                document.getElementById('fontPairing').value = state.fontPairing;
+                document.getElementById('letterSpace').value = state.letterSpace;
+                document.getElementById('cornerRadius').value = state.cornerRadius;
+                document.getElementById('brandTitle').value = state.brandTitle;
+                document.getElementById('brandSub').value = state.brandSub;
+                document.getElementById('brandSlogan').value = state.brandSlogan;
+
+                renderThemesGrid();
+                renderColorPickers();
+                updateMoodboard();
+
+                ['fontPairing', 'letterSpace', 'cornerRadius', 'brandTitle', 'brandSub', 'brandSlogan'].forEach(id => {
+                    document.getElementById(id).addEventListener('input', updateMoodboard);
+                });
+
+                document.getElementById('btn-copy-css').addEventListener('click', copyCSSVariables);
+                document.getElementById('btn-export-guideline').addEventListener('click', exportGuidelineCard);
+            });
+        })();
+    </script>
+</body>
+</html>

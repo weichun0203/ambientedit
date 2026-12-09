@@ -58,7 +58,8 @@
     { id: 'project-management-course', t: '專案管理實戰課程：打造專案管理系統', cat: '職場管理', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/project-manager', '專案管理系統'], d: '從專案章程、範疇界定、WBS 拆解、關鍵路徑時程到跨部門溝通與風險控管實務。' },
     { id: 'supply-chain-management', t: '供應鏈管理實務框架：從預測到韌性', cat: '職場管理', lvl: '專精', price: 690, min: 150, chCount: 11, on: true, tool: ['/shipping-fee-calculator', '運費成本報價'], d: '掌握需求預測、EOQ 與安全庫存計算、供應商評估、物流成本與斷鏈風險韌性管理。' },
 
-    // --- 自動化技術 (1) ---
+    // --- 技術開發與自動化 (2) ---
+    { id: 'web-layout-basics', t: '網頁排版入門課程：排版邏輯與「為什麼這樣做」', cat: '技術開發', lvl: '入門', price: 590, min: 180, chCount: 11, on: true, tool: ['/text-poster', 'A4 圖片產生器'], d: '11 章互動實驗室：從視覺層級、F/Z 視線動線、12 欄網格、8pt 留白、字體色彩對比到 Flexbox/Grid 實作。' },
     { id: 'gas_line_systems', t: 'GAS × LINE@ 十大功能系統完全手冊', cat: '技術開發', lvl: '進階', price: 790, min: 160, chCount: 10, on: true, tool: null, d: '用免費 Google Apps Script 串接試算表與 LINE 官方帳號，實作十大自動化工作流。' }
   ];
 
@@ -521,7 +522,7 @@
     var singleOpt = course && course.price > 0
       ? '<label class="cw-pick"><input type="radio" name="cw-pl" value="one" checked> <span><b>單堂課程永久開通</b><br><small style="color:var(--mute)">' + course.t + '</small></span><b>' + nt(course.price) + '</b></label>'
       : '';
-    var siteOpt = '<label class="cw-pick"><input type="radio" name="cw-pl" value="site"' + (singleOpt ? '' : ' checked') + '> <span><b>全站年費會員（最划算）</b><br><small style="color:var(--mute)">一次解鎖全部 32 堂專業課程＋未來新課免費看</small></span><b>' + nt(S.sitePrice) + ' / 年</b></label>';
+    var siteOpt = '<label class="cw-pick"><input type="radio" name="cw-pl" value="site"' + (singleOpt ? '' : ' checked') + '> <span><b>全站年費會員（最划算）</b><br><small style="color:var(--mute)">一次解鎖全部 ' + CW_COURSES.length + ' 堂專業課程＋未來新課免費看</small></span><b>' + nt(S.sitePrice) + ' / 年</b></label>';
 
     var hasOnlineCheckout = S.pay && S.checkoutUrl && /^https?:\/\//i.test(S.checkoutUrl);
 

@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://ambientedit.com/articles/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -271,6 +271,56 @@
   <url>
     <loc>https://ambientedit.com/articles/time-audit-diary-guide</loc>
     <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/decision-fatigue-meal-routine</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/dunbar-number-friendship-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/etf-asset-allocation-rebalance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/freelance-order-quotation-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/gamify-chores-task-bounty-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/hospital-caregiving-log-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/kline-candlestick-basics-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/micro-habits-daily-task-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/qrcode-marketing-offline-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ambientedit.com/articles/social-text-poster-design-guide</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.85</priority>
   </url>
   <url>

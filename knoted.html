@@ -1437,46 +1437,65 @@
       color: var(--charcoal-soft);
     }
 
-    /* E-commerce Grid */
+    /* E-commerce Real Product Grid */
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
     .shop-card {
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.92);
       border: 1px solid #dfe5e8;
       border-radius: 20px;
-      padding: 28px 24px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .shop-card:hover {
       transform: translateY(-4px);
       border-color: var(--eb-soft);
-      box-shadow: 0 14px 32px rgba(47, 64, 75, 0.08);
+      box-shadow: 0 16px 36px rgba(47, 64, 75, 0.1);
     }
-    .shop-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .shop-thumb-link {
+      display: block;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f4f6f8;
+      border-bottom: 1px solid #e7ecef;
+      overflow: hidden;
+      padding: 12px;
     }
-    .shop-badge {
+    .shop-thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .shop-card:hover .shop-thumb-link img {
+      transform: scale(1.04);
+    }
+    .shop-thumb-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
       font-family: var(--font-sans);
       font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--eb-deep);
-      background: var(--eb-tint);
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: rgba(61, 81, 94, 0.9);
+      backdrop-filter: blur(4px);
       padding: 4px 11px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 500;
     }
-    .shop-card-icon {
-      font-size: 26px;
-      color: var(--eb-main);
+    .shop-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
     .shop-card h3 {
       font-family: var(--font-serif);
@@ -1485,9 +1504,9 @@
       color: var(--eb-dark);
       line-height: 1.4;
     }
-    .shop-card p {
+    .shop-spec {
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.75;
       color: var(--charcoal-soft);
       flex: 1;
@@ -1496,27 +1515,52 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
+      gap: 12px;
+      padding-top: 14px;
       border-top: 1px solid #e7ecef;
-      margin-top: 4px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .shop-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-family: var(--font-sans);
     }
     .shop-price {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      color: var(--charcoal-light);
-      font-weight: 500;
+      font-size: 18px;
+      color: var(--eb-dark);
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
-    .shop-link {
+    .shop-price-orig {
+      font-size: 12.5px;
+      color: #9aa5ad;
+      text-decoration: line-through;
+    }
+    .shop-price-note {
+      font-size: 12px;
+      color: var(--eb-main);
+    }
+    .shop-buy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--eb-deep);
+      gap: 5px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--eb-main);
+      color: #ffffff !important;
       text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
-    .shop-link:hover { color: var(--eb-main); }
+    .shop-buy-btn:hover {
+      background: var(--eb-deep);
+      transform: translateY(-1px);
+    }
 
     /* Scripture Reflection Card — Low-Saturation Deep Earth Blue */
     .scripture-card {
@@ -1829,49 +1873,80 @@
   <section class="knoted-section" id="ecommerce" aria-labelledby="ecom-heading">
     <div class="knoted-section-head">
       <div>
-        <span class="section-label">KNOTED Commerce · 電商專區</span>
-        <h2 id="ecom-heading">有溫度的日常選物與質感商品</h2>
+        <span class="section-label">KNOTED Commerce · 商品一覽</span>
+        <h2 id="ecom-heading">精選聖殿與福音質感選物</h2>
       </div>
-      <p>嚴選兼具實用與美感的生活好物、靈修文具與數位工具模板，支援 7-11 賣貨便安心下單與官方 LINE@ 一對一專人服務。</p>
+      <p>同步上架 7-11 賣貨便官方賣場實拍商品，支援超商取貨付款與官方 LINE@ 一對一專人服務。</p>
     </div>
 
     <div class="shop-grid">
       <article class="shop-card">
-        <div class="shop-card-top">
-          <span class="shop-badge">官方賣場 · 熱銷選物</span>
-          <i class="ph ph-bag shop-card-icon" aria-hidden="true"></i>
-        </div>
-        <h3>KNOTED 生活美學選品</h3>
-        <p>從日常桌面收納、質感生活配件到節慶送禮提案，每一件商品都經過親自實測與挑選，讓平凡日子多一點剛剛好的儀式感。</p>
-        <div class="shop-card-foot">
-          <span class="shop-price">7-11 賣貨便直送</span>
-          <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-link">前往賣貨便選購 →</a>
-        </div>
-      </article>
-
-      <article class="shop-card">
-        <div class="shop-card-top">
-          <span class="shop-badge">信仰與靈修 · 專屬企劃</span>
-          <i class="ph ph-notebook shop-card-icon" aria-hidden="true"></i>
-        </div>
-        <h3>福音研讀筆記與靈修周邊</h3>
-        <p>專為每週《來跟從我》研讀、總會大會筆記與傳道準備設計的經文筆記本、書籤與溫潤視覺小物，陪伴每天的靈性時光。</p>
-        <div class="shop-card-foot">
-          <span class="shop-price">限量訂製／團購洽詢</span>
-          <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="shop-link">LINE@ 洽詢預購 →</a>
+        <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-thumb-link">
+          <span class="shop-thumb-badge">代購選物</span>
+          <img src="/assets/knoted/taipei-temple-embroidery-1.jpg" alt="【代購】台北聖殿電繡實拍商品圖" loading="lazy" width="716" height="960">
+        </a>
+        <div class="shop-body">
+          <h3>【代購】台北聖殿電繡</h3>
+          <p class="shop-spec">細緻電繡工藝呈現台北聖殿莊嚴輪廓，尺寸 33cm(L) × 25cm(W)（購買時不附木框，可依居家風格自由裱框佈置）。</p>
+          <div class="shop-card-foot">
+            <div class="shop-price-wrap">
+              <span class="shop-price">NT$ 800</span>
+            </div>
+            <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-buy-btn">前往賣貨便下單 →</a>
+          </div>
         </div>
       </article>
 
       <article class="shop-card">
-        <div class="shop-card-top">
-          <span class="shop-badge">數位選物 · 立即應用</span>
-          <i class="ph ph-sparkle shop-card-icon" aria-hidden="true"></i>
+        <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-thumb-link">
+          <span class="shop-thumb-badge">代購選物</span>
+          <img src="/assets/knoted/plan-of-salvation-scroll-1.jpg" alt="【代購】幸福之路卷軸實拍商品圖" loading="lazy" width="954" height="960">
+        </a>
+        <div class="shop-body">
+          <h3>【代購】幸福之路卷軸</h3>
+          <p class="shop-spec">完整圖解天父的幸福救恩計畫，適合家庭晚會、傳道教學與個人經文研讀。重量 280g｜尺寸 101.5cm(L) × 52cm(W)。</p>
+          <div class="shop-card-foot">
+            <div class="shop-price-wrap">
+              <span class="shop-price">NT$ 650</span>
+            </div>
+            <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-buy-btn">前往賣貨便下單 →</a>
+          </div>
         </div>
-        <h3>電商營運與品牌效率工具</h3>
-        <p>結合實戰電商經驗打造的運費報價、訂購單與互動學習系統，協助一人品牌、代購賣家與創作者把營運流程變輕鬆。</p>
-        <div class="shop-card-foot">
-          <span class="shop-price">免費工具＋進階課程</span>
-          <a href="/tools/?cat=Business" class="shop-link">探索商務工具 →</a>
+      </article>
+
+      <article class="shop-card">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-thumb-link">
+          <span class="shop-thumb-badge">雙入組合優惠</span>
+          <img src="/assets/knoted/temple-card-holder-1.jpg" alt="悠遊卡套（台北聖殿／高雄聖殿）實拍商品圖" loading="lazy" width="960" height="960">
+        </a>
+        <div class="shop-body">
+          <h3>悠遊卡套（台北聖殿／高雄聖殿）</h3>
+          <p class="shop-spec">台北聖殿與高雄聖殿兩款設計，可收納至少兩張卡片並附質感編織吊繩（下單請備註吊繩顏色）。單入 NT$ 150，雙入合購享優惠價。</p>
+          <div class="shop-card-foot">
+            <div class="shop-price-wrap">
+              <span class="shop-price">NT$ 250</span>
+              <span class="shop-price-orig">NT$ 300</span>
+              <span class="shop-price-note">單入 $150</span>
+            </div>
+            <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-buy-btn">前往賣貨便下單 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="shop-card">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-thumb-link">
+          <span class="shop-thumb-badge">9 色可選</span>
+          <img src="/assets/knoted/eternal-family-tie-1.jpg" alt="【代購】6cm 家庭是永恆的領帶 9 色實拍商品圖" loading="lazy" width="960" height="322">
+        </a>
+        <div class="shop-body">
+          <h3>【代購】6cm 家庭是永恆的領帶</h3>
+          <p class="shop-spec">俐落 6cm 窄版剪裁（重量 44g），適合安息日聚會、聖殿與傳道場合。提供紅、紫、粉、黃、淺藍、深藍、灰、白、黑共 9 色可選。</p>
+          <div class="shop-card-foot">
+            <div class="shop-price-wrap">
+              <span class="shop-price">NT$ 400</span>
+            </div>
+            <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="shop-buy-btn">前往賣貨便下單 →</a>
+          </div>
         </div>
       </article>
     </div>

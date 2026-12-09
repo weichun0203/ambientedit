@@ -13,3 +13,8 @@
 /lesson /courses/ 301
 /lesson/ /courses/ 301
 /lesson/* /courses/:splat 301
+
+# KNOTED alias
+/knotted /knoted 301
+/knotted/ /knoted 301
+/knoted/ /knoted 301

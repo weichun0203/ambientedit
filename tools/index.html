@@ -1252,6 +1252,60 @@
       .sub-breadcrumb { padding: 14px 20px 0; }
     }
 
+  
+    /* Right-side Floating Instagram Button */
+    .floating-ig {
+      position: fixed;
+      right: 20px;
+      bottom: 84px;
+      z-index: 110;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--charcoal, #2c2826);
+      color: var(--cream, #f7f3ee) !important;
+      text-decoration: none;
+      font-family: 'Noto Sans TC', 'Helvetica Neue', 'PingFang TC', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(212, 165, 154, 0.4);
+      box-shadow: 0 8px 24px rgba(44, 40, 38, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-ig i {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .floating-ig:hover {
+      background: var(--rose-cta, #a86e60);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(44, 40, 38, 0.24);
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .floating-ig.no-btt {
+      bottom: 24px;
+    }
+    @media (max-width: 640px) {
+      .floating-ig {
+        right: 16px;
+        bottom: 76px;
+        width: 46px;
+        padding: 0;
+        justify-content: center;
+      }
+      .floating-ig.no-btt {
+        bottom: 20px;
+      }
+      .floating-ig .floating-ig-label {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1271,9 +1325,9 @@
       <li><a href="/">首頁</a></li>
       <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
       <li><a href="/articles/">文章專區</a></li>
-      <li><a href="/courses/">課程天地</a></li>
+      <li><a href="/knoted">KNOTED</a></li>
       <li><a href="/about">關於我</a></li>
-      <li><a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="nav-cta">追蹤 IG ↗</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
     </ul>
 
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
@@ -1286,12 +1340,12 @@
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/tools/" class="drawer-link active" aria-current="page"><span>全部工具 (37)</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/articles/" class="drawer-link"><span>文章專區 (29)</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/courses/" class="drawer-link"><span>課程天地 (33)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/knoted" class="drawer-link"><span>KNOTED</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
-    <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="mobile-drawer-cta">
-      <i class="ph ph-instagram-logo" aria-hidden="true"></i> 追蹤常溫 Instagram ↗
+    <a href="/courses/" class="mobile-drawer-cta">
+      <i class="ph ph-graduation-cap" aria-hidden="true"></i> 前往常溫學苑（33 堂課）→
     </a>
   </div>
 </header>
@@ -1640,6 +1694,11 @@
     <p>Hosted on Cloudflare · Designed with care</p>
   </div>
 </footer>
+
+<a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
+  <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+  <span class="floating-ig-label">追蹤 IG</span>
+</a>
 
 <button type="button" class="back-to-top" id="back-to-top" aria-label="回到頁面頂端">
   <i class="ph ph-arrow-up" aria-hidden="true"></i>

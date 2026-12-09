@@ -110,15 +110,43 @@
   </script>
 </head>
 <body>
-<nav class="site-nav">
-  <a class="logo" href="/"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo">常溫編集所</a>
-  <ul>
-    <li><a href="/tools/">工具</a></li>
-    <li><a href="/articles/" class="active">文章</a></li>
-    <li><a href="/courses/">課程</a></li>
-    <li><a href="/about">關於我</a></li>
-  </ul>
-</nav>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark">
+        <img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32">
+      </div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/">全部工具</a></li>
+      <li><a href="/articles/" class="active" aria-current="page">文章專區</a></li>
+      <li><a href="/knoted">KNOTED</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link"><span>全部工具 (37)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (29)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/knoted" class="drawer-link"><span>KNOTED</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <a href="/courses/" class="mobile-drawer-cta">
+      <i class="ph ph-graduation-cap" aria-hidden="true"></i> 前往常溫學苑（33 堂課）→
+    </a>
+  </div>
+</header>
 
 <main class="wrap">
   <div class="breadcrumb"><a href="/">首頁</a> › <a href="/articles/">文章專區</a> › 理財投資</div>
@@ -213,5 +241,20 @@
   <p>© 2026 常溫編集所 Ambient Edit Studio</p>
   <p style="margin-top:8px"><a href="/">首頁</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/privacy">隱私權政策</a></p>
 </footer>
+<a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-ig no-btt" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
+  <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+  <span class="floating-ig-label">追蹤 IG</span>
+</a>
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(!t||!d) return;
+  var ic=t.querySelector('i');
+  function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+  t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+  d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.classList.contains('open')){ set(false); t.focus(); } });
+})();
+</script>
 </body>
 </html>

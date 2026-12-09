@@ -421,55 +421,102 @@ nav.primary-nav {
   .mobile-drawer ul { grid-template-columns: 1fr; }
 }
 
-    /* Right-side Floating Instagram Button */
-    .floating-ig {
+    /* KNOTED twin pill CTA in nav & mobile drawer */
+    .nav-cta-knoted {
+      background: #556b7a !important;
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .nav-cta-knoted:hover {
+      background: #3d515e !important;
+      transform: translateY(-1px);
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .nav-links a.nav-cta-knoted.active::after,
+    .nav-links a.nav-cta.active::after {
+      display: none;
+    }
+    .mobile-drawer-ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mobile-drawer-cta.knoted {
+      background: #556b7a;
+    }
+    .mobile-drawer-cta.knoted:hover {
+      background: #3d515e;
+    }
+
+    /* Right-side Floating Social & Shop Dock (IG / LINE@ / 賣貨便) */
+    .floating-dock {
       position: fixed;
       right: 20px;
       bottom: 84px;
       z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+    .floating-dock.no-btt {
+      bottom: 24px;
+    }
+    .floating-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 16px;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
       border-radius: 999px;
-      background: var(--charcoal, #2c2826);
+      background: rgba(44, 40, 38, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--cream, #f7f3ee) !important;
       text-decoration: none;
       font-family: 'Noto Sans TC', 'Helvetica Neue', 'PingFang TC', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       letter-spacing: 0.05em;
-      border: 1px solid rgba(212, 165, 154, 0.4);
-      box-shadow: 0 8px 24px rgba(44, 40, 38, 0.18);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(212, 165, 154, 0.36);
+      box-shadow: 0 6px 20px rgba(44, 40, 38, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .floating-ig i {
-      font-size: 20px;
+    .floating-btn i {
+      font-size: 18px;
       line-height: 1;
       flex-shrink: 0;
     }
-    .floating-ig:hover {
+    .floating-btn:hover {
       background: var(--rose-cta, #a86e60);
+      border-color: var(--rose-cta, #a86e60);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(44, 40, 38, 0.24);
+      box-shadow: 0 10px 24px rgba(44, 40, 38, 0.24);
       color: var(--cream, #f7f3ee) !important;
     }
-    .floating-ig.no-btt {
-      bottom: 24px;
+    .floating-btn.fb-shop {
+      background: rgba(85, 107, 122, 0.94);
+      border-color: rgba(140, 161, 174, 0.45);
+    }
+    .floating-btn.fb-shop:hover {
+      background: #3d515e;
+      border-color: #3d515e;
     }
     @media (max-width: 640px) {
-      .floating-ig {
-        right: 16px;
+      .floating-dock {
+        right: 14px;
         bottom: 76px;
-        width: 46px;
+        gap: 8px;
+      }
+      .floating-dock.no-btt {
+        bottom: 20px;
+      }
+      .floating-btn {
+        width: 42px;
+        height: 42px;
         padding: 0;
         justify-content: center;
       }
-      .floating-ig.no-btt {
-        bottom: 20px;
-      }
-      .floating-ig .floating-ig-label {
+      .floating-btn .floating-label {
         display: none;
       }
     }

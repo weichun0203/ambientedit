@@ -11,7 +11,7 @@
   <meta name="description" content="KNOTED 是常溫編集所旗下的電商選物與耶穌基督後期聖徒教會（LDS）福音教導專區，結合有溫度的生活選品、靈修筆記與經文研讀分享。">
   <link rel="canonical" href="https://ambientedit.com/knoted">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#d4a59a">
+  <meta name="theme-color" content="#556b7a">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
 
@@ -1199,7 +1199,141 @@
       .mobile-drawer ul { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; }
     }
-  
+
+    /* KNOTED twin pill CTA in nav & mobile drawer */
+    .nav-cta-knoted {
+      background: #556b7a !important;
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .nav-cta-knoted:hover {
+      background: #3d515e !important;
+      transform: translateY(-1px);
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .nav-links a.nav-cta-knoted.active::after,
+    .nav-links a.nav-cta.active::after {
+      display: none;
+    }
+    .mobile-drawer-ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mobile-drawer-cta.knoted {
+      background: #556b7a;
+    }
+    .mobile-drawer-cta.knoted:hover {
+      background: #3d515e;
+    }
+
+    /* Right-side Floating Social & Shop Dock (IG / LINE@ / 賣貨便) */
+    .floating-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 84px;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+    .floating-dock.no-btt {
+      bottom: 24px;
+    }
+    .floating-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: rgba(44, 40, 38, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream, #f7f3ee) !important;
+      text-decoration: none;
+      font-family: 'Noto Sans TC', 'Helvetica Neue', 'PingFang TC', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(212, 165, 154, 0.36);
+      box-shadow: 0 6px 20px rgba(44, 40, 38, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-btn i {
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .floating-btn:hover {
+      background: var(--rose-cta, #a86e60);
+      border-color: var(--rose-cta, #a86e60);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(44, 40, 38, 0.24);
+      color: var(--cream, #f7f3ee) !important;
+    }
+    .floating-btn.fb-shop {
+      background: rgba(85, 107, 122, 0.94);
+      border-color: rgba(140, 161, 174, 0.45);
+    }
+    .floating-btn.fb-shop:hover {
+      background: #3d515e;
+      border-color: #3d515e;
+    }
+    @media (max-width: 640px) {
+      .floating-dock {
+        right: 14px;
+        bottom: 76px;
+        gap: 8px;
+      }
+      .floating-dock.no-btt {
+        bottom: 20px;
+      }
+      .floating-btn {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        justify-content: center;
+      }
+      .floating-btn .floating-label {
+        display: none;
+      }
+    }
+
+
+    /* KNOTED Low-Saturation Earth Blue Palette (Harmonious with Ambient Cream) */
+    :root {
+      --eb-main: #556b7a;
+      --eb-deep: #3d515e;
+      --eb-dark: #2f404b;
+      --eb-soft: #859aa8;
+      --eb-mist: #eef2f4;
+      --eb-tint: rgba(85, 107, 122, 0.11);
+      --eb-border: rgba(85, 107, 122, 0.24);
+      --eb-cream: #f5f4f0;
+    }
+    body.knoted-page {
+      background: var(--eb-cream);
+    }
+    body.knoted-page .site-header {
+      background: rgba(245, 244, 240, 0.92);
+      border-bottom-color: #e4e6e4;
+    }
+    body.knoted-page .hero-badge {
+      background: var(--eb-tint);
+      color: var(--eb-deep);
+      border: 1px solid var(--eb-border);
+    }
+    body.knoted-page .section-label {
+      color: var(--eb-main);
+    }
+    body.knoted-page .floating-btn:hover {
+      background: var(--eb-deep);
+      border-color: var(--eb-deep);
+    }
+    body.knoted-page .back-to-top:hover {
+      background: var(--eb-deep);
+    }
 
     .sub-breadcrumb {
       max-width: 1200px;
@@ -1213,7 +1347,7 @@
       gap: 8px;
     }
     .sub-breadcrumb a { color: var(--charcoal-soft); text-decoration: none; }
-    .sub-breadcrumb a:hover { color: var(--rose-text); }
+    .sub-breadcrumb a:hover { color: var(--eb-deep); }
 
     .knoted-hero {
       max-width: 1120px;
@@ -1226,14 +1360,14 @@
       font-size: clamp(42px, 7vw, 68px);
       font-weight: 600;
       letter-spacing: 0.16em;
-      color: var(--charcoal);
+      color: var(--eb-dark);
       line-height: 1.15;
       margin: 14px 0 12px;
     }
     .knoted-subtitle {
       font-family: var(--font-serif);
       font-size: clamp(18px, 2.4vw, 22px);
-      color: var(--rose-text);
+      color: var(--eb-main);
       margin-bottom: 14px;
       letter-spacing: 0.08em;
     }
@@ -1251,8 +1385,8 @@
       justify-content: center;
       gap: 10px;
       padding: 6px;
-      background: rgba(255,255,255,0.72);
-      border: 1px solid var(--cream-dark);
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--eb-border);
       border-radius: 999px;
     }
     .knoted-tab {
@@ -1265,12 +1399,12 @@
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--charcoal-soft);
+      color: var(--eb-deep);
       transition: background 0.2s, color 0.2s;
     }
     .knoted-tab:hover, .knoted-tab.primary {
-      background: var(--charcoal);
-      color: var(--cream);
+      background: var(--eb-deep);
+      color: #f7f8f9;
     }
 
     .knoted-section {
@@ -1285,14 +1419,14 @@
       gap: 20px;
       margin-bottom: 28px;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--cream-dark);
+      border-bottom: 1px solid var(--eb-border);
       padding-bottom: 18px;
     }
     .knoted-section-head h2 {
       font-family: var(--font-serif);
       font-size: clamp(24px, 3vw, 32px);
       font-weight: 600;
-      color: var(--charcoal);
+      color: var(--eb-dark);
       margin-top: 6px;
     }
     .knoted-section-head p {
@@ -1310,8 +1444,8 @@
       gap: 22px;
     }
     .shop-card {
-      background: rgba(255,255,255,0.82);
-      border: 1px solid var(--cream-dark);
+      background: rgba(255,255,255,0.88);
+      border: 1px solid #dfe5e8;
       border-radius: 20px;
       padding: 28px 24px;
       display: flex;
@@ -1321,8 +1455,8 @@
     }
     .shop-card:hover {
       transform: translateY(-4px);
-      border-color: var(--rose);
-      box-shadow: 0 14px 32px rgba(44,40,38,0.07);
+      border-color: var(--eb-soft);
+      box-shadow: 0 14px 32px rgba(47, 64, 75, 0.08);
     }
     .shop-card-top {
       display: flex;
@@ -1334,21 +1468,21 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--rose-text);
-      background: rgba(212,165,154,0.18);
+      color: var(--eb-deep);
+      background: var(--eb-tint);
       padding: 4px 11px;
       border-radius: 999px;
       font-weight: 600;
     }
     .shop-card-icon {
       font-size: 26px;
-      color: var(--rose-dark);
+      color: var(--eb-main);
     }
     .shop-card h3 {
       font-family: var(--font-serif);
       font-size: 19px;
       font-weight: 600;
-      color: var(--charcoal);
+      color: var(--eb-dark);
       line-height: 1.4;
     }
     .shop-card p {
@@ -1363,7 +1497,7 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 12px;
-      border-top: 1px solid var(--cream-dark);
+      border-top: 1px solid #e7ecef;
       margin-top: 4px;
     }
     .shop-price {
@@ -1379,21 +1513,21 @@
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
-      color: var(--rose-text);
+      color: var(--eb-deep);
       text-decoration: none;
     }
-    .shop-link:hover { color: var(--charcoal); }
+    .shop-link:hover { color: var(--eb-main); }
 
-    /* Scripture Reflection Card */
+    /* Scripture Reflection Card — Low-Saturation Deep Earth Blue */
     .scripture-card {
-      background: var(--charcoal);
-      color: var(--cream);
+      background: linear-gradient(135deg, #435765 0%, #2f404b 100%);
+      color: #f4f6f7;
       border-radius: 22px;
       padding: 36px 40px;
       margin-bottom: 28px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(44,40,38,0.12);
+      box-shadow: 0 14px 36px rgba(47, 64, 75, 0.16);
     }
     .scripture-eyebrow {
       display: inline-flex;
@@ -1403,20 +1537,20 @@
       font-size: 11.5px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--rose-light);
+      color: #bfd0db;
       margin-bottom: 14px;
     }
     .scripture-quote {
       font-family: var(--font-serif);
       font-size: clamp(19px, 2.5vw, 24px);
       line-height: 1.75;
-      color: var(--cream);
+      color: #ffffff;
       margin-bottom: 14px;
     }
     .scripture-ref {
       font-family: var(--font-sans);
       font-size: 13.5px;
-      color: var(--rose-light);
+      color: #c7d6e0;
       font-weight: 500;
       margin-bottom: 14px;
     }
@@ -1424,9 +1558,9 @@
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.8;
-      color: #d6ceca;
+      color: #dce4e9;
       padding-top: 14px;
-      border-top: 1px solid rgba(255,255,255,0.12);
+      border-top: 1px solid rgba(255,255,255,0.14);
       margin-bottom: 20px;
     }
     .scripture-actions {
@@ -1442,17 +1576,17 @@
       gap: 6px;
       padding: 9px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(212,165,154,0.45);
-      background: rgba(255,255,255,0.08);
-      color: var(--cream);
+      border: 1px solid rgba(191, 208, 219, 0.45);
+      background: rgba(255,255,255,0.09);
+      color: #ffffff;
       font-family: var(--font-sans);
       font-size: 13px;
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
     }
     .scripture-btn:hover {
-      background: var(--rose-cta);
-      border-color: var(--rose-cta);
+      background: var(--eb-main);
+      border-color: #bfd0db;
     }
 
     /* Gospel Study Grid */
@@ -1462,10 +1596,10 @@
       gap: 20px;
     }
     .gospel-card {
-      background: rgba(255,255,255,0.8);
-      border: 1px solid var(--cream-dark);
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #dfe5e8;
       border-radius: 18px;
-      padding: 26px 26px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1479,8 +1613,8 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(212,165,154,0.18);
-      color: var(--rose-text);
+      background: var(--eb-tint);
+      color: var(--eb-deep);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1491,7 +1625,7 @@
       font-family: var(--font-serif);
       font-size: 18px;
       font-weight: 600;
-      color: var(--charcoal);
+      color: var(--eb-dark);
     }
     .gospel-card p {
       font-family: var(--font-sans);
@@ -1511,7 +1645,103 @@
     }
     .gospel-points li::before {
       content: '✦ ';
-      color: var(--rose-dark);
+      color: var(--eb-main);
+    }
+
+    /* Fixed & Harmonious Earth Blue Contact CTA Section */
+    .knoted-cta-wrap {
+      max-width: 1120px;
+      margin: 0 auto 72px;
+      padding: 0 40px;
+    }
+    .knoted-cta {
+      background: linear-gradient(135deg, #5c7382 0%, #3d515e 100%);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 18px 42px rgba(47, 64, 75, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .knoted-cta-eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d0dfe8;
+      margin-bottom: 12px;
+    }
+    .knoted-cta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .knoted-cta p {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: rgba(244, 247, 249, 0.92);
+    }
+    .knoted-cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .k-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: #f5f4f0;
+      color: #2f404b !important;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      box-shadow: 0 6px 18px rgba(25, 36, 44, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .k-btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(25, 36, 44, 0.24);
+    }
+    .k-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(245, 244, 240, 0.68);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .k-btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+      transform: translateY(-2px);
     }
 
     @media (max-width: 900px) {
@@ -1523,65 +1753,15 @@
       .knoted-hero { padding: 36px 20px 24px; }
       .knoted-section { padding: 28px 20px 40px; }
       .scripture-card { padding: 26px 22px; }
-    }
-
-
-    /* Right-side Floating Instagram Button */
-    .floating-ig {
-      position: fixed;
-      right: 20px;
-      bottom: 84px;
-      z-index: 110;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--charcoal, #2c2826);
-      color: var(--cream, #f7f3ee) !important;
-      text-decoration: none;
-      font-family: 'Noto Sans TC', 'Helvetica Neue', 'PingFang TC', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      border: 1px solid rgba(212, 165, 154, 0.4);
-      box-shadow: 0 8px 24px rgba(44, 40, 38, 0.18);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-    .floating-ig i {
-      font-size: 20px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .floating-ig:hover {
-      background: var(--rose-cta, #a86e60);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(44, 40, 38, 0.24);
-      color: var(--cream, #f7f3ee) !important;
-    }
-    .floating-ig.no-btt {
-      bottom: 24px;
-    }
-    @media (max-width: 640px) {
-      .floating-ig {
-        right: 16px;
-        bottom: 76px;
-        width: 46px;
-        padding: 0;
-        justify-content: center;
-      }
-      .floating-ig.no-btt {
-        bottom: 20px;
-      }
-      .floating-ig .floating-ig-label {
-        display: none;
-      }
+      .knoted-cta-wrap { padding: 0 20px; margin-bottom: 52px; }
+      .knoted-cta { padding: 40px 22px; border-radius: 18px; }
+      .knoted-cta-actions { flex-direction: column; align-items: stretch; }
+      .k-btn-primary, .k-btn-outline { width: 100%; }
     }
 
   </style>
 </head>
-<body>
+<body class="knoted-page">
 
 <a href="#main-content" class="skip-link">跳至主要內容</a>
 
@@ -1598,8 +1778,8 @@
       <li><a href="/">首頁</a></li>
       <li><a href="/tools/">全部工具</a></li>
       <li><a href="/articles/">文章專區</a></li>
-      <li><a href="/knoted" class="active" aria-current="page">KNOTED</a></li>
       <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted active" aria-current="page">KNOTED</a></li>
       <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
     </ul>
 
@@ -1613,13 +1793,17 @@
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/tools/" class="drawer-link"><span>全部工具 (37)</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/articles/" class="drawer-link"><span>文章專區 (29)</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/knoted" class="drawer-link active" aria-current="page"><span>KNOTED</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
-    <a href="/courses/" class="mobile-drawer-cta">
-      <i class="ph ph-graduation-cap" aria-hidden="true"></i> 前往常溫學苑（33 堂課）→
-    </a>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted">
+        <i class="ph ph-storefront" aria-hidden="true"></i> KNOTED
+      </a>
+      <a href="/courses/" class="mobile-drawer-cta">
+        <i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑
+      </a>
+    </div>
   </div>
 </header>
 
@@ -1766,16 +1950,25 @@
     </div>
   </section>
 
-  <!-- Contact CTA -->
-  <section class="cta-banner" aria-label="聯繫 KNOTED">
-    <h2>電商訂購、合作洽詢或福音交流</h2>
-    <p>無論是想挑選 KNOTED 好物、團購客製，或想了解更多耶穌基督的福音與經文分享，都很歡迎與我們聊聊</p>
-    <div class="cta-group">
-      <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="btn-white"><i class="ph ph-storefront" aria-hidden="true"></i> 前往賣貨便賣場</a>
-      <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="btn-outline-white"><i class="ph ph-line-logo" aria-hidden="true"></i> 加入官方 Line@</a>
-      <a href="mailto:weichun0203@gmail.com" class="btn-outline-white"><i class="ph ph-envelope-simple" aria-hidden="true"></i> 寄信聯絡我們</a>
-    </div>
-  </section>
+  <!-- Fixed & Harmonious Earth Blue Contact CTA -->
+  <div class="knoted-cta-wrap">
+    <section class="knoted-cta" aria-labelledby="knoted-cta-heading">
+      <span class="knoted-cta-eyebrow">Connect with KNOTED</span>
+      <h2 id="knoted-cta-heading">電商訂購、合作洽詢或福音交流</h2>
+      <p>無論是想挑選 KNOTED 好物、團購客製，或想了解更多耶穌基督的福音與經文分享，都很歡迎與我們聊聊。</p>
+      <div class="knoted-cta-actions">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="k-btn-primary">
+          <i class="ph ph-storefront" aria-hidden="true"></i> 前往賣貨便賣場
+        </a>
+        <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="k-btn-outline">
+          <i class="ph ph-chat-circle-dots" aria-hidden="true"></i> 加入官方 Line@
+        </a>
+        <a href="mailto:weichun0203@gmail.com" class="k-btn-outline">
+          <i class="ph ph-envelope-simple" aria-hidden="true"></i> 寄信聯絡我們
+        </a>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -1814,7 +2007,6 @@
         <li><a href="/about">品牌故事</a></li>
         <li><a href="/articles/">文章專區</a></li>
         <li><a href="/courses/">課程天地 (33堂課)</a></li>
-        <li><a href="/knoted">KNOTED（電商 × 福音）</a></li>
         <li><a href="/privacy">隱私權政策</a></li>
         <li><a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener">Line@</a></li>
@@ -1828,10 +2020,20 @@
   </div>
 </footer>
 
-<a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
-  <i class="ph ph-instagram-logo" aria-hidden="true"></i>
-  <span class="floating-ig-label">追蹤 IG</span>
-</a>
+<div class="floating-dock" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場">
+    <i class="ph ph-storefront" aria-hidden="true"></i>
+    <span class="floating-label">賣貨便</span>
+  </a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@">
+    <i class="ph ph-chat-circle-dots" aria-hidden="true"></i>
+    <span class="floating-label">LINE@</span>
+  </a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
+    <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+    <span class="floating-label">追蹤 IG</span>
+  </a>
+</div>
 
 <button type="button" class="back-to-top" id="back-to-top" aria-label="回到頁面頂端">
   <i class="ph ph-arrow-up" aria-hidden="true"></i>
@@ -1858,7 +2060,6 @@
       }
     });
 
-    // Scripture rotation
     const scriptures = [
       {
         q: '「亞當墜落，才能有世人；成了世人，才能有快樂。」',

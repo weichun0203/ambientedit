@@ -123,8 +123,8 @@
       <li><a href="/">首頁</a></li>
       <li><a href="/tools/">全部工具</a></li>
       <li><a href="/articles/" class="active" aria-current="page">文章專區</a></li>
-      <li><a href="/knoted">KNOTED</a></li>
       <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
       <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
     </ul>
 
@@ -138,13 +138,17 @@
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/tools/" class="drawer-link"><span>全部工具 (37)</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (29)</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/knoted" class="drawer-link"><span>KNOTED</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
-    <a href="/courses/" class="mobile-drawer-cta">
-      <i class="ph ph-graduation-cap" aria-hidden="true"></i> 前往常溫學苑（33 堂課）→
-    </a>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted">
+        <i class="ph ph-storefront" aria-hidden="true"></i> KNOTED
+      </a>
+      <a href="/courses/" class="mobile-drawer-cta">
+        <i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑
+      </a>
+    </div>
   </div>
 </header>
 
@@ -230,10 +234,20 @@
   <p>© 2026 常溫編集所 Ambient Edit Studio</p>
   <p style="margin-top:8px"><a href="/">首頁</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/privacy">隱私權政策</a></p>
 </footer>
-<a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-ig no-btt" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
-  <i class="ph ph-instagram-logo" aria-hidden="true"></i>
-  <span class="floating-ig-label">追蹤 IG</span>
-</a>
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場">
+    <i class="ph ph-storefront" aria-hidden="true"></i>
+    <span class="floating-label">賣貨便</span>
+  </a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@">
+    <i class="ph ph-chat-circle-dots" aria-hidden="true"></i>
+    <span class="floating-label">LINE@</span>
+  </a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram">
+    <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+    <span class="floating-label">追蹤 IG</span>
+  </a>
+</div>
 <script>
 (function(){
   var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');

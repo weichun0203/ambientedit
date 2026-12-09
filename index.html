@@ -230,6 +230,27 @@
       align-items: center;
     }
     .nav-links a:hover { color: var(--rose-text); }
+    .nav-links a.active {
+      color: var(--rose-text);
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--rose-dark);
+    }
+    .mobile-drawer ul a.active {
+      background: var(--rose-light);
+      border-color: var(--rose);
+      color: var(--charcoal);
+      font-weight: 600;
+    }
     .nav-cta {
       background: var(--charcoal);
       color: var(--cream) !important;
@@ -1248,7 +1269,7 @@
 
 <header class="site-header">
   <nav class="primary-nav" aria-label="主要導覽">
-    <a href="#home" class="nav-logo">
+    <a href="/" class="nav-logo">
       <div class="nav-logo-mark">
         <img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32">
       </div>
@@ -1256,11 +1277,11 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="#featured">精選工具</a></li>
-      <li><a href="#tools">全部工具</a></li>
-      <li><a href="#journal">文章專區</a></li>
-      <li><a href="/courses/">常溫學苑</a></li>
-      <li><a href="#about">關於我</a></li>
+      <li><a href="/" class="active" aria-current="page">首頁</a></li>
+      <li><a href="/tools/">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/courses/">課程天地</a></li>
+      <li><a href="/about">關於我</a></li>
       <li><a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="nav-cta">追蹤 IG ↗</a></li>
     </ul>
 
@@ -1271,11 +1292,11 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
     <ul>
-      <li><a href="#featured" class="drawer-link"><span>精選工具</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="#tools" class="drawer-link"><span>全部工具</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/articles/" class="drawer-link"><span>文章專區</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/courses/" class="drawer-link"><span>常溫學苑課程</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="#about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/" class="drawer-link active" aria-current="page"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link"><span>全部工具 (37)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (29)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/courses/" class="drawer-link"><span>課程天地 (33)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
     <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="mobile-drawer-cta">
@@ -1295,7 +1316,7 @@
     <p class="hero-tagline">把複雜的計算交給程式，<br>將時間留給生活中的美好事物。</p>
     <p class="hero-sub">理財規劃 · 思考工具 · 品牌設計 · 日常生活</p>
     <div class="hero-cta-group">
-      <a href="#tools" class="btn-highlight">探索全部工具</a>
+      <a href="/tools/" class="btn-highlight">探索全部工具</a>
       <a href="/courses/" class="btn-secondary">常溫學苑 (33堂課)</a>
       <a href="/articles/" class="btn-secondary">閱讀專欄</a>
     </div>
@@ -1344,7 +1365,7 @@
         <p class="section-label">Featured Tools</p>
         <h2 id="featured-heading">精選工具</h2>
       </div>
-      <a href="#tools" class="section-link">查看全部 37 款 →</a>
+      <a href="/tools/" class="section-link">查看全部 37 款 →</a>
     </div>
     <div class="featured-grid">
       <a href="/dividend-investing" class="featured-card hero-card">
@@ -1834,7 +1855,7 @@
     <div class="footer-col">
       <h4>關於與專欄</h4>
       <ul>
-        <li><a href="#about">品牌故事</a></li>
+        <li><a href="/about">品牌故事</a></li>
         <li><a href="/articles/">文章專區</a></li>
         <li><a href="/courses/">課程天地 (33堂課)</a></li>
         <li><a href="/privacy">隱私權政策</a></li>

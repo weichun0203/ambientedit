@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勞退新制＆自提 6% 退休金試算機｜節稅與複利效益一次算清｜常溫編集所 Ambient Edit</title>
+  <meta name="description" content="免費勞退新制試算機：輸入月薪、年資、自提比例（0%～6%）與所得稅級距，立即算出 60 歲勞退專戶累積總額、預估月領金額與自提累計省稅。">
+  <meta name="keywords" content="勞退自提6%試算,勞退新制計算機,退休金試算,勞退節稅,常溫編集所">
+  <link rel="canonical" href="https://ambientedit.com/labor-pension-calculator">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="勞退新制＆自提 6% 退休金試算機｜節稅與複利效益一次算清｜常溫編集所">
+  <meta property="og:description" content="免費勞退新制試算機：輸入月薪、年資、自提比例（0%～6%）與所得稅級距，立即算出 60 歲勞退專戶累積總額、預估月領金額與自提累計省稅。">
+  <meta property="og:url" content="https://ambientedit.com/labor-pension-calculator">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="勞退新制＆自提 6% 退休金試算機｜節稅與複利效益一次算清｜常溫編集所">
+  <meta name="twitter:description" content="免費勞退新制試算機：輸入月薪、年資、自提比例（0%～6%）與所得稅級距，立即算出 60 歲勞退專戶累積總額、預估月領金額與自提累計省稅。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "勞退新制＆自提 6% 退休金試算機｜節稅與複利效益一次算清",
+    "url": "https://ambientedit.com/labor-pension-calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-TW",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "免費勞退新制試算機：輸入月薪、年資、自提比例（0%～6%）與所得稅級距，立即算出 60 歲勞退專戶累積總額、預估月領金額與自提累計省稅。",
+    "publisher": { "@type": "Organization", "name": "常溫編集所 Ambient Edit Studio", "url": "https://ambientedit.com/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1040px; margin: 0 auto; padding: 24px 24px 72px; }
+    .tool-hero { text-align: center; padding: 20px 0 32px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-sans); font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; margin: 12px 0 10px; line-height: 1.3; }
+    .tool-hero p { max-width: 620px; margin: 0 auto; font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.75; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 16px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: var(--font-sans); font-size: 13.5px; color: var(--charcoal-soft); }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal); background: #faf8f5;
+    }
+    .field input[type="number"]:focus, .field select:focus { outline: none; border-color: var(--rose-dark); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: var(--font-sans);
+      font-size: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #443c39 100%);
+      color: var(--cream); border-radius: 16px; padding: 24px 22px; margin-bottom: 18px;
+    }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.blue .rh-label { color: #bfd0db; }
+    .rh-num { font-family: var(--font-sans); font-size: clamp(28px, 4.5vw, 38px); font-weight: 700; color: #fff; line-height: 1.2; }
+    .rh-sub { font-family: var(--font-sans); font-size: 13px; color: #d6ceca; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-box .sb-l { font-family: var(--font-sans); font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
+    .stat-box .sb-s { font-family: var(--font-sans); font-size: 11.5px; color: var(--rose-text); margin-top: 2px; }
+
+    .chart-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .chart-box h3 { font-size: 14px; font-family: var(--font-sans); font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.12); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 14px 16px; font-family: var(--font-sans);
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .paired-article {
+      margin-top: 36px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 22px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: var(--font-sans); font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 17px; color: var(--charcoal); margin: 4px 0 0; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: var(--font-sans); font-size: 13px; white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 56px; }
+      .calc-panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (44)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (49)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>勞退新制與自提 6% 試算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 退休金專戶試算</span>
+    <h1>勞退新制與自提 6% 試算機</h1>
+    <p>還在猶豫要不要勾選「勞退自提 6%」？輸入月薪與適用稅率，馬上算清退休時專戶能多滾出多少百萬，以及每年立刻省下多少所得稅。</p>
+  </section>
+
+  
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-piggy-bank" aria-hidden="true"></i> 勞退提撥參數</h2>
+      <div class="field"><div class="field-top"><span>月提繳工資（NT$）</span><span class="field-val" id="lp-v-sal"></span></div><input type="number" id="lp-sal" value="55000" min="27470" max="150000" step="2000"></div>
+      <div class="field"><div class="field-top"><span>預計繼續提繳年數</span><span class="field-val" id="lp-v-yrs">25 年</span></div><input type="range" id="lp-yrs" min="5" max="40" step="1" value="25"></div>
+      <div class="field"><div class="field-top"><span>個人自願提繳比例（0%～6%）</span><span class="field-val" id="lp-v-self">6%</span></div><input type="range" id="lp-self" min="0" max="6" step="1" value="6"></div>
+      <div class="field"><div class="field-top"><span>預估勞退基金長期年化報酬</span><span class="field-val" id="lp-v-ret">4.5%</span></div><input type="range" id="lp-ret" min="2" max="8" step="0.5" value="4.5"></div>
+      <div class="field"><div class="field-top"><span>你的所得稅邊際稅率</span><span class="field-val" id="lp-v-tax">12%</span></div>
+        <div class="preset-row" id="lp-tax-btns">
+          <button type="button" class="preset-btn" data-r="5">5%</button>
+          <button type="button" class="preset-btn on" data-r="12">12%</button>
+          <button type="button" class="preset-btn" data-r="20">20%</button>
+          <button type="button" class="preset-btn" data-r="30">30%</button>
+        </div>
+      </div>
+    </div>
+    <div class="calc-panel">
+      <div class="result-hero blue">
+        <div class="rh-label">退休時勞退新制專戶預估累積總額</div>
+        <div class="rh-num" id="lp-total">NT$ 3,662,400</div>
+        <div class="rh-sub" id="lp-sub">若分 20 年月領，預估每月可領約 NT$ 18,300</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="sb-l">自提每年立刻省下所得稅</div><div class="sb-v" id="lp-tax-yr">NT$ 4,752</div><div class="sb-s" id="lp-tax-tot">25 年累計省稅 NT$ 118,800</div></div>
+        <div class="stat-box"><div class="sb-l">相比「未自提」專戶多累積</div><div class="sb-v" id="lp-extra">+NT$ 1,831,200</div><div class="sb-s">強迫儲蓄＋複利滾雪球</div></div>
+      </div>
+      <div class="chart-box">
+        <h3>專戶資產組成拆解（雇主 6% vs 自提本金 vs 基金複利）</h3>
+        <svg id="lp-svg" viewBox="0 0 460 155" role="img" aria-label="勞退新制專戶資產組成條圖"></svg>
+      </div>
+      <div class="insight-box" id="lp-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/labor-pension-6-percent-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解財經指南</div>
+      <h3>勞退自提 6% 划算嗎？從「當下節稅＋保證收益＋退休複利」三張圖算給你看</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var taxRate = 12;
+  var fmt = function(n){ return 'NT$ ' + Math.round(n).toLocaleString('zh-TW'); };
+  function calc(){
+    var sal = Math.max(27470, Math.min(150000, +document.getElementById('lp-sal').value || 55000));
+    var yrs = +document.getElementById('lp-yrs').value || 25;
+    var selfPct = +document.getElementById('lp-self').value || 0;
+    var ret = (+document.getElementById('lp-ret').value || 4.5) / 100;
+
+    document.getElementById('lp-v-sal').textContent = fmt(sal);
+    document.getElementById('lp-v-yrs').textContent = yrs + ' 年';
+    document.getElementById('lp-v-self').textContent = selfPct + '%';
+    document.getElementById('lp-v-ret').textContent = (ret*100).toFixed(1) + '%';
+    document.getElementById('lp-v-tax').textContent = taxRate + '%';
+
+    var mr = ret / 12, n = yrs * 12;
+    var empMo = sal * 0.06;
+    var selfMo = sal * (selfPct / 100);
+    var totalMo = empMo + selfMo;
+
+    var fvFactor = mr === 0 ? n : (Math.pow(1 + mr, n) - 1) / mr;
+    var totalFv = totalMo * fvFactor;
+    var empOnlyFv = empMo * fvFactor;
+    var extraFv = totalFv - empOnlyFv;
+    var empPrin = empMo * n;
+    var selfPrin = selfMo * n;
+    var gains = Math.max(0, totalFv - empPrin - selfPrin);
+
+    var monthlyPayout = totalFv / (20 * 12) * 1.18; // rough 20-yr annuity factor with 2% payout interest
+    var taxSavedYr = selfMo * 12 * (taxRate / 100);
+    var taxSavedTot = taxSavedYr * yrs;
+
+    document.getElementById('lp-total').textContent = fmt(totalFv);
+    document.getElementById('lp-sub').textContent = '以平均餘命 20 年月領估算，退休每月可領約 ' + fmt(monthlyPayout);
+    document.getElementById('lp-tax-yr').textContent = fmt(taxSavedYr);
+    document.getElementById('lp-tax-tot').textContent = yrs + ' 年累計省稅 ' + fmt(taxSavedTot);
+    document.getElementById('lp-extra').textContent = '+' + fmt(extraFv);
+
+    var maxV = Math.max(empPrin, selfPrin, gains, 1);
+    var rows = [
+      { l: '雇主強制提撥 6% 本金', v: empPrin, c: '#859aa8' },
+      { l: '個人自提 ' + selfPct + '% 本金', v: selfPrin, c: '#556b7a' },
+      { l: '勞退基金複利收益（' + (ret*100).toFixed(1) + '%）', v: gains, c: '#b8877b' }
+    ];
+    document.getElementById('lp-svg').innerHTML = rows.map(function(row, i){
+      var y = 10 + i * 48;
+      var w = row.v > 0 ? Math.max(8, (row.v / maxV) * 452) : 0;
+      return '<text x="4" y="'+(y+12)+'" font-size="12" fill="#4a4240" font-family="Noto Sans TC,sans-serif">'+row.l+'</text>' +
+        '<text x="456" y="'+(y+12)+'" font-size="12" font-weight="700" fill="#2c2826" text-anchor="end" font-family="Noto Sans TC,sans-serif">'+fmt(row.v)+'</text>' +
+        '<rect x="4" y="'+(y+19)+'" width="452" height="12" rx="6" fill="#ede7df"/>' +
+        '<rect x="4" y="'+(y+19)+'" width="'+w.toFixed(1)+'" height="12" rx="6" fill="'+row.c+'"/>';
+    }).join('');
+
+    document.getElementById('lp-insight').innerHTML = taxRate >= 12
+      ? '<b>節稅效益顯著：</b>你的所得稅級距達 <b>' + taxRate + '%</b>，自提 6% 等於投入瞬間就先無風險賺到 ' + taxRate + '% 稅率回饋，再加上勞退基金 2 年定存保底與長期複利，非常值得優先拉滿！'
+      : '<b>穩健強迫儲蓄：</b>在 5% 級距下節稅效果較溫和，但若你容易月光或偏好保底穩健資產，自提 6% 仍是無壓力的退休金底倉；若擅長紀律投資大盤 ETF，也可將資金自行投入指數化標的。';
+  }
+  ['lp-sal','lp-yrs','lp-self','lp-ret'].forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+  document.querySelectorAll('#lp-tax-btns .preset-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      taxRate = +b.dataset.r;
+      document.querySelectorAll('#lp-tax-btns .preset-btn').forEach(function(x){ x.classList.toggle('on', x === b); });
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+</body>
+</html>

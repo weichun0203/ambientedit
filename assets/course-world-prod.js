@@ -45,6 +45,13 @@
     { id: 'fire-retirement-blueprint', t: 'FIRE 財務自由與提早退休實戰藍圖', cat: '投資理財', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/fire-number-calc', 'Coast FIRE 試算'], d: '深入五種 FIRE 流派、儲蓄率核彈效應、4% 動態護欄提領、三桶金防股災與台灣勞保勞退三支柱試算。' },
     { id: 'solo-business-cashflow-course', t: '一人公司與副業財務現金流實戰', cat: '投資理財', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/freelance-rate', '接案報價計算機'], d: '從公私帳分流、真實保底時薪公式、損益兩平點、個人發薪日平滑法到副業轉全職 12 個月安全跑道。' },
 
+    
+    // --- 感情關係 (4) ---
+    { id: 'attachment-theory-love-course', t: '依附理論與親密關係修復實戰', cat: '感情關係', lvl: '入門', price: 590, min: 135, chCount: 10, on: true, tool: ['/love-language', '五種愛之語指南'], d: '拆解安全型、焦慮型、逃避型與混亂型依附，打破追逃宿命循環，修煉後天獲得型安全依附。' },
+    { id: 'nonviolent-communication-couples', t: '伴侶高情商溝通與衝突修復課', cat: '感情關係', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/decision-matrix-analysis', '雙人共識矩陣'], d: '結合高特曼末日四騎士解藥、非暴力溝通（NVC）四步驟、健康暫停機制與四段式深度道歉。' },
+    { id: 'dating-boundaries-green-flags', t: '成熟戀愛學：擇偶篩選、健康界線與識人術', cat: '感情關係', lvl: '入門', price: 490, min: 130, chCount: 10, on: true, tool: ['/love-style', '愛情風格測驗'], d: '辨識愛情轟炸（Love Bombing）與 7 大紅旗、溫柔設立健康界線、看懂曖昧推進訊號與單身力。' },
+    { id: 'marriage-money-life-partnership', t: '長期伴侶與婚姻經營：金錢、原生家庭與親密保鮮', cat: '感情關係', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/daily-budget', '家庭預算分攤'], d: '婚前必談 10 大議題、三帳戶比例分攤制、原生家庭防火牆、家務情緒勞動與長期親密保鮮。' },
+
     // --- 影音與攝影 (7) ---
     { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: null, d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },
     { id: 'photography-begin', t: '攝影入門完全指南：從看懂相機到拍好照片', cat: '影音攝影', lvl: '入門', price: 0, min: 105, chCount: 11, on: true, tool: null, d: '直覺理解光圈景深、快門凝結、ISO 感光、構圖三分法與自然光人像實拍。' },

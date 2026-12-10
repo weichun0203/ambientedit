@@ -36,6 +36,19 @@
   // Exact-Match ZH -> EN Dictionary (Natural, Warm Editorial English)
   // ========================================================================
   var DICT = {
+    // --- 4 Relationship Courses & 10 Relationship Articles (43 Courses / 110 Articles) ---
+    '43 堂': '43 Courses',
+    '110 篇': '110 Articles',
+    '文章專區 (110)': 'Articles (110)',
+    '全部文章 (110)': 'All Articles (110)',
+    '感情、職涯與關係 (29)': 'Love, Career & Relationships (29)',
+    '感情關係': 'Love & Relationships',
+    '感情與關係': 'Love & Relationships',
+    '💞 感情與親密關係必修': '💞 Love & Intimate Relationship Essentials',
+    '依附理論與親密關係修復實戰': 'Attachment Theory & Relationship Repair',
+    '伴侶高情商溝通與衝突修復課': 'Couples EQ Communication & Conflict Repair',
+    '成熟戀愛學：擇偶篩選、健康界線與識人術': 'Mature Dating: Green Flags & Healthy Boundaries',
+    '長期伴侶與婚姻經營：金錢、原生家庭與親密保鮮': 'Long-Term Partnership & Marriage Mastery',
     // --- 6 New Financial Literacy Courses (33 -> 39) ---
     '39 堂': '39 Courses',
     '💰 財商升級與人生財務決策': '💰 Financial Literacy & Life-Stage Decisions',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ambient-toolbox-v27';
+const CACHE_NAME = 'ambient-toolbox-v28';
 
 const urlsToCache = [
   '/',

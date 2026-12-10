@@ -1,9 +1,10 @@
-const CACHE_NAME = 'ambient-toolbox-v21';
+const CACHE_NAME = 'ambient-toolbox-v22';
 
 const urlsToCache = [
   '/',
   '/manifest.json',
   '/assets/blog.css',
+  '/assets/i18n.js',
   '/assets/course-world-prod.css',
   '/assets/course-world-prod.js',
   '/assets/icons/icon-192.png',

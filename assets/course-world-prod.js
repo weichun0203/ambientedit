@@ -19,7 +19,7 @@
   }
 
   var CW_COURSES = [
-    // --- 投資理財 (18) ---
+    // --- 投資理財 (24) ---
     { id: 'invest-starter', t: '投資小白入門課程', cat: '投資理財', lvl: '入門', price: 0, min: 90, chCount: 10, on: true, tool: ['/compound-interest', '複利股價計算'], d: '專為零基礎新手設計，用生活化語言建立複利、通膨、風險分散與 ETF 第一堂課。' },
     { id: 'personal-finance', t: '個人理財補充篇：投資之外必修的事', cat: '投資理財', lvl: '入門', price: 0, min: 85, chCount: 10, on: true, tool: ['/daily-budget', '薪資分配計算'], d: '涵蓋收支預算系統、緊急預備金水位、保險保障規劃、信用評分與常見財務陷阱。' },
     { id: 'invest_course_map', t: '常溫投資學院｜18 堂課程全景地圖', cat: '投資理財', lvl: '入門', price: 0, min: 30, chCount: 6, on: true, tool: ['/money-stack', '理財金字塔'], d: '一覽從財務健檢、基礎工具到衍生品與資產配置的六階段學習路線與對應計算機。' },
@@ -38,6 +38,12 @@
     { id: 'tw-index-options', t: '台指選擇權：Greeks 與價差策略', cat: '投資理財', lvl: '專精', price: 890, min: 175, chCount: 11, on: true, tool: null, d: '搞懂內含價值與時間價值、隱含波動率 IV、Delta/Theta 參數與垂直價差組合單。' },
     { id: 'tw-warrants', t: '台灣權證挑選與造市辨識課程', cat: '投資理財', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: null, d: '看懂價內外程度、行使比例、實質槓桿與每日時間耗損，避開不良造市溫水煮青蛙。' },
     { id: 'crypto-course', t: '加密貨幣與區塊鏈資安風控課程', cat: '投資理財', lvl: '進階', price: 690, min: 150, chCount: 11, on: true, tool: null, d: '從公私鑰助記詞冷錢包保管、鏈上轉帳安全、DeFi 運作到防詐守則與台灣稅法觀念。' },
+    { id: 'etf-portfolio-mastery', t: 'ETF 全球指數投資與資產配置實戰', cat: '投資理財', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/etf-rebalance', 'ETF 再平衡計算'], d: '拆解 ETF 內扣費用、折溢價、台股市值 vs 高股息、美股全球 VT/VWRA、股債配置與年度再平衡紀律。' },
+    { id: 'behavioral-finance-course', t: '行為財務學與投資心理實戰課', cat: '投資理財', lvl: '入門', price: 490, min: 120, chCount: 10, on: true, tool: ['/cognitive-bias', '認知偏誤檢核'], d: '識破損失趨避、處置效應、沉沒成本、心理帳戶與 FOMO 羊群效應，寫好股災崩盤行動劇本。' },
+    { id: 'home-buying-mortgage-course', t: '台灣買房與房貸財務決策完全指南', cat: '投資理財', lvl: '入門', price: 690, min: 150, chCount: 10, on: true, tool: ['/mortgage-calc', '房貸寬限期計算'], d: '完整試算買房 vs 租房 5% 法則、隱藏頭期稅費、30/40 年房貸槓桿、收支比與升息壓力測試。' },
+    { id: 'taiwan-tax-wealth-course', t: '台灣上班族與投資人節稅攻略', cat: '投資理財', lvl: '進階', price: 590, min: 135, chCount: 10, on: true, tool: ['/taiwan-income-tax', '綜所稅股利試算'], d: '掌握累進稅率、股利 8.5% 抵減 vs 28% 分開計稅、二代健保拆單、勞退自提 6%、海外免稅與房地合一稅。' },
+    { id: 'fire-retirement-blueprint', t: 'FIRE 財務自由與提早退休實戰藍圖', cat: '投資理財', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/fire-number-calc', 'Coast FIRE 試算'], d: '深入五種 FIRE 流派、儲蓄率核彈效應、4% 動態護欄提領、三桶金防股災與台灣勞保勞退三支柱試算。' },
+    { id: 'solo-business-cashflow-course', t: '一人公司與副業財務現金流實戰', cat: '投資理財', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/freelance-rate', '接案報價計算機'], d: '從公私帳分流、真實保底時薪公式、損益兩平點、個人發薪日平滑法到副業轉全職 12 個月安全跑道。' },
 
     // --- 影音與攝影 (7) ---
     { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: null, d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },

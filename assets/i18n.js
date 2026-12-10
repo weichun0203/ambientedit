@@ -36,6 +36,15 @@
   // Exact-Match ZH -> EN Dictionary (Natural, Warm Editorial English)
   // ========================================================================
   var DICT = {
+    // --- 6 New Financial Literacy Courses (33 -> 39) ---
+    '39 堂': '39 Courses',
+    '💰 財商升級與人生財務決策': '💰 Financial Literacy & Life-Stage Decisions',
+    'ETF 全球指數投資與資產配置實戰': 'Global ETF Index Investing & Asset Allocation',
+    '行為財務學與投資心理實戰課': 'Behavioral Finance & Investing Psychology',
+    '台灣買房與房貸財務決策完全指南': 'Taiwan Home Buying & Mortgage Finance Guide',
+    '台灣上班族與投資人節稅攻略': 'Taiwan Tax Optimization for Employees & Investors',
+    'FIRE 財務自由與提早退休實戰藍圖': 'FIRE Financial Independence & Early Retirement Blueprint',
+    '一人公司與副業財務現金流實戰': 'Solo Business & Side-Hustle Cashflow Mastery',
     // --- Global Brand, Nav & Drawer ---
     '跳至主要內容': 'Skip to main content',
     '常溫編集所': 'Ambient Edit',

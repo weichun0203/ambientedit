@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通膨購買力試算機｜看懂 20 年後你的錢還值多少｜常溫編集所 Ambient Edit</title>
+  <meta name="description" content="免費通膨購買力計算機：輸入存款金額、年通膨率（CPI）與年數，立即圖解現金實質購買力縮水幅度，並對照定存與投資報酬的長期差距。">
+  <meta name="keywords" content="通膨計算機,購買力試算,CPI通膨率,現金縮水,常溫編集所">
+  <link rel="canonical" href="https://ambientedit.com/inflation-calculator">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="通膨購買力試算機｜看懂 20 年後你的錢還值多少｜常溫編集所">
+  <meta property="og:description" content="免費通膨購買力計算機：輸入存款金額、年通膨率（CPI）與年數，立即圖解現金實質購買力縮水幅度，並對照定存與投資報酬的長期差距。">
+  <meta property="og:url" content="https://ambientedit.com/inflation-calculator">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="通膨購買力試算機｜看懂 20 年後你的錢還值多少｜常溫編集所">
+  <meta name="twitter:description" content="免費通膨購買力計算機：輸入存款金額、年通膨率（CPI）與年數，立即圖解現金實質購買力縮水幅度，並對照定存與投資報酬的長期差距。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "通膨購買力試算機｜看懂 20 年後你的錢還值多少",
+    "url": "https://ambientedit.com/inflation-calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-TW",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "免費通膨購買力計算機：輸入存款金額、年通膨率（CPI）與年數，立即圖解現金實質購買力縮水幅度，並對照定存與投資報酬的長期差距。",
+    "publisher": { "@type": "Organization", "name": "常溫編集所 Ambient Edit Studio", "url": "https://ambientedit.com/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1040px; margin: 0 auto; padding: 24px 24px 72px; }
+    .tool-hero { text-align: center; padding: 20px 0 32px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-sans); font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; margin: 12px 0 10px; line-height: 1.3; }
+    .tool-hero p { max-width: 620px; margin: 0 auto; font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.75; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 16px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: var(--font-sans); font-size: 13.5px; color: var(--charcoal-soft); }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal); background: #faf8f5;
+    }
+    .field input[type="number"]:focus, .field select:focus { outline: none; border-color: var(--rose-dark); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: var(--font-sans);
+      font-size: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #443c39 100%);
+      color: var(--cream); border-radius: 16px; padding: 24px 22px; margin-bottom: 18px;
+    }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.blue .rh-label { color: #bfd0db; }
+    .rh-num { font-family: var(--font-sans); font-size: clamp(28px, 4.5vw, 38px); font-weight: 700; color: #fff; line-height: 1.2; }
+    .rh-sub { font-family: var(--font-sans); font-size: 13px; color: #d6ceca; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-box .sb-l { font-family: var(--font-sans); font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
+    .stat-box .sb-s { font-family: var(--font-sans); font-size: 11.5px; color: var(--rose-text); margin-top: 2px; }
+
+    .chart-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .chart-box h3 { font-size: 14px; font-family: var(--font-sans); font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.12); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 14px 16px; font-family: var(--font-sans);
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .paired-article {
+      margin-top: 36px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 22px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: var(--font-sans); font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 17px; color: var(--charcoal); margin: 4px 0 0; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: var(--font-sans); font-size: 13px; white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 56px; }
+      .calc-panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (41)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (41)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>通膨購買力試算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 通膨與購買力</span>
+    <h1>通膨購買力試算機</h1>
+    <p>錢存在銀行數字沒變，為什麼卻覺得越變越薄？拉動滑桿，親眼看見通膨如何悄悄吃掉購買力，以及「現金 vs 投資」的長期分岔。</p>
+  </section>
+
+  
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-trend-down" aria-hidden="true"></i> 試算參數設定</h2>
+      <div class="field">
+        <div class="field-top"><span>現在的現金金額（NT$）</span><span class="field-val" id="inf-v-amt"></span></div>
+        <input type="number" id="inf-amt" value="1000000" min="10000" step="50000">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>預估年通膨率</span><span class="field-val" id="inf-v-rate">2.5%</span></div>
+        <input type="range" id="inf-rate" min="1" max="6" step="0.1" value="2.5">
+        <div class="preset-row" style="margin-top:8px">
+          <button type="button" class="preset-btn" onclick="setInfRate(2.0)">台灣長期均值 2.0%</button>
+          <button type="button" class="preset-btn on" onclick="setInfRate(2.5)">溫和通膨 2.5%</button>
+          <button type="button" class="preset-btn" onclick="setInfRate(3.5)">體感物價 3.5%</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>經過年數</span><span class="field-val" id="inf-v-yrs">20 年</span></div>
+        <input type="range" id="inf-yrs" min="5" max="40" step="1" value="20">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>對照組：年化投資報酬率</span><span class="field-val" id="inf-v-ret">6.5%</span></div>
+        <input type="range" id="inf-ret" min="1" max="12" step="0.5" value="6.5">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero">
+        <div class="rh-label" id="inf-res-label">20 年後，這筆現金的「實質購買力」只剩</div>
+        <div class="rh-num" id="inf-real">NT$ 610,271</div>
+        <div class="rh-sub" id="inf-sub">購買力無形蒸發 39.0%，相當於現在 100 元便當未來要賣 164 元</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="sb-l">維持同等生活水準需準備</div><div class="sb-v" id="inf-need">NT$ 1,638,616</div><div class="sb-s">未來名目金額</div></div>
+        <div class="stat-box"><div class="sb-l">若改投入年化 <span id="inf-ret-tag">6.5%</span> 資產</div><div class="sb-v" id="inf-inv-real">NT$ 2,150,400</div><div class="sb-s">扣除通膨後實質購買力</div></div>
+      </div>
+
+      <div class="chart-box">
+        <h3>實質購買力走勢對比：純放現金 vs 穩健投資</h3>
+        <svg id="inf-svg" viewBox="0 0 460 190" role="img" aria-label="通膨購買力走勢對比圖"></svg>
+      </div>
+
+      <div class="insight-box" id="inf-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/inflation-purchasing-power-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解財經指南</div>
+      <h3>通膨如何悄悄吃掉你的存款？用 2.5% 通膨公式看懂 20 年後購買力真相</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+function setInfRate(r){ document.getElementById('inf-rate').value = r; calcInf(); }
+function calcInf(){
+  var fmt = function(n){ return 'NT$ ' + Math.round(n).toLocaleString('zh-TW'); };
+  var amt = Math.max(1000, +document.getElementById('inf-amt').value || 1000000);
+  var inf = (+document.getElementById('inf-rate').value || 2.5) / 100;
+  var yrs = +document.getElementById('inf-yrs').value || 20;
+  var ret = (+document.getElementById('inf-ret').value || 6.5) / 100;
+
+  document.getElementById('inf-v-amt').textContent = fmt(amt);
+  document.getElementById('inf-v-rate').textContent = (inf * 100).toFixed(1) + '%';
+  document.getElementById('inf-v-yrs').textContent = yrs + ' 年';
+  document.getElementById('inf-v-ret').textContent = (ret * 100).toFixed(1) + '%';
+  document.getElementById('inf-ret-tag').textContent = (ret * 100).toFixed(1) + '%';
+
+  var factor = Math.pow(1 + inf, yrs);
+  var realCash = amt / factor;
+  var lossPct = (1 - realCash / amt) * 100;
+  var bento = Math.round(100 * factor);
+  var needNominal = amt * factor;
+  var realInv = amt * Math.pow((1 + ret) / (1 + inf), yrs);
+
+  document.getElementById('inf-res-label').textContent = yrs + ' 年後，這筆現金的「實質購買力」只剩';
+  document.getElementById('inf-real').textContent = fmt(realCash);
+  document.getElementById('inf-sub').textContent = '購買力無形蒸發 ' + lossPct.toFixed(1) + '%，相當於現在 100 元餐點未來要賣 ' + bento + ' 元';
+  document.getElementById('inf-need').textContent = fmt(needNominal);
+  document.getElementById('inf-inv-real').textContent = fmt(realInv);
+
+  // Build SVG dual curve
+  var ptsCash = [], ptsInv = [], maxV = Math.max(amt, realInv) * 1.1;
+  for(var y=0; y<=yrs; y++){
+    var x = 44 + (y / yrs) * 396;
+    var vc = amt / Math.pow(1 + inf, y);
+    var vi = amt * Math.pow((1 + ret) / (1 + inf), y);
+    ptsCash.push(x.toFixed(1) + ',' + (162 - (vc / maxV) * 138).toFixed(1));
+    ptsInv.push(x.toFixed(1) + ',' + (162 - (vi / maxV) * 138).toFixed(1));
+  }
+  var baseLineY = (162 - (amt / maxV) * 138).toFixed(1);
+  document.getElementById('inf-svg').innerHTML =
+    '<line x1="44" y1="162" x2="440" y2="162" stroke="#d9d2cb" stroke-width="1"/>' +
+    '<line x1="44" y1="'+baseLineY+'" x2="440" y2="'+baseLineY+'" stroke="#c8c0bc" stroke-dasharray="4 4"/>' +
+    '<text x="48" y="'+(+baseLineY-5)+'" font-size="10.5" fill="#6b625f">原始購買力基準</text>' +
+    '<polyline fill="none" stroke="#556b7a" stroke-width="3" points="'+ptsInv.join(' ')+'"/>' +
+    '<polyline fill="none" stroke="#b8877b" stroke-width="3" points="'+ptsCash.join(' ')+'"/>' +
+    '<text x="44" y="180" font-size="11" fill="#6b625f">第 0 年</text>' +
+    '<text x="440" y="180" font-size="11" fill="#6b625f" text-anchor="end">第 '+yrs+' 年</text>' +
+    '<rect x="230" y="6" width="12" height="4" rx="2" fill="#556b7a"/><text x="246" y="12" font-size="11" fill="#2c2826">投資實質購買力</text>' +
+    '<rect x="345" y="6" width="12" height="4" rx="2" fill="#b8877b"/><text x="361" y="12" font-size="11" fill="#2c2826">純現金購買力</text>';
+
+  document.getElementById('inf-insight').innerHTML =
+    '<b>關鍵結論：</b>在 ' + (inf*100).toFixed(1) + '% 通膨下，純放現金看似「零風險」，實則是<b>百分之百確定的購買力縮水</b>。留下緊急預備金後，將長期資金投入能打敗通膨的資產，' + yrs + ' 年後實質購買力可相差 <b>' + (realInv / realCash).toFixed(1) + ' 倍</b>。';
+}
+['inf-amt','inf-rate','inf-yrs','inf-ret'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcInf); });
+calcInf();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+</body>
+</html>

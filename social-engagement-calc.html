@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自媒體 IG / YouTube 互動率與業配報價估算機｜常溫編集所 Ambient Edit</title>
+  <meta name="description" content="免費自媒體互動率（ER）計算機：輸入粉絲數與平均按讚、留言、收藏分享數，立即算出真實互動率等級與台灣市場業配報價參考區間。">
+  <meta name="keywords" content="IG互動率計算機,自媒體業配報價,微網紅報價,KOL互動率,社群數據分析">
+  <link rel="canonical" href="https://ambientedit.com/social-engagement-calc">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="自媒體 IG / YouTube 互動率與業配報價估算機｜常溫編集所">
+  <meta property="og:description" content="免費自媒體互動率（ER）計算機：輸入粉絲數與平均按讚、留言、收藏分享數，立即算出真實互動率等級與台灣市場業配報價參考區間。">
+  <meta property="og:url" content="https://ambientedit.com/social-engagement-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="自媒體 IG / YouTube 互動率與業配報價估算機｜常溫編集所">
+  <meta name="twitter:description" content="免費自媒體互動率（ER）計算機：輸入粉絲數與平均按讚、留言、收藏分享數，立即算出真實互動率等級與台灣市場業配報價參考區間。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "自媒體 IG / YouTube 互動率與業配報價估算機",
+    "url": "https://ambientedit.com/social-engagement-calc",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-TW",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "免費自媒體互動率（ER）計算機：輸入粉絲數與平均按讚、留言、收藏分享數，立即算出真實互動率等級與台灣市場業配報價參考區間。",
+    "publisher": { "@type": "Organization", "name": "常溫編集所 Ambient Edit Studio", "url": "https://ambientedit.com/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1040px; margin: 0 auto; padding: 24px 24px 72px; }
+    .tool-hero { text-align: center; padding: 20px 0 32px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-sans); font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; margin: 12px 0 10px; line-height: 1.3; }
+    .tool-hero p { max-width: 620px; margin: 0 auto; font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.75; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 18px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 16px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: var(--font-sans); font-size: 13.5px; color: var(--charcoal-soft); }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--charcoal); background: #faf8f5;
+    }
+    .field input[type="number"]:focus, .field select:focus { outline: none; border-color: var(--rose-dark); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: var(--font-sans);
+      font-size: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #443c39 100%);
+      color: var(--cream); border-radius: 16px; padding: 24px 22px; margin-bottom: 18px;
+    }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.blue .rh-label { color: #bfd0db; }
+    .rh-num { font-family: var(--font-sans); font-size: clamp(28px, 4.5vw, 38px); font-weight: 700; color: #fff; line-height: 1.2; }
+    .rh-sub { font-family: var(--font-sans); font-size: 13px; color: #d6ceca; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-box .sb-l { font-family: var(--font-sans); font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
+    .stat-box .sb-s { font-family: var(--font-sans); font-size: 11.5px; color: var(--rose-text); margin-top: 2px; }
+
+    .chart-box {
+      background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .chart-box h3 { font-size: 14px; font-family: var(--font-sans); font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.12); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 14px 16px; font-family: var(--font-sans);
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .paired-article {
+      margin-top: 36px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 22px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: var(--font-sans); font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 17px; color: var(--charcoal); margin: 4px 0 0; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: var(--font-sans); font-size: 13px; white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 56px; }
+      .calc-panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (58)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (100)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>自媒體互動率與業配報價估算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">BUSINESS · 自媒體經營工具</span>
+    <h1>自媒體互動率與業配報價估算機</h1>
+    <p>品牌挑合作創作者早就不再只看粉絲數！輸入近期 10 篇貼文的平均互動數據，算出你的真實互動率（ER）與合理報價參考。</p>
+  </section>
+
+  
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-sparkle" aria-hidden="true"></i> 帳號近期平均數據</h2>
+      <div class="field"><div class="field-top"><span>帳號粉絲總數</span></div><input type="number" id="e-fol" value="8500" min="100" step="500"></div>
+      <div class="field"><div class="field-top"><span>單篇平均按讚數</span></div><input type="number" id="e-like" value="320" min="0" step="10"></div>
+      <div class="field"><div class="field-top"><span>單篇平均留言數</span></div><input type="number" id="e-com" value="22" min="0" step="5"></div>
+      <div class="field"><div class="field-top"><span>單篇平均收藏＋分享數</span></div><input type="number" id="e-save" value="95" min="0" step="10"></div>
+    </div>
+    <div class="calc-panel">
+      <div class="result-hero blue">
+        <div class="rh-label">綜合互動率（Engagement Rate）</div>
+        <div class="rh-num" id="e-er">5.14%（🌟 優質高互動）</div>
+        <div class="rh-sub" id="e-tier">帳號層級：奈米／微網紅（Nano Influencer）</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="sb-l">單篇圖文業配參考區間</div><div class="sb-v" id="e-post">NT$ 4,500 ～ 8,000</div><div class="sb-s">視領域含金量與授權微調</div></div>
+        <div class="stat-box"><div class="sb-l">Reels / 短影音合作參考</div><div class="sb-v" id="e-reel">NT$ 8,000 ～ 15,000</div><div class="sb-s">含腳本拍攝剪輯製作費</div></div>
+      </div>
+      <div class="insight-box" id="e-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/creator-engagement-rate-pricing">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>粉絲不到一萬也能接業配？圖解「互動率計算公式」與微網紅報價區間參考</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var fmt = function(n){ return 'NT$ ' + Math.round(n/500)*500; };
+  function calc(){
+    var fol = Math.max(100, +document.getElementById('e-fol').value || 8500);
+    var like = Math.max(0, +document.getElementById('e-like').value || 0);
+    var com = Math.max(0, +document.getElementById('e-com').value || 0);
+    var save = Math.max(0, +document.getElementById('e-save').value || 0);
+
+    var tot = like + com + save;
+    var er = (tot / fol) * 100;
+    var grade = er >= 6 ? '🔥 頂尖超高黏著' : (er >= 3.5 ? '🌟 優質高互動' : (er >= 1.5 ? '✅ 穩定健康' : '⚠️ 建議優化互動鉤子'));
+    var tier = fol < 10000 ? '奈米創作者（<1 萬粉）' : (fol < 50000 ? '微網紅（1～5 萬粉）' : (fol < 200000 ? '中型 KOL（5～20 萬粉）' : '大型 KOL（20 萬粉+）'));
+
+    var mult = er >= 5 ? 1.35 : (er >= 3 ? 1.0 : 0.75);
+    var baseLow = Math.max(2500, fol * 0.45 * mult);
+    var baseHigh = Math.max(5000, fol * 0.85 * mult);
+    var reelLow = baseLow * 1.7;
+    var reelHigh = baseHigh * 1.9;
+
+    document.getElementById('e-er').textContent = er.toFixed(2) + '%（' + grade + '）';
+    document.getElementById('e-tier').textContent = '帳號層級：' + tier + '｜單篇總互動 ' + tot.toLocaleString('zh-TW') + ' 次';
+    document.getElementById('e-post').textContent = 'NT$ ' + (Math.round(baseLow/500)*500).toLocaleString('zh-TW') + ' ～ ' + (Math.round(baseHigh/500)*500).toLocaleString('zh-TW');
+    document.getElementById('e-reel').textContent = 'NT$ ' + (Math.round(reelLow/500)*500).toLocaleString('zh-TW') + ' ～ ' + (Math.round(reelHigh/500)*500).toLocaleString('zh-TW');
+    document.getElementById('e-insight').innerHTML =
+      '<b>報價加分秘訣：</b>若你的「收藏＋分享率（目前 ' + ((save/fol)*100).toFixed(2) + '%）」高於 1%，代表內容具高度實用與導購潛力，報價時務必截圖後台收藏數據放進 Media Kit，能直接提高 20%～40% 議價空間！';
+  }
+  ['e-fol','e-like','e-com','e-save'].forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+</body>
+</html>

@@ -9,11 +9,15 @@
 
   var STORAGE_KEY = 'ambient-lang';
   var origTextMap = new WeakMap();
-  var origAttrMap = new WeakMap();
+  var textEntries = [];
+  var attrEntries = [];
+  var seenTextNodes = new WeakSet();
+  var seenAttrEls = new WeakSet();
   var origDocTitle = document.title;
+  var enDocTitle = null;
   var currentLang = 'zh';
-  var isApplying = false;
   var observer = null;
+  var pendingRoots = new Set();
   var moTimer = null;
 
   // Detect initial language (?lang=en|zh overrides localStorage)
@@ -506,24 +510,30 @@
     updateToggleButtons();
   }
 
-  function applyTranslation(root) {
-    if (!root) root = document.body;
-    if (!root) return;
-    isApplying = true;
-
-    document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-TW';
-    document.documentElement.dataset.lang = currentLang;
-
-    // Translate document.title
-    if (currentLang === 'en') {
-      var titleParts = origDocTitle.split('｜');
-      var enTitle = titleParts.map(function (p) { return translateString(p); }).join(' | ');
-      document.title = enTitle;
-    } else {
-      document.title = origDocTitle;
+  function pauseObserver() {
+    if (observer) {
+      observer.takeRecords();
+      observer.disconnect();
     }
+  }
 
-    // Walk text nodes
+  function resumeObserver() {
+    if (observer && document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  // Scan a subtree ONCE and cache only nodes/attributes that actually have translations
+  function scanRoot(root) {
+    if (!root) return;
+
+    if (root.nodeType === 3) {
+      registerTextNode(root);
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (root.closest && (root.closest('[data-ambient-lang-btn="1"]') || root.closest('[data-no-i18n]'))) return;
+
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var p = node.parentElement;
@@ -542,45 +552,86 @@
 
     var node;
     while ((node = walker.nextNode())) {
-      if (!origTextMap.has(node)) {
-        origTextMap.set(node, node.nodeValue);
-      }
-      var orig = origTextMap.get(node);
-      if (currentLang === 'en') {
-        var translated = translateString(orig);
-        if (node.nodeValue !== translated) node.nodeValue = translated;
-      } else {
-        if (node.nodeValue !== orig) node.nodeValue = orig;
-      }
+      registerTextNode(node);
     }
 
-    // Translate attributes (placeholder, title, aria-label)
     var attrs = ['placeholder', 'title', 'aria-label'];
-    root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function (el) {
-      if (el.closest('[data-ambient-lang-btn="1"]')) return;
-      var saved = origAttrMap.get(el);
-      if (!saved) {
-        saved = {};
-        attrs.forEach(function (a) {
-          if (el.hasAttribute(a)) saved[a] = el.getAttribute(a);
-        });
-        origAttrMap.set(el, saved);
+    var els = root.matches && root.matches('[placeholder],[title],[aria-label]')
+      ? [root].concat(Array.prototype.slice.call(root.querySelectorAll('[placeholder],[title],[aria-label]')))
+      : Array.prototype.slice.call(root.querySelectorAll('[placeholder],[title],[aria-label]'));
+
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (seenAttrEls.has(el)) continue;
+      if (el.closest('[data-ambient-lang-btn="1"]')) continue;
+      seenAttrEls.add(el);
+      for (var j = 0; j < attrs.length; j++) {
+        var a = attrs[j];
+        if (!el.hasAttribute(a)) continue;
+        var zhVal = el.getAttribute(a);
+        var enVal = translateAttr(zhVal);
+        if (enVal !== zhVal) {
+          attrEntries.push({ el: el, attr: a, zh: zhVal, en: enVal });
+        }
       }
-      attrs.forEach(function (a) {
-        if (saved[a] === undefined) return;
-        var next = currentLang === 'en' ? translateAttr(saved[a]) : saved[a];
-        if (el.getAttribute(a) !== next) el.setAttribute(a, next);
-      });
-    });
+    }
+  }
+
+  function registerTextNode(node) {
+    if (seenTextNodes.has(node)) return;
+    var zh = node.nodeValue;
+    var en = translateString(zh);
+    seenTextNodes.add(node);
+    if (en !== zh) {
+      origTextMap.set(node, zh);
+      textEntries.push({ node: node, zh: zh, en: en });
+    }
+  }
+
+  function applyCached() {
+    pauseObserver();
+
+    var isEn = currentLang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-TW';
+    document.documentElement.dataset.lang = currentLang;
+
+    if (enDocTitle === null) {
+      enDocTitle = origDocTitle.split('｜').map(function (p) { return translateString(p); }).join(' | ');
+    }
+    var targetTitle = isEn ? enDocTitle : origDocTitle;
+    if (document.title !== targetTitle) document.title = targetTitle;
+
+    // Fast O(k) toggle over only connected translatable entries (sub-millisecond)
+    var liveText = [];
+    for (var i = 0; i < textEntries.length; i++) {
+      var t = textEntries[i];
+      if (!t.node.isConnected) continue;
+      liveText.push(t);
+      var nextTxt = isEn ? t.en : t.zh;
+      if (t.node.nodeValue !== nextTxt) t.node.nodeValue = nextTxt;
+    }
+    textEntries = liveText;
+
+    var liveAttr = [];
+    for (var j = 0; j < attrEntries.length; j++) {
+      var a = attrEntries[j];
+      if (!a.el.isConnected) continue;
+      liveAttr.push(a);
+      var nextVal = isEn ? a.en : a.zh;
+      if (a.el.getAttribute(a.attr) !== nextVal) a.el.setAttribute(a.attr, nextVal);
+    }
+    attrEntries = liveAttr;
 
     updateToggleButtons();
-    isApplying = false;
+    resumeObserver();
   }
 
   function setLang(lang) {
-    currentLang = lang === 'en' ? 'en' : 'zh';
+    var next = lang === 'en' ? 'en' : 'zh';
+    if (next === currentLang) return;
+    currentLang = next;
     try { localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) {}
-    applyTranslation(document.body);
+    applyCached();
     try {
       window.dispatchEvent(new CustomEvent('ambient:langchange', { detail: { lang: currentLang } }));
     } catch (e) {}
@@ -589,35 +640,40 @@
   function startObserver() {
     if (observer || !document.body || typeof MutationObserver === 'undefined') return;
     observer = new MutationObserver(function (mutations) {
-      if (isApplying) return;
-      // Mount toggle if Course World topbar was dynamically injected
-      if (!document.querySelector('[data-ambient-lang-btn="1"]')) {
-        mountToggleButtons();
-      }
-      if (currentLang !== 'en') return;
-      // Reset cached original text for mutated characterData if app updated text (e.g. scripture switcher or search counter)
-      mutations.forEach(function (m) {
-        if (m.type === 'characterData' && m.target && !isApplying) {
-          origTextMap.set(m.target, m.target.nodeValue);
-        } else if (m.type === 'childList' && m.addedNodes.length) {
-          m.addedNodes.forEach(function (n) {
-            if (n.nodeType === 3) origTextMap.set(n, n.nodeValue);
-          });
+      var needsMount = !document.querySelector('[data-ambient-lang-btn="1"]');
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType === 1 || n.nodeType === 3) pendingRoots.add(n);
         }
-      });
+      }
+      if (!needsMount && pendingRoots.size === 0) return;
+
       clearTimeout(moTimer);
       moTimer = setTimeout(function () {
-        applyTranslation(document.body);
-      }, 30);
+        pauseObserver();
+        if (needsMount) mountToggleButtons();
+        pendingRoots.forEach(function (r) {
+          if (r.isConnected) scanRoot(r);
+        });
+        pendingRoots.clear();
+        if (currentLang === 'en') {
+          applyCached();
+        } else {
+          resumeObserver();
+        }
+      }, 40);
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    resumeObserver();
   }
 
   function init() {
     injectStyles();
     mountToggleButtons();
+    scanRoot(document.body);
     if (currentLang === 'en') {
-      applyTranslation(document.body);
+      applyCached();
     } else {
       document.documentElement.dataset.lang = 'zh';
       updateToggleButtons();
@@ -629,7 +685,7 @@
     getLang: function () { return currentLang; },
     setLang: setLang,
     toggle: function () { setLang(currentLang === 'zh' ? 'en' : 'zh'); },
-    apply: function () { applyTranslation(document.body); }
+    apply: function () { scanRoot(document.body); applyCached(); }
   };
 
   if (document.readyState === 'loading') {

@@ -13,15 +13,18 @@
     <meta charset="UTF-8">
     <!-- 加入 maximum-scale=1.0 與 user-scalable=no 徹底鎖定手機版縮放與滑動 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>常溫訂購單小幫手｜Ambient Order Helper</title>
-    <meta name="description" content="常溫編集所訂購單小幫手，快速點選商品、自動計算運費與面交金額，一鍵複製清晰專業的訂購明細。">
+    <title>線上訂購單與出貨單產生器｜免費快速建立商品明細、自動加總金額與專業訂單匯出｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="訂購單產生器, 線上出貨單製作, 團購訂單明細工具, 微商接單對帳表, 商品報價訂購單範本, 免註冊訂單小幫手, 手作烘焙接單表格, 自動加總訂購單, 免費小型電商工具">
+    <meta name="description" content="免費免登入線上訂購單與出貨明細表產生器：適合一人電商、IG 微商、手作烘焙與團購主快速輸入買家資訊、商品品項數量單價與運費折扣，自動計算應收總額並產出乾淨專業的訂單確認畫面。">
     <link rel="canonical" href="https://ambientedit.com/shipping-order">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
     <meta name="theme-color" content="#d4a59a">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="常溫訂購單小幫手｜Ambient Order Helper">
-    <meta property="og:description" content="常溫編集所訂購單小幫手，快速點選商品、自動計算運費與面交金額，一鍵複製清晰專業的訂購明細。">
+    <meta property="og:title" content="線上訂購單與出貨單產生器｜免費快速建立商品明細、自動加總金額與專業訂單匯出｜常溫編集所">
+    <meta property="og:description" content="免費免登入線上訂購單與出貨明細表產生器：適合一人電商、IG 微商、手作烘焙與團購主快速輸入買家資訊、商品品項數量單價與運費折扣，自動計算應收總額並產出乾淨專業的訂單確認畫面。">
     <meta property="og:url" content="https://ambientedit.com/shipping-order">
     <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
     <meta property="og:locale" content="zh_TW">
@@ -29,8 +32,8 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="常溫訂購單小幫手｜Ambient Order Helper">
-    <meta name="twitter:description" content="常溫編集所訂購單小幫手，快速點選商品、自動計算運費與面交金額，一鍵複製清晰專業的訂購明細。">
+    <meta name="twitter:title" content="線上訂購單與出貨單產生器｜免費快速建立商品明細、自動加總金額與專業訂單匯出｜常溫編集所">
+    <meta name="twitter:description" content="免費免登入線上訂購單與出貨明細表產生器：適合一人電商、IG 微商、手作烘焙與團購主快速輸入買家資訊、商品品項數量單價與運費折扣，自動計算應收總額並產出乾淨專業的訂單確認畫面。">
     <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     
     <!-- Google Fonts -->
@@ -87,24 +90,131 @@
         }
     </style>
 
-    <script type="application/ld+json">
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "常溫訂購單小幫手",
+      "@id": "https://ambientedit.com/shipping-order#app",
+      "name": "線上訂購單與出貨明細產生器",
       "url": "https://ambientedit.com/shipping-order",
-      "description": "常溫編集所訂購單小幫手，快速點選商品、自動計算運費與面交金額，一鍵複製清晰專業的訂購明細。",
-      "applicationCategory": "UtilitiesApplication",
+      "description": "免費免登入線上訂購單與出貨明細表產生器：適合一人電商、IG 微商、手作烘焙與團購主快速輸入買家資訊、商品品項數量單價與運費折扣，自動計算應收總額並產出乾淨專業的訂單確認畫面。",
+      "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
       "inLanguage": "zh-TW",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+      "isAccessibleForFree": true,
+      "keywords": "訂購單產生器, 線上出貨單製作, 團購訂單明細工具, 微商接單對帳表, 商品報價訂購單範本, 免註冊訂單小幫手, 手作烘焙接單表格, 自動加總訂購單, 免費小型電商工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
       "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
         "@type": "Organization",
         "name": "常溫編集所 Ambient Edit Studio",
-        "url": "https://ambientedit.com/"
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/shipping-order#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "團購微商與商務接單工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "線上訂購單與出貨明細產生器",
+          "item": "https://ambientedit.com/shipping-order"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/shipping-order#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一張清楚不產生糾紛的訂購單／出貨確認單應該包含哪些資訊？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議必備 6 項核心資訊：① 訂單日期與編號、② 訂購人姓名與收件門市／地址、③ 各品項規格、數量與單價、④ 運費與滿額免運折抵、⑤ 應付總金額，以及 ⑥ 預計出貨日與退換貨須知。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小規模私訊接單跟開正式服務報價單，該選哪一個工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "販售實體商品、多品項數量加總與含運對帳最適合用本頁「訂購單小幫手」；若是設計、顧問、剪輯等專案服務報價（需計算勞報單扣繳與合作條款），則推薦使用「自由接案報價單產生器（/freelance-quote）」。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以在手機或平板上直接開單截圖傳給客人嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以！版面專為直覺點選與乾淨閱讀設計，在平板或電腦上填好後即可快速截圖或列印成出貨隨箱明細。"
+          }
+        }
+      ]
     }
-    </script>
+  ]
+}
+</script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:960px;width:calc(100% - 32px);margin:44px auto 28px;padding:28px 26px;background:rgba(255,255,255,0.86);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+.ae-seo-fab{position:fixed;left:14px;bottom:14px;z-index:900;padding:7px 13px;border-radius:999px;border:1px solid #dfd7cd;background:rgba(253,251,247,0.94);backdrop-filter:blur(8px);color:#4a4240;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(44,40,38,0.10);transition:all .2s}
+.ae-seo-fab:hover{background:#2c2826;color:#fdfbf7;border-color:#2c2826}
+.ae-seo-modal-wrap{position:fixed;inset:0;z-index:1350;background:rgba(28,25,24,0.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.ae-seo-modal-wrap.is-open{display:flex}
+.ae-seo-modal-card{max-width:720px;width:100%;max-height:86vh;overflow-y:auto;background:#fdfbf7;border:1px solid #e6dfd7;border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.22)}
+.ae-seo-modal-close{position:sticky;top:0;float:right;width:32px;height:32px;border-radius:50%;border:1px solid #dfd7cd;background:#fff;color:#2c2826;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:28px auto 20px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.ae-seo-fab,.ae-seo-modal-wrap{display:none !important}}
+</style>
 </head>
 <body class="bg-noise font-sans selection:bg-brand-sage selection:text-white">
 
@@ -200,7 +310,36 @@
     </main>
 
     <!-- Application Logic -->
-    <script>
+    <!-- AE-SEO-START -->
+<button type="button" class="ae-seo-fab" onclick="document.getElementById('ae-seo-modal').classList.add('is-open')" aria-label="開啟工具說明與常見問題">? 工具指南・FAQ</button>
+<div id="ae-seo-modal" class="ae-seo-modal-wrap" onclick="if(event.target===this)this.classList.remove('is-open')">
+  <section class="ae-seo-modal-card" aria-label="線上訂購單與出貨明細產生器 使用指南與常見問題">
+    <button type="button" class="ae-seo-modal-close" onclick="document.getElementById('ae-seo-modal').classList.remove('is-open')" aria-label="關閉">×</button>
+    
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">線上訂購單與出貨明細產生器｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">透過 LINE 或 IG 私訊接單時，純文字來回核對品項與運費既花時間又容易算錯金額。用簡潔高質感的訂購單小幫手一鍵整齊列出明細與總計，截圖或匯出傳給客人確認，第一眼就展現讓人安心匯款的專業度。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>一張清楚不產生糾紛的訂購單／出貨確認單應該包含哪些資訊？</summary><p>建議必備 6 項核心資訊：① 訂單日期與編號、② 訂購人姓名與收件門市／地址、③ 各品項規格、數量與單價、④ 運費與滿額免運折抵、⑤ 應付總金額，以及 ⑥ 預計出貨日與退換貨須知。</p></details>
+    <details class="ae-seo-faq"><summary>小規模私訊接單跟開正式服務報價單，該選哪一個工具？</summary><p>販售實體商品、多品項數量加總與含運對帳最適合用本頁「訂購單小幫手」；若是設計、顧問、剪輯等專案服務報價（需計算勞報單扣繳與合作條款），則推薦使用「自由接案報價單產生器（/freelance-quote）」。</p></details>
+    <details class="ae-seo-faq"><summary>可以在手機或平板上直接開單截圖傳給客人嗎？</summary><p>可以！版面專為直覺點選與乾淨閱讀設計，在平板或電腦上填好後即可快速截圖或列印成出貨隨箱明細。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/freelance-order-quotation-guide" class="ae-seo-rel-link is-article">📖 專欄圖解：接案與小店怎麼寫專業報價單／訂購單？避免收不到尾款的 6 個必備欄位 →</a>
+      <a href="/shipping-fee-calculator" class="ae-seo-rel-link">跨境電商運費與毛利報價計算機</a>
+      <a href="/freelance-quote" class="ae-seo-rel-link">自由接案真實時薪＆質感報價單產生器</a>
+      <a href="/roi-break-even" class="ae-seo-rel-link">創業損益兩平與毛利率計算機</a>
+      <a href="/qr-code" class="ae-seo-rel-link">免費 QR Code 線上產生器</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 58 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#訂購單產生器</span><span class="ae-seo-kw">#線上出貨單製作</span><span class="ae-seo-kw">#團購訂單明細工具</span><span class="ae-seo-kw">#微商接單對帳表</span><span class="ae-seo-kw">#商品報價訂購單範本</span><span class="ae-seo-kw">#免註冊訂單小幫手</span><span class="ae-seo-kw">#手作烘焙接單表格</span><span class="ae-seo-kw">#自動加總訂購單</span><span class="ae-seo-kw">#免費小型電商工具</span></div>
+  </div>
+  </section>
+</div>
+<!-- AE-SEO-END -->
+<script>
         const SHIPPING_PRICE = 38;
         
         // 統一管理所有商品資料

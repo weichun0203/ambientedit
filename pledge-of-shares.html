@@ -12,16 +12,18 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>常溫股票質押計算機 Pro｜Ambient Stock Pledge Calculator Pro</title>
+    <title>股票質押計算機 Pro｜130%維持率試算、追繳斷頭價預警＆股價崩跌壓力測試｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     
-    <meta name="description" content="常溫編集所提供之免費線上股票質押計算機。透過溫潤清晰的介面，輕鬆試算維持率、追繳斷頭價、資金成本，並提供壓力測試滑桿與補繳救援方案，助您安穩控管風險。">
+    <meta name="description" content="免費線上專業版台股股票質押維持率計算機：輸入質押股數（張數）、目前股價、借款金額與質押年利率，即時算出當前維持率、130%/133% 追繳斷頭門檻股價、可承受最大跌幅，並內建股價崩盤滑桿與補繳現金／補股救援試算。">
     <link rel="canonical" href="https://ambientedit.com/pledge-of-shares">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
     <meta name="theme-color" content="#d4a59a">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="常溫股票質押計算機 Pro｜Ambient Stock Pledge Calculator Pro">
-    <meta property="og:description" content="常溫編集所提供之免費線上股票質押計算機。透過溫潤清晰的介面，輕鬆試算維持率、追繳斷頭價、資金成本，並提供壓力測試滑桿與補繳救援方案，助您安穩控管風險。">
+    <meta property="og:title" content="股票質押計算機 Pro｜130%維持率試算、追繳斷頭價預警＆股價崩跌壓力測試｜常溫編集所">
+    <meta property="og:description" content="免費線上專業版台股股票質押維持率計算機：輸入質押股數（張數）、目前股價、借款金額與質押年利率，即時算出當前維持率、130%/133% 追繳斷頭門檻股價、可承受最大跌幅，並內建股價崩盤滑桿與補繳現金／補股救援試算。">
     <meta property="og:url" content="https://ambientedit.com/pledge-of-shares">
     <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
     <meta property="og:locale" content="zh_TW">
@@ -29,26 +31,10 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="常溫股票質押計算機 Pro｜Ambient Stock Pledge Calculator Pro">
-    <meta name="twitter:description" content="常溫編集所提供之免費線上股票質押計算機。透過溫潤清晰的介面，輕鬆試算維持率、追繳斷頭價、資金成本，並提供壓力測試滑桿與補繳救援方案，助您安穩控管風險。">
+    <meta name="twitter:title" content="股票質押計算機 Pro｜130%維持率試算、追繳斷頭價預警＆股價崩跌壓力測試｜常溫編集所">
+    <meta name="twitter:description" content="免費線上專業版台股股票質押維持率計算機：輸入質押股數（張數）、目前股價、借款金額與質押年利率，即時算出當前維持率、130%/133% 追繳斷頭門檻股價、可承受最大跌幅，並內建股價崩盤滑桿與補繳現金／補股救援試算。">
     <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
-    <meta name="keywords" content="股票質押, 維持率計算, 追繳斷頭價, 股票貸款, 133%維持率, 斷頭, 常溫編集所, 財務試算, 壓力測試">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "常溫股票質押計算機 Pro",
-      "description": "提供股票質押維持率試算、斷頭價預警、壓力測試及資金成本計算的進階財務工具。",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "inLanguage": "zh-TW",
-      "publisher": {
-        "@type": "Organization",
-        "name": "常溫編集所 Ambient Edit Studio"
-      }
-    }
-    </script>
+    <meta name="keywords" content="股票質押計算機, 質押維持率試算, 130%維持率斷頭價計算, 股票質押追繳試算, 存股質押壓力測試, 股票貸款利息與成數LTV, 質押補錢補股計算, 台股ETF質押風控, 免費股票質押工具">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +112,132 @@
             border: none;
         }
     </style>
+
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/pledge-of-shares#app",
+      "name": "股票質押維持率與斷頭價計算機 Pro",
+      "url": "https://ambientedit.com/pledge-of-shares",
+      "description": "免費線上專業版台股股票質押維持率計算機：輸入質押股數（張數）、目前股價、借款金額與質押年利率，即時算出當前維持率、130%/133% 追繳斷頭門檻股價、可承受最大跌幅，並內建股價崩盤滑桿與補繳現金／補股救援試算。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "股票質押計算機, 質押維持率試算, 130%維持率斷頭價計算, 股票質押追繳試算, 存股質押壓力測試, 股票貸款利息與成數LTV, 質押補錢補股計算, 台股ETF質押風控, 免費股票質押工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/pledge-of-shares#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "進階資產活化與風控工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "股票質押維持率與斷頭價計算機 Pro",
+          "item": "https://ambientedit.com/pledge-of-shares"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/pledge-of-shares#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "股票質押的「整戶維持率」公式怎麼算？低於多少會被追繳斷頭？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "質押維持率 ＝（質押股票總市值 ÷ 借款本金總額）× 100%。若拿市值 100 萬股票借出最高 6 成（60 萬），初始維持率為 166.7%；台灣券商與銀行法定追繳門檻多為 130%（部分機構為 133% 或 140%），跌破未於期限內補足擔保品就會面臨強制賣出斷頭。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "股票質押借幾成（初始維持率多少）才能安心睡得著覺？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "若借滿 6 成（維持率 166.7%），股價只要下跌約 22% 就會觸及 130% 追繳線，隨便遇到一次中型回檔就會驚心動魄！穩健存股族通常建議「只借市值的 3 成～3.5 成（初始維持率約 285%～333%）」，即使遇到股災暴跌 50% 依然在安全線之上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "萬一股價大跌導致維持率快跌破 130% 時，補現金跟補股票哪個比較好？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「直接償還部分借款本金（分母變小）」拉升維持率的效率最高且不受次日股價繼續下跌影響；本計算機內建「補繳救援試算面板」，會直接幫您算出回到安全水位（如 166%）分別需要還多少現金或補匯入幾張股票。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:960px;width:calc(100% - 32px);margin:44px auto 28px;padding:28px 26px;background:rgba(255,255,255,0.86);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+.ae-seo-fab{position:fixed;left:14px;bottom:14px;z-index:900;padding:7px 13px;border-radius:999px;border:1px solid #dfd7cd;background:rgba(253,251,247,0.94);backdrop-filter:blur(8px);color:#4a4240;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(44,40,38,0.10);transition:all .2s}
+.ae-seo-fab:hover{background:#2c2826;color:#fdfbf7;border-color:#2c2826}
+.ae-seo-modal-wrap{position:fixed;inset:0;z-index:1350;background:rgba(28,25,24,0.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.ae-seo-modal-wrap.is-open{display:flex}
+.ae-seo-modal-card{max-width:720px;width:100%;max-height:86vh;overflow-y:auto;background:#fdfbf7;border:1px solid #e6dfd7;border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.22)}
+.ae-seo-modal-close{position:sticky;top:0;float:right;width:32px;height:32px;border-radius:50%;border:1px solid #dfd7cd;background:#fff;color:#2c2826;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:28px auto 20px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.ae-seo-fab,.ae-seo-modal-wrap{display:none !important}}
+</style>
 </head>
 <body class="font-sans min-h-screen flex flex-col pt-10 pb-16 px-4 md:px-8 selection:bg-brand-sage selection:text-white">
 
@@ -515,7 +627,31 @@
 
     </main>
 
-    <footer class="mt-20 pt-8 border-t border-brand-sand flex flex-col items-center gap-5">
+    <!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="股票質押維持率與斷頭價計算機 Pro 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">股票質押維持率與斷頭價計算機 Pro｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">「不賣出長期存股也能借出低利資金」讓股票質押成為許多存股族活化資產的工具，但槓桿背後最大的敵人是突如其來的系統性股災。借款前先用壓力測試滑桿模擬大盤重挫 30%～40% 時你的維持率還剩多少，守住絕不斷頭的安全底線。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>股票質押的「整戶維持率」公式怎麼算？低於多少會被追繳斷頭？</summary><p>質押維持率 ＝（質押股票總市值 ÷ 借款本金總額）× 100%。若拿市值 100 萬股票借出最高 6 成（60 萬），初始維持率為 166.7%；台灣券商與銀行法定追繳門檻多為 130%（部分機構為 133% 或 140%），跌破未於期限內補足擔保品就會面臨強制賣出斷頭。</p></details>
+    <details class="ae-seo-faq"><summary>股票質押借幾成（初始維持率多少）才能安心睡得著覺？</summary><p>若借滿 6 成（維持率 166.7%），股價只要下跌約 22% 就會觸及 130% 追繳線，隨便遇到一次中型回檔就會驚心動魄！穩健存股族通常建議「只借市值的 3 成～3.5 成（初始維持率約 285%～333%）」，即使遇到股災暴跌 50% 依然在安全線之上。</p></details>
+    <details class="ae-seo-faq"><summary>萬一股價大跌導致維持率快跌破 130% 時，補現金跟補股票哪個比較好？</summary><p>「直接償還部分借款本金（分母變小）」拉升維持率的效率最高且不受次日股價繼續下跌影響；本計算機內建「補繳救援試算面板」，會直接幫您算出回到安全水位（如 166%）分別需要還多少現金或補匯入幾張股票。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/stock-pledge-risk-guide" class="ae-seo-rel-link is-article">📖 專欄圖解：股票質押是什麼？一篇看懂「維持率 130%」、追繳斷頭價與安全水位試算 →</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/dividend-investing" class="ae-seo-rel-link">存股加薪與股息被動收入計算機</a>
+      <a href="/stock-analysis" class="ae-seo-rel-link">定期定額存股成本與微笑曲線分析</a>
+      <a href="/net-worth-tracker" class="ae-seo-rel-link">個人資產負債表與淨值體檢計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 58 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#股票質押計算機</span><span class="ae-seo-kw">#質押維持率試算</span><span class="ae-seo-kw">#130%維持率斷頭價計算</span><span class="ae-seo-kw">#股票質押追繳試算</span><span class="ae-seo-kw">#存股質押壓力測試</span><span class="ae-seo-kw">#股票貸款利息與成數LTV</span><span class="ae-seo-kw">#質押補錢補股計算</span><span class="ae-seo-kw">#台股ETF質押風控</span><span class="ae-seo-kw">#免費股票質押工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+<footer class="mt-20 pt-8 border-t border-brand-sand flex flex-col items-center gap-5">
         <div class="flex gap-6">
             <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" class="text-brand-sage hover:text-brand-ink transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-soft border border-brand-sand" aria-label="LINE@">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

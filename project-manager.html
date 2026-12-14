@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>常溫專案進度管理｜Ambient Project Tracker</title>
-    <meta name="description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <title>輕量級線上專案管理系統｜免費 WBS 階段拆解與視覺化進度追蹤看板（免註冊）｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="線上專案管理工具免費, 輕量級專案進度看板, WBS工作拆解線上工具, 免註冊Kanban看板, 個人專案追蹤系統, 接案進度管理儀表板, 里程碑任務拆解表, 網頁版專案管理APP, 常溫生產力工具">
+    <meta name="description" content="免費免登入線上輕量專案管理儀表板：結合 WBS 工作分解結構與看板進度可視化，快速建立專案里程碑、子任務狀態與整體完成百分比，資料自動儲存於本機瀏覽器，適合一人專案、接案者與小團隊敏捷追蹤。">
     <link rel="canonical" href="https://ambientedit.com/project-manager">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
     <meta name="theme-color" content="#d4a59a">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="常溫專案進度管理｜Ambient Project Tracker">
-    <meta property="og:description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <meta property="og:title" content="輕量級線上專案管理系統｜免費 WBS 階段拆解與視覺化進度追蹤看板（免註冊）｜常溫編集所">
+    <meta property="og:description" content="免費免登入線上輕量專案管理儀表板：結合 WBS 工作分解結構與看板進度可視化，快速建立專案里程碑、子任務狀態與整體完成百分比，資料自動儲存於本機瀏覽器，適合一人專案、接案者與小團隊敏捷追蹤。">
     <meta property="og:url" content="https://ambientedit.com/project-manager">
     <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
     <meta property="og:locale" content="zh_TW">
@@ -19,8 +22,8 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="常溫專案進度管理｜Ambient Project Tracker">
-    <meta name="twitter:description" content="常溫編集所專案進度管理系統，透過階段拆解、任務追蹤與視覺化完成度儀表板，溫柔且有條理地推進每一個重要專案。">
+    <meta name="twitter:title" content="輕量級線上專案管理系統｜免費 WBS 階段拆解與視覺化進度追蹤看板（免註冊）｜常溫編集所">
+    <meta name="twitter:description" content="免費免登入線上輕量專案管理儀表板：結合 WBS 工作分解結構與看板進度可視化，快速建立專案里程碑、子任務狀態與整體完成百分比，資料自動儲存於本機瀏覽器，適合一人專案、接案者與小團隊敏捷追蹤。">
     <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     
     <!-- Google tag (gtag.js) -->
@@ -33,20 +36,6 @@
     </script>
 
     <!-- Json-ld 結構化資料 -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "常溫專案進度管理｜Ambient Project Tracker",
-      "description": "常溫編集所專屬專案進度管理系統，透過系統化的拖曳介面，掌握每一個品牌專案的生命週期與任務細節。",
-      "applicationCategory": "BusinessApplication",
-      "provider": {
-        "@type": "Organization",
-        "name": "常溫編集所 Ambient Edit Studio",
-        "url": "https://ambientedit.com/project-manager"
-      }
-    }
-    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -105,6 +94,132 @@
             border-radius: 4px;
         }
     </style>
+
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/project-manager#app",
+      "name": "線上專案管理與 WBS 看板系統",
+      "url": "https://ambientedit.com/project-manager",
+      "description": "免費免登入線上輕量專案管理儀表板：結合 WBS 工作分解結構與看板進度可視化，快速建立專案里程碑、子任務狀態與整體完成百分比，資料自動儲存於本機瀏覽器，適合一人專案、接案者與小團隊敏捷追蹤。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "線上專案管理工具免費, 輕量級專案進度看板, WBS工作拆解線上工具, 免註冊Kanban看板, 個人專案追蹤系統, 接案進度管理儀表板, 里程碑任務拆解表, 網頁版專案管理APP, 常溫生產力工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/project-manager#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "專案管理與進度追蹤工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "線上專案管理與 WBS 看板系統",
+          "item": "https://ambientedit.com/project-manager"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/project-manager#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什麼是專案管理的「WBS（工作分解結構 Work Breakdown Structure）」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WBS 是將一個龐大模糊的專案目標，由上而下拆解成「階段里程碑 → 可交付成果 → 單一可在 1～2 天內完成的具體任務」的方法；只要拆得夠細，就不會在截止日前兩天才發現進度嚴重落後。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這款專案管理系統的資料儲存在哪裡？關掉瀏覽器會消失嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "系統會即時將您的所有專案與任務進度自動儲存在當前裝置瀏覽器的本機空間（localStorage），下次打開同一個瀏覽器就能無縫接續編輯，無需登入也不必擔心機密專案外流。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何同時管理多個專案而不混亂？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議每個專案階段將「進行中（WIP）」的任務同時限制在 2～3 項以內，先專注推完一項再拉入下一項，整體交付速度反而比十件事同時開工快上一倍。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:960px;width:calc(100% - 32px);margin:44px auto 28px;padding:28px 26px;background:rgba(255,255,255,0.86);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+.ae-seo-fab{position:fixed;left:14px;bottom:14px;z-index:900;padding:7px 13px;border-radius:999px;border:1px solid #dfd7cd;background:rgba(253,251,247,0.94);backdrop-filter:blur(8px);color:#4a4240;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(44,40,38,0.10);transition:all .2s}
+.ae-seo-fab:hover{background:#2c2826;color:#fdfbf7;border-color:#2c2826}
+.ae-seo-modal-wrap{position:fixed;inset:0;z-index:1350;background:rgba(28,25,24,0.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.ae-seo-modal-wrap.is-open{display:flex}
+.ae-seo-modal-card{max-width:720px;width:100%;max-height:86vh;overflow-y:auto;background:#fdfbf7;border:1px solid #e6dfd7;border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.22)}
+.ae-seo-modal-close{position:sticky;top:0;float:right;width:32px;height:32px;border-radius:50%;border:1px solid #dfd7cd;background:#fff;color:#2c2826;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:28px auto 20px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.ae-seo-fab,.ae-seo-modal-wrap{display:none !important}}
+</style>
 </head>
 <!-- 使用 100dvh 確保手機版瀏覽器網址列不會遮擋內容 -->
 <body class="text-brand-ink font-sans h-[100dvh] overflow-hidden flex flex-col selection:bg-brand-sage selection:text-white">
@@ -295,7 +410,36 @@
         </main>
     </div>
 
-    <script>
+    <!-- AE-SEO-START -->
+<button type="button" class="ae-seo-fab" onclick="document.getElementById('ae-seo-modal').classList.add('is-open')" aria-label="開啟工具說明與常見問題">? 工具指南・FAQ</button>
+<div id="ae-seo-modal" class="ae-seo-modal-wrap" onclick="if(event.target===this)this.classList.remove('is-open')">
+  <section class="ae-seo-modal-card" aria-label="線上專案管理與 WBS 看板系統 使用指南與常見問題">
+    <button type="button" class="ae-seo-modal-close" onclick="document.getElementById('ae-seo-modal').classList.remove('is-open')" aria-label="關閉">×</button>
+    
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">線上專案管理與 WBS 看板系統｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">大型企業專案軟體動輒要申請帳號、邀請權限、設定十幾種複雜欄位，有時我們只是想乾淨俐落地管好手上的 2～3 個核心專案！打開瀏覽器就能直接把大專案拆成階段任務、即時掌握整體完成率，享受零摩擦的推進快感。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>什麼是專案管理的「WBS（工作分解結構 Work Breakdown Structure）」？</summary><p>WBS 是將一個龐大模糊的專案目標，由上而下拆解成「階段里程碑 → 可交付成果 → 單一可在 1～2 天內完成的具體任務」的方法；只要拆得夠細，就不會在截止日前兩天才發現進度嚴重落後。</p></details>
+    <details class="ae-seo-faq"><summary>這款專案管理系統的資料儲存在哪裡？關掉瀏覽器會消失嗎？</summary><p>系統會即時將您的所有專案與任務進度自動儲存在當前裝置瀏覽器的本機空間（localStorage），下次打開同一個瀏覽器就能無縫接續編輯，無需登入也不必擔心機密專案外流。</p></details>
+    <details class="ae-seo-faq"><summary>如何同時管理多個專案而不混亂？</summary><p>建議每個專案階段將「進行中（WIP）」的任務同時限制在 2～3 項以內，先專注推完一項再拉入下一項，整體交付速度反而比十件事同時開工快上一倍。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/project-wbs-kanban-guide" class="ae-seo-rel-link is-article">📖 專欄圖解：專案總是延誤怎麼辦？用「WBS 工作拆解 × 看板管理」掌控進度不爆肝 →</a>
+      <a href="/flow-chart" class="ae-seo-rel-link">線上流程圖設計工具</a>
+      <a href="/meeting-cost-calc" class="ae-seo-rel-link">會議隱形成本與效率試算機</a>
+      <a href="/freelance-quote" class="ae-seo-rel-link">自由接案真實時薪＆質感報價單產生器</a>
+      <a href="/pomodoro-focus" class="ae-seo-rel-link">番茄鐘與深度工作專注計時器</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 58 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#線上專案管理工具免費</span><span class="ae-seo-kw">#輕量級專案進度看板</span><span class="ae-seo-kw">#WBS工作拆解線上工具</span><span class="ae-seo-kw">#免註冊Kanban看板</span><span class="ae-seo-kw">#個人專案追蹤系統</span><span class="ae-seo-kw">#接案進度管理儀表板</span><span class="ae-seo-kw">#里程碑任務拆解表</span><span class="ae-seo-kw">#網頁版專案管理APP</span><span class="ae-seo-kw">#常溫生產力工具</span></div>
+  </div>
+  </section>
+</div>
+<!-- AE-SEO-END -->
+<script>
         // --- 狀態定義與初始化 ---
         const STORAGE_KEY = 'ambient_edit_projects_data';
         const SIDEBAR_TITLE_KEY = 'ambient_edit_sidebar_title';

@@ -12,16 +12,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 6. Title 規則 -->
-    <title>常溫任務小卡｜Ambient Task Cards</title>
+    <title>生活任務小卡｜線上微行動待辦清單（To-Do List），重整日常平靜節奏｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="待辦清單線上工具, 生活任務小卡, 微行動清單產生器, 極簡ToDoList網頁版, 兩分鐘法則任務卡, 居家整理任務清單, 焦慮減壓小任務, 日常自律清單, 免費線上待辦事項">
     
-    <meta name="description" content="常溫編集所推出的日常練習任務卡，涵蓋靈性、體能、智能、社交與專業工作，透過微小的行動，找回生活的溫潤質感。">
+    <meta name="description" content="免費免登入線上生活任務小卡與極簡待辦清單（To-Do List）：提供整理房間、身心舒緩與兩分鐘微行動靈感卡，點擊輕鬆勾選完成、重拾生活掌控感，紀錄自動存於本機。">
     <link rel="canonical" href="https://ambientedit.com/daily-task">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
     <meta name="theme-color" content="#d4a59a">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="常溫任務小卡｜Ambient Task Cards">
-    <meta property="og:description" content="常溫編集所推出的日常練習任務卡，涵蓋靈性、體能、智能、社交與專業工作，透過微小的行動，找回生活的溫潤質感。">
+    <meta property="og:title" content="生活任務小卡｜線上微行動待辦清單（To-Do List），重整日常平靜節奏｜常溫編集所">
+    <meta property="og:description" content="免費免登入線上生活任務小卡與極簡待辦清單（To-Do List）：提供整理房間、身心舒緩與兩分鐘微行動靈感卡，點擊輕鬆勾選完成、重拾生活掌控感，紀錄自動存於本機。">
     <meta property="og:url" content="https://ambientedit.com/daily-task">
     <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
     <meta property="og:locale" content="zh_TW">
@@ -29,8 +32,8 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="常溫任務小卡｜Ambient Task Cards">
-    <meta name="twitter:description" content="常溫編集所推出的日常練習任務卡，涵蓋靈性、體能、智能、社交與專業工作，透過微小的行動，找回生活的溫潤質感。">
+    <meta name="twitter:title" content="生活任務小卡｜線上微行動待辦清單（To-Do List），重整日常平靜節奏｜常溫編集所">
+    <meta name="twitter:description" content="免費免登入線上生活任務小卡與極簡待辦清單（To-Do List）：提供整理房間、身心舒緩與兩分鐘微行動靈感卡，點擊輕鬆勾選完成、重拾生活掌控感，紀錄自動存於本機。">
     <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
     
     <!-- 1. GA4 追蹤碼 -->
@@ -125,23 +128,132 @@
     </style>
 
     <!-- 4. JSON-LD -->
-    <script type="application/ld+json">
+
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "常溫日常練習",
-      "alternateName": "Ambient Task Cards",
+      "@id": "https://ambientedit.com/daily-task#app",
+      "name": "生活任務小卡・微行動待辦清單",
       "url": "https://ambientedit.com/daily-task",
+      "description": "免費免登入線上生活任務小卡與極簡待辦清單（To-Do List）：提供整理房間、身心舒緩與兩分鐘微行動靈感卡，點擊輕鬆勾選完成、重拾生活掌控感，紀錄自動存於本機。",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "待辦清單線上工具, 生活任務小卡, 微行動清單產生器, 極簡ToDoList網頁版, 兩分鐘法則任務卡, 居家整理任務清單, 焦慮減壓小任務, 日常自律清單, 免費線上待辦事項",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
       "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
         "@type": "Organization",
         "name": "常溫編集所 Ambient Edit Studio",
-        "url": "https://ambientedit.com/daily-task"
-      },
-      "description": "一個提供靈性、體能、智能、社交與專業工作日常練習的任務卡網站，幫助使用者建立理想生活。",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/daily-task#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日常生活與待辦工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "生活任務小卡・微行動待辦清單",
+          "item": "https://ambientedit.com/daily-task"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/daily-task#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼焦慮或拖延的時候，先做「兩分鐘微任務」特別有效？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大腦的行動動力往往是在「開始動手之後」才產生的。先完成摺被子、擦拭桌面或喝一杯溫水等零阻力小卡，能快速喚醒前額葉掌控感，順勢帶動後續重要工作的推進。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "任務小卡跟一般的專案待辦系統有什麼差別？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "專案管理系統聚焦於跨週期的工作交付與死線；生活任務小卡則專注於「當下此刻的生活照顧與情緒降溫」，沒有逾期紅字壓力，適合下班或週末重整生活秩序。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以在手機上打開當作每日隨身小清單嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以！版面針對手機單手點選優化，所有新增與勾選狀態皆即時儲存在您的瀏覽器本機空間中。"
+          }
+        }
+      ]
     }
-    </script>
+  ]
+}
+</script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:960px;width:calc(100% - 32px);margin:44px auto 28px;padding:28px 26px;background:rgba(255,255,255,0.86);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+.ae-seo-fab{position:fixed;left:14px;bottom:14px;z-index:900;padding:7px 13px;border-radius:999px;border:1px solid #dfd7cd;background:rgba(253,251,247,0.94);backdrop-filter:blur(8px);color:#4a4240;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(44,40,38,0.10);transition:all .2s}
+.ae-seo-fab:hover{background:#2c2826;color:#fdfbf7;border-color:#2c2826}
+.ae-seo-modal-wrap{position:fixed;inset:0;z-index:1350;background:rgba(28,25,24,0.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.ae-seo-modal-wrap.is-open{display:flex}
+.ae-seo-modal-card{max-width:720px;width:100%;max-height:86vh;overflow-y:auto;background:#fdfbf7;border:1px solid #e6dfd7;border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.22)}
+.ae-seo-modal-close{position:sticky;top:0;float:right;width:32px;height:32px;border-radius:50%;border:1px solid #dfd7cd;background:#fff;color:#2c2826;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:28px auto 20px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.ae-seo-fab,.ae-seo-modal-wrap{display:none !important}}
+</style>
 </head>
 <body class="font-sans min-h-screen flex flex-col antialiased selection:bg-brand-sage selection:text-white relative">
 
@@ -243,7 +355,31 @@
     </div>
 
     <!-- 3. Footer -->
-    <footer class="py-8 text-center text-brand-ink/40 text-xs font-serif border-t border-brand-sand/50">
+    <!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="生活任務小卡・微行動待辦清單 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">生活任務小卡・微行動待辦清單｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">當生活累積太多雜事讓人不知從何下手時，與其列一張令人窒息的長清單，不如抽幾張「只要兩到五分鐘就能做完」的常溫任務小卡。每完成一件微小確定的小事，混亂的心情就會跟著安靜下來。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>為什麼焦慮或拖延的時候，先做「兩分鐘微任務」特別有效？</summary><p>大腦的行動動力往往是在「開始動手之後」才產生的。先完成摺被子、擦拭桌面或喝一杯溫水等零阻力小卡，能快速喚醒前額葉掌控感，順勢帶動後續重要工作的推進。</p></details>
+    <details class="ae-seo-faq"><summary>任務小卡跟一般的專案待辦系統有什麼差別？</summary><p>專案管理系統聚焦於跨週期的工作交付與死線；生活任務小卡則專注於「當下此刻的生活照顧與情緒降溫」，沒有逾期紅字壓力，適合下班或週末重整生活秩序。</p></details>
+    <details class="ae-seo-faq"><summary>可以在手機上打開當作每日隨身小清單嗎？</summary><p>可以！版面針對手機單手點選優化，所有新增與勾選狀態皆即時儲存在您的瀏覽器本機空間中。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/micro-habits-daily-task-guide" class="ae-seo-rel-link is-article">📖 專欄圖解：總是三分鐘熱度？用「兩分鐘微習慣 × 任務小卡」無痛重啟生活節奏 →</a>
+      <a href="/habit-streak-planner" class="ae-seo-rel-link">21 天微習慣連續打卡板</a>
+      <a href="/task-generator" class="ae-seo-rel-link">任務懸賞單產生器・遊戲化待辦工具</a>
+      <a href="/pomodoro-focus" class="ae-seo-rel-link">番茄鐘與深度工作專注計時器</a>
+      <a href="/water-sleep-calc" class="ae-seo-rel-link">飲水量與 90 分鐘睡眠週期計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 58 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#待辦清單線上工具</span><span class="ae-seo-kw">#生活任務小卡</span><span class="ae-seo-kw">#微行動清單產生器</span><span class="ae-seo-kw">#極簡ToDoList網頁版</span><span class="ae-seo-kw">#兩分鐘法則任務卡</span><span class="ae-seo-kw">#居家整理任務清單</span><span class="ae-seo-kw">#焦慮減壓小任務</span><span class="ae-seo-kw">#日常自律清單</span><span class="ae-seo-kw">#免費線上待辦事項</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+<footer class="py-8 text-center text-brand-ink/40 text-xs font-serif border-t border-brand-sand/50">
         <p>2026 常溫編集所 Ambient Edit Studio.</p>
     </footer>
 

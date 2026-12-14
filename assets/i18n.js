@@ -37,6 +37,8 @@
   // ========================================================================
   var DICT = {
     // --- Profile & Resume Drawer (Daniel Liao) ---
+    '展開全部 58 款工具 ▾': 'Show All 58 Tools ▾',
+    '收合部分工具清單 ▴': 'Show Fewer Tools ▴',
     '履歷 · 合作': 'CV · Hire',
     '主理人履歷': 'Resume',
     '能獨立交付線索流程與網站的行銷營運者': 'Marketing Operator Delivering End-to-End Lead Flows & Websites',

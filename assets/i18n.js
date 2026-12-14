@@ -36,6 +36,34 @@
   // Exact-Match ZH -> EN Dictionary (Natural, Warm Editorial English)
   // ========================================================================
   var DICT = {
+    // --- Profile & Resume Drawer (Daniel Liao) ---
+    '履歷 · 合作': 'CV · Hire',
+    '主理人履歷': 'Resume',
+    '能獨立交付線索流程與網站的行銷營運者': 'Marketing Operator Delivering End-to-End Lead Flows & Websites',
+    '開放專案合作 / 接案 · TAIWAN': 'OPEN FOR PROJECTS & FREELANCE · TAIWAN',
+    '獨立開發工具': 'Built Tools',
+    'SEO 專欄文章': 'SEO Articles',
+    '線索＆網站交付': 'Lead & Web Ops',
+    'EXPERIENCE · 精選經歷': 'EXPERIENCE · HIGHLIGHTS',
+    'CAPABILITIES · 核心交付': 'CAPABILITIES · WHAT I DELIVER',
+    '常溫編集所 Ambient Edit': 'Ambient Edit Studio',
+    '負責人 Founder': 'Founder',
+    '獨立完成全站架構、58+ 款互動引流工具、110 篇 SEO 專欄與 KNOTED 電商選物線索漏斗。': 'Built 58+ interactive lead-magnet tools, 110+ SEO articles, and KNOTED e-commerce funnel end-to-end.',
+    '輔康企業': 'Forkare Enterprise',
+    '行銷專員': 'Marketing Specialist',
+    '負責品牌數位行銷企劃、潛在客戶線索流程梳理與跨管道曝光推廣。': 'Led digital marketing campaigns, lead acquisition workflows, and multi-channel brand exposure.',
+    '網站營運': 'Web Operations',
+    '主導網站內容維運、頁面資訊架構與使用者瀏覽轉換動線優化。': 'Managed web operations, information architecture, and user conversion journeys.',
+    '富喆興業': 'Fu-Zhe Enterprise',
+    '執行品牌市場行銷推廣、內容素材企劃與受眾溝通專案。': 'Executed brand marketing promotions, content planning, and audience communication.',
+    '線索獲取流程 (Lead Flow)': 'Lead Flow & Funnels',
+    '網站企劃與獨立建置': 'End-to-End Web Build',
+    '技術＆內容 SEO 營運': 'Technical & Content SEO',
+    '轉換漏斗優化': 'CRO & Funnel Ops',
+    '互動行銷工具開發': 'Interactive Lead Magnets',
+    '品牌數位營運': 'Digital Brand Ops',
+    '查看完整履歷 ＆ 實戰作品集': 'Full Resume & Live Portfolio',
+    '前往 LinkedIn 認識我 ↗': 'Connect on LinkedIn ↗',
     // --- 4 Relationship Courses & 10 Relationship Articles (43 Courses / 110 Articles) ---
     '43 堂': '43 Courses',
     '110 篇': '110 Articles',
@@ -797,7 +825,17 @@
     resumeObserver();
   }
 
+  function ensureProfileDrawer() {
+    if (window.__AMBIENT_PROFILE_DRAWER_LOADED__) return;
+    if (document.querySelector('script[src*="/assets/profile-drawer.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/assets/profile-drawer.js?v=20261214';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   function init() {
+    ensureProfileDrawer();
     injectStyles();
     mountToggleButtons();
     scanRoot(document.body);

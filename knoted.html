@@ -1200,17 +1200,19 @@
       .footer-inner { grid-template-columns: 1fr; }
     }
 
-    /* KNOTED twin pill CTA in nav & mobile drawer */
-    .nav-cta-knoted {
-      background: #556b7a !important;
+    /* Ambient Home warm rose-terracotta twin pill CTA in nav & mobile drawer */
+    .nav-cta-home {
+      background: var(--rose-cta, #a36d60) !important;
       color: var(--cream, #f7f3ee) !important;
+      box-shadow: 0 3px 10px rgba(163, 109, 96, 0.22);
     }
-    .nav-cta-knoted:hover {
-      background: #3d515e !important;
+    .nav-cta-home:hover {
+      background: #8b584c !important;
       transform: translateY(-1px);
       color: var(--cream, #f7f3ee) !important;
+      box-shadow: 0 6px 14px rgba(139, 88, 76, 0.28);
     }
-    .nav-links a.nav-cta-knoted.active::after,
+    .nav-links a.nav-cta-home.active::after,
     .nav-links a.nav-cta.active::after {
       display: none;
     }
@@ -1219,11 +1221,12 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .mobile-drawer-cta.knoted {
-      background: #556b7a;
+    .mobile-drawer-cta.home {
+      background: var(--rose-cta, #a36d60);
+      color: var(--cream, #f7f3ee);
     }
-    .mobile-drawer-cta.knoted:hover {
-      background: #3d515e;
+    .mobile-drawer-cta.home:hover {
+      background: #8b584c;
     }
 
     /* Right-side Floating Social & Shop Dock (IG / LINE@ / 賣貨便) */
@@ -1822,7 +1825,7 @@
       <li><a href="/tools/">全部工具</a></li>
       <li><a href="/articles/">文章專區</a></li>
       <li><a href="/about">關於我</a></li>
-      <li><a href="/" class="nav-cta nav-cta-knoted">常溫首頁</a></li>
+      <li><a href="/" class="nav-cta nav-cta-home">常溫首頁</a></li>
       <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
     </ul>
 
@@ -1839,7 +1842,7 @@
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
     <div class="mobile-drawer-ctas">
-      <a href="/" class="mobile-drawer-cta knoted">
+      <a href="/" class="mobile-drawer-cta home">
         <i class="ph ph-house" aria-hidden="true"></i> 常溫首頁
       </a>
       <a href="/courses/" class="mobile-drawer-cta">

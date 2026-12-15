@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>負債還款計算機｜債務雪球法 vs 雪崩法＆低利信貸整合省息試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上多筆負債還款規劃與信貸整合試算機：輸入信用卡循環、信貸、車貸餘額與年利率，一秒比較「雪崩法（高息優先）」、「雪球法（小額優先）」與「低利整合轉貸」總利息差距與清零無債月份。">
+  <meta name="keywords" content="負債還款計算機, 債務雪球法試算, 債務雪崩法比較, 信貸整合試算機, 信用卡循環利息計算, 多筆貸款還款順序, 提前還款省息計算, 轉貸降息評估, 理債規劃工具">
+  <link rel="canonical" href="https://ambientedit.com/debt-snowball-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="負債還款計算機｜債務雪球法 vs 雪崩法＆低利信貸整合省息試算｜常溫編集所">
+  <meta property="og:description" content="免費線上多筆負債還款規劃與信貸整合試算機：輸入信用卡循環、信貸、車貸餘額與年利率，一秒比較「雪崩法（高息優先）」、「雪球法（小額優先）」與「低利整合轉貸」總利息差距與清零無債月份。">
+  <meta property="og:url" content="https://ambientedit.com/debt-snowball-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="負債還款計算機｜債務雪球法 vs 雪崩法＆低利信貸整合省息試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上多筆負債還款規劃與信貸整合試算機：輸入信用卡循環、信貸、車貸餘額與年利率，一秒比較「雪崩法（高息優先）」、「雪球法（小額優先）」與「低利整合轉貸」總利息差距與清零無債月份。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    .debt-item { display:grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap:8px; align-items:center; margin-bottom:10px; background:#faf8f5; padding:10px; border-radius:12px; border:1px solid var(--cream-dark); }
+    .debt-item input { padding:7px 9px !important; font-size:13px !important; background:#fff !important; }
+    .debt-head { display:grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap:8px; font-size:11.5px; color:var(--gray); font-family:'Noto Sans TC',sans-serif; padding:0 10px 6px; }
+    .del-debt { border:none; background:transparent; color:#a36d60; cursor:pointer; font-size:16px; padding:4px; }
+    @media (max-width:640px){ .debt-head{display:none} .debt-item{grid-template-columns:1fr 1fr; gap:6px} }
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/debt-snowball-calc#app",
+      "name": "負債還款雪球法 vs. 雪崩法＆信貸整合試算機",
+      "url": "https://ambientedit.com/debt-snowball-calc",
+      "description": "免費線上多筆負債還款規劃與信貸整合試算機：輸入信用卡循環、信貸、車貸餘額與年利率，一秒比較「雪崩法（高息優先）」、「雪球法（小額優先）」與「低利整合轉貸」總利息差距與清零無債月份。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "負債還款計算機, 債務雪球法試算, 債務雪崩法比較, 信貸整合試算機, 信用卡循環利息計算, 多筆貸款還款順序, 提前還款省息計算, 轉貸降息評估, 理債規劃工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/debt-snowball-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "投資理財工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "負債還款雪球法 vs. 雪崩法＆信貸整合試算機",
+          "item": "https://ambientedit.com/debt-snowball-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/debt-snowball-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "債務雪崩法（Avalanche）跟債務雪球法（Snowball）哪個比較好？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "從純數學角度，「雪崩法（先還利率最高者，如 15% 卡債）」永遠最省總利息；但若你有 4～5 筆小額欠款常覺得心煩意亂，「雪球法（先消滅金額最小的那一筆）」能在 1～2 個月內立刻劃掉一張帳單，成功堅持到底的機率反而更高。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼情況適合申請「信貸整合（負債整合）」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "當你身上有年利率超過 8%～15% 的信用卡循環或高利分期，且個人信用正常、能申請到總費用年百分率（APR）4%～6% 以下的整合信貸時，將高利負債一筆代償可大幅降低每月利息支出，但整合後切記剪除多餘信用卡避免再次擴張信用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手上有閒錢應該先投資 ETF 還是先還貸款？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "關鍵看「貸款利率 vs 長期無風險/穩健報酬率」：只要貸款利率高於 5%（如卡債、一般信貸），提前還款等於「保證賺取該利率的免稅無風險報酬」，應優先清償；若為 2% 初頭的低利房貸，則可保留資金定期定額參與市場複利。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (68)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (120)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>負債還款雪球法 vs. 雪崩法＆信貸整合試算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 無債一身輕還款規劃</span>
+    <h1>負債還款雪球法 vs. 雪崩法＆信貸整合試算機</h1>
+    <p>同時背著卡債、信貸與車貸，每個月多擠出幾千元該先還哪一筆？自動模擬「高息優先雪崩法」、「小額優先雪球法」與「低利整合轉貸」，幫你找出最快無債一身輕的路線。</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-list-numbers" aria-hidden="true"></i> 目前負債清單與每月還款預算</h2>
+      <div class="debt-head"><span>項目名稱</span><span>剩餘本金(元)</span><span>年利率%</span><span>最低月付</span><span></span></div>
+      <div id="ds-list"></div>
+      <div style="margin-bottom:16px">
+        <button type="button" class="act-btn ghost" id="ds-add" style="padding:7px 14px;font-size:12px">+ 新增一筆債務</button>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>每月總共可拿來還債的預算（含最低月付＋額外加碼）</span><span class="field-val" id="ds-v-bud">NT$ 25,000</span></div>
+        <input type="range" id="ds-bud" min="8000" max="100000" step="1000" value="25000">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>若申請「低利信貸整合」預估轉貸年利率（比較用）</span><span class="field-val" id="ds-v-con">4.0%</span></div>
+        <input type="range" id="ds-con" min="2.0" max="9.0" step="0.2" value="4.0">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero">
+        <div class="rh-label">雪崩法（高息優先）最快清零時間＆總利息</div>
+        <div class="rh-num" id="ds-av-time">26 個月無債一身輕</div>
+        <div class="rh-sub" id="ds-av-sub">總負債本金 NT$ 550,000｜雪崩法總利息 NT$ 38,420</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">雪球法（小額優先・最快銷帳）</div>
+          <div class="sb-v" id="ds-sn-int">總利息 NT$ 41,200</div>
+          <div class="sb-s" id="ds-sn-first">第 4 個月就能消滅第 1 筆債務！</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">低利信貸整合試算（同月付額）</div>
+          <div class="sb-v" id="ds-co-int">總利息 NT$ 23,800</div>
+          <div class="sb-s" id="ds-co-save">比雪崩法再省 NT$ 14,620 利息</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>三種策略「總利息支出」對照圖</span><span style="font-size:11.5px;color:#6b625f">越短代表省越多錢</span></h3>
+        <svg id="ds-svg" viewBox="0 0 500 145" role="img" aria-label="雪崩法、雪球法與信貸整合總利息比較圖"></svg>
+      </div>
+
+      <div class="insight-box" id="ds-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/debt-snowball-vs-avalanche-payoff">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>欠卡債與信貸先還哪一筆？圖解「債務雪球法 vs. 雪崩法」無痛清償步驟與轉貸降息評估</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="負債還款雪球法 vs. 雪崩法＆信貸整合試算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">負債還款雪球法 vs. 雪崩法＆信貸整合試算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">面對多筆利率與金額不同的貸款，最忌諱「每一筆都平均多還一點」，那樣既看不見帳單減少、也省不下最多利息。國際理財界公認最高效的兩種策略為「債務雪崩法（Debt Avalanche，集中火力消滅最高利率）」與「債務雪球法（Debt Snowball，先清掉最小筆餘額換取心理成就感）」。本工具同時幫你驗算若申請低利整合信貸轉貸能再省下多少利息。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>債務雪崩法（Avalanche）跟債務雪球法（Snowball）哪個比較好？</summary><p>從純數學角度，「雪崩法（先還利率最高者，如 15% 卡債）」永遠最省總利息；但若你有 4～5 筆小額欠款常覺得心煩意亂，「雪球法（先消滅金額最小的那一筆）」能在 1～2 個月內立刻劃掉一張帳單，成功堅持到底的機率反而更高。</p></details>
+    <details class="ae-seo-faq"><summary>什麼情況適合申請「信貸整合（負債整合）」？</summary><p>當你身上有年利率超過 8%～15% 的信用卡循環或高利分期，且個人信用正常、能申請到總費用年百分率（APR）4%～6% 以下的整合信貸時，將高利負債一筆代償可大幅降低每月利息支出，但整合後切記剪除多餘信用卡避免再次擴張信用。</p></details>
+    <details class="ae-seo-faq"><summary>手上有閒錢應該先投資 ETF 還是先還貸款？</summary><p>關鍵看「貸款利率 vs 長期無風險/穩健報酬率」：只要貸款利率高於 5%（如卡債、一般信貸），提前還款等於「保證賺取該利率的免稅無風險報酬」，應優先清償；若為 2% 初頭的低利房貸，則可保留資金定期定額參與市場複利。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/debt-snowball-vs-avalanche-payoff" class="ae-seo-rel-link is-article">📖 債務雪球法 vs 雪崩法清償攻略</a>
+      <a href="/emergency-fund" class="ae-seo-rel-link">緊急預備金安心水位計算機</a>
+      <a href="/daily-budget" class="ae-seo-rel-link">薪資分配與收支預算計算機</a>
+      <a href="/net-worth-tracker" class="ae-seo-rel-link">個人資產負債表與淨值體檢計算機</a>
+      <a href="/mortgage-calculator" class="ae-seo-rel-link">房貸本息與寬限期升息試算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 68 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#負債還款計算機</span><span class="ae-seo-kw">#債務雪球法試算</span><span class="ae-seo-kw">#債務雪崩法比較</span><span class="ae-seo-kw">#信貸整合試算機</span><span class="ae-seo-kw">#信用卡循環利息計算</span><span class="ae-seo-kw">#多筆貸款還款順序</span><span class="ae-seo-kw">#提前還款省息計算</span><span class="ae-seo-kw">#轉貸降息評估</span><span class="ae-seo-kw">#理債規劃工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var debts = [
+    { name: '信用卡分期/循環', bal: 80000, rate: 14.8, min: 3500 },
+    { name: '個人信用貸款', bal: 220000, rate: 7.5, min: 4800 },
+    { name: '中古車貸款', bal: 250000, rate: 4.2, min: 5200 }
+  ];
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+
+  function simulate(list, monthlyBudget, mode){
+    var items = list.map(function(d){ return { name:d.name, bal:Math.max(0, +d.bal||0), rate:Math.max(0, +d.rate||0)/100/12, min:Math.max(0, +d.min||0) }; }).filter(function(d){ return d.bal > 0; });
+    if (!items.length) return { months:0, interest:0, firstClear:0, firstName:'' };
+    var minSum = items.reduce(function(s,d){ return s+d.min; }, 0);
+    var budget = Math.max(monthlyBudget, minSum);
+    var months = 0, totalInt = 0, firstClear = 0, firstName = '';
+
+    while (months < 360) {
+      var remaining = items.filter(function(d){ return d.bal > 0.5; });
+      if (!remaining.length) break;
+      months++;
+      remaining.sort(function(a,b){
+        return mode === 'avalanche' ? (b.rate - a.rate) : (a.bal - b.bal);
+      });
+      var pool = budget;
+      // Accrue interest and pay minimums first
+      remaining.forEach(function(d){
+        var intr = d.bal * d.rate;
+        totalInt += intr;
+        d.bal += intr;
+        var pay = Math.min(d.bal, d.min);
+        d.bal -= pay;
+        pool -= pay;
+      });
+      // Apply snowball/avalanche extra pool
+      for (var i = 0; i < remaining.length && pool > 0.5; i++) {
+        var extra = Math.min(remaining[i].bal, pool);
+        remaining[i].bal -= extra;
+        pool -= extra;
+      }
+      remaining.forEach(function(d){
+        if (d.bal <= 0.5 && !firstClear) { firstClear = months; firstName = d.name; }
+      });
+    }
+    return { months: months, interest: totalInt, firstClear: firstClear || months, firstName: firstName || items[0].name, effectiveBudget: budget };
+  }
+
+  function renderRows(){
+    var wrap = document.getElementById('ds-list');
+    wrap.innerHTML = debts.map(function(d, idx){
+      return '<div class="debt-item">' +
+        '<input type="text" data-idx="'+idx+'" data-k="name" value="'+d.name+'" aria-label="債務名稱">' +
+        '<input type="number" data-idx="'+idx+'" data-k="bal" value="'+d.bal+'" min="0" step="5000" aria-label="剩餘本金">' +
+        '<input type="number" data-idx="'+idx+'" data-k="rate" value="'+d.rate+'" min="0" max="20" step="0.1" aria-label="年利率">' +
+        '<input type="number" data-idx="'+idx+'" data-k="min" value="'+d.min+'" min="0" step="500" aria-label="最低月付">' +
+        (debts.length > 1 ? '<button type="button" class="del-debt" data-del="'+idx+'" aria-label="刪除">✕</button>' : '<span></span>') +
+      '</div>';
+    }).join('');
+    wrap.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var i = +inp.dataset.idx, k = inp.dataset.k;
+        debts[i][k] = k === 'name' ? inp.value : (+inp.value || 0);
+        calc();
+      });
+    });
+    wrap.querySelectorAll('[data-del]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        debts.splice(+btn.dataset.del, 1);
+        renderRows();
+        calc();
+      });
+    });
+  }
+
+  function calc(){
+    var bud = +document.getElementById('ds-bud').value || 25000;
+    var conRate = +document.getElementById('ds-con').value || 4.0;
+    var minSum = debts.reduce(function(s,d){ return s + (+d.min||0); }, 0);
+    var totalBal = debts.reduce(function(s,d){ return s + (+d.bal||0); }, 0);
+    var effBud = Math.max(bud, minSum);
+
+    document.getElementById('ds-v-bud').textContent = 'NT$ ' + fmt(effBud) + (bud < minSum ? '（已自動調至最低月付總和）' : '');
+    document.getElementById('ds-v-con').textContent = conRate.toFixed(1) + '%';
+
+    var av = simulate(debts, effBud, 'avalanche');
+    var sn = simulate(debts, effBud, 'snowball');
+    var co = simulate([{ name:'整合信貸', bal:totalBal, rate:conRate, min:Math.min(effBud, totalBal*0.02) }], effBud, 'avalanche');
+
+    var yrs = Math.floor(av.months / 12), mos = av.months % 12;
+    var timeStr = (yrs > 0 ? yrs + ' 年 ' : '') + mos + ' 個月無債一身輕';
+    document.getElementById('ds-av-time').textContent = totalBal > 0 ? timeStr : '目前已無負債！';
+    document.getElementById('ds-av-sub').textContent = '總負債本金 NT$ ' + fmt(totalBal) + '｜雪崩法總利息 NT$ ' + fmt(av.interest);
+
+    var snDiff = Math.max(0, sn.interest - av.interest);
+    document.getElementById('ds-sn-int').textContent = '總利息 NT$ ' + fmt(sn.interest);
+    document.getElementById('ds-sn-first').textContent = '第 ' + sn.firstClear + ' 個月先消滅「' + sn.firstName + '」（多付 ' + fmt(snDiff) + ' 元買成就感）';
+
+    var coSave = av.interest - co.interest;
+    document.getElementById('ds-co-int').textContent = '總利息 NT$ ' + fmt(co.interest);
+    document.getElementById('ds-co-save').textContent = coSave > 0
+      ? '若整合至 ' + conRate.toFixed(1) + '% 可再省 NT$ ' + fmt(coSave) + '（提前 ' + Math.max(0, av.months - co.months) + ' 個月清零）'
+      : '你現有平均利率已夠低，無需額外轉貸手續費';
+
+    var maxInt = Math.max(1, av.interest, sn.interest, co.interest);
+    var rows = [
+      { label:'雪崩法 (高息優先)', val:av.interest, color:'#4b7b66' },
+      { label:'雪球法 (小額優先)', val:sn.interest, color:'#c98f83' },
+      { label:'整合轉貸 ('+conRate.toFixed(1)+'%)', val:co.interest, color:'#556b7a' }
+    ];
+    var svg = '<rect width="500" height="145" rx="10" fill="#faf8f5"/>';
+    rows.forEach(function(r, i){
+      var y = 18 + i * 42;
+      var w = Math.max(8, (r.val / maxInt) * 255);
+      svg += '<text x="14" y="' + (y+17) + '" font-size="12" fill="#2c2826" font-family="Noto Sans TC,sans-serif">' + r.label + '</text>';
+      svg += '<rect x="145" y="' + y + '" width="' + w.toFixed(1) + '" height="24" rx="6" fill="' + r.color + '"/>';
+      svg += '<text x="' + (153 + w).toFixed(1) + '" y="' + (y+16) + '" font-size="12" font-weight="700" fill="#2c2826" font-family="Noto Sans TC,sans-serif">NT$ ' + fmt(r.val) + '</text>';
+    });
+    document.getElementById('ds-svg').innerHTML = svg;
+
+    var topDebt = debts.slice().sort(function(a,b){ return b.rate - a.rate; })[0];
+    document.getElementById('ds-insight').innerHTML = topDebt
+      ? '<b>最佳行動順序：</b>其它貸款只繳最低月付，把每個月多出來的 <b>NT$ ' + fmt(Math.max(0, effBud - minSum)) + '</b> 全數集中火力灌進利率最高的「<b>' + topDebt.name + '（' + topDebt.rate + '%）</b>」；一旦清零，再把該筆原本的月付金滾入下一筆，還款速度會像滾雪球一樣指數加速！'
+      : '請輸入至少一筆負債以開始試算。';
+  }
+
+  document.getElementById('ds-add').addEventListener('click', function(){
+    debts.push({ name: '新增貸款 ' + (debts.length+1), bal: 60000, rate: 6.0, min: 2000 });
+    renderRows();
+    calc();
+  });
+  document.getElementById('ds-bud').addEventListener('input', calc);
+  document.getElementById('ds-con').addEventListener('input', calc);
+  renderRows();
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

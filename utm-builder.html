@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTM 網址產生器｜繁體中文 GA4 行銷追蹤碼命名工具（支援IG/LINE/Threads範本）｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上繁體中文 UTM 追蹤網址產生器：內建 IG Bio、Threads、LINE 官方帳號圖文選單、Meta 廣告與 EDM 電子報標準參數範本，即時預檢 GA4 預設管道分組歸類並自動儲存本機歷史清單。">
+  <meta name="keywords" content="UTM產生器, UTM追蹤碼教學工具, GA4 UTM命名規範, 行銷網址追蹤生成器, LINE圖文選單UTM設定, IG連結追蹤碼, Campaign URL Builder中文, 電商廣告流量歸因, 免費數位行銷工具">
+  <link rel="canonical" href="https://ambientedit.com/utm-builder">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UTM 網址產生器｜繁體中文 GA4 行銷追蹤碼命名工具（支援IG/LINE/Threads範本）｜常溫編集所">
+  <meta property="og:description" content="免費線上繁體中文 UTM 追蹤網址產生器：內建 IG Bio、Threads、LINE 官方帳號圖文選單、Meta 廣告與 EDM 電子報標準參數範本，即時預檢 GA4 預設管道分組歸類並自動儲存本機歷史清單。">
+  <meta property="og:url" content="https://ambientedit.com/utm-builder">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UTM 網址產生器｜繁體中文 GA4 行銷追蹤碼命名工具（支援IG/LINE/Threads範本）｜常溫編集所">
+  <meta name="twitter:description" content="免費線上繁體中文 UTM 追蹤網址產生器：內建 IG Bio、Threads、LINE 官方帳號圖文選單、Meta 廣告與 EDM 電子報標準參數範本，即時預檢 GA4 預設管道分組歸類並自動儲存本機歷史清單。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    .utm-out { background:#faf8f5; border:1px solid #dfd7cd; border-radius:12px; padding:14px; font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; color:#2c2826; margin-bottom:14px; line-height:1.65; }
+    .utm-hist-item { padding:10px 12px; border-radius:10px; background:#faf8f5; border:1px solid var(--cream-dark); margin-bottom:8px; font-size:12.5px; font-family:'Noto Sans TC',sans-serif; }
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/utm-builder#app",
+      "name": "UTM 行銷追蹤網址產生器＆GA4 管道預檢工具",
+      "url": "https://ambientedit.com/utm-builder",
+      "description": "免費線上繁體中文 UTM 追蹤網址產生器：內建 IG Bio、Threads、LINE 官方帳號圖文選單、Meta 廣告與 EDM 電子報標準參數範本，即時預檢 GA4 預設管道分組歸類並自動儲存本機歷史清單。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "UTM產生器, UTM追蹤碼教學工具, GA4 UTM命名規範, 行銷網址追蹤生成器, LINE圖文選單UTM設定, IG連結追蹤碼, Campaign URL Builder中文, 電商廣告流量歸因, 免費數位行銷工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/utm-builder#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "商務行銷工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "UTM 行銷追蹤網址產生器＆GA4 管道預檢工具",
+          "item": "https://ambientedit.com/utm-builder"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/utm-builder#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "UTM 五大參數中哪些是必填、各自代表什麼意思？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "前三個為核心必填：① utm_source（流量來源平台，如 instagram、line、newsletter）；② utm_medium（行銷媒介性質，如 social、cpc、email）；③ utm_campaign（檔期活動名稱，如 2026_12_xmas_sale）。另外 utm_content 用於區分同活動的不同素材或按鈕位置（如 bio_link、richmenu_a），utm_term 則用於關鍵字廣告字詞。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼 UTM 參數一定要統一使用「英文小寫＋底線」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因為 GA4 對大小寫完全敏感！「utm_source=LINE」與「utm_source=line」在報表裡會被拆成兩個不同來源；而網址含有空白或中文字容易在部分社群 App 內建瀏覽器轉跳時編碼斷裂，統一轉為英文小寫與底線（_）是最穩定的業界標準。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以用 UTM 追蹤網站「內部頁面跳轉」嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "千萬不行！若在自家官網首頁連往商品頁的 Banner 加上 UTM，會直接覆蓋掉該訪客原本進站的真實來源（例如原本是從 Meta 付費廣告進來，點了內部 UTM 後功勞全變成內部 Banner），站內點擊請一律改用 GA4 事件追蹤。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (68)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (120)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>UTM 行銷追蹤網址產生器＆GA4 管道預檢工具</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">BUSINESS · 數位行銷與線索歸因必備</span>
+    <h1>UTM 行銷追蹤網址產生器＆GA4 管道預檢工具</h1>
+    <p>發了 IG 限動、Threads 與 LINE 推播卻在 GA4 看到一堆 Direct 或 Unassigned 流量？一鍵套用台灣行銷團隊最常用的社群與廣告 UTM 範本，自動轉小寫防呆並預檢 GA4 歸因管道！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-link-simple" aria-hidden="true"></i> 一鍵套用常用管道範本</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" data-src="instagram" data-med="social" data-cmp="profile_bio" data-cnt="main_link">IG 個人檔案 Bio</button>
+        <button type="button" class="preset-btn" data-src="threads" data-med="social" data-cmp="post_promo" data-cnt="comment_link">Threads 串文導流</button>
+        <button type="button" class="preset-btn" data-src="line" data-med="social" data-cmp="oa_richmenu" data-cnt="btn_top_left">LINE 圖文選單</button>
+        <button type="button" class="preset-btn" data-src="facebook" data-med="cpc" data-cmp="2026q4_lead_gen" data-cnt="video_ad_a">Meta 付費廣告</button>
+        <button type="button" class="preset-btn" data-src="newsletter" data-med="email" data-cmp="weekly_digest" data-cnt="cta_button">EDM 電子報</button>
+        <button type="button" class="preset-btn" data-src="kol_anna" data-med="affiliate" data-cmp="winter_groupbuy" data-cnt="story_sticker">KOL 團購分潤</button>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><span>目標落地頁網址（Website URL *）</span></div>
+        <input type="url" id="ub-url" value="https://ambientedit.com/tools/" placeholder="https://yourdomain.com/landing-page">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field">
+          <div class="field-top"><span>來源平台 utm_source *</span></div>
+          <input type="text" id="ub-src" value="instagram" placeholder="例: instagram, line, google">
+        </div>
+        <div class="field">
+          <div class="field-top"><span>行銷媒介 utm_medium *</span></div>
+          <input type="text" id="ub-med" value="social" placeholder="例: social, cpc, email">
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>活動檔期名稱 utm_campaign *</span></div>
+        <input type="text" id="ub-cmp" value="profile_bio" placeholder="例: 2026_anniversary_sale">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field">
+          <div class="field-top"><span>版位/素材區分 utm_content（選填）</span></div>
+          <input type="text" id="ub-cnt" value="main_link" placeholder="例: reel_hook_a, richmenu_1">
+        </div>
+        <div class="field">
+          <div class="field-top"><span>受眾/關鍵字 utm_term（選填）</span></div>
+          <input type="text" id="ub-trm" value="" placeholder="例: retargeting_30d">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-family:'Noto Sans TC',sans-serif;color:var(--charcoal-soft);cursor:pointer">
+        <input type="checkbox" id="ub-clean" checked> 自動轉英文小寫並將空白替換為底線 <code>_</code>（避免 GA4 報表分裂）
+      </label>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label">GA4 預設管道分組（Default Channel Group）即時預檢</div>
+        <div class="rh-num" id="ub-channel" style="font-size:26px">Organic Social（自然社群流量）</div>
+        <div class="rh-sub" id="ub-channel-tip">符合 GA4 官方歸因規則，不會掉入 Unassigned 未指派黑洞！</div>
+      </div>
+
+      <h2><i class="ph ph-copy-simple" aria-hidden="true"></i> 產生的完整追蹤網址</h2>
+      <div class="utm-out" id="ub-output"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+        <button type="button" class="act-btn" id="ub-copy"><i class="ph ph-copy" aria-hidden="true"></i> 複製追蹤網址</button>
+        <button type="button" class="act-btn ghost" id="ub-save"><i class="ph ph-bookmark-simple" aria-hidden="true"></i> 存入本機命名紀錄表</button>
+        <span id="ub-msg" style="font-size:12.5px;color:#2f6f55;align-self:center"></span>
+      </div>
+
+      <div style="border-top:1px solid var(--cream-dark);padding-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b style="font-size:13.5px;font-family:'Noto Sans TC',sans-serif">本機已儲存的專案追蹤連結</b>
+          <button type="button" id="ub-clear" style="border:none;background:none;font-size:12px;color:#a36d60;cursor:pointer">清空紀錄</button>
+        </div>
+        <div id="ub-history"></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/utm-tracking-ga4-campaign-naming">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>發了 IG 與 LINE 卻不知道訂單從哪來？行銷人必學的「UTM 追蹤碼命名規範」與 GA4 歸因實戰</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="UTM 行銷追蹤網址產生器＆GA4 管道預檢工具 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">UTM 行銷追蹤網址產生器＆GA4 管道預檢工具｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">在 Google Analytics 4（GA4）中，只要大小寫混用（例如 Facebook 與 facebook）或 medium 填寫不符合官方規範，流量就會被丟進「Unassigned（未指派）」黑洞，導致無法評估真實線索轉換率。本工具內建標準化管道範本、自動空白轉底線與即時 GA4 預設管道分組預判，幫助一人品牌與行銷團隊建立乾淨可追蹤的引流漏斗。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>UTM 五大參數中哪些是必填、各自代表什麼意思？</summary><p>前三個為核心必填：① utm_source（流量來源平台，如 instagram、line、newsletter）；② utm_medium（行銷媒介性質，如 social、cpc、email）；③ utm_campaign（檔期活動名稱，如 2026_12_xmas_sale）。另外 utm_content 用於區分同活動的不同素材或按鈕位置（如 bio_link、richmenu_a），utm_term 則用於關鍵字廣告字詞。</p></details>
+    <details class="ae-seo-faq"><summary>為什麼 UTM 參數一定要統一使用「英文小寫＋底線」？</summary><p>因為 GA4 對大小寫完全敏感！「utm_source=LINE」與「utm_source=line」在報表裡會被拆成兩個不同來源；而網址含有空白或中文字容易在部分社群 App 內建瀏覽器轉跳時編碼斷裂，統一轉為英文小寫與底線（_）是最穩定的業界標準。</p></details>
+    <details class="ae-seo-faq"><summary>可以用 UTM 追蹤網站「內部頁面跳轉」嗎？</summary><p>千萬不行！若在自家官網首頁連往商品頁的 Banner 加上 UTM，會直接覆蓋掉該訪客原本進站的真實來源（例如原本是從 Meta 付費廣告進來，點了內部 UTM 後功勞全變成內部 Banner），站內點擊請一律改用 GA4 事件追蹤。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/utm-tracking-ga4-campaign-naming" class="ae-seo-rel-link is-article">📖 GA4 時代必學 UTM 追蹤碼命名規範</a>
+      <a href="/funnel-conversion-calc" class="ae-seo-rel-link">行銷漏斗轉換率＆名單獲客成本試算機</a>
+      <a href="/ad-roas-calculator" class="ae-seo-rel-link">電商廣告 ROAS 與保本 CPA 計算機</a>
+      <a href="/qr-code" class="ae-seo-rel-link">免費 QR Code 線上產生器</a>
+      <a href="/social-engagement-calc" class="ae-seo-rel-link">自媒體互動率與業配報價估算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 68 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#UTM產生器</span><span class="ae-seo-kw">#UTM追蹤碼教學工具</span><span class="ae-seo-kw">#GA4 UTM命名規範</span><span class="ae-seo-kw">#行銷網址追蹤生成器</span><span class="ae-seo-kw">#LINE圖文選單UTM設定</span><span class="ae-seo-kw">#IG連結追蹤碼</span><span class="ae-seo-kw">#Campaign URL Builder中文</span><span class="ae-seo-kw">#電商廣告流量歸因</span><span class="ae-seo-kw">#免費數位行銷工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var KEY = 'ae_utm_history_v1';
+  function sanitize(str, clean){
+    var s = (str || '').trim();
+    if (!clean) return s;
+    return s.toLowerCase().replace(/\s+/g, '_');
+  }
+  function predictGA4(src, med){
+    var s = src.toLowerCase(), m = med.toLowerCase();
+    if (!s || !m) return { name: '⚠️ 缺少必填參數', tip: '請至少填寫 utm_source 與 utm_medium，否則 GA4 無法正確歸因。' };
+    if (/^(cpc|ppc|paidsearch)$/.test(m) && /(google|bing|yahoo)/.test(s)) return { name: 'Paid Search（付費關鍵字搜尋）', tip: '符合 GA4 付費搜尋規則，建議搭配 Google Ads 自動標記。' };
+    if (/^(cpc|ppc|paid|paidsocial|paid_social)$/.test(m) || (/social/.test(m) && /paid/.test(m))) return { name: 'Paid Social / Paid Traffic（付費廣告）', tip: '提示：GA4 官方針對付費社群最推薦 medium 填寫 paid_social 或 cpc。' };
+    if (/^(social|social-network|social-media|sm)$/.test(m) || /(instagram|facebook|threads|line|youtube|linkedin|tiktok)/.test(s) && m === 'social') return { name: 'Organic Social（自然社群流量）', tip: '完美符合 GA4 自然社群規則，適合貼文、限動、Bio 與圖文選單。' };
+    if (/^(email|e-mail|newsletter)$/.test(m) || s === 'newsletter') return { name: 'Email（電子報流量）', tip: '完美符合 GA4 Email 管道規則，可精準追蹤開信點擊後轉換。' };
+    if (m === 'affiliate') return { name: 'Affiliates（聯盟分潤／團購）', tip: '符合 GA4 Affiliates 管道規則，適合每位 KOL 獨立設定 source。' };
+    if (m === 'referral') return { name: 'Referral（外部推薦連結）', tip: '符合 GA4 參照連結規則，適合部落格合作文章或異業友站導流。' };
+    if (/^(display|banner|cpm)$/.test(m)) return { name: 'Display（展示型橫幅廣告）', tip: '符合 GA4 多媒體廣告聯播網歸類規則。' };
+    return { name: '⚠️ 可能歸入 Unassigned（自訂媒介）', tip: 'GA4 預設不認得 medium="' + m + '"，建議改用 social、cpc、paid_social、email、affiliate 或 referral！' };
+  }
+
+  function build(){
+    var clean = document.getElementById('ub-clean').checked;
+    var rawUrl = document.getElementById('ub-url').value.trim() || 'https://ambientedit.com/';
+    var src = sanitize(document.getElementById('ub-src').value, clean);
+    var med = sanitize(document.getElementById('ub-med').value, clean);
+    var cmp = sanitize(document.getElementById('ub-cmp').value, clean);
+    var cnt = sanitize(document.getElementById('ub-cnt').value, clean);
+    var trm = sanitize(document.getElementById('ub-trm').value, clean);
+
+    var g = predictGA4(src, med);
+    document.getElementById('ub-channel').textContent = g.name;
+    document.getElementById('ub-channel-tip').textContent = g.tip;
+
+    var hashIdx = rawUrl.indexOf('#');
+    var hash = hashIdx >= 0 ? rawUrl.slice(hashIdx) : '';
+    var base = hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl;
+    var params = [];
+    if (src) params.push('utm_source=' + encodeURIComponent(src));
+    if (med) params.push('utm_medium=' + encodeURIComponent(med));
+    if (cmp) params.push('utm_campaign=' + encodeURIComponent(cmp));
+    if (cnt) params.push('utm_content=' + encodeURIComponent(cnt));
+    if (trm) params.push('utm_term=' + encodeURIComponent(trm));
+
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    var finalUrl = params.length ? (base + sep + params.join('&') + hash) : (base + hash);
+    document.getElementById('ub-output').textContent = finalUrl;
+    return { url: finalUrl, label: [src, med, cmp].filter(Boolean).join(' / ') };
+  }
+
+  function renderHist(){
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){}
+    var el = document.getElementById('ub-history');
+    if (!list.length) {
+      el.innerHTML = '<p style="font-size:12px;color:#8a8280">尚無儲存紀錄，點擊上方「存入本機命名紀錄表」即可集中管理各檔期連結。</p>';
+      return;
+    }
+    el.innerHTML = list.map(function(it){
+      return '<div class="utm-hist-item"><div style="font-weight:700;color:#2c2826;margin-bottom:3px">' + it.label + '</div><div style="word-break:break-all;color:#6b625f;font-family:monospace;font-size:11.5px">' + it.url + '</div></div>';
+    }).join('');
+  }
+
+  ['ub-url','ub-src','ub-med','ub-cmp','ub-cnt','ub-trm','ub-clean'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', build);
+    document.getElementById(id).addEventListener('change', build);
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      document.getElementById('ub-src').value = btn.dataset.src;
+      document.getElementById('ub-med').value = btn.dataset.med;
+      document.getElementById('ub-cmp').value = btn.dataset.cmp;
+      document.getElementById('ub-cnt').value = btn.dataset.cnt;
+      build();
+    });
+  });
+
+  document.getElementById('ub-copy').addEventListener('click', function(){
+    var res = build();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(res.url).then(function(){
+        var m = document.getElementById('ub-msg');
+        m.textContent = '✓ 已複製追蹤連結！';
+        setTimeout(function(){ m.textContent = ''; }, 2400);
+      });
+    }
+  });
+
+  document.getElementById('ub-save').addEventListener('click', function(){
+    var res = build();
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){}
+    list.unshift({ label: res.label || '未命名活動', url: res.url });
+    list = list.slice(0, 12);
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
+    renderHist();
+  });
+
+  document.getElementById('ub-clear').addEventListener('click', function(){
+    try { localStorage.removeItem(KEY); } catch(e){}
+    renderHist();
+  });
+
+  build();
+  renderHist();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

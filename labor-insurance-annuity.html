@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勞保老年年金試算機｜月領 vs 一次領黃金交叉、提早減給與延後展延20%計算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費台灣勞保老年年金線上試算機：輸入最高60個月平均投保薪資與勞保年資，自動擇優計算A式與B式（1.55%）月領金額、提早5年減給20%或延後5年展延20%差異，並圖解對決「一次請領老年給付」幾歲回本超越。">
+  <meta name="keywords" content="勞保老年年金試算, 勞保月領一次領比較, 勞保退休金計算機, 勞保1.55%公式, 勞保展延年金20%, 勞保提早領減給計算, 最高60個月平均投保薪資, 勞保幾歲領最划算, 免費退休金試算">
+  <link rel="canonical" href="https://ambientedit.com/labor-insurance-annuity">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="勞保老年年金試算機｜月領 vs 一次領黃金交叉、提早減給與延後展延20%計算｜常溫編集所">
+  <meta property="og:description" content="免費台灣勞保老年年金線上試算機：輸入最高60個月平均投保薪資與勞保年資，自動擇優計算A式與B式（1.55%）月領金額、提早5年減給20%或延後5年展延20%差異，並圖解對決「一次請領老年給付」幾歲回本超越。">
+  <meta property="og:url" content="https://ambientedit.com/labor-insurance-annuity">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="勞保老年年金試算機｜月領 vs 一次領黃金交叉、提早減給與延後展延20%計算｜常溫編集所">
+  <meta name="twitter:description" content="免費台灣勞保老年年金線上試算機：輸入最高60個月平均投保薪資與勞保年資，自動擇優計算A式與B式（1.55%）月領金額、提早5年減給20%或延後5年展延20%差異，並圖解對決「一次請領老年給付」幾歲回本超越。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/labor-insurance-annuity#app",
+      "name": "勞保老年年金月領 vs. 一次領試算機",
+      "url": "https://ambientedit.com/labor-insurance-annuity",
+      "description": "免費台灣勞保老年年金線上試算機：輸入最高60個月平均投保薪資與勞保年資，自動擇優計算A式與B式（1.55%）月領金額、提早5年減給20%或延後5年展延20%差異，並圖解對決「一次請領老年給付」幾歲回本超越。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "勞保老年年金試算, 勞保月領一次領比較, 勞保退休金計算機, 勞保1.55%公式, 勞保展延年金20%, 勞保提早領減給計算, 最高60個月平均投保薪資, 勞保幾歲領最划算, 免費退休金試算",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/labor-insurance-annuity#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "投資理財工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "勞保老年年金月領 vs. 一次領試算機",
+          "item": "https://ambientedit.com/labor-insurance-annuity"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/labor-insurance-annuity#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "勞保老年年金 A 式與 B 式怎麼算？系統會自動選高的嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "會！勞保局會自動擇優發給：A 式為「平均月投保薪資 × 年資 × 0.775% + 3,000 元」，B 式為「平均月投保薪資 × 年資 × 1.55%」。當投保薪資較高且年資達 15 年以上時，絕大多數勞工都是 B 式金額較高。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "勞保月領跟一次請領，通常領幾年就會「回本超越」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "以最高投保薪資 45,800 元、年資 30 年為例，一次請領約 206.1 萬元（45 個基數），65 歲正常月領約 21,297 元（一年約 25.5 萬），只要領滿約 8.1 年（約 73 歲以後），月領累積總額就會正式超越一次領，活越久領越多。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "提早 5 年（60 歲）減給 20% 領，跟 65 歲正常領哪個比較划算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "60 歲提早領雖然每月打 8 折，但你「比 65 歲的人多領了整整 5 年（60 個月）」！數學上兩者的累積總領金額會在 80 歲左右才交叉；若重視 60～75 歲體力最好時的現金流，提早領其實非常受歡迎。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (68)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (120)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>勞保老年年金月領 vs. 一次領試算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 台灣勞保退休試算</span>
+    <h1>勞保老年年金月領 vs. 一次領試算機</h1>
+    <p>勞保退休金該選「每月領到老」還是「一次拿走百萬元」？提早 5 年領扣 20% 真的比較虧嗎？輸入平均投保薪資與年資，3 秒算出 A/B 式擇優月領金額與回本黃金交叉年齡。</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-identification-badge" aria-hidden="true"></i> 勞保投保年資與請領設定</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" data-s="45800" data-y="30" data-o="0">標準滿額（45,800 × 30年）</button>
+        <button type="button" class="preset-btn" data-s="45800" data-y="25" data-o="-5">60歲提早領（減給20%）</button>
+        <button type="button" class="preset-btn" data-s="45800" data-y="35" data-o="5">70歲展延領（加給20%）</button>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>最高 60 個月平均投保薪資（上限 45,800 元）</span><span class="field-val" id="li-v-sal">NT$ 45,800</span></div>
+        <input type="range" id="li-sal" min="20000" max="45800" step="200" value="45800">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>勞保累計投保總年資</span><span class="field-val" id="li-v-yrs">30 年</span></div>
+        <input type="range" id="li-yrs" min="15" max="45" step="1" value="30">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>請領年齡調整（以法定 65 歲為基準，每年 ±4%）</span><span class="field-val" id="li-v-off">65 歲正常領（±0%）</span></div>
+        <input type="range" id="li-off" min="-5" max="5" step="1" value="0">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>預期領取至幾歲（觀察終身總領金額）</span><span class="field-val" id="li-v-end">83 歲</span></div>
+        <input type="range" id="li-end" min="70" max="95" step="1" value="83">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label" id="li-formula-tag">擇優採用 B 式（1.55%）· 每月穩定領取</div>
+        <div class="rh-num" id="li-monthly">NT$ 21,297 / 月</div>
+        <div class="rh-sub" id="li-annual">每年入帳 NT$ 255,564｜至 83 歲累計領取 NT$ 460 萬</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">舊制一次請領估算（基數上限 45–50）</div>
+          <div class="sb-v" id="li-lump">NT$ 2,061,000</div>
+          <div class="sb-s" id="li-units">折合 45 個月投保薪資基數</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">月領超越一次領「回本年齡」</div>
+          <div class="sb-v" id="li-breakeven">73.1 歲（約 8.1 年）</div>
+          <div class="sb-s" id="li-diff">活到 83 歲比一次領多拿 NT$ 253.9 萬</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>累積領取總額黃金交叉圖（萬元）</span><span style="font-size:11.5px;color:#6b625f">綠線：月領累計 ／ 虛線：一次請領</span></h3>
+        <svg id="li-svg" viewBox="0 0 520 175" role="img" aria-label="勞保月領與一次領累積金額交叉圖"></svg>
+      </div>
+
+      <div class="insight-box" id="li-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/labor-insurance-monthly-vs-lump-sum">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>勞保老年年金「月領 vs. 一次領」怎麼選？圖解 1.55% 公式、提早減給與延後展延 20% 黃金交叉點</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="勞保老年年金月領 vs. 一次領試算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">勞保老年年金月領 vs. 一次領試算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">台灣勞工退休時最關鍵的財務決策之一，就是「勞保老年年金（月領）」與「老年一次金／一次請領老年給付」的選擇。系統依據勞保局最新 A 式（0.775% + 3,000 元）與 B 式（1.55%）公式自動擇優，並完整模擬法定請領年齡 65 歲前後 ±5 年（每年增減 4%，最高 ±20%）的終身累積領取曲線，協助你與勞退新制 6% 搭配出最安心的退休現金流。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>勞保老年年金 A 式與 B 式怎麼算？系統會自動選高的嗎？</summary><p>會！勞保局會自動擇優發給：A 式為「平均月投保薪資 × 年資 × 0.775% + 3,000 元」，B 式為「平均月投保薪資 × 年資 × 1.55%」。當投保薪資較高且年資達 15 年以上時，絕大多數勞工都是 B 式金額較高。</p></details>
+    <details class="ae-seo-faq"><summary>勞保月領跟一次請領，通常領幾年就會「回本超越」？</summary><p>以最高投保薪資 45,800 元、年資 30 年為例，一次請領約 206.1 萬元（45 個基數），65 歲正常月領約 21,297 元（一年約 25.5 萬），只要領滿約 8.1 年（約 73 歲以後），月領累積總額就會正式超越一次領，活越久領越多。</p></details>
+    <details class="ae-seo-faq"><summary>提早 5 年（60 歲）減給 20% 領，跟 65 歲正常領哪個比較划算？</summary><p>60 歲提早領雖然每月打 8 折，但你「比 65 歲的人多領了整整 5 年（60 個月）」！數學上兩者的累積總領金額會在 80 歲左右才交叉；若重視 60～75 歲體力最好時的現金流，提早領其實非常受歡迎。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/labor-insurance-monthly-vs-lump-sum" class="ae-seo-rel-link is-article">📖 勞保月領 vs 一次領黃金交叉全圖解</a>
+      <a href="/labor-pension-calculator" class="ae-seo-rel-link">勞退新制＆自提 6% 退休金試算機</a>
+      <a href="/retirement" class="ae-seo-rel-link">退休金投資規劃計算機 Pro</a>
+      <a href="/fire-number-calc" class="ae-seo-rel-link">Coast FIRE 滑行財務自由計算機</a>
+      <a href="/taiwan-income-tax" class="ae-seo-rel-link">台灣綜合所得稅級距與節稅試算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 68 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#勞保老年年金試算</span><span class="ae-seo-kw">#勞保月領一次領比較</span><span class="ae-seo-kw">#勞保退休金計算機</span><span class="ae-seo-kw">#勞保1.55%公式</span><span class="ae-seo-kw">#勞保展延年金20%</span><span class="ae-seo-kw">#勞保提早領減給計算</span><span class="ae-seo-kw">#最高60個月平均投保薪資</span><span class="ae-seo-kw">#勞保幾歲領最划算</span><span class="ae-seo-kw">#免費退休金試算</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function calc(){
+    var sal = +document.getElementById('li-sal').value || 45800;
+    var yrs = +document.getElementById('li-yrs').value || 30;
+    var off = +document.getElementById('li-off').value || 0;
+    var endAge = +document.getElementById('li-end').value || 83;
+    var claimAge = 65 + off;
+    if (endAge <= claimAge + 2) endAge = claimAge + 5;
+
+    document.getElementById('li-v-sal').textContent = 'NT$ ' + fmt(sal);
+    document.getElementById('li-v-yrs').textContent = yrs + ' 年';
+    var pctAdj = off * 4;
+    document.getElementById('li-v-off').textContent = claimAge + ' 歲' + (off === 0 ? '正常領（±0%）' : (off > 0 ? '展延領（+' + pctAdj + '%）' : '提早領（' + pctAdj + '%）'));
+    document.getElementById('li-v-end').textContent = endAge + ' 歲';
+
+    var formA = sal * yrs * 0.00775 + 3000;
+    var formB = sal * yrs * 0.0155;
+    var useB = formB >= formA;
+    var base = Math.max(formA, formB);
+    var monthly = Math.round(base * (1 + off * 0.04));
+    var annual = monthly * 12;
+
+    var maxUnits = claimAge > 60 ? 50 : 45;
+    var rawUnits = Math.min(yrs, 15) * 1 + Math.max(0, yrs - 15) * 2;
+    var units = Math.min(maxUnits, rawUnits);
+    var lump = sal * units;
+
+    var collectYears = Math.max(0, endAge - claimAge);
+    var totalAnnuity = annual * collectYears;
+    var beYears = annual > 0 ? (lump / annual) : 0;
+    var beAge = claimAge + beYears;
+    var diff = totalAnnuity - lump;
+
+    document.getElementById('li-formula-tag').textContent = '擇優採用 ' + (useB ? 'B 式（1.55%）' : 'A 式（0.775% + 3,000）') + ' · ' + claimAge + ' 歲起每月領取';
+    document.getElementById('li-monthly').textContent = 'NT$ ' + fmt(monthly) + ' / 月';
+    document.getElementById('li-annual').textContent = '每年入帳 NT$ ' + fmt(annual) + '｜領至 ' + endAge + ' 歲共 ' + collectYears + ' 年累計 NT$ ' + fmt(Math.round(totalAnnuity/10000)) + ' 萬';
+    document.getElementById('li-lump').textContent = 'NT$ ' + fmt(lump);
+    document.getElementById('li-units').textContent = '折合 ' + units + ' 個月投保薪資基數（單筆領回）';
+    document.getElementById('li-breakeven').textContent = beAge.toFixed(1) + ' 歲（約 ' + beYears.toFixed(1) + ' 年）';
+    document.getElementById('li-diff').textContent = diff >= 0
+      ? '領至 ' + endAge + ' 歲比一次領多拿 NT$ ' + (diff/10000).toFixed(1) + ' 萬'
+      : '若僅領至 ' + endAge + ' 歲，一次領多出 NT$ ' + (Math.abs(diff)/10000).toFixed(1) + ' 萬';
+
+    // Draw SVG crossover chart
+    var maxAgePlot = Math.max(90, endAge);
+    var maxY = Math.max(lump, annual * (maxAgePlot - claimAge)) * 1.1;
+    var W = 520, H = 175, padL = 48, padR = 20, padT = 18, padB = 28;
+    var pw = W - padL - padR, ph = H - padT - padB;
+    function xPos(a){ return padL + ((a - claimAge) / Math.max(1, maxAgePlot - claimAge)) * pw; }
+    function yPos(v){ return padT + ph - (v / Math.max(1, maxY)) * ph; }
+
+    var lumpY = yPos(lump);
+    var endPlotVal = annual * (maxAgePlot - claimAge);
+    var svgHtml = '<rect width="520" height="175" rx="10" fill="#faf8f5"/>';
+    svgHtml += '<line x1="' + padL + '" y1="' + (padT+ph) + '" x2="' + (W-padR) + '" y2="' + (padT+ph) + '" stroke="#dfd7cd" stroke-width="1"/>';
+    svgHtml += '<line x1="' + padL + '" y1="' + lumpY.toFixed(1) + '" x2="' + (W-padR) + '" y2="' + lumpY.toFixed(1) + '" stroke="#a36d60" stroke-width="2" stroke-dasharray="6 4"/>';
+    svgHtml += '<text x="' + (W-padR-4) + '" y="' + (lumpY - 6).toFixed(1) + '" font-size="11" fill="#986357" text-anchor="end" font-family="Noto Sans TC,sans-serif">一次領 ' + Math.round(lump/10000) + ' 萬</text>';
+    svgHtml += '<line x1="' + xPos(claimAge).toFixed(1) + '" y1="' + yPos(0).toFixed(1) + '" x2="' + xPos(maxAgePlot).toFixed(1) + '" y2="' + yPos(endPlotVal).toFixed(1) + '" stroke="#4b7b66" stroke-width="3"/>';
+
+    if (beAge >= claimAge && beAge <= maxAgePlot) {
+      var cx = xPos(beAge);
+      svgHtml += '<circle cx="' + cx.toFixed(1) + '" cy="' + lumpY.toFixed(1) + '" r="5" fill="#2c2826" stroke="#fff" stroke-width="2"/>';
+      svgHtml += '<text x="' + Math.min(W-padR-45, Math.max(padL+35, cx)).toFixed(1) + '" y="' + Math.min(padT+ph-8, lumpY + 18).toFixed(1) + '" font-size="11" font-weight="700" fill="#2c2826" text-anchor="middle" font-family="Noto Sans TC,sans-serif">交叉 ' + beAge.toFixed(1) + ' 歲</text>';
+    }
+    [claimAge, Math.round((claimAge+maxAgePlot)/2), maxAgePlot].forEach(function(a){
+      svgHtml += '<text x="' + xPos(a).toFixed(1) + '" y="' + (H-8) + '" font-size="11" fill="#6b625f" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + a + '歲</text>';
+    });
+    document.getElementById('li-svg').innerHTML = svgHtml;
+
+    document.getElementById('li-insight').innerHTML =
+      '<b>常溫決策建議：</b>只要預期健康壽命超過 <b>' + beAge.toFixed(1) + ' 歲</b>（台灣平均壽命約 80～84 歲），選「月領年金」不僅總額勝出，更能抵抗長壽風險與詐騙一次性破財風險；除非你有把握將一次領的 <b>' + Math.round(lump/10000) + ' 萬元</b> 穩定投入年化報酬 6% 以上的全球指數 ETF 且嚴守提領紀律，否則月領通常是最穩健的退休底氣。';
+  }
+
+  ['li-sal','li-yrs','li-off','li-end'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      document.getElementById('li-sal').value = btn.dataset.s;
+      document.getElementById('li-yrs').value = btn.dataset.y;
+      document.getElementById('li-off').value = btn.dataset.o;
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

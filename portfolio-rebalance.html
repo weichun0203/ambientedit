@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETF 資產配置再平衡計算機｜買賣雙向＆新資金免賣出動態再平衡試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上股債 ETF 資產配置再平衡計算機：輸入台股 0050、美股 VT/VOO、美債 BND 與現金目前市值與目標比例，支援「不賣出僅用新資金買入」與「買賣雙向精準再平衡」，一秒算出每檔該買賣金額。">
+  <meta name="keywords" content="資產配置再平衡計算機, ETF再平衡試算, 股債配置比例計算, 8020股債再平衡, 新資金動態再平衡, 0050與美債配置, 指數投資再平衡工具, 投資組合偏離度檢核, 免費ETF理財工具">
+  <link rel="canonical" href="https://ambientedit.com/portfolio-rebalance">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ETF 資產配置再平衡計算機｜買賣雙向＆新資金免賣出動態再平衡試算｜常溫編集所">
+  <meta property="og:description" content="免費線上股債 ETF 資產配置再平衡計算機：輸入台股 0050、美股 VT/VOO、美債 BND 與現金目前市值與目標比例，支援「不賣出僅用新資金買入」與「買賣雙向精準再平衡」，一秒算出每檔該買賣金額。">
+  <meta property="og:url" content="https://ambientedit.com/portfolio-rebalance">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ETF 資產配置再平衡計算機｜買賣雙向＆新資金免賣出動態再平衡試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上股債 ETF 資產配置再平衡計算機：輸入台股 0050、美股 VT/VOO、美債 BND 與現金目前市值與目標比例，支援「不賣出僅用新資金買入」與「買賣雙向精準再平衡」，一秒算出每檔該買賣金額。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    .rb-row { display:grid; grid-template-columns: 1.3fr 1.1fr 0.8fr; gap:8px; align-items:center; margin-bottom:9px; background:#faf8f5; padding:9px 11px; border-radius:11px; border:1px solid var(--cream-dark); }
+    .rb-row input { padding:7px 9px !important; font-size:13.5px !important; background:#fff !important; }
+    .rb-table { width:100%; border-collapse:collapse; font-family:'Noto Sans TC',sans-serif; font-size:13px; margin-bottom:14px; }
+    .rb-table th { text-align:left; font-size:11.5px; color:var(--gray); padding:7px 8px; border-bottom:1px solid var(--cream-dark); }
+    .rb-table td { padding:9px 8px; border-bottom:1px dashed #ebe5dd; font-variant-numeric:tabular-nums; }
+    .tag-buy { display:inline-block; padding:2px 8px; border-radius:999px; background:#e7f2ec; color:#2b684e; font-weight:700; font-size:12px; }
+    .tag-sell { display:inline-block; padding:2px 8px; border-radius:999px; background:#faeae7; color:#9f3f33; font-weight:700; font-size:12px; }
+    .tag-hold { display:inline-block; padding:2px 8px; border-radius:999px; background:#efebe6; color:#6b625f; font-weight:600; font-size:12px; }
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/portfolio-rebalance#app",
+      "name": "股債 ETF 資產配置再平衡計算機",
+      "url": "https://ambientedit.com/portfolio-rebalance",
+      "description": "免費線上股債 ETF 資產配置再平衡計算機：輸入台股 0050、美股 VT/VOO、美債 BND 與現金目前市值與目標比例，支援「不賣出僅用新資金買入」與「買賣雙向精準再平衡」，一秒算出每檔該買賣金額。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "資產配置再平衡計算機, ETF再平衡試算, 股債配置比例計算, 8020股債再平衡, 新資金動態再平衡, 0050與美債配置, 指數投資再平衡工具, 投資組合偏離度檢核, 免費ETF理財工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/portfolio-rebalance#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "投資理財工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "股債 ETF 資產配置再平衡計算機",
+          "item": "https://ambientedit.com/portfolio-rebalance"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/portfolio-rebalance#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "多久做一次 ETF 資產再平衡最理想？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vanguard 先鋒集團實證研究顯示，「每年固定檢視 1 次（例如生日或領年終時）」或採用「5% 偏離門檻法（例如目標 80% 股票漲到超過 85% 或跌破 75% 時）」效果最好；過於頻繁（如每月買賣）反而會被手續費與證交稅吃掉報酬。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是「不賣出・新資金動態再平衡」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "累積期的小資上班族每月或每年都有新增儲蓄（如年終獎金、股息發放）。只要把這筆新資金優先買進「目前比例低於目標」的落後資產，就能在不賣出任何強勢股、零證交稅損耗的情況下把比例拉回正軌！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "股票與債券的目標比例該怎麼設定？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常見經驗法則為「股票比例 ＝ 110 減去目前年齡」（例如 30 歲配置 80% 全球/台股市值 ETF ＋ 20% 中期公債或高利活存；50 歲調整為 60% 股 ＋ 40% 債），可依個人面對股災下跌時的睡眠安穩度微調。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (68)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (120)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>股債 ETF 資產配置再平衡計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 指數投資紀律工具</span>
+    <h1>股債 ETF 資產配置再平衡計算機</h1>
+    <p>股市大漲後股票佔比衝太高、或大跌後想逢低加碼卻不知買多少？支援小資族最省手續費的「不賣出・新資金補低配模式」與「標準買賣雙向再平衡」，一秒列出每檔操作金額。</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-scales" aria-hidden="true"></i> 投資組合現況與目標權重</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" id="rb-p1">積極成長 80股/20債</button>
+        <button type="button" class="preset-btn" id="rb-p2">穩健平衡 60股/40債</button>
+        <button type="button" class="preset-btn" id="rb-p3">三基金懶人配置</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1.1fr 0.8fr;gap:8px;font-size:11.5px;color:var(--gray);padding:0 10px 5px">
+        <span>資產標的名稱</span><span>目前市值(元)</span><span>目標比例%</span>
+      </div>
+      <div id="rb-rows"></div>
+      <div id="rb-sum-warn" style="font-size:12px;color:#9f3f33;margin-bottom:10px;display:none"></div>
+
+      <div class="field" style="margin-top:12px">
+        <div class="field-top"><span>本次預計額外投入的新資金（年終／股息／定期儲蓄）</span><span class="field-val" id="rb-v-cash">NT$ 60,000</span></div>
+        <input type="number" id="rb-cash" value="60000" min="0" step="10000">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>再平衡執行模式</span></div>
+        <select id="rb-mode">
+          <option value="nosell">不賣出・僅用新資金優先補齊低配部位（最省手續費）</option>
+          <option value="full">買賣雙向精準再平衡（買低賣高，100% 貼齊目標比例）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label" id="rb-mode-label">新資金動態再平衡 · 再平衡後總資產</div>
+        <div class="rh-num" id="rb-total">NT$ 1,060,000</div>
+        <div class="rh-sub" id="rb-drift-sub">目前最大權重偏離度：+6.0%（已達 ±5% 建議再平衡門檻）</div>
+      </div>
+
+      <table class="rb-table" aria-label="各資產買賣調整建議明細">
+        <thead><tr><th>資產部位</th><th>目前 → 調整後%</th><th>建議操作金額</th></tr></thead>
+        <tbody id="rb-tbody"></tbody>
+      </table>
+
+      <div class="chart-box">
+        <h3><span>目前配置 vs. 調整後配置比例對照</span><span style="font-size:11.5px;color:#6b625f">上：目前 ／ 下：調整後</span></h3>
+        <svg id="rb-svg" viewBox="0 0 500 115" role="img" aria-label="資產配置再平衡前後比例長條圖"></svg>
+      </div>
+
+      <div class="insight-box" id="rb-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/no-sell-cashflow-rebalancing-method">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>資產再平衡一定要賣股票嗎？小資族最省手續費的「新資金動態再平衡法」實戰圖解</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="股債 ETF 資產配置再平衡計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">股債 ETF 資產配置再平衡計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">資產再平衡（Portfolio Rebalancing）是指數化投資能夠自動實踐「買低賣高、控制下檔風險」的核心機制。當單一資產偏離原始設定比例超過 ±5%（或每年固定檢視一次）時，透過本計算機輸入各部位現值與預計投入的新資金，系統即可精準算出每一個標的應該加碼買進或獲利調節的金額。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>多久做一次 ETF 資產再平衡最理想？</summary><p>Vanguard 先鋒集團實證研究顯示，「每年固定檢視 1 次（例如生日或領年終時）」或採用「5% 偏離門檻法（例如目標 80% 股票漲到超過 85% 或跌破 75% 時）」效果最好；過於頻繁（如每月買賣）反而會被手續費與證交稅吃掉報酬。</p></details>
+    <details class="ae-seo-faq"><summary>什麼是「不賣出・新資金動態再平衡」？</summary><p>累積期的小資上班族每月或每年都有新增儲蓄（如年終獎金、股息發放）。只要把這筆新資金優先買進「目前比例低於目標」的落後資產，就能在不賣出任何強勢股、零證交稅損耗的情況下把比例拉回正軌！</p></details>
+    <details class="ae-seo-faq"><summary>股票與債券的目標比例該怎麼設定？</summary><p>常見經驗法則為「股票比例 ＝ 110 減去目前年齡」（例如 30 歲配置 80% 全球/台股市值 ETF ＋ 20% 中期公債或高利活存；50 歲調整為 60% 股 ＋ 40% 債），可依個人面對股災下跌時的睡眠安穩度微調。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/no-sell-cashflow-rebalancing-method" class="ae-seo-rel-link is-article">📖 免賣股票「新資金動態再平衡法」圖解</a>
+      <a href="/etf-fee-calculator" class="ae-seo-rel-link">ETF 內扣費用複利侵蝕計算機</a>
+      <a href="/compound-interest" class="ae-seo-rel-link">複利與資產翻倍計算機</a>
+      <a href="/stock-analysis" class="ae-seo-rel-link">定期定額存股成本與微笑曲線分析</a>
+      <a href="/net-worth-tracker" class="ae-seo-rel-link">個人資產負債表與淨值體檢計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 68 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#資產配置再平衡計算機</span><span class="ae-seo-kw">#ETF再平衡試算</span><span class="ae-seo-kw">#股債配置比例計算</span><span class="ae-seo-kw">#8020股債再平衡</span><span class="ae-seo-kw">#新資金動態再平衡</span><span class="ae-seo-kw">#0050與美債配置</span><span class="ae-seo-kw">#指數投資再平衡工具</span><span class="ae-seo-kw">#投資組合偏離度檢核</span><span class="ae-seo-kw">#免費ETF理財工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var assets = [
+    { name: '台股市值 ETF (0050/006208)', val: 460000, target: 40, color: '#4b7b66' },
+    { name: '全球/美股 ETF (VT/VOO)', val: 400000, target: 40, color: '#556b7a' },
+    { name: '中期美債 ETF (BND/IEF)', val: 100000, target: 15, color: '#c98f83' },
+    { name: '高利活存 / 短債現金', val: 40000, target: 5, color: '#d4b483' }
+  ];
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+
+  function renderInputs(){
+    var wrap = document.getElementById('rb-rows');
+    wrap.innerHTML = assets.map(function(a, i){
+      return '<div class="rb-row">' +
+        '<input type="text" data-i="'+i+'" data-k="name" value="'+a.name+'" aria-label="資產名稱">' +
+        '<input type="number" data-i="'+i+'" data-k="val" value="'+a.val+'" min="0" step="10000" aria-label="目前市值">' +
+        '<input type="number" data-i="'+i+'" data-k="target" value="'+a.target+'" min="0" max="100" step="1" aria-label="目標百分比">' +
+      '</div>';
+    }).join('');
+    wrap.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var idx = +inp.dataset.i, k = inp.dataset.k;
+        assets[idx][k] = k === 'name' ? inp.value : Math.max(0, +inp.value || 0);
+        calc();
+      });
+    });
+  }
+
+  function calc(){
+    var addCash = Math.max(0, +document.getElementById('rb-cash').value || 0);
+    var mode = document.getElementById('rb-mode').value;
+    document.getElementById('rb-v-cash').textContent = 'NT$ ' + fmt(addCash);
+
+    var curSum = assets.reduce(function(s,a){ return s + a.val; }, 0);
+    var tSum = assets.reduce(function(s,a){ return s + a.target; }, 0);
+    var warnEl = document.getElementById('rb-sum-warn');
+    if (Math.abs(tSum - 100) > 0.1) {
+      warnEl.style.display = 'block';
+      warnEl.textContent = '提醒：目前目標比例總和為 ' + tSum + '%（系統將自動依權重比例正規化為 100% 計算）。';
+    } else {
+      warnEl.style.display = 'none';
+    }
+    var normT = assets.map(function(a){ return tSum > 0 ? (a.target / tSum) : (1 / assets.length); });
+    var finalTotal = curSum + addCash;
+
+    var deltas = [];
+    if (mode === 'full' || addCash === 0 && mode === 'full') {
+      deltas = assets.map(function(a, i){ return (finalTotal * normT[i]) - a.val; });
+    } else {
+      // No-sell mode: distribute addCash only to underweight buckets proportionally to deficit
+      var deficits = assets.map(function(a, i){ return Math.max(0, (finalTotal * normT[i]) - a.val); });
+      var defSum = deficits.reduce(function(s,d){ return s+d; }, 0);
+      if (addCash === 0) {
+        deltas = assets.map(function(){ return 0; });
+      } else if (defSum > 0) {
+        deltas = deficits.map(function(d){ return addCash * (d / defSum); });
+      } else {
+        deltas = normT.map(function(t){ return addCash * t; });
+      }
+    }
+
+    var maxDrift = 0;
+    var tbody = '';
+    assets.forEach(function(a, i){
+      var curPct = curSum > 0 ? (a.val / curSum * 100) : 0;
+      var tarPct = normT[i] * 100;
+      var drift = curPct - tarPct;
+      if (Math.abs(drift) > Math.abs(maxDrift)) maxDrift = drift;
+      var newVal = a.val + deltas[i];
+      var newPct = finalTotal > 0 ? (newVal / finalTotal * 100) : 0;
+      var d = Math.round(deltas[i]);
+      var badge = Math.abs(d) < 100
+        ? '<span class="tag-hold">維持不動</span>'
+        : (d > 0 ? '<span class="tag-buy">買進 +' + fmt(d) + '</span>' : '<span class="tag-sell">賣出 ' + fmt(d) + '</span>');
+      tbody += '<tr><td><b>' + a.name + '</b><div style="font-size:11px;color:#8a8280">目標 ' + tarPct.toFixed(0) + '%</div></td>' +
+        '<td>' + curPct.toFixed(1) + '% → <b>' + newPct.toFixed(1) + '%</b></td>' +
+        '<td>' + badge + '</td></tr>';
+    });
+    document.getElementById('rb-tbody').innerHTML = tbody;
+
+    document.getElementById('rb-mode-label').textContent = (mode === 'nosell' ? '不賣出・新資金補低配模式' : '買賣雙向精準再平衡') + ' · 調整後總市值';
+    document.getElementById('rb-total').textContent = 'NT$ ' + fmt(finalTotal);
+    var absDrift = Math.abs(maxDrift);
+    document.getElementById('rb-drift-sub').textContent = '目前最大權重偏離度：' + (maxDrift >= 0 ? '+' : '') + maxDrift.toFixed(1) + '%（' + (absDrift >= 5 ? '已超過 ±5% 建議執行再平衡' : '仍在 ±5% 容許區間內，可僅用新資金微調') + '）';
+
+    // Stacked bar SVG
+    var svg = '<rect width="500" height="115" rx="10" fill="#faf8f5"/>';
+    svg += '<text x="12" y="34" font-size="11.5" fill="#4a4240" font-family="Noto Sans TC,sans-serif">調整前</text>';
+    svg += '<text x="12" y="76" font-size="11.5" fill="#4a4240" font-family="Noto Sans TC,sans-serif">調整後</text>';
+    var x1 = 62, x2 = 62, barW = 424;
+    assets.forEach(function(a, i){
+      var w1 = curSum > 0 ? (a.val / curSum) * barW : (barW / assets.length);
+      var w2 = finalTotal > 0 ? ((a.val + deltas[i]) / finalTotal) * barW : (barW / assets.length);
+      if (w1 > 0.5) {
+        svg += '<rect x="' + x1.toFixed(1) + '" y="18" width="' + w1.toFixed(1) + '" height="24" fill="' + a.color + '"/>';
+        if (w1 > 36) svg += '<text x="' + (x1 + w1/2).toFixed(1) + '" y="34" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + Math.round(w1/barW*100) + '%</text>';
+      }
+      if (w2 > 0.5) {
+        svg += '<rect x="' + x2.toFixed(1) + '" y="60" width="' + w2.toFixed(1) + '" height="24" fill="' + a.color + '"/>';
+        if (w2 > 36) svg += '<text x="' + (x2 + w2/2).toFixed(1) + '" y="76" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + Math.round(w2/barW*100) + '%</text>';
+      }
+      x1 += w1; x2 += w2;
+    });
+    document.getElementById('rb-svg').innerHTML = svg;
+
+    document.getElementById('rb-insight').innerHTML = (mode === 'nosell' && addCash === 0 && absDrift >= 5)
+      ? '<b>提示：</b>目前新投入資金為 0 元且偏離度達 <b>' + absDrift.toFixed(1) + '%</b>；若近期沒有新現金流入，可切換上方選單為「<b>買賣雙向精準再平衡</b>」獲利了結部分超漲部位轉入防禦資產。'
+      : '<b>常溫再平衡心法：</b>再平衡不是預測市場高低點，而是讓投資組合維持在「就算明天遇到股災 -30%，你依然睡得著覺」的風險水位。';
+  }
+
+  document.getElementById('rb-p1').addEventListener('click', function(){
+    assets[0].target=40; assets[1].target=40; assets[2].target=15; assets[3].target=5;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
+    renderInputs(); calc();
+  });
+  document.getElementById('rb-p2').addEventListener('click', function(){
+    assets[0].target=30; assets[1].target=30; assets[2].target=30; assets[3].target=10;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
+    renderInputs(); calc();
+  });
+  document.getElementById('rb-p3').addEventListener('click', function(){
+    assets[0].target=35; assets[1].target=35; assets[2].target=25; assets[3].target=5;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
+    renderInputs(); calc();
+  });
+  document.getElementById('rb-cash').addEventListener('input', calc);
+  document.getElementById('rb-mode').addEventListener('change', calc);
+  renderInputs();
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

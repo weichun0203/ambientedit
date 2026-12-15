@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅遊分帳計算機｜多人代墊最少轉帳結算器（支援日幣韓元匯率＆一鍵複製LINE明細）｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上團體旅遊與聚餐分帳計算機：免下載APP、免註冊，支援多人不同代墊金額、個別勾選分攤成員、日幣/美金/韓元匯率換算，透過債務簡化演算法算出最少轉帳次數，一鍵複製 LINE 結算明細。">
+  <meta name="keywords" content="旅遊分帳計算機, 線上分帳工具免下載, AA制分帳結算器, 出國代墊分錢計算, 日幣旅遊記帳分帳, 多人聚餐拆帳工具, 最少轉帳次數分帳, LINE分帳明細產生器, 免費生活小工具">
+  <link rel="canonical" href="https://ambientedit.com/split-bill-calculator">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="旅遊分帳計算機｜多人代墊最少轉帳結算器（支援日幣韓元匯率＆一鍵複製LINE明細）｜常溫編集所">
+  <meta property="og:description" content="免費線上團體旅遊與聚餐分帳計算機：免下載APP、免註冊，支援多人不同代墊金額、個別勾選分攤成員、日幣/美金/韓元匯率換算，透過債務簡化演算法算出最少轉帳次數，一鍵複製 LINE 結算明細。">
+  <meta property="og:url" content="https://ambientedit.com/split-bill-calculator">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="旅遊分帳計算機｜多人代墊最少轉帳結算器（支援日幣韓元匯率＆一鍵複製LINE明細）｜常溫編集所">
+  <meta name="twitter:description" content="免費線上團體旅遊與聚餐分帳計算機：免下載APP、免註冊，支援多人不同代墊金額、個別勾選分攤成員、日幣/美金/韓元匯率換算，透過債務簡化演算法算出最少轉帳次數，一鍵複製 LINE 結算明細。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    .sb-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .sb-chip { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#faf8f5; border:1px solid var(--cream-dark); font-size:12.5px; font-family:'Noto Sans TC',sans-serif; }
+    .sb-chip button { border:none; background:none; color:#a36d60; cursor:pointer; font-weight:700; }
+    .sb-exp-list { max-height:240px; overflow-y:auto; margin-top:12px; border-top:1px solid var(--cream-dark); padding-top:10px; }
+    .sb-exp-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:10px; background:#faf8f5; margin-bottom:7px; font-family:'Noto Sans TC',sans-serif; font-size:13px; }
+    .sb-transfer { display:flex; align-items:center; justify-content:space-between; padding:12px 15px; border-radius:12px; background:#faf8f5; border:1px solid #dfd7cd; margin-bottom:9px; font-family:'Noto Sans TC',sans-serif; font-size:14px; }
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/split-bill-calculator#app",
+      "name": "團體旅遊與聚餐 AA 分帳結算器",
+      "url": "https://ambientedit.com/split-bill-calculator",
+      "description": "免費線上團體旅遊與聚餐分帳計算機：免下載APP、免註冊，支援多人不同代墊金額、個別勾選分攤成員、日幣/美金/韓元匯率換算，透過債務簡化演算法算出最少轉帳次數，一鍵複製 LINE 結算明細。",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "旅遊分帳計算機, 線上分帳工具免下載, AA制分帳結算器, 出國代墊分錢計算, 日幣旅遊記帳分帳, 多人聚餐拆帳工具, 最少轉帳次數分帳, LINE分帳明細產生器, 免費生活小工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/split-bill-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日常生活工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "團體旅遊與聚餐 AA 分帳結算器",
+          "item": "https://ambientedit.com/split-bill-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/split-bill-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什麼是「最少轉帳次數（債務簡化）」演算法？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "假設 4 個人出遊互有代墊，傳統每筆帳單各自轉帳可能需要 8～12 次匯款；債務簡化演算法會先算出每個人整趟旅程的「淨多付（應收）」與「淨少付（應付）」差額，將應付者直接配對轉給應收者，4 個人最多只需 3 筆轉帳就能 100% 結清！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "刷外幣信用卡代墊時，匯率該怎麼算最公平？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最公平的做法是以代墊人信用卡帳單上的「實際台幣請款金額 ＋ 1.5% 海外刷卡手續費（或扣除共享回饋後淨額）」為準；若當下尚未出帳，可先點選本工具的日幣／韓元／美金參考匯率一鍵折算台幣。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "關掉手機瀏覽器後，輸入好的旅遊帳單會消失嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會！本工具會自動將成員與消費明細儲存在您手機瀏覽器的 localStorage 本機空間中，旅途中隨時打開同一網址都能繼續新增下一餐，結算完畢可按「清空重置」開啟下一趟旅程。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (68)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (120)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>團體旅遊與聚餐 AA 分帳結算器</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">DAILY · 日韓出國與聚餐必備</span>
+    <h1>團體旅遊與聚餐 AA 分帳結算器</h1>
+    <p>出國自由行有人刷機票飯店、有人付燒肉晚餐、有人不喝酒不參與分攤？輸入每筆代墊紀錄，自動用「最少轉帳演算法」結算誰該轉給誰多少台幣，一鍵複製貼到 LINE 群組！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-users" aria-hidden="true"></i> 步驟 1：同行成員與幣別匯率</h2>
+      <div class="sb-chips" id="sb-members"></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <input type="text" id="sb-new-mem" placeholder="輸入新成員名字（如：阿哲）" style="flex:1;padding:8px 12px;border:1px solid var(--cream-dark);border-radius:10px;background:#faf8f5;font-size:13.5px">
+        <button type="button" class="act-btn ghost" id="sb-add-mem">+ 新增成員</button>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" data-cur="TWD" data-fx="1">台幣 TWD (1.0)</button>
+        <button type="button" class="preset-btn" data-cur="JPY" data-fx="0.215">日幣 JPY (0.215)</button>
+        <button type="button" class="preset-btn" data-cur="KRW" data-fx="0.0235">韓元 KRW (0.0235)</button>
+        <button type="button" class="preset-btn" data-cur="USD" data-fx="32.2">美金 USD (32.2)</button>
+      </div>
+      <div class="field">
+        <div class="field-top"><span id="sb-fx-label">目前輸入幣別折算台幣匯率（1 單位外幣 ＝ 幾元台幣）</span></div>
+        <input type="number" id="sb-fx" value="1" min="0.0001" step="0.005">
+      </div>
+
+      <h2 style="margin-top:18px"><i class="ph ph-plus-circle" aria-hidden="true"></i> 步驟 2：新增一筆代墊消費</h2>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:10px">
+        <input type="text" id="sb-item-title" placeholder="項目（例：敘敘苑燒肉）" style="padding:9px 11px;border:1px solid var(--cream-dark);border-radius:10px;background:#faf8f5;font-size:13.5px">
+        <input type="number" id="sb-item-amt" placeholder="金額" min="0" step="10" style="padding:9px 11px;border:1px solid var(--cream-dark);border-radius:10px;background:#faf8f5;font-size:13.5px">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>由誰先刷卡／付現代墊？</span></div>
+        <select id="sb-payer"></select>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>參與分攤的人（可取消勾選未參與者）</span></div>
+        <div id="sb-splitters" style="display:flex;flex-wrap:wrap;gap:10px;font-family:'Noto Sans TC',sans-serif;font-size:13px"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="act-btn" id="sb-add-exp"><i class="ph ph-check" aria-hidden="true"></i> 加入這筆帳單</button>
+        <button type="button" class="act-btn ghost" id="sb-reset">重置範例</button>
+      </div>
+
+      <div class="sb-exp-list" id="sb-exp-list"></div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero blue">
+        <div class="rh-label">整趟行程／聚餐累計總開銷（折合台幣）</div>
+        <div class="rh-num" id="sb-total">NT$ 0</div>
+        <div class="rh-sub" id="sb-avg">平均每人分攤 NT$ 0｜共 0 筆消費紀錄</div>
+      </div>
+
+      <h2><i class="ph ph-arrows-left-right" aria-hidden="true"></i> 最少轉帳結算清單（直接照這樣轉就結清！）</h2>
+      <div id="sb-transfers" style="margin-bottom:16px"></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <button type="button" class="act-btn" id="sb-copy"><i class="ph ph-copy" aria-hidden="true"></i> 一鍵複製 LINE 分帳明細</button>
+        <span id="sb-copy-msg" style="font-size:12.5px;color:#2f6f55;align-self:center"></span>
+      </div>
+
+      <div class="insight-box" id="sb-balances"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/group-travel-money-split-etiquette">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>朋友出國旅遊怎麼分帳最不傷感情？公費袋 vs. 代墊結算法與 5 個金錢禮儀默契</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="團體旅遊與聚餐 AA 分帳結算器 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">團體旅遊與聚餐 AA 分帳結算器｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">跟朋友去日本、韓國自由行或露營聚餐時，最怕回國對帳對到頭昏眼花、互相轉帳十幾次。本分帳工具採用淨差額債務簡化演算法（Debt Simplification），無論旅途中有 20 筆不同成員代墊的日幣或台幣帳單，都能在瀏覽器本機即時濃縮成「最少筆數的轉帳清單」，並自動儲存在手機本機不怕關掉網頁遺失。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>什麼是「最少轉帳次數（債務簡化）」演算法？</summary><p>假設 4 個人出遊互有代墊，傳統每筆帳單各自轉帳可能需要 8～12 次匯款；債務簡化演算法會先算出每個人整趟旅程的「淨多付（應收）」與「淨少付（應付）」差額，將應付者直接配對轉給應收者，4 個人最多只需 3 筆轉帳就能 100% 結清！</p></details>
+    <details class="ae-seo-faq"><summary>刷外幣信用卡代墊時，匯率該怎麼算最公平？</summary><p>最公平的做法是以代墊人信用卡帳單上的「實際台幣請款金額 ＋ 1.5% 海外刷卡手續費（或扣除共享回饋後淨額）」為準；若當下尚未出帳，可先點選本工具的日幣／韓元／美金參考匯率一鍵折算台幣。</p></details>
+    <details class="ae-seo-faq"><summary>關掉手機瀏覽器後，輸入好的旅遊帳單會消失嗎？</summary><p>不會！本工具會自動將成員與消費明細儲存在您手機瀏覽器的 localStorage 本機空間中，旅途中隨時打開同一網址都能繼續新增下一餐，結算完畢可按「清空重置」開啟下一趟旅程。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/group-travel-money-split-etiquette" class="ae-seo-rel-link is-article">📖 朋友出國旅遊分帳不傷感情 5 原則</a>
+      <a href="/unit-price-compare" class="ae-seo-rel-link">超市量販單價比價計算機</a>
+      <a href="/daily-budget" class="ae-seo-rel-link">薪資分配與收支預算計算機</a>
+      <a href="/wedding-red-envelope" class="ae-seo-rel-link">台灣婚禮紅包行情試算與紀錄本</a>
+      <a href="/taiwanese-food" class="ae-seo-rel-link">食間菜單・今天吃什麼隨機抽選器</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 68 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#旅遊分帳計算機</span><span class="ae-seo-kw">#線上分帳工具免下載</span><span class="ae-seo-kw">#AA制分帳結算器</span><span class="ae-seo-kw">#出國代墊分錢計算</span><span class="ae-seo-kw">#日幣旅遊記帳分帳</span><span class="ae-seo-kw">#多人聚餐拆帳工具</span><span class="ae-seo-kw">#最少轉帳次數分帳</span><span class="ae-seo-kw">#LINE分帳明細產生器</span><span class="ae-seo-kw">#免費生活小工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var STORAGE_KEY = 'ae_split_bill_v1';
+  var defaultState = {
+    members: ['瑋群', '小安', '柏翰', '雅婷'],
+    cur: 'TWD',
+    fx: 1,
+    expenses: [
+      { title: '高鐵團體票代訂', twd: 5320, raw: 'NT$ 5,320', payer: '瑋群', split: ['瑋群', '小安', '柏翰', '雅婷'] },
+      { title: '民宿包棟尾款', twd: 7200, raw: 'NT$ 7,200', payer: '小安', split: ['瑋群', '小安', '柏翰', '雅婷'] },
+      { title: '深夜居酒屋小酌', twd: 2400, raw: 'NT$ 2,400', payer: '柏翰', split: ['瑋群', '柏翰', '雅婷'] }
+    ]
+  };
+
+  var state;
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    state = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultState));
+    if (!state.members || state.members.length < 2) state = JSON.parse(JSON.stringify(defaultState));
+  } catch (e) {
+    state = JSON.parse(JSON.stringify(defaultState));
+  }
+
+  function save(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+
+  function renderUI(){
+    document.getElementById('sb-members').innerHTML = state.members.map(function(m, i){
+      return '<span class="sb-chip">' + m + (state.members.length > 2 ? ' <button type="button" data-rmm="'+i+'" aria-label="移除">×</button>' : '') + '</span>';
+    }).join('');
+    document.querySelectorAll('[data-rmm]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var name = state.members[+b.dataset.rmm];
+        state.members.splice(+b.dataset.rmm, 1);
+        state.expenses = state.expenses.filter(function(e){ return e.payer !== name; }).map(function(e){
+          e.split = e.split.filter(function(s){ return s !== name; });
+          if (!e.split.length) e.split = state.members.slice();
+          return e;
+        });
+        save(); renderUI();
+      });
+    });
+
+    var payerSel = document.getElementById('sb-payer');
+    var curPayer = payerSel.value;
+    payerSel.innerHTML = state.members.map(function(m){ return '<option value="'+m+'">'+m+'</option>'; }).join('');
+    if (state.members.indexOf(curPayer) >= 0) payerSel.value = curPayer;
+
+    document.getElementById('sb-splitters').innerHTML = state.members.map(function(m){
+      return '<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="sb-sp-chk" value="'+m+'" checked> ' + m + '</label>';
+    }).join('');
+
+    document.getElementById('sb-exp-list').innerHTML = state.expenses.length
+      ? state.expenses.map(function(e, idx){
+          return '<div class="sb-exp-item">' +
+            '<div><b>' + e.title + '</b> <span style="color:#8a8280;font-size:12px">（' + e.payer + ' 先付 → 分給 ' + e.split.join('、') + '）</span></div>' +
+            '<div style="display:flex;align-items:center;gap:8px"><b class="tabular-nums">NT$ ' + fmt(e.twd) + '</b><button type="button" data-rme="'+idx+'" style="border:none;background:none;color:#a36d60;cursor:pointer;font-weight:700">✕</button></div>' +
+          '</div>';
+        }).join('')
+      : '<p style="font-size:12.5px;color:#8a8280;text-align:center;padding:8px">尚無帳單，請從上方新增第一筆消費</p>';
+
+    document.querySelectorAll('[data-rme]').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.expenses.splice(+b.dataset.rme, 1);
+        save(); renderUI();
+      });
+    });
+
+    // Settle net balances
+    var net = {};
+    state.members.forEach(function(m){ net[m] = 0; });
+    var total = 0;
+    state.expenses.forEach(function(e){
+      var validSplit = e.split.filter(function(m){ return net.hasOwnProperty(m); });
+      if (!validSplit.length || !net.hasOwnProperty(e.payer)) return;
+      total += e.twd;
+      net[e.payer] += e.twd;
+      var share = e.twd / validSplit.length;
+      validSplit.forEach(function(m){ net[m] -= share; });
+    });
+
+    document.getElementById('sb-total').textContent = 'NT$ ' + fmt(total);
+    document.getElementById('sb-avg').textContent = '平均每人約 NT$ ' + fmt(total / Math.max(1, state.members.length)) + '｜共 ' + state.expenses.length + ' 筆消費紀錄';
+
+    var debtors = [], creditors = [];
+    Object.keys(net).forEach(function(m){
+      var v = Math.round(net[m]);
+      if (v < -1) debtors.push({ name: m, amt: -v });
+      else if (v > 1) creditors.push({ name: m, amt: v });
+    });
+    debtors.sort(function(a,b){ return b.amt - a.amt; });
+    creditors.sort(function(a,b){ return b.amt - a.amt; });
+
+    var transfers = [];
+    var i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      var pay = Math.min(debtors[i].amt, creditors[j].amt);
+      if (pay >= 1) {
+        transfers.push({ from: debtors[i].name, to: creditors[j].name, amt: Math.round(pay) });
+      }
+      debtors[i].amt -= pay;
+      creditors[j].amt -= pay;
+      if (debtors[i].amt <= 1) i++;
+      if (creditors[j].amt <= 1) j++;
+    }
+
+    document.getElementById('sb-transfers').innerHTML = transfers.length
+      ? transfers.map(function(t){
+          return '<div class="sb-transfer"><span><b>' + t.from + '</b> <span style="color:#8a8280;margin:0 6px">轉帳給 →</span> <b>' + t.to + '</b></span><b class="tabular-nums" style="color:#986357;font-size:16px">NT$ ' + fmt(t.amt) + '</b></div>';
+        }).join('')
+      : '<div class="sb-transfer" style="justify-content:center;color:#2f6f55;font-weight:600">🎉 目前帳目已完全平衡，無須任何轉帳！</div>';
+
+    var balText = state.members.map(function(m){
+      var v = Math.round(net[m]);
+      return m + '（' + (v >= 0 ? '應收回 +' + fmt(v) : '應補付 ' + fmt(v)) + '）';
+    }).join(' · ');
+    document.getElementById('sb-balances').innerHTML = '<b>各成員代墊淨差額驗算：</b>' + balText;
+
+    window.__sbSummaryText = '【常溫分帳結算明細】\n總消費：NT$ ' + fmt(total) + '（共 ' + state.expenses.length + ' 筆）\n' +
+      (transfers.length ? transfers.map(function(t){ return '👉 ' + t.from + ' 轉給 ' + t.to + '：NT$ ' + fmt(t.amt); }).join('\n') : '帳目已結清！') +
+      '\n— 由 ambientedit.com/split-bill-calculator 自動結算';
+  }
+
+  document.getElementById('sb-add-mem').addEventListener('click', function(){
+    var inp = document.getElementById('sb-new-mem');
+    var name = inp.value.trim();
+    if (!name || state.members.indexOf(name) >= 0) return;
+    state.members.push(name);
+    inp.value = '';
+    save(); renderUI();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      state.cur = btn.dataset.cur;
+      state.fx = +btn.dataset.fx;
+      document.getElementById('sb-fx').value = state.fx;
+      save();
+    });
+  });
+  document.getElementById('sb-fx').addEventListener('input', function(){ state.fx = +this.value || 1; save(); });
+
+  document.getElementById('sb-add-exp').addEventListener('click', function(){
+    var title = document.getElementById('sb-item-title').value.trim() || ('消費 #' + (state.expenses.length+1));
+    var rawAmt = +document.getElementById('sb-item-amt').value || 0;
+    if (rawAmt <= 0) return;
+    var payer = document.getElementById('sb-payer').value;
+    var checked = Array.from(document.querySelectorAll('.sb-sp-chk:checked')).map(function(c){ return c.value; });
+    if (!checked.length) checked = state.members.slice();
+    var fx = +document.getElementById('sb-fx').value || 1;
+    var twd = Math.round(rawAmt * fx);
+    state.expenses.push({ title: title, twd: twd, raw: state.cur + ' ' + fmt(rawAmt), payer: payer, split: checked });
+    document.getElementById('sb-item-title').value = '';
+    document.getElementById('sb-item-amt').value = '';
+    save(); renderUI();
+  });
+
+  document.getElementById('sb-reset').addEventListener('click', function(){
+    state = JSON.parse(JSON.stringify(defaultState));
+    save(); renderUI();
+  });
+
+  document.getElementById('sb-copy').addEventListener('click', function(){
+    if (navigator.clipboard && window.__sbSummaryText) {
+      navigator.clipboard.writeText(window.__sbSummaryText).then(function(){
+        var m = document.getElementById('sb-copy-msg');
+        m.textContent = '✓ 已複製！可直接貼上 LINE 群組';
+        setTimeout(function(){ m.textContent = ''; }, 2600);
+      });
+    }
+  });
+
+  renderUI();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

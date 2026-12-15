@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情侶夫妻生活費分攤計算機｜收入比例制 vs 50/50 AA制＆家事育兒貢獻折算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上伴侶同居與雙薪夫妻共同生活費分攤計算機：輸入雙方月薪、房租房貸、水電伙食共同預算與每月家事照顧工時，自動比較「依收入比例公平分攤制」、「50/50 平均 AA 制」與「家事價值折抵制」，算出雙方每月匯入共同帳戶金額與各自剩餘自由零用錢。">
+  <meta name="keywords" content="夫妻生活費分攤計算, 情侶同居AA制比例, 雙薪家庭共同帳戶計算機, 按收入比例分攤房租, 家事勞動價值折算, 伴侶理財三帳戶法, 婚姻家用分配公式, 同居房租水電怎麼分, 免費家庭預算工具">
+  <link rel="canonical" href="https://ambientedit.com/couple-expense-split">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="情侶夫妻生活費分攤計算機｜收入比例制 vs 50/50 AA制＆家事育兒貢獻折算｜常溫編集所">
+  <meta property="og:description" content="免費線上伴侶同居與雙薪夫妻共同生活費分攤計算機：輸入雙方月薪、房租房貸、水電伙食共同預算與每月家事照顧工時，自動比較「依收入比例公平分攤制」、「50/50 平均 AA 制」與「家事價值折抵制」，算出雙方每月匯入共同帳戶金額與各自剩餘自由零用錢。">
+  <meta property="og:url" content="https://ambientedit.com/couple-expense-split">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="情侶夫妻生活費分攤計算機｜收入比例制 vs 50/50 AA制＆家事育兒貢獻折算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上伴侶同居與雙薪夫妻共同生活費分攤計算機：輸入雙方月薪、房租房貸、水電伙食共同預算與每月家事照顧工時，自動比較「依收入比例公平分攤制」、「50/50 平均 AA 制」與「家事價值折抵制」，算出雙方每月匯入共同帳戶金額與各自剩餘自由零用錢。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/couple-expense-split#app",
+      "name": "伴侶同居＆雙薪家庭生活費公平分攤計算機",
+      "url": "https://ambientedit.com/couple-expense-split",
+      "description": "免費線上伴侶同居與雙薪夫妻共同生活費分攤計算機：輸入雙方月薪、房租房貸、水電伙食共同預算與每月家事照顧工時，自動比較「依收入比例公平分攤制」、「50/50 平均 AA 制」與「家事價值折抵制」，算出雙方每月匯入共同帳戶金額與各自剩餘自由零用錢。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "夫妻生活費分攤計算, 情侶同居AA制比例, 雙薪家庭共同帳戶計算機, 按收入比例分攤房租, 家事勞動價值折算, 伴侶理財三帳戶法, 婚姻家用分配公式, 同居房租水電怎麼分, 免費家庭預算工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/couple-expense-split#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "家庭預算與人際工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "伴侶同居＆雙薪家庭生活費公平分攤計算機",
+          "item": "https://ambientedit.com/couple-expense-split"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/couple-expense-split#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼伴侶收入有差距時，「按收入比例分攤」比「50/50 硬性 AA」更健康？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "假設共同房租與伙食每月 3.6 萬：若硬性 50/50 每人出 1.8 萬，月薪 3.6 萬的一方瞬間花掉 50% 薪水無法存錢，月薪 7.2 萬的一方卻只花 25%；若改按收入比例（1 : 2，分別出 1.2 萬與 2.4 萬），雙方就都是拿出「自己薪水的 33.3%」照顧這個家，心理負擔完全對等！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果其中一方負責了八成的煮飯、洗衣與接送小孩，該怎麼算進家用裡？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "看不見的「家務與育兒勞動」其實是幫家庭省下了高額外食費與家事清潔保母費！本工具支援將雙方每月多付出的家事照顧小時數（以合理居家服務時薪折算）直接抵減現金出資額，讓無償付出被具體看見與感謝。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「三帳戶制」裡的共同帳戶建議怎麼開立管理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "實務上可由其中一方開立一個「獨立不混用的數位高利活存子帳戶＋附屬簽帳金融卡（或共用載具記帳信用卡）」，每月發薪日雙方設定自動轉帳匯入該卡，所有房租、水電自動扣款與全聯買菜一律刷這張卡，年底結餘還能直接當作雙人週年旅遊基金！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (78)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (130)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>伴侶同居＆雙薪家庭生活費公平分攤計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">DAILY · 伴侶財務透明與零委屈分流</span>
+    <h1>伴侶同居＆雙薪家庭生活費公平分攤計算機</h1>
+    <p>一方月薪 8 萬、一方月薪 4 萬，房租與家用硬要 50/50 平分，結果收入較低的一方月底連存錢都有壓力？一秒比較「按收入比例分攤」與「納入無償家事工時折抵」，讓愛與公平同時成立！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-ShootingStar ph-heart-straight" aria-hidden="true"></i> 雙方月收入、共同家用與家事投入</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>伴侶 A 實領月薪（元）</span></div><input type="number" id="ce-ia" value="72000" min="0" step="2000"></div>
+        <div class="field"><div class="field-top"><span>伴侶 B 實領月薪（元）</span></div><input type="number" id="ce-ib" value="44000" min="0" step="2000"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><span>每月共同固定開銷（房租/房貸＋水電網路＋日用伙食）</span><span class="field-val" id="ce-v-exp">NT$ 38,000</span></div>
+        <input type="range" id="ce-exp" min="10000" max="150000" step="1000" value="38000">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>每月共同目標儲蓄（雙人旅遊／備孕／買房基金）</span><span class="field-val" id="ce-v-sav">NT$ 10,000</span></div>
+        <input type="range" id="ce-sav" min="0" max="80000" step="1000" value="10000">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>家務／煮飯／育兒工時差額折抵（選填：B 比 A 每月多做幾小時？）</span><span class="field-val" id="ce-v-ch">B 多做 12 小時</span></div>
+        <input type="range" id="ce-ch" min="-40" max="40" step="2" value="12">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label">推薦方案：按收入比例＋家事貢獻折抵（每月應匯入共同帳戶）</div>
+        <div class="rh-num" id="ce-fair">A 出 $31,993 ／ B 出 $16,007</div>
+        <div class="rh-sub" id="ce-pool-sub">共同帳戶每月總池：NT$ 48,000（收入佔比 62.1% : 37.9%，含家事價值折抵）</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">繳完家用後「各自剩餘可支配自由金」</div>
+          <div class="sb-v" id="ce-left">A 剩 4.0萬 / B 剩 2.8萬</div>
+          <div class="sb-s">雙方均保有充足個人投資與零用空間！</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">對照：若硬採 50/50 絕對平分 AA 制</div>
+          <div class="sb-v" id="ce-aa">每人各出 $24,000</div>
+          <div class="sb-s" id="ce-aa-pain">A 僅佔薪水 33% vs B 高達 55% 壓力失衡</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>雙方月薪結構：共同帳戶出資 vs. 個人保留自由金</span></h3>
+        <svg id="ce-svg" viewBox="0 0 500 102" role="img" aria-label="伴侶雙方收入分攤與個人保留金額比例圖"></svg>
+      </div>
+
+      <div class="insight-box" id="ce-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/dual-income-proportional-budget-system">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>薪水差兩倍卻硬要 50/50 平分？圖解雙薪伴侶最長久的「按比例共同帳戶＋個人自由金」分流法</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="伴侶同居＆雙薪家庭生活費公平分攤計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">伴侶同居＆雙薪家庭生活費公平分攤計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">婚姻與同居關係中最常引爆爭執的不是錢太少，而是「不公平感」。國際家庭理財顧問最推崇的「三帳戶比例分流法（Proportional Joint Account）」主張：雙方每個月按稅後收入比例（例如 65% : 35%）匯入一個共同家用帳戶支付房租、水電與買菜，剩下的薪水則 100% 留在各自私人帳戶自由儲蓄與消費，既不用筆筆報帳，也不會讓低薪或承擔較多家事的一方喘不過氣。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>為什麼伴侶收入有差距時，「按收入比例分攤」比「50/50 硬性 AA」更健康？</summary><p>假設共同房租與伙食每月 3.6 萬：若硬性 50/50 每人出 1.8 萬，月薪 3.6 萬的一方瞬間花掉 50% 薪水無法存錢，月薪 7.2 萬的一方卻只花 25%；若改按收入比例（1 : 2，分別出 1.2 萬與 2.4 萬），雙方就都是拿出「自己薪水的 33.3%」照顧這個家，心理負擔完全對等！</p></details>
+    <details class="ae-seo-faq"><summary>如果其中一方負責了八成的煮飯、洗衣與接送小孩，該怎麼算進家用裡？</summary><p>看不見的「家務與育兒勞動」其實是幫家庭省下了高額外食費與家事清潔保母費！本工具支援將雙方每月多付出的家事照顧小時數（以合理居家服務時薪折算）直接抵減現金出資額，讓無償付出被具體看見與感謝。</p></details>
+    <details class="ae-seo-faq"><summary>「三帳戶制」裡的共同帳戶建議怎麼開立管理？</summary><p>實務上可由其中一方開立一個「獨立不混用的數位高利活存子帳戶＋附屬簽帳金融卡（或共用載具記帳信用卡）」，每月發薪日雙方設定自動轉帳匯入該卡，所有房租、水電自動扣款與全聯買菜一律刷這張卡，年底結餘還能直接當作雙人週年旅遊基金！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/dual-income-proportional-budget-system" class="ae-seo-rel-link is-article">📖 圖解雙薪伴侶最長久的「按比例共同帳戶＋個人自由金」分流法</a>
+      <a href="/daily-budget" class="ae-seo-rel-link">薪資分配與收支預算計算機</a>
+      <a href="/rent-budget-ratio" class="ae-seo-rel-link">租屋預算上限與搬家押金試算機</a>
+      <a href="/buy-vs-rent" class="ae-seo-rel-link">買房 vs. 租房存股決策計算機</a>
+      <a href="/love-language" class="ae-seo-rel-link">愛的六種方式・愛之語互動測驗</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 78 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#夫妻生活費分攤計算</span><span class="ae-seo-kw">#情侶同居AA制比例</span><span class="ae-seo-kw">#雙薪家庭共同帳戶計算機</span><span class="ae-seo-kw">#按收入比例分攤房租</span><span class="ae-seo-kw">#家事勞動價值折算</span><span class="ae-seo-kw">#伴侶理財三帳戶法</span><span class="ae-seo-kw">#婚姻家用分配公式</span><span class="ae-seo-kw">#同居房租水電怎麼分</span><span class="ae-seo-kw">#免費家庭預算工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function calc(){
+    var ia = Math.max(0, +document.getElementById('ce-ia').value || 0);
+    var ib = Math.max(0, +document.getElementById('ce-ib').value || 0);
+    var exp = +document.getElementById('ce-exp').value || 38000;
+    var sav = +document.getElementById('ce-sav').value || 10000;
+    var chDiff = +document.getElementById('ce-ch').value || 0; // positive = B does more hours
+    var pool = exp + sav;
+
+    document.getElementById('ce-v-exp').textContent = 'NT$ ' + fmt(exp);
+    document.getElementById('ce-v-sav').textContent = 'NT$ ' + fmt(sav);
+    document.getElementById('ce-v-ch').textContent = chDiff === 0 ? '雙方家事均攤（0 小時差）' : (chDiff > 0 ? ('B 比 A 多投入 ' + chDiff + ' 小時/月') : ('A 比 B 多投入 ' + Math.abs(chDiff) + ' 小時/月'));
+
+    var totalInc = Math.max(1, ia + ib);
+    var ratioA = ia / totalInc, ratioB = ib / totalInc;
+
+    // Chore credit valued at gentle NT$ 300/hr mutual transfer
+    var choreTransfer = (chDiff * 300) / 2;
+    var payA = Math.min(pool, Math.max(0, pool * ratioA + choreTransfer));
+    var payB = Math.max(0, pool - payA);
+
+    var leftA = Math.max(0, ia - payA);
+    var leftB = Math.max(0, ib - payB);
+    var half = pool / 2;
+    var aaPctA = ia > 0 ? Math.round(half / ia * 100) : 100;
+    var aaPctB = ib > 0 ? Math.round(half / ib * 100) : 100;
+
+    document.getElementById('ce-fair').textContent = 'A 出 $' + fmt(payA) + ' ／ B 出 $' + fmt(payB);
+    document.getElementById('ce-pool-sub').textContent = '共同帳戶每月總池：NT$ ' + fmt(pool) + '（收入比 ' + (ratioA*100).toFixed(1) + '% : ' + (ratioB*100).toFixed(1) + '%' + (chDiff!==0 ? '，已計入家事折抵' : '') + '）';
+    document.getElementById('ce-left').textContent = 'A 剩 $' + fmt(leftA) + ' / B 剩 $' + fmt(leftB);
+    document.getElementById('ce-aa').textContent = '每人各出 $' + fmt(half);
+    document.getElementById('ce-aa-pain').textContent = '硬平分佔 A 薪水 ' + aaPctA + '% vs 佔 B 薪水 ' + aaPctB + '%';
+
+    var maxI = Math.max(ia, ib, 1);
+    function drawPartner(y, label, inc, pay){
+      var totW = Math.max(10, (inc / maxI) * 380);
+      var pW = inc > 0 ? Math.min(totW, (pay / inc) * totW) : 0;
+      var lW = Math.max(0, totW - pW);
+      return '<text x="14" y="'+(y+16)+'" font-size="12" font-weight="700" fill="#2c2826" font-family="Noto Sans TC,sans-serif">'+label+'</text>' +
+        '<rect x="78" y="'+y+'" width="'+pW.toFixed(1)+'" height="22" rx="4" fill="#a36d60"/>' +
+        '<rect x="'+(78+pW).toFixed(1)+'" y="'+y+'" width="'+lW.toFixed(1)+'" height="22" rx="4" fill="#4b7b66"/>';
+    }
+    var svg = '<rect width="500" height="102" rx="10" fill="#faf8f5"/>' +
+      drawPartner(16, '伴侶 A', ia, payA) +
+      drawPartner(48, '伴侶 B', ib, payB) +
+      '<text x="78" y="90" font-size="11" fill="#986357" font-weight="700" font-family="Noto Sans TC,sans-serif">■ 陶紅：共同家用貢獻</text>' +
+      '<text x="220" y="90" font-size="11" fill="#2f6f55" font-weight="700" font-family="Noto Sans TC,sans-serif">■ 森林綠：各自保留可自由支配與存股</text>';
+    document.getElementById('ce-svg').innerHTML = svg;
+
+    document.getElementById('ce-insight').innerHTML =
+      '<b>伴侶溝通金句：</b>設定每個月發薪日自動將 <b>$' + fmt(payA) + '</b> 與 <b>$' + fmt(payB) + '</b> 轉入「共同生活子帳戶」後，剩下的錢就是彼此 100% 不必過問對方的自由空間——想買遊戲、保養品或存 ETF 都零壓力，每半年再依調薪微調一次比例即可！';
+  }
+
+  ['ce-ia','ce-ib','ce-exp','ce-sav','ce-ch'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

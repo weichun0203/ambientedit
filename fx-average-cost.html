@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>外幣換匯平均成本計算機｜日幣美金分批買進均價、外幣定存匯差損益平衡點＆海外刷卡比較｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上外幣分批換匯均價與匯差損益計算機：支援日幣 JPY、美金 USD 多筆換匯平均成本計算，並一秒算出「美金高利定存跌破多少匯率會賺息賠匯」以及「出國換現鈔 vs 刷海外高回饋信用卡（扣除1.5%手續費）」哪個划算。">
+  <meta name="keywords" content="外幣平均成本計算機, 日幣分批換匯均價, 美金定存匯差損益計算, 出國刷卡還是換現鈔, 海外刷卡1.5%手續費計算, 換匯損益兩平匯率, 賺了利息賠了匯差試算, 日圓旅遊換匯計算器, 免費外匯理財工具">
+  <link rel="canonical" href="https://ambientedit.com/fx-average-cost">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="外幣換匯平均成本計算機｜日幣美金分批買進均價、外幣定存匯差損益平衡點＆海外刷卡比較｜常溫編集所">
+  <meta property="og:description" content="免費線上外幣分批換匯均價與匯差損益計算機：支援日幣 JPY、美金 USD 多筆換匯平均成本計算，並一秒算出「美金高利定存跌破多少匯率會賺息賠匯」以及「出國換現鈔 vs 刷海外高回饋信用卡（扣除1.5%手續費）」哪個划算。">
+  <meta property="og:url" content="https://ambientedit.com/fx-average-cost">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="外幣換匯平均成本計算機｜日幣美金分批買進均價、外幣定存匯差損益平衡點＆海外刷卡比較｜常溫編集所">
+  <meta name="twitter:description" content="免費線上外幣分批換匯均價與匯差損益計算機：支援日幣 JPY、美金 USD 多筆換匯平均成本計算，並一秒算出「美金高利定存跌破多少匯率會賺息賠匯」以及「出國換現鈔 vs 刷海外高回饋信用卡（扣除1.5%手續費）」哪個划算。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/fx-average-cost#app",
+      "name": "外幣換匯分批均價＆海外刷卡匯差損益計算機",
+      "url": "https://ambientedit.com/fx-average-cost",
+      "description": "免費線上外幣分批換匯均價與匯差損益計算機：支援日幣 JPY、美金 USD 多筆換匯平均成本計算，並一秒算出「美金高利定存跌破多少匯率會賺息賠匯」以及「出國換現鈔 vs 刷海外高回饋信用卡（扣除1.5%手續費）」哪個划算。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "外幣平均成本計算機, 日幣分批換匯均價, 美金定存匯差損益計算, 出國刷卡還是換現鈔, 海外刷卡1.5%手續費計算, 換匯損益兩平匯率, 賺了利息賠了匯差試算, 日圓旅遊換匯計算器, 免費外匯理財工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/fx-average-cost#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "投資理財工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "外幣換匯分批均價＆海外刷卡匯差損益計算機",
+          "item": "https://ambientedit.com/fx-average-cost"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/fx-average-cost#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "外幣分批換匯的「真實平均匯率」怎麼算才對？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "絕對不能直接把匯率相加平均！正確公式是「歷次投入的總台幣金額 ÷ 歷次換得的總外幣金額」。舉例每次固定拿 10,000 台幣去換日幣，在低匯率時會換到更多日幣單位，因此固定台幣分批換匯的真實均價其實會比簡單算術平均更便宜（調和平均優勢）！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "美金定存年利率 4.5%，匯率跌多少就會變成白忙一場？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "假設你用 32.50 買入美金存一年 4.5% 定存，本利和變成 1.045 倍外幣；只要一年後銀行「即期買入價（你把美金賣回給銀行的價格）」跌破 32.50 ÷ 1.045 ≈ 31.10 元，換回台幣就會低於當初本金！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "出國刷信用卡遇到店員問「要刷台幣 TWD 還是當地貨幣 JPY/EUR」怎麼選？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100% 永遠選「當地外幣（JPY / USD / EUR / KRW）」！若在海外刷卡機選刷台幣，會觸發「DCC 動態貨幣轉換」，當地收單銀行會現場灌入高達 3%～5% 的極差匯率價差，而且台灣發卡行照樣收你 1.5% 海外手續費，等於被扒兩層皮！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (78)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (130)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>外幣換匯分批均價＆海外刷卡匯差損益計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 日幣美金換匯與出國刷卡精算</span>
+    <h1>外幣換匯分批均價＆海外刷卡匯差損益計算機</h1>
+    <p>日幣一路跌分了四次買，真實平均匯率到底是多少？美金定存 4.5% 到期匯率跌破哪個數字會「賺了利息賠了匯差」？整合外幣分批均價、定存保本匯率與海外刷卡回饋比價！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-currency-circle-dollar" aria-hidden="true"></i> 分批換匯成本紀錄＆定存／刷卡參數</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" id="fx-jpy">日幣旅遊分批換匯範例 (JPY)</button>
+        <button type="button" class="preset-btn" id="fx-usd">美金高利定存保本範例 (USD)</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--gray);margin-bottom:4px">
+        <span>投入台幣金額 (TWD)</span><span>當時買入匯率</span>
+      </div>
+      <div id="fx-batches">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><input type="number" class="fx-twd" value="20000" step="1000"><input type="number" class="fx-r" value="0.222" step="0.001"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><input type="number" class="fx-twd" value="20000" step="1000"><input type="number" class="fx-r" value="0.214" step="0.001"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><input type="number" class="fx-twd" value="30000" step="1000"><input type="number" class="fx-r" value="0.208" step="0.001"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><span>若放一年外幣定存年利率（旅遊純換匯可填 0%）</span><span class="field-val" id="fx-v-dep">0.0%</span></div>
+        <input type="range" id="fx-dep" min="0" max="6.0" step="0.25" value="0">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>目前銀行「買回匯率」或「海外刷卡請款匯率」比較</span></div>
+        <input type="number" id="fx-now" value="0.215" step="0.001">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>你的主力海外信用卡現金回饋率（自動扣 1.5% 海外手續費）</span><span class="field-val" id="fx-v-cc">3.0%（淨賺 +1.5%）</span></div>
+        <input type="range" id="fx-cc" min="0" max="5.0" step="0.5" value="3.0">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero blue">
+        <div class="rh-label">分批加權真實平均換匯成本</div>
+        <div class="rh-num" id="fx-avg">0.2135</div>
+        <div class="rh-sub" id="fx-tot-sub">總投入 NT$ 70,000 → 共換得 327,869 外幣單位</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">外幣定存 1 年後「保本損益平衡匯率」</div>
+          <div class="sb-v" id="fx-be">0.2135</div>
+          <div class="sb-s" id="fx-be-s">到期匯率高於此數字即實質正報酬</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">直接刷海外信用卡等效實質匯率</div>
+          <div class="sb-v" id="fx-cc-eff">0.2118</div>
+          <div class="sb-s" id="fx-cc-cmp">比你手上換匯均價更划算！</div>
+        </div>
+      </div>
+
+      <div class="insight-box" id="fx-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/overseas-credit-card-vs-cash-exchange">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>出國刷卡還是換外幣現鈔划算？破解「海外 1.5% 手續費、DCC 動態貨幣轉換陷阱」與換匯損益點</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="外幣換匯分批均價＆海外刷卡匯差損益計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">外幣換匯分批均價＆海外刷卡匯差損益計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">不論是準備日本旅遊分批買進日圓，還是配置美金高利定存，多數人常犯的盲點是「把四次買進的匯率直接相加除以四（忽略了每次買進台幣金額不同，應採總台幣成本 ÷ 總外幣得數的加權均價）」，或沒算過外幣定存加上買賣匯差（Spread）後的保本匯率底線。本工具一次解決換匯族的三大核心算數。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>外幣分批換匯的「真實平均匯率」怎麼算才對？</summary><p>絕對不能直接把匯率相加平均！正確公式是「歷次投入的總台幣金額 ÷ 歷次換得的總外幣金額」。舉例每次固定拿 10,000 台幣去換日幣，在低匯率時會換到更多日幣單位，因此固定台幣分批換匯的真實均價其實會比簡單算術平均更便宜（調和平均優勢）！</p></details>
+    <details class="ae-seo-faq"><summary>美金定存年利率 4.5%，匯率跌多少就會變成白忙一場？</summary><p>假設你用 32.50 買入美金存一年 4.5% 定存，本利和變成 1.045 倍外幣；只要一年後銀行「即期買入價（你把美金賣回給銀行的價格）」跌破 32.50 ÷ 1.045 ≈ 31.10 元，換回台幣就會低於當初本金！</p></details>
+    <details class="ae-seo-faq"><summary>出國刷信用卡遇到店員問「要刷台幣 TWD 還是當地貨幣 JPY/EUR」怎麼選？</summary><p>100% 永遠選「當地外幣（JPY / USD / EUR / KRW）」！若在海外刷卡機選刷台幣，會觸發「DCC 動態貨幣轉換」，當地收單銀行會現場灌入高達 3%～5% 的極差匯率價差，而且台灣發卡行照樣收你 1.5% 海外手續費，等於被扒兩層皮！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/overseas-credit-card-vs-cash-exchange" class="ae-seo-rel-link is-article">📖 出國刷卡 vs 換現鈔損益點＆避開 DCC 匯率陷阱</a>
+      <a href="/split-bill-calculator" class="ae-seo-rel-link">團體旅遊與聚餐 AA 分帳結算器</a>
+      <a href="/nhi-supplement-calc" class="ae-seo-rel-link">二代健保補充保費＆定存拆單試算機</a>
+      <a href="/shipping-fee-calculator" class="ae-seo-rel-link">跨境電商運費與毛利報價計算機</a>
+      <a href="/unit-price-compare" class="ae-seo-rel-link">超市量販單價比價計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 78 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#外幣平均成本計算機</span><span class="ae-seo-kw">#日幣分批換匯均價</span><span class="ae-seo-kw">#美金定存匯差損益計算</span><span class="ae-seo-kw">#出國刷卡還是換現鈔</span><span class="ae-seo-kw">#海外刷卡1.5%手續費計算</span><span class="ae-seo-kw">#換匯損益兩平匯率</span><span class="ae-seo-kw">#賺了利息賠了匯差試算</span><span class="ae-seo-kw">#日圓旅遊換匯計算器</span><span class="ae-seo-kw">#免費外匯理財工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function styleBatchInputs(){
+    document.querySelectorAll('#fx-batches input').forEach(function(el){
+      el.style.cssText = 'width:100%;padding:9px 11px;border:1px solid #ede7df;border-radius:10px;background:#faf8f5;font-size:14px;font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums';
+    });
+  }
+
+  function calc(){
+    var twds = Array.from(document.querySelectorAll('.fx-twd')).map(function(i){ return Math.max(0, +i.value || 0); });
+    var rs = Array.from(document.querySelectorAll('.fx-r')).map(function(i){ return Math.max(0.0001, +i.value || 1); });
+    var dep = (+document.getElementById('fx-dep').value || 0) / 100;
+    var nowR = Math.max(0.0001, +document.getElementById('fx-now').value || 0.215);
+    var cc = (+document.getElementById('fx-cc').value || 3.0) / 100;
+    var netCc = cc - 0.015;
+
+    document.getElementById('fx-v-dep').textContent = (dep*100).toFixed(2) + '%';
+    document.getElementById('fx-v-cc').textContent = (cc*100).toFixed(1) + '%（扣1.5%手續費淨 ' + (netCc >= 0 ? '+' : '') + (netCc*100).toFixed(1) + '%）';
+
+    var sumTwd = 0, sumFx = 0;
+    twds.forEach(function(t, idx){
+      if (t > 0 && rs[idx] > 0) {
+        sumTwd += t;
+        sumFx += t / rs[idx];
+      }
+    });
+    var avgR = sumFx > 0 ? (sumTwd / sumFx) : nowR;
+    var digits = avgR < 1 ? 4 : 3;
+
+    var fxAfterDep = sumFx * (1 + dep);
+    var breakEvenR = fxAfterDep > 0 ? (sumTwd / fxAfterDep) : avgR;
+    var markToMarket = fxAfterDep * nowR;
+    var pnl = markToMarket - sumTwd;
+
+    var ccEffectiveR = nowR * (1 - netCc);
+
+    document.getElementById('fx-avg').textContent = avgR.toFixed(digits);
+    document.getElementById('fx-tot-sub').textContent = '總投入 NT$ ' + Math.round(sumTwd).toLocaleString('zh-TW') + ' → 共換得 ' + Math.round(sumFx).toLocaleString('zh-TW') + ' 外幣（目前市值約 NT$ ' + Math.round(markToMarket).toLocaleString('zh-TW') + '，損益 ' + (pnl>=0?'+':'') + Math.round(pnl).toLocaleString('zh-TW') + ' 元）';
+
+    document.getElementById('fx-be').textContent = breakEvenR.toFixed(digits);
+    document.getElementById('fx-be-s').textContent = dep > 0
+      ? '含 ' + (dep*100).toFixed(2) + '% 利息緩衝，可承受匯率下跌 ' + ((1 - breakEvenR/avgR)*100).toFixed(1) + '%'
+      : '未計定存利息，匯率高於均價即獲利';
+
+    document.getElementById('fx-cc-eff').textContent = ccEffectiveR.toFixed(digits);
+    var cardBetter = ccEffectiveR < avgR;
+    document.getElementById('fx-cc-cmp').textContent = cardBetter
+      ? '刷這張高回饋卡比你已換的外幣更省！'
+      : '你分批換的低價外幣比現在刷卡更便宜！';
+
+    document.getElementById('fx-insight').innerHTML = cardBetter
+      ? '<b>出國支付建議：</b>目前刷這張 <b>' + (cc*100).toFixed(1) + '% 回饋信用卡</b> 扣除 1.5% 海外手續費後的等效匯率（<b>' + ccEffectiveR.toFixed(digits) + '</b>）比你手上的換匯均價還甜！建議在能刷卡的百貨餐廳優先刷卡（記得結帳一定選當地外幣、拒絕刷台幣 DCC），已換的外幣留給只收現金的名店或下趟旅程。'
+      : '<b>漂亮的分批佈局！</b>你手上的外幣加權均價（<b>' + avgR.toFixed(digits) + '</b>）比現在直接刷卡的等效匯率（<b>' + ccEffectiveR.toFixed(digits) + '</b>）更便宜，旅途中可直接優先使用雙幣卡扣外幣帳戶或外幣現鈔消費鎖住匯率優勢！';
+  }
+
+  styleBatchInputs();
+  document.querySelectorAll('#fx-batches input, #fx-dep, #fx-now, #fx-cc').forEach(function(el){
+    el.addEventListener('input', calc);
+  });
+
+  document.getElementById('fx-jpy').addEventListener('click', function(){
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
+    var t = document.querySelectorAll('.fx-twd'), r = document.querySelectorAll('.fx-r');
+    t[0].value=20000; r[0].value=0.222; t[1].value=20000; r[1].value=0.214; t[2].value=30000; r[2].value=0.208;
+    document.getElementById('fx-dep').value = 0;
+    document.getElementById('fx-now').value = 0.215;
+    calc();
+  });
+  document.getElementById('fx-usd').addEventListener('click', function(){
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
+    var t = document.querySelectorAll('.fx-twd'), r = document.querySelectorAll('.fx-r');
+    t[0].value=100000; r[0].value=32.65; t[1].value=100000; r[1].value=32.20; t[2].value=100000; r[2].value=31.95;
+    document.getElementById('fx-dep').value = 4.25;
+    document.getElementById('fx-now').value = 32.15;
+    calc();
+  });
+
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

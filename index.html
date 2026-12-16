@@ -1585,6 +1585,46 @@
       }
     }
 
+  
+    /* Dropdown submenu under 全部工具 */
+    .nav-links li.nav-has-sub { position: relative; display: inline-flex; align-items: center; }
+    .nav-caret { font-size: 10px; margin-left: 4px; opacity: 0.72; transition: transform 0.2s ease, opacity 0.2s ease; line-height: 1; }
+    .nav-has-sub:hover .nav-caret, .nav-has-sub:focus-within .nav-caret { transform: rotate(180deg); opacity: 1; }
+    .nav-submenu {
+      position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(6px);
+      min-width: 272px; padding: 8px; background: rgba(253, 251, 247, 0.98);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--cream-dark, #ede7df); border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(44, 40, 38, 0.13);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 220; display: flex; flex-direction: column; gap: 4px;
+    }
+    .nav-submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+    .nav-has-sub:hover .nav-submenu, .nav-has-sub:focus-within .nav-submenu {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0);
+    }
+    .nav-links .nav-submenu a.nav-sub-item {
+      display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px;
+      border-radius: 11px; width: 100%; text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-links .nav-submenu a.nav-sub-item:hover { background: rgba(212, 165, 154, 0.14); }
+    .nav-links .nav-submenu a.nav-sub-item.active { background: rgba(212, 165, 154, 0.22); }
+    .nav-links .nav-submenu a.nav-sub-item.active::after { display: none; }
+    .nav-sub-icon {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--cream, #f7f3ee);
+      border: 1px solid var(--cream-dark, #ede7df); display: inline-flex; align-items: center;
+      justify-content: center; font-size: 15px; flex-shrink: 0; margin-top: 1px;
+    }
+    .nav-sub-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.35; }
+    .nav-sub-text strong { font-size: 13px; font-weight: 600; color: var(--charcoal, #2c2826); letter-spacing: 0.03em; }
+    .nav-sub-text small { font-size: 11.5px; font-weight: 400; color: var(--gray, #6b625f); letter-spacing: 0.01em; }
+    .mobile-drawer ul li.drawer-has-sub { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+    .mobile-drawer ul a.drawer-sublink {
+      margin-left: 14px; padding: 10px 14px; min-height: 40px; font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.58); border: 1px dashed var(--rose, #d4a59a);
+    }
   </style>
 </head>
 <body>
@@ -1602,9 +1642,20 @@
 
     <ul class="nav-links">
       <li><a href="/" class="active" aria-current="page">首頁</a></li>
-      <li><a href="/tools/">全部工具</a></li>
+      <li class="nav-has-sub">
+        <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+          <a href="/tools/" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+          </a>
+          <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+          </a>
+        </div>
+      </li>
       <li><a href="/articles/">文章專區</a></li>
-      <li><a href="/finance-roadmap">理財地圖</a></li>
       <li><a href="/about">關於我</a></li>
       <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
       <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
@@ -1618,9 +1669,11 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
     <ul>
       <li><a href="/" class="drawer-link active" aria-current="page"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li class="drawer-has-sub">
+        <a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a>
+        <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財學習地圖（7 階段路線）</span><span aria-hidden="true">→</span></a>
+      </li>
       <li><a href="/articles/" class="drawer-link"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/finance-roadmap" class="drawer-link"><span>🧭 理財學習地圖</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
@@ -2387,7 +2440,7 @@
         <span style="width:42px;height:42px;border-radius:12px;background:rgba(226,194,157,0.18);border:1px solid rgba(226,194,157,0.4);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🧭</span>
         <div style="min-width:0;">
           <div style="font-size:11.5px;letter-spacing:0.08em;color:#e2c29d;font-weight:600;margin-bottom:3px;">FINANCE LEARNING ROADMAP · 7 大階段循序修煉</div>
-          <div style="font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;">常溫理財全景學習地圖：串聯 25 堂理財課 × 43 款試算工具 × 64 篇圖解專欄</div>
+          <div style="font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;">常溫理財全景學習地圖：串聯 25 堂理財課 × 47 款試算工具 × 67 篇圖解專欄</div>
         </div>
       </div>
       <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:#e2c29d;color:#1f2e28;font-size:12.5px;font-weight:700;white-space:nowrap;">開啟學習地圖 →</span>

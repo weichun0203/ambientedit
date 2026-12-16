@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261216b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -196,9 +196,20 @@
 
     <ul class="nav-links">
       <li><a href="/">首頁</a></li>
-      <li><a href="/tools/">全部工具</a></li>
+      <li class="nav-has-sub">
+        <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+          <a href="/tools/" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+          </a>
+          <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+          </a>
+        </div>
+      </li>
       <li><a href="/articles/" class="active" aria-current="page">文章專區</a></li>
-      <li><a href="/finance-roadmap">理財地圖</a></li>
       <li><a href="/about">關於我</a></li>
       <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
       <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
@@ -212,9 +223,11 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
     <ul>
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li class="drawer-has-sub">
+        <a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a>
+        <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財學習地圖（7 階段路線）</span><span aria-hidden="true">→</span></a>
+      </li>
       <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/finance-roadmap" class="drawer-link"><span>🧭 理財學習地圖</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
@@ -241,7 +254,7 @@
         <span style="width:42px;height:42px;border-radius:12px;background:rgba(226,194,157,0.18);border:1px solid rgba(226,194,157,0.4);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🧭</span>
         <div style="min-width:0;">
           <div style="font-size:11.5px;letter-spacing:0.08em;color:#e2c29d;font-weight:600;margin-bottom:3px;">FINANCE LEARNING ROADMAP · 7 大階段循序修煉</div>
-          <div style="font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;">常溫理財全景學習地圖：串聯 25 堂理財課 × 43 款試算工具 × 64 篇圖解專欄</div>
+          <div style="font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;">常溫理財全景學習地圖：串聯 25 堂理財課 × 47 款試算工具 × 67 篇圖解專欄</div>
         </div>
       </div>
       <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:#e2c29d;color:#1f2e28;font-size:12.5px;font-weight:700;white-space:nowrap;">開啟學習地圖 →</span>

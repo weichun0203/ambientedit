@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市值型 vs 高股息 ETF 比較計算機｜0050 vs 0056/00878 內扣費用、股利稅與20年總報酬試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上台股市值型 ETF（如0050、006208）與高股息 ETF（如0056、00878、00919）長期稅後總報酬比較計算機：完整納入總費用率差異、股息再投入手續費、綜所稅股利稅率與2.11%二代健保補充保費拖累，一秒比較20年後真實淨資產。">
+  <meta name="keywords" content="市值型高股息ETF比較, 0050與0056比較計算機, 006208與00878試算, ETF配息稅務拖累計算, 高股息ETF二代健保試算, 股息再投入總報酬比較, 市值型ETF複利試算, 存股選市值還是高股息, 免費ETF比較工具">
+  <link rel="canonical" href="https://ambientedit.com/etf-compare-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="市值型 vs 高股息 ETF 比較計算機｜0050 vs 0056/00878 內扣費用、股利稅與20年總報酬試算｜常溫編集所">
+  <meta property="og:description" content="免費線上台股市值型 ETF（如0050、006208）與高股息 ETF（如0056、00878、00919）長期稅後總報酬比較計算機：完整納入總費用率差異、股息再投入手續費、綜所稅股利稅率與2.11%二代健保補充保費拖累，一秒比較20年後真實淨資產。">
+  <meta property="og:url" content="https://ambientedit.com/etf-compare-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="市值型 vs 高股息 ETF 比較計算機｜0050 vs 0056/00878 內扣費用、股利稅與20年總報酬試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上台股市值型 ETF（如0050、006208）與高股息 ETF（如0056、00878、00919）長期稅後總報酬比較計算機：完整納入總費用率差異、股息再投入手續費、綜所稅股利稅率與2.11%二代健保補充保費拖累，一秒比較20年後真實淨資產。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/etf-compare-calc#app",
+      "name": "市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機",
+      "url": "https://ambientedit.com/etf-compare-calc",
+      "description": "免費線上台股市值型 ETF（如0050、006208）與高股息 ETF（如0056、00878、00919）長期稅後總報酬比較計算機：完整納入總費用率差異、股息再投入手續費、綜所稅股利稅率與2.11%二代健保補充保費拖累，一秒比較20年後真實淨資產。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "市值型高股息ETF比較, 0050與0056比較計算機, 006208與00878試算, ETF配息稅務拖累計算, 高股息ETF二代健保試算, 股息再投入總報酬比較, 市值型ETF複利試算, 存股選市值還是高股息, 免費ETF比較工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/etf-compare-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "投資理財工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機",
+          "item": "https://ambientedit.com/etf-compare-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/etf-compare-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼台灣稅制下「股價上漲（資本利得）」比「發高額現金股息」更具稅務優勢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因為台灣目前「停徵證券交易所得稅」！ETF 成分股成長反映在股價上漲時，完全免繳綜所稅也免扣 2.11% 二代健保；而一旦配發成國內營利所得（54C 股利），單筆滿 2 萬先扣 2.11% 二代健保，隔年五月還要併入綜所稅（雖有 8.5% 抵減上限 8 萬，高所得族仍須繳最高 28% 分離稅率）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "那高股息 ETF 完全不值得買嗎？誰適合配置？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "高股息並非不能買，而是「角色不同」！若你屬於綜所稅 5% 級距（領股利享 8.5% 抵稅甚至能退稅 3.5%！）且已經退休、不想自己手動賣股變現的長輩，適度配置高股息能帶來穩定的心理現金流；但處於 25～50 歲資產累積期的上班族，市值型 ETF 的長期複利爆發力通常顯著勝出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "高股息 ETF 的「周轉換股隱藏成本」是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "除了帳面上的經理費與保管費外，高股息 ETF 每年為了篩選高殖利率成分股常有 30%～50% 以上的高換股周轉率，買賣成分股產生的券商手續費與 0.3% 證交稅都會直接從基金淨值內扣（總費用率常達 0.5%～0.8% 以上，約為市值型 0.15%～0.2% 的三倍）。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 0050/006208 vs 高股息稅費對決</span>
+    <h1>市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機</h1>
+    <p>高股息 ETF 每年領 6%～8% 現金好有感，但扣掉較高內扣費、換股成本、所得稅與 2.11% 二代健保後，20 年後跟低內扣市值型 ETF（0050 / 006208）真實總資產會差多少萬？用數據一次算清！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-arrows-left-right" aria-hidden="true"></i> 投入資金、個人稅率與兩類 ETF 參數</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>單筆起始本金（萬元）</span></div><input type="number" id="ec-init" value="50" min="0" step="10"></div>
+        <div class="field"><div class="field-top"><span>每月定期定額（元）</span></div><input type="number" id="ec-pmt" value="15000" min="0" step="1000"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>投資持有年限</span><span class="field-val" id="ec-v-yrs">20 年</span></div>
+        <input type="range" id="ec-yrs" min="5" max="35" step="1" value="20">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>你的綜所稅邊際稅率級距（影響股利 8.5% 抵稅或課稅）</span></div>
+        <select id="ec-tax">
+          <option value="-0.035">5% 小資級距（股利抵減 8.5%，實質倒退稅 +3.5%！）</option>
+          <option value="0.035" selected>12% 中產級距（12% - 8.5% 抵減 = 實質股利稅 3.5%）</option>
+          <option value="0.115">20% 主管級距（20% - 8.5% 抵減 = 實質股利稅 11.5%）</option>
+          <option value="0.28">30%～40% 高所得族（採 28% 股利分離課稅）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>市值型年化總報酬(含息)</span></div><input type="number" id="ec-rm" value="9.0" step="0.5"></div>
+        <div class="field"><div class="field-top"><span>高股息年化總報酬(含息)</span></div><input type="number" id="ec-rd" value="7.2" step="0.5"></div>
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label">扣除內扣費、股利稅與二代健保（股息全數再投入）後淨資產差距</div>
+        <div class="rh-num" id="ec-diff">市值型多出 NT$ 312 萬</div>
+        <div class="rh-sub" id="ec-sub">20 年後市值型達 NT$ 1,286 萬 vs 高股息 NT$ 974 萬</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">市值型 ETF（低配息3%・內扣0.2%）</div>
+          <div class="sb-v" id="ec-vm">NT$ 1,286 萬</div>
+          <div class="sb-s" id="ec-tm">累計股利稅與健保耗損極低</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">高股息 ETF（高配息6.5%・內扣0.65%）</div>
+          <div class="sb-v" id="ec-vd">NT$ 974 萬</div>
+          <div class="sb-s" id="ec-td">累計稅費與內扣摩擦較高</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>稅後再投入累積淨值成長曲線（萬元）</span><span style="font-size:11.5px;color:#6b625f">綠線：市值型 ／ 陶紅：高股息</span></h3>
+        <svg id="ec-svg" viewBox="0 0 500 145" role="img" aria-label="市值型ETF與高股息ETF二十年稅後總資產成長曲線"></svg>
+      </div>
+
+      <div class="insight-box" id="ec-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/drip-dividend-reinvestment-tax-drag">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>高股息領現金再買回，為什麼追不上市值型複利？圖解「配息稅費拖累（Tax Drag）」與總報酬真相</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">市值型 ETF vs. 高股息 ETF 稅後總報酬比較計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">投資 ETF 最關鍵的觀念是「看總報酬（資本利得 ＋ 稅後配息再投入），而不是只看配息殖利率」。台灣目前無證券交易資本利得稅，留在股價裡成長的資本利得 100% 免稅且免二代健保；反之高額應稅股利在高所得級距與大資金部位下容易產生稅費摩擦（Tax Drag）。本工具協助不同稅率級距與人生階段的投資人客觀比較兩者淨值曲線。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>為什麼台灣稅制下「股價上漲（資本利得）」比「發高額現金股息」更具稅務優勢？</summary><p>因為台灣目前「停徵證券交易所得稅」！ETF 成分股成長反映在股價上漲時，完全免繳綜所稅也免扣 2.11% 二代健保；而一旦配發成國內營利所得（54C 股利），單筆滿 2 萬先扣 2.11% 二代健保，隔年五月還要併入綜所稅（雖有 8.5% 抵減上限 8 萬，高所得族仍須繳最高 28% 分離稅率）。</p></details>
+    <details class="ae-seo-faq"><summary>那高股息 ETF 完全不值得買嗎？誰適合配置？</summary><p>高股息並非不能買，而是「角色不同」！若你屬於綜所稅 5% 級距（領股利享 8.5% 抵稅甚至能退稅 3.5%！）且已經退休、不想自己手動賣股變現的長輩，適度配置高股息能帶來穩定的心理現金流；但處於 25～50 歲資產累積期的上班族，市值型 ETF 的長期複利爆發力通常顯著勝出。</p></details>
+    <details class="ae-seo-faq"><summary>高股息 ETF 的「周轉換股隱藏成本」是什麼？</summary><p>除了帳面上的經理費與保管費外，高股息 ETF 每年為了篩選高殖利率成分股常有 30%～50% 以上的高換股周轉率，買賣成分股產生的券商手續費與 0.3% 證交稅都會直接從基金淨值內扣（總費用率常達 0.5%～0.8% 以上，約為市值型 0.15%～0.2% 的三倍）。</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/drip-dividend-reinvestment-tax-drag" class="ae-seo-rel-link is-article">📖 圖解高股息「配息稅費拖累（Tax Drag）」與市值型總報酬真相</a>
+      <a href="/etf-fee-calculator" class="ae-seo-rel-link">ETF 內扣費用複利侵蝕計算機</a>
+      <a href="/dividend-investing" class="ae-seo-rel-link">存股加薪與股息被動收入計算機</a>
+      <a href="/nhi-supplement-calc" class="ae-seo-rel-link">二代健保補充保費＆拆單試算機</a>
+      <a href="/taiwan-income-tax" class="ae-seo-rel-link">台灣綜合所得稅級距與節稅試算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#市值型高股息ETF比較</span><span class="ae-seo-kw">#0050與0056比較計算機</span><span class="ae-seo-kw">#006208與00878試算</span><span class="ae-seo-kw">#ETF配息稅務拖累計算</span><span class="ae-seo-kw">#高股息ETF二代健保試算</span><span class="ae-seo-kw">#股息再投入總報酬比較</span><span class="ae-seo-kw">#市值型ETF複利試算</span><span class="ae-seo-kw">#存股選市值還是高股息</span><span class="ae-seo-kw">#免費ETF比較工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function sim(initWan, pmtYuan, yrs, grossRet, divYield, feeRate, effDivTax, applyNhi){
+    var bal = initWan * 10000;
+    var capGrowth = grossRet - divYield - feeRate;
+    var path = [bal / 10000];
+    var taxDragSum = 0;
+    for (var y = 1; y <= yrs; y++) {
+      bal += pmtYuan * 12;
+      var priceGain = bal * capGrowth;
+      var grossDiv = bal * divYield;
+      // Estimate 54C taxable portion ~65% of dividend
+      var taxable54c = grossDiv * 0.65;
+      var nhi = (applyNhi && taxable54c / 4 >= 20000) ? (taxable54c * 0.0211) : 0;
+      var incTax = taxable54c * effDivTax;
+      var netDiv = grossDiv - nhi - incTax;
+      taxDragSum += Math.max(0, nhi + incTax);
+      bal = bal + priceGain + netDiv;
+      path.push(bal / 10000);
+    }
+    return { endWan: bal / 10000, path: path, taxDragWan: taxDragSum / 10000 };
+  }
+
+  function calc(){
+    var init = Math.max(0, +document.getElementById('ec-init').value || 0);
+    var pmt = Math.max(0, +document.getElementById('ec-pmt').value || 0);
+    var yrs = +document.getElementById('ec-yrs').value || 20;
+    var effTax = +document.getElementById('ec-tax').value;
+    var rm = (+document.getElementById('ec-rm').value || 9.0) / 100;
+    var rd = (+document.getElementById('ec-rd').value || 7.2) / 100;
+
+    document.getElementById('ec-v-yrs').textContent = yrs + ' 年';
+
+    var mRes = sim(init, pmt, yrs, rm, 0.028, 0.0020, effTax, true);
+    var dRes = sim(init, pmt, yrs, rd, 0.065, 0.0065, effTax, true);
+    var diff = mRes.endWan - dRes.endWan;
+
+    document.getElementById('ec-diff').textContent = (diff >= 0 ? '市值型多出 NT$ ' : '高股息多出 NT$ ') + Math.round(Math.abs(diff)).toLocaleString('zh-TW') + ' 萬';
+    document.getElementById('ec-sub').textContent = yrs + ' 年後市值型達 NT$ ' + Math.round(mRes.endWan).toLocaleString('zh-TW') + ' 萬 vs 高股息 NT$ ' + Math.round(dRes.endWan).toLocaleString('zh-TW') + ' 萬';
+    document.getElementById('ec-vm').textContent = 'NT$ ' + Math.round(mRes.endWan).toLocaleString('zh-TW') + ' 萬';
+    document.getElementById('ec-tm').textContent = effTax < 0 ? '享 5% 級距股利退稅加分！' : ('累計股利稅健保約 ' + mRes.taxDragWan.toFixed(1) + ' 萬');
+    document.getElementById('ec-vd').textContent = 'NT$ ' + Math.round(dRes.endWan).toLocaleString('zh-TW') + ' 萬';
+    document.getElementById('ec-td').textContent = effTax < 0 ? '享 5% 級距股利退稅優惠' : ('累計股利稅健保耗損約 ' + dRes.taxDragWan.toFixed(1) + ' 萬');
+
+    var maxY = Math.max(mRes.endWan, dRes.endWan, 1) * 1.06;
+    var W = 500, H = 145, pL = 44, pR = 18, pT = 14, pB = 24;
+    var pw = W - pL - pR, ph = H - pT - pB;
+    function xP(i){ return pL + (i / yrs) * pw; }
+    function yP(v){ return pT + ph - (v / maxY) * ph; }
+    var ptsM = mRes.path.map(function(v, i){ return xP(i).toFixed(1)+','+yP(v).toFixed(1); }).join(' ');
+    var ptsD = dRes.path.map(function(v, i){ return xP(i).toFixed(1)+','+yP(v).toFixed(1); }).join(' ');
+
+    var svg = '<rect width="500" height="145" rx="10" fill="#faf8f5"/>' +
+      '<line x1="'+pL+'" y1="'+(pT+ph)+'" x2="'+(W-pR)+'" y2="'+(pT+ph)+'" stroke="#dfd7cd"/>' +
+      '<polyline fill="none" stroke="#c98f83" stroke-width="2.5" points="'+ptsD+'"/>' +
+      '<polyline fill="none" stroke="#4b7b66" stroke-width="3" points="'+ptsM+'"/>' +
+      '<text x="'+pL+'" y="'+(H-6)+'" font-size="11" fill="#6b625f" font-family="Noto Sans TC,sans-serif">第0年</text>' +
+      '<text x="'+xP(Math.round(yrs/2)).toFixed(1)+'" y="'+(H-6)+'" font-size="11" fill="#6b625f" text-anchor="middle" font-family="Noto Sans TC,sans-serif">第'+Math.round(yrs/2)+'年</text>' +
+      '<text x="'+xP(yrs).toFixed(1)+'" y="'+(H-6)+'" font-size="11" fill="#6b625f" text-anchor="end" font-family="Noto Sans TC,sans-serif">第'+yrs+'年</text>';
+    document.getElementById('ec-svg').innerHTML = svg;
+
+    document.getElementById('ec-insight').innerHTML =
+      '<b>常溫配置心法：</b>年輕累積期先用「<b>低內扣市值型 ETF（0050 / 006208 / VT）</b>」把資產雪球滾到最大（如上圖多滾出 <b>' + Math.round(Math.max(0, diff)) + ' 萬元</b>），等到準備退休需要穩定月現金流時，再分批轉換部分部位或採用 4% 法則自製配息，就能同時贏得成長速度與退休安全感！';
+  }
+
+  ['ec-init','ec-pmt','ec-yrs','ec-tax','ec-rm','ec-rd'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

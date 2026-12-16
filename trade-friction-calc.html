@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股票手續費與證交稅計算機｜台股現股、當沖減半、ETF 損益兩平價＆高頻交易摩擦試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上台股買賣手續費與證券交易稅計算機：支援一般個股（0.3%證交稅）、現股當沖（0.15%減半稅率）與股票ETF（0.1%證交稅）及自訂券商電子下單手續費折數（如2.8折、6折），一秒算出打平不賠的最低賣出價與全年頻繁換股摩擦損耗。">
+  <meta name="keywords" content="股票手續費計算機, 台股證交稅試算, 現股當沖損益兩平計算, 股票賣多少才不賠, 券商手續費28折計算, ETF證交稅0.1%試算, 當沖跳幾檔回本, 股票交易摩擦成本, 免費台股計算器">
+  <link rel="canonical" href="https://ambientedit.com/trade-friction-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="股票手續費與證交稅計算機｜台股現股、當沖減半、ETF 損益兩平價＆高頻交易摩擦試算｜常溫編集所">
+  <meta property="og:description" content="免費線上台股買賣手續費與證券交易稅計算機：支援一般個股（0.3%證交稅）、現股當沖（0.15%減半稅率）與股票ETF（0.1%證交稅）及自訂券商電子下單手續費折數（如2.8折、6折），一秒算出打平不賠的最低賣出價與全年頻繁換股摩擦損耗。">
+  <meta property="og:url" content="https://ambientedit.com/trade-friction-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="股票手續費與證交稅計算機｜台股現股、當沖減半、ETF 損益兩平價＆高頻交易摩擦試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上台股買賣手續費與證券交易稅計算機：支援一般個股（0.3%證交稅）、現股當沖（0.15%減半稅率）與股票ETF（0.1%證交稅）及自訂券商電子下單手續費折數（如2.8折、6折），一秒算出打平不賠的最低賣出價與全年頻繁換股摩擦損耗。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/trade-friction-calc#app",
+      "name": "台股交易手續費證交稅＆當沖波段損益兩平計算機",
+      "url": "https://ambientedit.com/trade-friction-calc",
+      "description": "免費線上台股買賣手續費與證券交易稅計算機：支援一般個股（0.3%證交稅）、現股當沖（0.15%減半稅率）與股票ETF（0.1%證交稅）及自訂券商電子下單手續費折數（如2.8折、6折），一秒算出打平不賠的最低賣出價與全年頻繁換股摩擦損耗。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "股票手續費計算機, 台股證交稅試算, 現股當沖損益兩平計算, 股票賣多少才不賠, 券商手續費28折計算, ETF證交稅0.1%試算, 當沖跳幾檔回本, 股票交易摩擦成本, 免費台股計算器",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/trade-friction-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "股票交易風控工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "台股交易手續費證交稅＆當沖波段損益兩平計算機",
+          "item": "https://ambientedit.com/trade-friction-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/trade-friction-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "台股一般股票、現股當沖與 ETF 的「證券交易稅」稅率分別是多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "證交稅只在「賣出時」單邊課徵：① 一般上市櫃個股為 0.3%（千分之三）；② 現股當日沖銷（當沖）優惠減半為 0.15%（千分之一點五）；③ 台股掛牌 ETF 為 0.1%（千分之一，僅個股的三分之一！）；④ 債券型 ETF 目前停徵證交稅（0%）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "券商手續費 0.1425% 打折後有「最低收費門檻」嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "注意！傳統整張交易最低手續費多為 20 元，但現在台灣絕大多數券商針對「盤中／定期定額零股交易」皆已提供「最低手續費 1 元」優惠；若你用的舊帳戶零股單筆還收 20 元，買 1,000 元零股光手續費就高達 2%，請務必向營業員確認已開啟零股 1 元優惠。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "現股當沖一般至少要跳幾個 Tick（檔位）才會真正賺錢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在手續費 2.8 折＋當沖稅 0.15% 下，買賣雙邊總摩擦約為 0.23%：由於台股單一跳動檔位（Tick）幅度約為股價的 0.1%～0.5%（例如 100 元跳 100.5 元為 +0.5%，但 495 元跳 495.5 元僅 +0.1%！），在接近檔位切換區（如 99 元、495 元、995 元）當沖至少要跳 2～3 檔以上才能打平稅費！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>台股交易手續費證交稅＆當沖波段損益兩平計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 證交稅＋手續費折數摩擦精算</span>
+    <h1>台股交易手續費證交稅＆當沖波段損益兩平計算機</h1>
+    <p>買進 100 元的台股，考慮買賣雙邊券商手續費折數與 0.3%（或當沖 0.15%、ETF 0.1%）證交稅後，到底要漲到幾元賣出才算真正打平不賠錢？同時揭開每月高頻換股一年吃掉多少 % 本金！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-calculator" aria-hidden="true"></i> 交易類型、買賣價格與手續費折數</h2>
+      <div class="field">
+        <div class="field-top"><span>台股交易商品與稅率類別</span></div>
+        <select id="tf-type">
+          <option value="0.003" selected>一般上市櫃個股波段（證交稅 0.30%）</option>
+          <option value="0.0015">現股當日沖銷・當沖（證交稅減半 0.15%）</option>
+          <option value="0.001">股票型 ETF 如 0050/0056（證交稅 0.10%）</option>
+          <option value="0">債券型 ETF 如美債 20 年（免證交稅 0%）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>買進成交股價（元）</span></div><input type="number" id="tf-buy" value="120" min="1" step="0.5"></div>
+        <div class="field"><div class="field-top"><span>預計賣出股價（元）</span></div><input type="number" id="tf-sell" value="123" min="1" step="0.5"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>交易股數（1張=1000股）</span></div><input type="number" id="tf-qty" value="2000" min="1" step="100"></div>
+        <div class="field"><div class="field-top"><span>電子下單手續費折數（如 2.8 折填 0.28）</span></div><input type="number" id="tf-disc" value="0.38" min="0.1" max="1" step="0.02"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>你平均一年整筆資金「來回換股周轉幾趟」？（檢視年度摩擦損耗）</span><span class="field-val" id="tf-v-turn">12 趟 / 年</span></div>
+        <input type="range" id="tf-turn" min="1" max="60" step="1" value="12">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label">扣除雙邊手續費＋證交稅後 · 真實入袋淨損益</div>
+        <div class="rh-num" id="tf-net">+NT$ 4,992（+2.08%）</div>
+        <div class="rh-sub" id="tf-be">不賠錢損益兩平賣出門檻價：≥ NT$ 120.50（至少需跳升 1 檔以上）</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">本筆雙邊總摩擦（手續費+稅）</div>
+          <div class="sb-v" id="tf-cost">NT$ 1,008</div>
+          <div class="sb-s" id="tf-cost-s">手續費 $269 ＋ 證交稅 $738</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">全年周轉累積摩擦侵蝕本金</div>
+          <div class="sb-v" id="tf-yr-drag">每年先扣 -4.90%</div>
+          <div class="sb-s" id="tf-yr-nt">一年上繳約 NT$ 11,760 過路費</div>
+        </div>
+      </div>
+
+      <div class="insight-box" id="tf-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/stock-calendar-effects-transaction-cost">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>「五月賣股、年底作帳勝率 80%」是真的嗎？破解股市月曆效應倖存者偏差與交易摩擦成本真相</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="台股交易手續費證交稅＆當沖波段損益兩平計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">台股交易手續費證交稅＆當沖波段損益兩平計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">《股市月曆效應完全解析》與量化交易最重視的核心現實就是「交易摩擦成本（Transaction Friction）」。台股一般個股一買一賣來回一趟（6 折手續費＋0.3% 證交稅）直接先扣約 0.47% 過路費；若每週頻繁短線換股，一年累積上繳給券商與國庫的摩擦成本高達本金的 15%～25%！下單前算清損益兩平點，是建立理性交易紀律的第一課。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>台股一般股票、現股當沖與 ETF 的「證券交易稅」稅率分別是多少？</summary><p>證交稅只在「賣出時」單邊課徵：① 一般上市櫃個股為 0.3%（千分之三）；② 現股當日沖銷（當沖）優惠減半為 0.15%（千分之一點五）；③ 台股掛牌 ETF 為 0.1%（千分之一，僅個股的三分之一！）；④ 債券型 ETF 目前停徵證交稅（0%）。</p></details>
+    <details class="ae-seo-faq"><summary>券商手續費 0.1425% 打折後有「最低收費門檻」嗎？</summary><p>注意！傳統整張交易最低手續費多為 20 元，但現在台灣絕大多數券商針對「盤中／定期定額零股交易」皆已提供「最低手續費 1 元」優惠；若你用的舊帳戶零股單筆還收 20 元，買 1,000 元零股光手續費就高達 2%，請務必向營業員確認已開啟零股 1 元優惠。</p></details>
+    <details class="ae-seo-faq"><summary>現股當沖一般至少要跳幾個 Tick（檔位）才會真正賺錢？</summary><p>在手續費 2.8 折＋當沖稅 0.15% 下，買賣雙邊總摩擦約為 0.23%：由於台股單一跳動檔位（Tick）幅度約為股價的 0.1%～0.5%（例如 100 元跳 100.5 元為 +0.5%，但 495 元跳 495.5 元僅 +0.1%！），在接近檔位切換區（如 99 元、495 元、995 元）當沖至少要跳 2～3 檔以上才能打平稅費！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/stock-calendar-effects-transaction-cost" class="ae-seo-rel-link is-article">📖 破解「股市月曆效應勝率 80%」統計陷阱與交易摩擦成本真相</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/kelly-expectancy-calc" class="ae-seo-rel-link">交易策略正期望值＆半凱利公式計算機</a>
+      <a href="/etf-fee-calculator" class="ae-seo-rel-link">ETF 內扣費用複利侵蝕計算機</a>
+      <a href="/stock-valuation-calc" class="ae-seo-rel-link">個股基本面估值計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#股票手續費計算機</span><span class="ae-seo-kw">#台股證交稅試算</span><span class="ae-seo-kw">#現股當沖損益兩平計算</span><span class="ae-seo-kw">#股票賣多少才不賠</span><span class="ae-seo-kw">#券商手續費28折計算</span><span class="ae-seo-kw">#ETF證交稅0.1%試算</span><span class="ae-seo-kw">#當沖跳幾檔回本</span><span class="ae-seo-kw">#股票交易摩擦成本</span><span class="ae-seo-kw">#免費台股計算器</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function tickSize(p){
+    if (p < 10) return 0.01;
+    if (p < 50) return 0.05;
+    if (p < 100) return 0.1;
+    if (p < 500) return 0.5;
+    if (p < 1000) return 1;
+    return 5;
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+
+  function calc(){
+    var taxRate = +document.getElementById('tf-type').value;
+    var buyP = Math.max(0.1, +document.getElementById('tf-buy').value || 100);
+    var sellP = Math.max(0.1, +document.getElementById('tf-sell').value || 102);
+    var qty = Math.max(1, +document.getElementById('tf-qty').value || 1000);
+    var disc = Math.min(1, Math.max(0.05, +document.getElementById('tf-disc').value || 0.6));
+    var turn = +document.getElementById('tf-turn').value || 12;
+
+    document.getElementById('tf-v-turn').textContent = turn + ' 趟 / 年';
+
+    var feeRate = 0.001425 * disc;
+    var minFee = qty >= 1000 ? 20 : 1;
+    var buyAmt = buyP * qty;
+    var sellAmt = sellP * qty;
+    var buyFee = Math.max(minFee, Math.floor(buyAmt * feeRate));
+    var sellFee = Math.max(minFee, Math.floor(sellAmt * feeRate));
+    var tax = Math.floor(sellAmt * taxRate);
+    var totalCost = buyFee + sellFee + tax;
+    var netPnl = (sellAmt - sellFee - tax) - (buyAmt + buyFee);
+    var netPct = (netPnl / (buyAmt + buyFee)) * 100;
+
+    // Exact break-even price
+    var rawBe = (buyP * (1 + feeRate)) / (1 - feeRate - taxRate);
+    var tk = tickSize(rawBe);
+    var tickBe = Math.ceil(rawBe / tk) * tk;
+    var ticksNeeded = Math.max(1, Math.round((tickBe - buyP) / tk));
+
+    var roundTripPct = (feeRate * 2 + taxRate) * 100;
+    var annualDragPct = roundTripPct * turn;
+
+    document.getElementById('tf-net').textContent = (netPnl >= 0 ? '+NT$ ' : '-NT$ ') + fmt(Math.abs(netPnl)) + '（' + (netPct>=0?'+':'') + netPct.toFixed(2) + '%）';
+    document.getElementById('tf-be').textContent = '損益兩平最低賣出檔位：NT$ ' + tickBe.toFixed(tk < 0.1 ? 2 : 1) + '（買進後需先上漲 ' + ticksNeeded + ' 個檔位才開始賺錢）';
+    document.getElementById('tf-cost').textContent = 'NT$ ' + fmt(totalCost);
+    document.getElementById('tf-cost-s').textContent = '雙邊手續費 $' + fmt(buyFee+sellFee) + ' ＋ 證交稅 $' + fmt(tax);
+    document.getElementById('tf-yr-drag').textContent = '每年先扣 -' + annualDragPct.toFixed(2) + '%';
+    document.getElementById('tf-yr-nt').textContent = '以同本金周轉 ' + turn + ' 趟，年繳約 NT$ ' + fmt(buyAmt * annualDragPct / 100);
+
+    document.getElementById('tf-insight').innerHTML =
+      '<b>為什麼短線高頻交易極難打敗大盤？</b>你目前每來回買賣一趟的硬摩擦成本為 <b>' + roundTripPct.toFixed(2) + '%</b>；若一年周轉 ' + turn + ' 趟，你的選股績效必須先贏大盤 <b>+' + annualDragPct.toFixed(1) + '%</b> 才剛好跟買大盤 ETF 不動的人打平！減少無謂衝動換股，就是最直接的績效提升。';
+  }
+
+  ['tf-type','tf-buy','tf-sell','tf-qty','tf-disc','tf-turn'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

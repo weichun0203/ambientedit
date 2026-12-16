@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台指期貨槓桿與保證金維持率計算機｜大台、小台、微台指追繳點位＆25%斷頭砍倉試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上台灣期貨交易所大台指（TX 200元/點）、小台指（MTX 50元/點）與微台指（TMF 10元/點）實質槓桿與風險控管計算機：輸入目前指數點位、口數與帳戶保證金權益數，一秒算出合約總市值、實質槓桿倍數、低於維持保證金盤後追繳點位與低於25%強制平倉斷頭指數。">
+  <meta name="keywords" content="台指期槓桿計算機, 微台指保證金試算, 小台指斷頭點位計算, 期貨風險指標25%試算, 期貨實質槓桿倍數, 無限轉倉微台指存股, 大台小台微台一點多少錢, 期貨維持保證金追繳, 免費期貨風控工具">
+  <link rel="canonical" href="https://ambientedit.com/futures-margin-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台指期貨槓桿與保證金維持率計算機｜大台、小台、微台指追繳點位＆25%斷頭砍倉試算｜常溫編集所">
+  <meta property="og:description" content="免費線上台灣期貨交易所大台指（TX 200元/點）、小台指（MTX 50元/點）與微台指（TMF 10元/點）實質槓桿與風險控管計算機：輸入目前指數點位、口數與帳戶保證金權益數，一秒算出合約總市值、實質槓桿倍數、低於維持保證金盤後追繳點位與低於25%強制平倉斷頭指數。">
+  <meta property="og:url" content="https://ambientedit.com/futures-margin-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="台指期貨槓桿與保證金維持率計算機｜大台、小台、微台指追繳點位＆25%斷頭砍倉試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上台灣期貨交易所大台指（TX 200元/點）、小台指（MTX 50元/點）與微台指（TMF 10元/點）實質槓桿與風險控管計算機：輸入目前指數點位、口數與帳戶保證金權益數，一秒算出合約總市值、實質槓桿倍數、低於維持保證金盤後追繳點位與低於25%強制平倉斷頭指數。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/futures-margin-calc#app",
+      "name": "台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機",
+      "url": "https://ambientedit.com/futures-margin-calc",
+      "description": "免費線上台灣期貨交易所大台指（TX 200元/點）、小台指（MTX 50元/點）與微台指（TMF 10元/點）實質槓桿與風險控管計算機：輸入目前指數點位、口數與帳戶保證金權益數，一秒算出合約總市值、實質槓桿倍數、低於維持保證金盤後追繳點位與低於25%強制平倉斷頭指數。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "台指期槓桿計算機, 微台指保證金試算, 小台指斷頭點位計算, 期貨風險指標25%試算, 期貨實質槓桿倍數, 無限轉倉微台指存股, 大台小台微台一點多少錢, 期貨維持保證金追繳, 免費期貨風控工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/futures-margin-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "期貨與衍生品風控工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機",
+          "item": "https://ambientedit.com/futures-margin-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/futures-margin-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "大台指（TX）、小台指（MTX）與微台指（TMF）跳動一點各是多少錢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大台指每跳動 1 點 ＝ 新台幣 200 元；小台指每跳動 1 點 ＝ 50 元（大台的 1/4）；微台指（微型臺指期貨）每跳動 1 點 ＝ 10 元（大台的 1/20）！微台指合約總值僅約 20 多萬元，非常適合小資族用來做精細部位加減碼或低槓桿指數替代。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是「盤後高風險追繳（維持保證金）」與「盤中強制砍倉（風險指標 < 25%）」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "期貨商有兩道防線：① 收盤結算時若帳戶權益數跌破「維持保證金（約原始保證金的 76%～77%）」，會發出盤後追繳通知，須於次一營業日中午 12:00 前補足至原始保證金；② 盤中若行情劇烈閃崩，只要權益數跌破「原始保證金的 25%（風險指標低於 25%）」，期貨商風控電腦會不經通知直接市價強制代為沖銷（斷頭）！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "想用期貨長期無限轉倉代替市值型 ETF，建議放幾倍保證金最安全？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "穩健指數投資人通常將實質槓桿控制在「1.0 倍 ～ 1.8 倍」以內（也就是帳戶放入合約總市值的 55%～100% 現金，相當於原始保證金的 7～13 倍以上），即使大盤單年暴跌 8,000～10,000 點也完全不會觸及追繳線！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 台指期低槓桿指數存股與防斷頭</span>
+    <h1>台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機</h1>
+    <p>為什麼有人做期貨三天破產，有人卻把「微台指／小台指」放滿保證金當成 1～1.5 倍低槓桿 0050 指數長期轉倉？輸入指數點位與帳戶保證金，一秒算出你的真實槓桿倍數與 25% 強制砍倉紅線！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-shield-warning" aria-hidden="true"></i> 期貨商品規格、點位與帳戶保證金</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" data-m="10" data-im="17100" data-mm="13100" data-eq="150000" data-qty="1">微台指 (10元/點) 穩健 1.5x</button>
+        <button type="button" class="preset-btn" data-m="50" data-im="85500" data-mm="65500" data-eq="450000" data-qty="1">小台指 (50元/點) 穩健 2.5x</button>
+        <button type="button" class="preset-btn" data-m="200" data-im="342000" data-mm="262000" data-eq="400000" data-qty="1">大台指 (200元/點) 高槓桿警示!</button>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>合約規格（每點價值）</span></div>
+        <select id="fm-mult">
+          <option value="10" selected>微台指 TMF（每點 NT$ 10 元）</option>
+          <option value="50">小台指 MTX（每點 NT$ 50 元）</option>
+          <option value="200">大台指 TX（每點 NT$ 200 元）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>建倉指數點位</span></div><input type="number" id="fm-idx" value="22500" min="5000" step="100"></div>
+        <div class="field"><div class="field-top"><span>持有口數（多單）</span></div><input type="number" id="fm-qty" value="1" min="1" step="1"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>單口原始保證金(元)</span></div><input type="number" id="fm-im" value="17100" step="500"></div>
+        <div class="field"><div class="field-top"><span>單口維持保證金(元)</span></div><input type="number" id="fm-mm" value="13100" step="500"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>你放入期貨保證金專戶的「總權益資金（元）」</span></div>
+        <input type="number" id="fm-eq" value="150000" min="10000" step="10000">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label" id="fm-lev-tag">目前部位實質槓桿倍數（1.0x ＝ 等同買進 100% 現股不開槓桿）</div>
+        <div class="rh-num" id="fm-lev">1.50 倍（低槓桿安全區）</div>
+        <div class="rh-sub" id="fm-notional">操作合約總市值：NT$ 225,000｜目前期貨風險指標：877%</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-l">盤後追繳觸發點（跌破維持保證金）</div>
+          <div class="sb-v" id="fm-call">8,810 點</div>
+          <div class="sb-s" id="fm-call-d">可承受下跌 13,690 點 (-60.8%)</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">25% 強制平倉斷頭點（瞬間砍倉紅線）</div>
+          <div class="sb-v" id="fm-liq">7,928 點</div>
+          <div class="sb-s" id="fm-liq-d">可承受閃崩 14,573 點 (-64.8%)</div>
+        </div>
+      </div>
+
+      <div class="insight-box" id="fm-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/taiwan-futures-leverage-margin-risk-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>微台指與小台指怎麼用才安全？圖解「期貨實質槓桿倍數（1 倍＝現股 ETF）」與 25% 斷頭追繳防線</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">台指期貨（大台／小台／微台）實質槓桿＆維持率風控計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">《台灣期貨交易實戰與風控課程》破除的最大迷思就是：「期貨本身沒有固定高槓桿，槓桿高低完全取決於你在保證金專戶裡放了多少錢！」例如微台指（每點 10 元）在加權指數 22,500 點時，一口合約總市值為 22.5 萬元：若你只放最低原始保證金約 1.7 萬元就下單，槓桿高達 13 倍極易斷頭；但若你在帳戶放入 22.5 萬元做一口微台指，你的實質槓桿就是 1.0 倍（與買現股 ETF 完全相同且交易稅僅萬分之二）！</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>大台指（TX）、小台指（MTX）與微台指（TMF）跳動一點各是多少錢？</summary><p>大台指每跳動 1 點 ＝ 新台幣 200 元；小台指每跳動 1 點 ＝ 50 元（大台的 1/4）；微台指（微型臺指期貨）每跳動 1 點 ＝ 10 元（大台的 1/20）！微台指合約總值僅約 20 多萬元，非常適合小資族用來做精細部位加減碼或低槓桿指數替代。</p></details>
+    <details class="ae-seo-faq"><summary>什麼是「盤後高風險追繳（維持保證金）」與「盤中強制砍倉（風險指標 < 25%）」？</summary><p>期貨商有兩道防線：① 收盤結算時若帳戶權益數跌破「維持保證金（約原始保證金的 76%～77%）」，會發出盤後追繳通知，須於次一營業日中午 12:00 前補足至原始保證金；② 盤中若行情劇烈閃崩，只要權益數跌破「原始保證金的 25%（風險指標低於 25%）」，期貨商風控電腦會不經通知直接市價強制代為沖銷（斷頭）！</p></details>
+    <details class="ae-seo-faq"><summary>想用期貨長期無限轉倉代替市值型 ETF，建議放幾倍保證金最安全？</summary><p>穩健指數投資人通常將實質槓桿控制在「1.0 倍 ～ 1.8 倍」以內（也就是帳戶放入合約總市值的 55%～100% 現金，相當於原始保證金的 7～13 倍以上），即使大盤單年暴跌 8,000～10,000 點也完全不會觸及追繳線！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/taiwan-futures-leverage-margin-risk-guide" class="ae-seo-rel-link is-article">📖 圖解微台指／小台指「實質槓桿倍數（1倍＝現股）」與 25% 斷頭追繳防線</a>
+      <a href="/pledge-of-shares" class="ae-seo-rel-link">股票質押維持率與斷頭價計算機 Pro</a>
+      <a href="/options-payoff-calc" class="ae-seo-rel-link">台指選擇權＆權證到期損益試算機</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/kelly-expectancy-calc" class="ae-seo-rel-link">交易策略正期望值＆半凱利公式計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#台指期槓桿計算機</span><span class="ae-seo-kw">#微台指保證金試算</span><span class="ae-seo-kw">#小台指斷頭點位計算</span><span class="ae-seo-kw">#期貨風險指標25%試算</span><span class="ae-seo-kw">#期貨實質槓桿倍數</span><span class="ae-seo-kw">#無限轉倉微台指存股</span><span class="ae-seo-kw">#大台小台微台一點多少錢</span><span class="ae-seo-kw">#期貨維持保證金追繳</span><span class="ae-seo-kw">#免費期貨風控工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function syncDefaultMargins(){
+    var m = +document.getElementById('fm-mult').value;
+    if (m === 10) { document.getElementById('fm-im').value = 17100; document.getElementById('fm-mm').value = 13100; }
+    else if (m === 50) { document.getElementById('fm-im').value = 85500; document.getElementById('fm-mm').value = 65500; }
+    else { document.getElementById('fm-im').value = 342000; document.getElementById('fm-mm').value = 262000; }
+  }
+
+  function calc(){
+    var mult = +document.getElementById('fm-mult').value || 10;
+    var idx = Math.max(1000, +document.getElementById('fm-idx').value || 22500);
+    var qty = Math.max(1, +document.getElementById('fm-qty').value || 1);
+    var im = Math.max(1000, +document.getElementById('fm-im').value || 17100) * qty;
+    var mm = Math.max(500, +document.getElementById('fm-mm').value || 13100) * qty;
+    var eq = Math.max(im, +document.getElementById('fm-eq').value || im);
+
+    var notional = idx * mult * qty;
+    var lev = notional / eq;
+    var riskRatio = (eq / im) * 100;
+
+    var ptsToCall = Math.max(0, (eq - mm) / (mult * qty));
+    var callIdx = Math.max(0, idx - ptsToCall);
+    var liqThreshold = im * 0.25;
+    var ptsToLiq = Math.max(0, (eq - liqThreshold) / (mult * qty));
+    var liqIdx = Math.max(0, idx - ptsToLiq);
+
+    var zone = lev <= 2.0 ? '低槓桿穩健區' : (lev <= 4.0 ? '中度波段槓桿' : '⚠️ 高槓桿高斷頭風險！');
+    document.getElementById('fm-lev-tag').textContent = '目前部位實質槓桿倍數（1.0x ＝ 等同買現股不融資）';
+    document.getElementById('fm-lev').textContent = lev.toFixed(2) + ' 倍（' + zone + '）';
+    document.getElementById('fm-notional').textContent = '合約總曝險市值：NT$ ' + fmt(notional) + '｜目前風險指標：' + Math.round(riskRatio) + '%（低於25%強制平倉）';
+
+    document.getElementById('fm-call').textContent = callIdx <= 0 ? '0 點（不會追繳）' : (fmt(callIdx) + ' 點');
+    document.getElementById('fm-call-d').textContent = '可承受大盤下跌 ' + fmt(ptsToCall) + ' 點 (-' + Math.min(100, ptsToCall/idx*100).toFixed(1) + '%)';
+    document.getElementById('fm-liq').textContent = liqIdx <= 0 ? '0 點（永不斷頭）' : (fmt(liqIdx) + ' 點');
+    document.getElementById('fm-liq-d').textContent = '可承受閃崩 ' + fmt(ptsToLiq) + ' 點 (-' + Math.min(100, ptsToLiq/idx*100).toFixed(1) + '%)';
+
+    document.getElementById('fm-insight').innerHTML = lev > 4
+      ? '⚠️ <b>高風險警示：</b>你目前的實質槓桿高達 <b>' + lev.toFixed(1) + ' 倍</b>！台股在恐慌期常出現單日跌停千點跳空，大盤只要跌破 <b>' + fmt(liqIdx) + ' 點</b>（跌幅僅 ' + (ptsToLiq/idx*100).toFixed(1) + '%）就會遭期貨商強制市價砍在最低點。請務必增補保證金至少至 <b>NT$ ' + fmt(notional/2.5) + '</b> 以上！'
+      : '<b>穩健保證金水位：</b>若你想達成「<b>1.0 倍零槓桿等同現股</b>」，只需在專戶放入 <b>NT$ ' + fmt(notional) + '</b>（超額閒置保證金還可轉出放高利活存隨時待命），這正是法人利用期貨低交易稅（僅 0.002%）靈活替代現股的秘密。';
+  }
+
+  document.getElementById('fm-mult').addEventListener('change', function(){ syncDefaultMargins(); calc(); });
+  ['fm-idx','fm-qty','fm-im','fm-mm','fm-eq'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      document.getElementById('fm-mult').value = btn.dataset.m;
+      document.getElementById('fm-im').value = btn.dataset.im;
+      document.getElementById('fm-mm').value = btn.dataset.mm;
+      document.getElementById('fm-eq').value = btn.dataset.eq;
+      document.getElementById('fm-qty').value = btn.dataset.qty;
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

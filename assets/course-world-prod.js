@@ -22,35 +22,35 @@
     // --- 投資理財 (24) ---
     { id: 'invest-starter', t: '投資小白入門課程', cat: '投資理財', lvl: '入門', price: 0, min: 90, chCount: 10, on: true, tool: ['/compound-interest', '複利股價計算'], d: '專為零基礎新手設計，用生活化語言建立複利、通膨、風險分散與 ETF 第一堂課。' },
     { id: 'personal-finance', t: '個人理財補充篇：投資之外必修的事', cat: '投資理財', lvl: '入門', price: 0, min: 85, chCount: 10, on: true, tool: ['/daily-budget', '薪資分配計算'], d: '涵蓋收支預算系統、緊急預備金水位、保險保障規劃、信用評分與常見財務陷阱。' },
-    { id: 'invest_course_map', t: '常溫投資學院｜18 堂課程全景地圖', cat: '投資理財', lvl: '入門', price: 0, min: 30, chCount: 6, on: true, tool: ['/money-stack', '理財金字塔'], d: '一覽從財務健檢、基礎工具到衍生品與資產配置的六階段學習路線與對應計算機。' },
-    { id: 'financial-ethics-practice', t: '日日練習｜金融常識與職業道德題庫', cat: '投資理財', lvl: '入門', price: 0, min: 120, chCount: 6, on: true, tool: null, d: '金融證照互動刷題系統，支援主題篩選、模擬考計時、詳解對照與錯題自動收錄。' },
+    { id: 'invest_course_map', t: '常溫投資學院｜18 堂課程全景地圖', cat: '投資理財', lvl: '入門', price: 0, min: 30, chCount: 6, on: true, tool: ['/finance-roadmap', '常溫理財學習地圖'], d: '一覽從財務健檢、基礎工具到衍生品與資產配置的六階段學習路線與對應計算機。' },
+    { id: 'financial-ethics-practice', t: '日日練習｜金融常識與職業道德題庫', cat: '投資理財', lvl: '入門', price: 0, min: 120, chCount: 6, on: true, tool: ['/finance-roadmap', '理財學習地圖'], d: '金融證照互動刷題系統，支援主題篩選、模擬考計時、詳解對照與錯題自動收錄。' },
     { id: 'invest-begin', t: '投資初級課程：把觀念變成穩定習慣', cat: '投資理財', lvl: '入門', price: 490, min: 100, chCount: 11, on: true, tool: ['/dividend-investing', '存股加薪計算'], d: '從開戶下單實務、定期定額微笑曲線到長期持有的心理建設，跨出穩健實作第一步。' },
     { id: 'stock-technical-analysis-course', t: '股票技術分析入門課程', cat: '投資理財', lvl: '入門', price: 690, min: 150, chCount: 10, on: true, tool: ['/stock-analysis', '定期定額成本'], d: '拆解 K 線紅綠影線、MA 均線排列、成交量價關係與 KD/MACD/RSI，教你讀圖不看熱鬧。' },
-    { id: 'stock-technical-analysis-case-studies', t: '股票技術分析實戰案例（12 經典 K 線）', cat: '投資理財', lvl: '進階', price: 790, min: 180, chCount: 13, on: true, tool: null, d: '12 個經典 K 線圖例逐一演練：假突破、箱型突破、均線交叉、M 頭 W 底、V 轉與缺口。' },
-    { id: 'chart-patterns', t: '技術分析型態學完全指南', cat: '投資理財', lvl: '進階', price: 690, min: 135, chCount: 9, on: true, tool: null, d: '系統化圖解頭肩頂底、三角收斂、旗形楔形與量價突破確認時機，提升進出場精準度。' },
-    { id: 'price-action', t: '價格行為學指南（Price Action）', cat: '投資理財', lvl: '進階', price: 690, min: 130, chCount: 9, on: true, tool: null, d: '回歸純粹價格走勢判讀市場結構、支撐壓力互換區與多空力道，評估策略可複製性。' },
-    { id: 'invest-inter', t: '投資中級課程：財報、估值與總經', cat: '投資理財', lvl: '進階', price: 690, min: 160, chCount: 11, on: true, tool: null, d: '深入三大財務報表關鍵指標、本益比與現金流折現估值，結合景氣循環判讀產業位階。' },
-    { id: 'tw-stock-swing-trading', t: '台股波段操作實戰課程', cat: '投資理財', lvl: '進階', price: 790, min: 165, chCount: 11, on: true, tool: null, d: '結合大盤多空濾網、外資投信籌碼動向、技術面買點與移動停利，建立台股波段紀律。' },
-    { id: 'stock-calendar-effects', t: '股市月曆效應完全解析', cat: '投資理財', lvl: '進階', price: 490, min: 110, chCount: 9, on: true, tool: null, d: '破解「近五年勝率 85%」的樣本偏誤統計陷阱，將交易摩擦成本納入檢核清單。' },
+    { id: 'stock-technical-analysis-case-studies', t: '股票技術分析實戰案例（12 經典 K 線）', cat: '投資理財', lvl: '進階', price: 790, min: 180, chCount: 13, on: true, tool: ['/fibonacci-pivot-calc', '斐波那契目標價'], d: '12 個經典 K 線圖例逐一演練：假突破、箱型突破、均線交叉、M 頭 W 底、V 轉與缺口。' },
+    { id: 'chart-patterns', t: '技術分析型態學完全指南', cat: '投資理財', lvl: '進階', price: 690, min: 135, chCount: 9, on: true, tool: ['/fibonacci-pivot-calc', '型態等幅目標價'], d: '系統化圖解頭肩頂底、三角收斂、旗形楔形與量價突破確認時機，提升進出場精準度。' },
+    { id: 'price-action', t: '價格行為學指南（Price Action）', cat: '投資理財', lvl: '進階', price: 690, min: 130, chCount: 9, on: true, tool: ['/fibonacci-pivot-calc', '支撐壓力回撤位'], d: '回歸純粹價格走勢判讀市場結構、支撐壓力互換區與多空力道，評估策略可複製性。' },
+    { id: 'invest-inter', t: '投資中級課程：財報、估值與總經', cat: '投資理財', lvl: '進階', price: 690, min: 160, chCount: 11, on: true, tool: ['/stock-valuation-calc', '個股基本面估值'], d: '深入三大財務報表關鍵指標、本益比與現金流折現估值，結合景氣循環判讀產業位階。' },
+    { id: 'tw-stock-swing-trading', t: '台股波段操作實戰課程', cat: '投資理財', lvl: '進階', price: 790, min: 165, chCount: 11, on: true, tool: ['/stock-position-sizer', '2%部位停損風控'], d: '結合大盤多空濾網、外資投信籌碼動向、技術面買點與移動停利，建立台股波段紀律。' },
+    { id: 'stock-calendar-effects', t: '股市月曆效應完全解析', cat: '投資理財', lvl: '進階', price: 490, min: 110, chCount: 9, on: true, tool: ['/trade-friction-calc', '交易稅費摩擦試算'], d: '破解「近五年勝率 85%」的樣本偏誤統計陷阱，將交易摩擦成本納入檢核清單。' },
     { id: 'invest-adv', t: '投資高級課程：資產組合管理思維', cat: '投資理財', lvl: '專精', price: 790, min: 170, chCount: 11, on: true, tool: ['/retirement', '退休規劃計算機'], d: '從單一選股升級到跨資產相關性配置、再平衡機制與極端市場尾部風險防護。' },
-    { id: 'invest-pro', t: '投資專業級課程：可驗證的投資系統', cat: '投資理財', lvl: '專精', price: 890, min: 180, chCount: 11, on: true, tool: ['/pledge-of-shares', '股票質押計算機'], d: '掌握策略正期望值、凱利公式部位管理、回測過擬合防範與機構級交易日誌複盤。' },
-    { id: 'tw-futures-trading', t: '台灣期貨交易實戰與風控課程', cat: '投資理財', lvl: '專精', price: 790, min: 160, chCount: 11, on: true, tool: null, d: '完整解析大小微台指規格、保證金維持率、實質槓桿倍數、正逆價差與避險應用。' },
-    { id: 'tw-index-options', t: '台指選擇權：Greeks 與價差策略', cat: '投資理財', lvl: '專精', price: 890, min: 175, chCount: 11, on: true, tool: null, d: '搞懂內含價值與時間價值、隱含波動率 IV、Delta/Theta 參數與垂直價差組合單。' },
-    { id: 'tw-warrants', t: '台灣權證挑選與造市辨識課程', cat: '投資理財', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: null, d: '看懂價內外程度、行使比例、實質槓桿與每日時間耗損，避開不良造市溫水煮青蛙。' },
-    { id: 'crypto-course', t: '加密貨幣與區塊鏈資安風控課程', cat: '投資理財', lvl: '進階', price: 690, min: 150, chCount: 11, on: true, tool: null, d: '從公私鑰助記詞冷錢包保管、鏈上轉帳安全、DeFi 運作到防詐守則與台灣稅法觀念。' },
-    { id: 'etf-portfolio-mastery', t: 'ETF 全球指數投資與資產配置實戰', cat: '投資理財', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/etf-rebalance', 'ETF 再平衡計算'], d: '拆解 ETF 內扣費用、折溢價、台股市值 vs 高股息、美股全球 VT/VWRA、股債配置與年度再平衡紀律。' },
+    { id: 'invest-pro', t: '投資專業級課程：可驗證的投資系統', cat: '投資理財', lvl: '專精', price: 890, min: 180, chCount: 11, on: true, tool: ['/kelly-expectancy-calc', '期望值與半凱利'], d: '掌握策略正期望值、凱利公式部位管理、回測過擬合防範與機構級交易日誌複盤。' },
+    { id: 'tw-futures-trading', t: '台灣期貨交易實戰與風控課程', cat: '投資理財', lvl: '專精', price: 790, min: 160, chCount: 11, on: true, tool: ['/futures-margin-calc', '台指期實質槓桿'], d: '完整解析大小微台指規格、保證金維持率、實質槓桿倍數、正逆價差與避險應用。' },
+    { id: 'tw-index-options', t: '台指選擇權：Greeks 與價差策略', cat: '投資理財', lvl: '專精', price: 890, min: 175, chCount: 11, on: true, tool: ['/options-payoff-calc', '選擇權價差損益'], d: '搞懂內含價值與時間價值、隱含波動率 IV、Delta/Theta 參數與垂直價差組合單。' },
+    { id: 'tw-warrants', t: '台灣權證挑選與造市辨識課程', cat: '投資理財', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: ['/options-payoff-calc', '權證與期權損益'], d: '看懂價內外程度、行使比例、實質槓桿與每日時間耗損，避開不良造市溫水煮青蛙。' },
+    { id: 'crypto-course', t: '加密貨幣與區塊鏈資安風控課程', cat: '投資理財', lvl: '進階', price: 690, min: 150, chCount: 11, on: true, tool: ['/crypto-dca-tax-calc', '加密配置與稅務'], d: '從公私鑰助記詞冷錢包保管、鏈上轉帳安全、DeFi 運作到防詐守則與台灣稅法觀念。' },
+    { id: 'etf-portfolio-mastery', t: 'ETF 全球指數投資與資產配置實戰', cat: '投資理財', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/portfolio-rebalance', 'ETF 再平衡計算'], d: '拆解 ETF 內扣費用、折溢價、台股市值 vs 高股息、美股全球 VT/VWRA、股債配置與年度再平衡紀律。' },
     { id: 'behavioral-finance-course', t: '行為財務學與投資心理實戰課', cat: '投資理財', lvl: '入門', price: 490, min: 120, chCount: 10, on: true, tool: ['/cognitive-bias', '認知偏誤檢核'], d: '識破損失趨避、處置效應、沉沒成本、心理帳戶與 FOMO 羊群效應，寫好股災崩盤行動劇本。' },
-    { id: 'home-buying-mortgage-course', t: '台灣買房與房貸財務決策完全指南', cat: '投資理財', lvl: '入門', price: 690, min: 150, chCount: 10, on: true, tool: ['/mortgage-calc', '房貸寬限期計算'], d: '完整試算買房 vs 租房 5% 法則、隱藏頭期稅費、30/40 年房貸槓桿、收支比與升息壓力測試。' },
+    { id: 'home-buying-mortgage-course', t: '台灣買房與房貸財務決策完全指南', cat: '投資理財', lvl: '入門', price: 690, min: 150, chCount: 10, on: true, tool: ['/mortgage-calculator', '房貸寬限期計算'], d: '完整試算買房 vs 租房 5% 法則、隱藏頭期稅費、30/40 年房貸槓桿、收支比與升息壓力測試。' },
     { id: 'taiwan-tax-wealth-course', t: '台灣上班族與投資人節稅攻略', cat: '投資理財', lvl: '進階', price: 590, min: 135, chCount: 10, on: true, tool: ['/taiwan-income-tax', '綜所稅股利試算'], d: '掌握累進稅率、股利 8.5% 抵減 vs 28% 分開計稅、二代健保拆單、勞退自提 6%、海外免稅與房地合一稅。' },
     { id: 'fire-retirement-blueprint', t: 'FIRE 財務自由與提早退休實戰藍圖', cat: '投資理財', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/fire-number-calc', 'Coast FIRE 試算'], d: '深入五種 FIRE 流派、儲蓄率核彈效應、4% 動態護欄提領、三桶金防股災與台灣勞保勞退三支柱試算。' },
-    { id: 'solo-business-cashflow-course', t: '一人公司與副業財務現金流實戰', cat: '投資理財', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/freelance-rate', '接案報價計算機'], d: '從公私帳分流、真實保底時薪公式、損益兩平點、個人發薪日平滑法到副業轉全職 12 個月安全跑道。' },
+    { id: 'solo-business-cashflow-course', t: '一人公司與副業財務現金流實戰', cat: '投資理財', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/freelance-quote', '接案報價計算機'], d: '從公私帳分流、真實保底時薪公式、損益兩平點、個人發薪日平滑法到副業轉全職 12 個月安全跑道。' },
 
     
     // --- 感情關係 (4) ---
     { id: 'attachment-theory-love-course', t: '依附理論與親密關係修復實戰', cat: '感情關係', lvl: '入門', price: 590, min: 135, chCount: 10, on: true, tool: ['/love-language', '五種愛之語指南'], d: '拆解安全型、焦慮型、逃避型與混亂型依附，打破追逃宿命循環，修煉後天獲得型安全依附。' },
     { id: 'nonviolent-communication-couples', t: '伴侶高情商溝通與衝突修復課', cat: '感情關係', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/decision-matrix-analysis', '雙人共識矩陣'], d: '結合高特曼末日四騎士解藥、非暴力溝通（NVC）四步驟、健康暫停機制與四段式深度道歉。' },
     { id: 'dating-boundaries-green-flags', t: '成熟戀愛學：擇偶篩選、健康界線與識人術', cat: '感情關係', lvl: '入門', price: 490, min: 130, chCount: 10, on: true, tool: ['/love-style', '愛情風格測驗'], d: '辨識愛情轟炸（Love Bombing）與 7 大紅旗、溫柔設立健康界線、看懂曖昧推進訊號與單身力。' },
-    { id: 'marriage-money-life-partnership', t: '長期伴侶與婚姻經營：金錢、原生家庭與親密保鮮', cat: '感情關係', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/daily-budget', '家庭預算分攤'], d: '婚前必談 10 大議題、三帳戶比例分攤制、原生家庭防火牆、家務情緒勞動與長期親密保鮮。' },
+    { id: 'marriage-money-life-partnership', t: '長期伴侶與婚姻經營：金錢、原生家庭與親密保鮮', cat: '感情關係', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/couple-expense-split', '雙薪生活費分攤'], d: '婚前必談 10 大議題、三帳戶比例分攤制、原生家庭防火牆、家務情緒勞動與長期親密保鮮。' },
 
     // --- 影音與攝影 (7) ---
     { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: null, d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },
@@ -633,17 +633,23 @@
         '<a class="cw-brand" href="#home"><span class="cw-brand-dot"></span>課程天地</a>' +
         '<nav class="cw-nav" aria-label="課程天地導覽">' +
         '  <a href="#home"' + (hash === 'home' || !hash ? ' aria-current="page"' : '') + '>課程總覽</a>' +
+        '  <a href="/finance-roadmap">🧭 理財學習地圖</a>' +
         '  <a href="#me"' + (hash === 'me' ? ' aria-current="page"' : '') + '>我的學習</a>' +
         (S.role === 'admin' ? '  <a href="#admin"' + (hash === 'admin' ? ' aria-current="page"' : '') + '>後台管理</a>' : '') +
         '</nav>';
     } else {
+      var isFinCourse = currentCourse && (currentCourse.cat === '投資理財' || currentCourse.id === 'marriage-money-life-partnership');
       navHTML =
         '<a class="cw-btn sm" href="/courses/" title="返回課程天地列表">← 課程天地</a>' +
+        (isFinCourse ? '<a class="cw-nav-sub" href="/finance-roadmap" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">🧭 理財地圖</a>' : '') +
         '<a class="cw-nav-sub" href="/courses/#me" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">我的學習</a>' +
         (S.role === 'admin' ? '<a href="/courses/#admin" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">後台</a>' : '');
     }
 
     var courseBadge = (!isPortalIndex && currentCourse) ? statusPillHTML(currentCourse) : '';
+    var pairedToolHTML = (!isPortalIndex && currentCourse && currentCourse.tool && currentCourse.tool[0] && currentCourse.tool[0] !== '/finance-roadmap')
+      ? '<a class="cw-btn sm" href="' + currentCourse.tool[0] + '" title="開啟本課配對試算工具">🧮 ' + currentCourse.tool[1] + '</a>'
+      : '';
     var authHTML = S.role === 'guest'
       ? '<button type="button" class="cw-btn pri sm" id="cw-login-btn">會員登入</button>'
       : '<div class="cw-who">' +
@@ -657,6 +663,7 @@
       navHTML +
       '<div class="cw-spacer"></div>' +
       courseBadge +
+      pairedToolHTML +
       homeBtnHTML +
       authHTML +
       buildAppearanceHTML();

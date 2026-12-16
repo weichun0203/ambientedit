@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台指選擇權損益計算機｜買權賣權、牛市熊市垂直價差到期損益圖（Payoff）與損益兩平點試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上台指選擇權（TXO 每點50元）與權證到期損益模擬計算機：支援買進買權（Buy Call）、買進賣權（Buy Put）、牛市看多買權價差（Bull Call Spread）與熊市看空賣權價差（Bear Put Spread），自動算出最大獲利、最大風險鎖定上限、損益兩平結算點與到期損益折線圖。">
+  <meta name="keywords" content="台指選擇權損益計算機, 選擇權垂直價差試算, Buy Call損益兩平點, 牛市價差最大獲利計算, 選擇權一點50元計算, 權證時間價值耗損, TXO到期結算損益圖, 選擇權風控工具, 免費衍生品試算器">
+  <link rel="canonical" href="https://ambientedit.com/options-payoff-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台指選擇權損益計算機｜買權賣權、牛市熊市垂直價差到期損益圖（Payoff）與損益兩平點試算｜常溫編集所">
+  <meta property="og:description" content="免費線上台指選擇權（TXO 每點50元）與權證到期損益模擬計算機：支援買進買權（Buy Call）、買進賣權（Buy Put）、牛市看多買權價差（Bull Call Spread）與熊市看空賣權價差（Bear Put Spread），自動算出最大獲利、最大風險鎖定上限、損益兩平結算點與到期損益折線圖。">
+  <meta property="og:url" content="https://ambientedit.com/options-payoff-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="台指選擇權損益計算機｜買權賣權、牛市熊市垂直價差到期損益圖（Payoff）與損益兩平點試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上台指選擇權（TXO 每點50元）與權證到期損益模擬計算機：支援買進買權（Buy Call）、買進賣權（Buy Put）、牛市看多買權價差（Bull Call Spread）與熊市看空賣權價差（Bear Put Spread），自動算出最大獲利、最大風險鎖定上限、損益兩平結算點與到期損益折線圖。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/options-payoff-calc#app",
+      "name": "台指選擇權＆權證到期損益（Payoff）與價差策略試算機",
+      "url": "https://ambientedit.com/options-payoff-calc",
+      "description": "免費線上台指選擇權（TXO 每點50元）與權證到期損益模擬計算機：支援買進買權（Buy Call）、買進賣權（Buy Put）、牛市看多買權價差（Bull Call Spread）與熊市看空賣權價差（Bear Put Spread），自動算出最大獲利、最大風險鎖定上限、損益兩平結算點與到期損益折線圖。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "台指選擇權損益計算機, 選擇權垂直價差試算, Buy Call損益兩平點, 牛市價差最大獲利計算, 選擇權一點50元計算, 權證時間價值耗損, TXO到期結算損益圖, 選擇權風控工具, 免費衍生品試算器",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/options-payoff-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "選擇權與權證分析工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "台指選擇權＆權證到期損益（Payoff）與價差策略試算機",
+          "item": "https://ambientedit.com/options-payoff-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/options-payoff-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼買進選擇權或權證常發生「指數小漲，我的買權卻還是跌」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因為權利金包含「內含價值 ＋ 時間價值」！越接近結算到期日，時間價值流失的速度（Theta Decay）會呈指數級加速，且若大盤波動率降溫（隱含波動率 IV 下降 / Vega 負向影響），只要標的漲幅不夠跨過「履約價 ＋ 付出的權利金點數（損益兩平點）」，到期就會歸零虧損。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是「牛市買權價差（Bull Call Spread）」？好處是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "當你溫和看漲大盤會從 22,500 漲到 22,800 時，同時「買進 22,500 Call（付 210 點）」並「賣出 22,800 Call（收 90 點）」。你的淨權利金成本立刻從 210 點降為 120 點（NT$ 6,000）！損益兩平點大幅降低至 22,620 點，結算站上 22,800 即拿滿最大淨利 180 點（NT$ 9,000，報酬率 +150%），且最大虧損永遠鎖死在 6,000 元不會爆倉。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "挑選台股權證時，哪三個指標一定要避開？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "請避開：① 剩餘天數 < 60 天的快到期權證（每日時間耗損極快）；② 深度價外 > 15% 的樂透權證（Delta 極低跟不動現股）；③ 買賣委買委賣價差比 > 2% 或隱含波動率忽高忽低的不良造市券商權證！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>台指選擇權＆權證到期損益（Payoff）與價差策略試算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 選擇權垂直價差 × 時間價值風控</span>
+    <h1>台指選擇權＆權證到期損益（Payoff）與價差策略試算機</h1>
+    <p>單純買進選擇權（Buy Call / Put）或價外權證常遇到「看對方向卻輸給時間價值（Theta）歸零」？切換「垂直價差組合單（Spread）」，一秒畫出到期損益折線圖、鎖死最大虧損並降低損益兩平門檻！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-git-PullRequest ph-sliders" aria-hidden="true"></i> 選擇權策略與履約價／權利金（TXO 1點=50元）</h2>
+      <div class="field">
+        <div class="field-top"><span>策略類型</span></div>
+        <select id="op-strat">
+          <option value="bull_call" selected>📈 牛市買權價差 Bull Call Spread（買低履約Call＋賣高履約Call）</option>
+          <option value="bear_put">📉 熊市賣權價差 Bear Put Spread（買高履約Put＋賣低履約Put）</option>
+          <option value="buy_call">🚀 單純買進買權 Long Call（風險有限・上方獲利不封頂）</option>
+          <option value="buy_put">🛡️ 單純買進賣權 Long Put（大盤避險・下方獲利放大）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span id="op-k1-l">買進腳履約價 K1</span></div><input type="number" id="op-k1" value="22500" step="100"></div>
+        <div class="field"><div class="field-top"><span id="op-p1-l">買進支付權利金(點)</span></div><input type="number" id="op-p1" value="210" min="1" step="10"></div>
+      </div>
+      <div id="op-leg2-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span id="op-k2-l">賣出腳履約價 K2</span></div><input type="number" id="op-k2" value="22800" step="100"></div>
+        <div class="field"><div class="field-top"><span id="op-p2-l">賣出收取權利金(點)</span></div><input type="number" id="op-p2" value="90" min="0" step="10"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>組數／口數（台指選 1 點 ＝ NT$ 50 元）</span></div>
+        <input type="number" id="op-qty" value="2" min="1" step="1">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label">到期結算損益兩平指數＆最大風報比</div>
+        <div class="rh-num" id="op-be">結算損益兩平：22,620 點</div>
+        <div class="rh-sub" id="op-rr">最大可能獲利：+NT$ 18,000｜最大鎖死虧損：-NT$ 12,000（賺賠比 1.50 : 1）</div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>到期結算損益折線圖（Payoff Diagram）</span><span style="font-size:11.5px;color:#6b625f">虛線為 0 元損益平衡軸</span></h3>
+        <svg id="op-svg" viewBox="0 0 500 155" role="img" aria-label="台指選擇權到期損益折線圖"></svg>
+      </div>
+
+      <div class="insight-box" id="op-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/options-warrants-time-decay-spread-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>看對方向卻還是賠錢？圖解選擇權與權證「時間價值耗損（Theta）」與垂直價差鎖風險策略</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="台指選擇權＆權證到期損益（Payoff）與價差策略試算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">台指選擇權＆權證到期損益（Payoff）與價差策略試算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">《台指選擇權：Greeks 與價差策略》與《台灣權證挑選與造市辨識課程》共同的核心鐵律是：「永遠不要裸賣選擇權（Naked Short）承擔無限風險，也不要重倉深度價外買方賭樂透！」透過「買進一腿近價平 ＋ 賣出一腿價外」組成的垂直價差單（Vertical Spread），能讓賣方收取的時間價值幫買方折抵權利金成本，打造風險與獲利雙雙透明可控的專業部位。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>為什麼買進選擇權或權證常發生「指數小漲，我的買權卻還是跌」？</summary><p>因為權利金包含「內含價值 ＋ 時間價值」！越接近結算到期日，時間價值流失的速度（Theta Decay）會呈指數級加速，且若大盤波動率降溫（隱含波動率 IV 下降 / Vega 負向影響），只要標的漲幅不夠跨過「履約價 ＋ 付出的權利金點數（損益兩平點）」，到期就會歸零虧損。</p></details>
+    <details class="ae-seo-faq"><summary>什麼是「牛市買權價差（Bull Call Spread）」？好處是什麼？</summary><p>當你溫和看漲大盤會從 22,500 漲到 22,800 時，同時「買進 22,500 Call（付 210 點）」並「賣出 22,800 Call（收 90 點）」。你的淨權利金成本立刻從 210 點降為 120 點（NT$ 6,000）！損益兩平點大幅降低至 22,620 點，結算站上 22,800 即拿滿最大淨利 180 點（NT$ 9,000，報酬率 +150%），且最大虧損永遠鎖死在 6,000 元不會爆倉。</p></details>
+    <details class="ae-seo-faq"><summary>挑選台股權證時，哪三個指標一定要避開？</summary><p>請避開：① 剩餘天數 < 60 天的快到期權證（每日時間耗損極快）；② 深度價外 > 15% 的樂透權證（Delta 極低跟不動現股）；③ 買賣委買委賣價差比 > 2% 或隱含波動率忽高忽低的不良造市券商權證！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/options-warrants-time-decay-spread-guide" class="ae-seo-rel-link is-article">📖 圖解選擇權與權證「時間價值耗損（Theta）」與垂直價差鎖風險策略</a>
+      <a href="/futures-margin-calc" class="ae-seo-rel-link">台指期貨實質槓桿＆保證金維持率計算機</a>
+      <a href="/kelly-expectancy-calc" class="ae-seo-rel-link">交易策略正期望值＆半凱利公式計算機</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/trade-friction-calc" class="ae-seo-rel-link">台股交易手續費證交稅＆損益兩平計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#台指選擇權損益計算機</span><span class="ae-seo-kw">#選擇權垂直價差試算</span><span class="ae-seo-kw">#Buy Call損益兩平點</span><span class="ae-seo-kw">#牛市價差最大獲利計算</span><span class="ae-seo-kw">#選擇權一點50元計算</span><span class="ae-seo-kw">#權證時間價值耗損</span><span class="ae-seo-kw">#TXO到期結算損益圖</span><span class="ae-seo-kw">#選擇權風控工具</span><span class="ae-seo-kw">#免費衍生品試算器</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function payoffAt(s, strat, k1, p1, k2, p2){
+    if (strat === 'buy_call') return Math.max(0, s - k1) - p1;
+    if (strat === 'buy_put') return Math.max(0, k1 - s) - p1;
+    if (strat === 'bull_call') {
+      var kl = Math.min(k1, k2), kh = Math.max(k1, k2);
+      var netCost = p1 - p2;
+      return Math.max(0, s - kl) - Math.max(0, s - kh) - netCost;
+    }
+    // bear_put: buy higher strike put, sell lower strike put
+    var kh2 = Math.max(k1, k2), kl2 = Math.min(k1, k2);
+    var netCost2 = p1 - p2;
+    return Math.max(0, kh2 - s) - Math.max(0, kl2 - s) - netCost2;
+  }
+
+  function calc(){
+    var strat = document.getElementById('op-strat').value;
+    var isSpread = strat === 'bull_call' || strat === 'bear_put';
+    document.getElementById('op-leg2-wrap').style.display = isSpread ? 'grid' : 'none';
+
+    var k1 = +document.getElementById('op-k1').value || 22500;
+    var p1 = Math.max(1, +document.getElementById('op-p1').value || 200);
+    var k2 = +document.getElementById('op-k2').value || 22800;
+    var p2 = isSpread ? Math.max(0, +document.getElementById('op-p2').value || 80) : 0;
+    var qty = Math.max(1, +document.getElementById('op-qty').value || 1);
+    var mult = 50 * qty;
+
+    var be = 0, maxWinTxt = '', maxLossPts = 0;
+    if (strat === 'buy_call') {
+      be = k1 + p1;
+      maxLossPts = p1;
+      maxWinTxt = '理論上方無限（每漲百點賺 $' + fmt(100*mult) + '）';
+    } else if (strat === 'buy_put') {
+      be = k1 - p1;
+      maxLossPts = p1;
+      maxWinTxt = '大跌大幅獲利（每跌百點賺 $' + fmt(100*mult) + '）';
+    } else if (strat === 'bull_call') {
+      var kl = Math.min(k1, k2), kh = Math.max(k1, k2);
+      var cost = Math.max(1, p1 - p2);
+      var width = Math.max(50, kh - kl);
+      be = kl + cost;
+      maxLossPts = cost;
+      maxWinTxt = '+NT$ ' + fmt(Math.max(0, width - cost) * mult);
+    } else {
+      var khp = Math.max(k1, k2), klp = Math.min(k1, k2);
+      var costp = Math.max(1, p1 - p2);
+      var widthp = Math.max(50, khp - klp);
+      be = khp - costp;
+      maxLossPts = costp;
+      maxWinTxt = '+NT$ ' + fmt(Math.max(0, widthp - costp) * mult);
+    }
+
+    document.getElementById('op-be').textContent = '結算損益兩平：' + fmt(be) + ' 點';
+    document.getElementById('op-rr').textContent = '最大可能獲利：' + maxWinTxt + '｜最大鎖死風險：-NT$ ' + fmt(maxLossPts * mult);
+
+    var center = isSpread ? ((k1 + k2) / 2) : k1;
+    var minS = center - 600, maxS = center + 600;
+    var pts = [], minV = -maxLossPts, maxV = maxLossPts * 1.6;
+    for (var i = 0; i <= 40; i++) {
+      var s = minS + (i / 40) * (maxS - minS);
+      var v = payoffAt(s, strat, k1, p1, k2, p2);
+      if (v < minV) minV = v;
+      if (v > maxV) maxV = v;
+      pts.push({ s: s, v: v });
+    }
+    var padV = Math.max(40, (maxV - minV) * 0.15);
+    minV -= padV; maxV += padV;
+
+    var W = 500, H = 155, pL = 36, pR = 20, pT = 14, pB = 26;
+    var pw = W - pL - pR, ph = H - pT - pB;
+    function xP(s){ return pL + ((s - minS) / (maxS - minS)) * pw; }
+    function yP(v){ return pT + ph - ((v - minV) / (maxV - minV)) * ph; }
+    var yZero = yP(0);
+    var poly = pts.map(function(pt){ return xP(pt.s).toFixed(1)+','+yP(pt.v).toFixed(1); }).join(' ');
+
+    var svg = '<rect width="500" height="155" rx="10" fill="#faf8f5"/>' +
+      '<line x1="'+pL+'" y1="'+yZero.toFixed(1)+'" x2="'+(W-pR)+'" y2="'+yZero.toFixed(1)+'" stroke="#986357" stroke-width="1.3" stroke-dasharray="5 3"/>' +
+      '<polyline fill="none" stroke="#243830" stroke-width="3" points="'+poly+'"/>' +
+      '<circle cx="'+xP(be).toFixed(1)+'" cy="'+yZero.toFixed(1)+'" r="4.5" fill="#a36d60" stroke="#fff" stroke-width="1.5"/>' +
+      '<text x="'+pL+'" y="'+(H-7)+'" font-size="11" fill="#6b625f" font-family="Noto Sans TC,sans-serif">'+fmt(minS)+'</text>' +
+      '<text x="'+xP(be).toFixed(1)+'" y="'+(H-7)+'" font-size="11" font-weight="700" fill="#986357" text-anchor="middle" font-family="Noto Sans TC,sans-serif">兩平 '+fmt(be)+'</text>' +
+      '<text x="'+(W-pR)+'" y="'+(H-7)+'" font-size="11" fill="#6b625f" text-anchor="end" font-family="Noto Sans TC,sans-serif">'+fmt(maxS)+'</text>';
+    document.getElementById('op-svg').innerHTML = svg;
+
+    document.getElementById('op-insight').innerHTML = isSpread
+      ? '<b>垂直價差優勢：</b>透過賣出另一端價外履約價，幫你省下了 <b>' + p2 + ' 點（NT$ ' + fmt(p2*mult) + '）</b> 的時間價值成本，且就算遇到黑天鵝反向下殺千點，你的最大虧損也 100% 鎖死在 <b>NT$ ' + fmt(maxLossPts*mult) + '</b>，絕無追繳保證金爆倉風險！'
+      : '<b>單純買方風控提醒：</b>買方雖然沒有追繳斷頭風險，但權利金有「100% 歸零」可能！切記把單次投入的總權利金（<b>NT$ ' + fmt(maxLossPts*mult) + '</b>）控制在總投資資產的 <b>1%～3% 以內</b>。';
+  }
+
+  document.getElementById('op-strat').addEventListener('change', function(){
+    if (this.value === 'bear_put') {
+      document.getElementById('op-k1').value = 22500;
+      document.getElementById('op-k2').value = 22200;
+    } else if (this.value === 'bull_call') {
+      document.getElementById('op-k1').value = 22500;
+      document.getElementById('op-k2').value = 22800;
+    }
+    calc();
+  });
+  ['op-k1','op-p1','op-k2','op-p2','op-qty'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

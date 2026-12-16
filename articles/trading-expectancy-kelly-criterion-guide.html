@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勝率只有 40% 也能穩定獲利？圖解「交易正期望值公式」與半凱利公式防破產資金系統｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="為什麼高勝率不等於賺錢？完整圖解專業交易員必懂的「R 倍數期望值公式（Expectancy）」、連續虧損回撤不對稱數學（跌50%要漲100%才回本），以及凱利公式（Kelly Criterion）半凱利資金控管實務。">
+  <meta name="keywords" content="交易期望值公式, 凱利公式股票應用, 勝率與賺賠比關係, 半凱利資金管理, R倍數交易系統, 破產風險Risk of Ruin, 最大回撤回本比例, 波段交易紀律">
+  <link rel="canonical" href="https://ambientedit.com/articles/trading-expectancy-kelly-criterion-guide">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="勝率只有 40% 也能穩定獲利？圖解「交易正期望值公式」與半凱利公式防破產資金系統｜常溫編集所">
+  <meta property="og:description" content="為什麼高勝率不等於賺錢？完整圖解專業交易員必懂的「R 倍數期望值公式（Expectancy）」、連續虧損回撤不對稱數學（跌50%要漲100%才回本），以及凱利公式（Kelly Criterion）半凱利資金控管實務。">
+  <meta property="og:url" content="https://ambientedit.com/articles/trading-expectancy-kelly-criterion-guide">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="勝率只有 40% 也能穩定獲利？圖解「交易正期望值公式」與半凱利公式防破產資金系統｜常溫編集所">
+  <meta name="twitter:description" content="為什麼高勝率不等於賺錢？完整圖解專業交易員必懂的「R 倍數期望值公式（Expectancy）」、連續虧損回撤不對稱數學（跌50%要漲100%才回本），以及凱利公式（Kelly Criterion）半凱利資金控管實務。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "勝率只有 40% 也能穩定獲利？圖解「交易正期望值公式」與半凱利公式防破產資金系統",
+    "description": "為什麼高勝率不等於賺錢？完整圖解專業交易員必懂的「R 倍數期望值公式（Expectancy）」、連續虧損回撤不對稱數學（跌50%要漲100%才回本），以及凱利公式（Kelly Criterion）半凱利資金控管實務。",
+    "keywords": "交易期望值公式, 凱利公式股票應用, 勝率與賺賠比關係, 半凱利資金管理, R倍數交易系統, 破產風險Risk of Ruin, 最大回撤回本比例, 波段交易紀律",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "inLanguage": "zh-TW",
+    "mainEntityOfPage": "https://ambientedit.com/articles/trading-expectancy-kelly-criterion-guide",
+    "image": "https://ambientedit.com/assets/og-cover.png",
+    "author": {
+      "@type": "Person",
+      "name": "廖瑋群",
+      "alternateName": "Daniel Liao",
+      "url": "https://ambientedit.com/resume"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "常溫編集所 Ambient Edit Studio",
+      "url": "https://ambientedit.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ambientedit.com/assets/og-cover.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首頁",
+        "item": "https://ambientedit.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "常溫理財學習地圖",
+        "item": "https://ambientedit.com/finance-roadmap"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "交易正期望值公式與半凱利防破產系統圖解",
+        "item": "https://ambientedit.com/articles/trading-expectancy-kelly-criterion-guide"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "怎麼知道自己過去一年的真實勝率與賺賠比是多少？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "從券商匯出過去 30～50 筆已實現損益對帳單：把「有賺錢的筆數 ÷ 總筆數」得出勝率；再把「所有獲利單的平均賺錢金額 ÷ 所有虧損單的平均賠錢金額」得出賺賠比，套入本篇搭配計算機一驗便知！"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "長期存 ETF 指數投資也需要用凱利公式嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "寬基大盤市值型 ETF（如 0050 / VT）代表數百家頂尖企業組合，不會像單一個股或期貨一樣下市歸零，因此大盤指數投資採用「股債資產配置＋年度再平衡」管理波動即可；凱利公式與 2% 停損法則主要用於「個股波段、期貨與選擇權主動交易」。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "連敗 4 次心情很差想「下一把加倍押注一次翻本（馬丁格爾法）」可以嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "絕對禁止！「虧損加倍押注（Martingale）」是賭場裡最快傾家蕩產的毒藥——只要遇到一波 7 連敗，需要的資金是第一把的 128 倍，一次就會爆倉出局。真正的高手在連敗期反而會「將單筆風險減半至 0.75%」，等手感與盤勢順風後再恢復正常水位！"
+        }
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/">全部工具</a></li>
+      <li><a href="/articles/" class="active" aria-current="page">文章專區</a></li>
+      <li><a href="/finance-roadmap">理財地圖</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/finance-roadmap" class="drawer-link"><span>理財學習地圖</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/finance-roadmap">理財學習地圖</a> / <span>交易正期望值公式與半凱利防破產系統圖解</span></div>
+  <article>
+    <header>
+      <div class="meta">理財投資 · 交易系統與資金管理 · 2026-12-16 · 約 6 分鐘閱讀</div>
+      <h1>勝率只有 40% 也能穩定獲利？圖解「交易正期望值公式」與半凱利公式防破產資金系統</h1>
+      <p class="lead">新手踏入股市最愛問：「老師，這個指標勝率有幾 %？」彷彿勝率沒有 80% 就不能用。然而翻開華爾街傳奇趨勢交易員（如《金融怪傑》海龜交易法則團隊）的真實對帳單，他們的長期勝率往往只有 38%～45%，十次出手錯了六次，卻創造了數十倍的驚人財富！秘密全在「賺賠比」與「防破產部位控管」。</p>
+    </header>
+
+
+    <div class="svg-diagram-box">
+      <div class="svg-diagram-head">
+        <span class="svg-diagram-title">圖解：虧損回本的「殘酷不對稱幾何學」——為什麼守住最大回撤（MDD &lt; 20%）是第一生命線？</span>
+        <span class="svg-diagram-badge">Asymmetry of Loss</span>
+      </div>
+      <svg viewBox="0 0 680 170" role="img" aria-label="不同虧損幅度所需回本獲利率不對稱比較圖">
+        <rect width="680" height="170" rx="12" fill="#faf8f5"/>
+        <g font-family="Noto Sans TC,sans-serif">
+          <text x="28" y="46" font-size="12.5" fill="#2c2826">虧損 -10%</text><rect x="115" y="30" width="44" height="22" rx="5" fill="#4b7b66"/><text x="168" y="46" font-size="12" font-weight="700" fill="#2f6f55">只需賺 +11.1% 回本（輕鬆修復）</text>
+          <text x="28" y="88" font-size="12.5" fill="#2c2826">虧損 -25%</text><rect x="115" y="72" width="120" height="22" rx="5" fill="#c99a4e"/><text x="244" y="88" font-size="12" font-weight="700" fill="#8a6528">需賺 +33.3% 回本（開始吃力）</text>
+          <text x="28" y="130" font-size="12.5" font-weight="700" fill="#9f3f33">腰斬 -50%</text><rect x="115" y="114" width="360" height="22" rx="5" fill="#9f3f33"/><text x="484" y="130" font-size="12.5" font-weight="700" fill="#9f3f33">必須狂賺 +100% 翻倍才回原點！</text>
+        </g>
+      </svg>
+      <div class="svg-diagram-cap">只要單筆停損嚴控在總本金 1%～2%，就算衰到極點連錯 8 次也只輕傷 -11%，永遠不會掉進 -50% 的深淵！</div>
+    </div>
+
+    <h2>一、建立「1R 風險單位」思維：小賠 1R、大賺 3R</h2>
+    <p>專業交易者從不說「這筆我賺了兩萬塊」，而是說<strong>「這筆我賺了 +3R」</strong>。所謂 <code>1R（Risk Unit）</code> 就是你這筆單進場前設定的最大停損金額（例如總本金 100 萬的 1.5% ＝ 15,000 元）。當你嚴格規定自己「潛在獲利空間不到 2.5R 以上的圖形絕不出手，看錯觸及 -1R 立刻機械式砍單」，就算做 10 筆錯 6 筆（<code>-6R</code>），對的那 4 筆（<code>4 × +3R ＝ +12R</code>）相抵後依然穩穩淨賺 <strong>+6R（+9% 總資產）</strong>！</p>
+
+    <h2>二、為什麼實戰永遠只用「半凱利」或固定 1%～2% 風險？</h2>
+    <p>數學家凱利發明的凱利公式能算出理論上讓資產翻倍最快的押注比例，但金融市場不是固定機率的輪盤——市場波動率會突變、黑天鵝跳空會讓實際滑價超過預期停損。一旦押注超過全凱利上限，長期複利曲線反而會劇烈震盪甚至破產；將押注上限折半（Half-Kelly）並以總資金 2% 為硬天花板，才能活得夠久享受正期望值開花結果。</p>
+
+    <a class="tool-cta" href="/kelly-expectancy-calc">
+      <i class="ph ph-scales" style="font-size:32px;color:#e8c4bc" aria-hidden="true"></i>
+      <div>
+        <div style="font-size:12px;color:#e8c4bc;letter-spacing:.12em;text-transform:uppercase">Interactive Tool · 搭配線上工具立即實作</div>
+        <b>交易策略正期望值＆半凱利公式（Kelly）資金控管計算機 →</b>
+        <div style="font-size:13px;color:#d6ceca;margin-top:4px">拖曳勝率與賺賠比滑桿，1 秒驗算你的策略期望值與遭遇 8 連敗時的帳戶回撤幅度！</div>
+      </div>
+    </a>
+
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div>
+        <strong>📚 對應常溫學苑系統課程：</strong>《<a href="/courses/invest-pro">投資專業級課程：可驗證的投資系統</a>》— 搭配完整理財地圖循序漸進學習。
+      </div>
+      <a href="/finance-roadmap" style="font-size:13px;font-weight:700;text-decoration:none;color:#243830">前往理財學習地圖 →</a>
+    </div>
+
+    <section class="faq">
+      <h2>常見問題 FAQ</h2>
+      <details open><summary>怎麼知道自己過去一年的真實勝率與賺賠比是多少？</summary><p>從券商匯出過去 30～50 筆已實現損益對帳單：把「有賺錢的筆數 ÷ 總筆數」得出勝率；再把「所有獲利單的平均賺錢金額 ÷ 所有虧損單的平均賠錢金額」得出賺賠比，套入本篇搭配計算機一驗便知！</p></details>
+      <details><summary>長期存 ETF 指數投資也需要用凱利公式嗎？</summary><p>寬基大盤市值型 ETF（如 0050 / VT）代表數百家頂尖企業組合，不會像單一個股或期貨一樣下市歸零，因此大盤指數投資採用「股債資產配置＋年度再平衡」管理波動即可；凱利公式與 2% 停損法則主要用於「個股波段、期貨與選擇權主動交易」。</p></details>
+      <details><summary>連敗 4 次心情很差想「下一把加倍押注一次翻本（馬丁格爾法）」可以嗎？</summary><p>絕對禁止！「虧損加倍押注（Martingale）」是賭場裡最快傾家蕩產的毒藥——只要遇到一波 7 連敗，需要的資金是第一把的 128 倍，一次就會爆倉出局。真正的高手在連敗期反而會「將單筆風險減半至 0.75%」，等手感與盤勢順風後再恢復正常水位！</p></details>
+    </section>
+
+    <section class="related">
+      <h2>延伸閱讀</h2>
+      <div class="post-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <a class="post-card" href="/articles/position-sizing-stop-loss-guide"><h3>股票部位規模與 2% 停損法則實戰步驟</h3><p>從停損價差反推精準買進股數，不再憑感覺亂買整張。</p></a>
+        <a class="post-card" href="/articles/stock-calendar-effects-transaction-cost"><h3>破解股市統計偏誤與交易摩擦成本真相</h3><p>回測策略期望值時，別忘了先扣掉雙邊手續費與證交稅。</p></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/finance-roadmap">理財學習地圖</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(!t||!d) return;
+  var ic=t.querySelector('i');
+  function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+  t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+  d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

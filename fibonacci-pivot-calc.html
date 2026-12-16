@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>斐波那契回撤計算機｜黃金分割 0.382/0.618 支撐壓力位＆箱型W底等幅測距目標價試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上股票與期貨技術分析計算機：輸入波段起漲低點與前高點（或起跌高點與低點），一秒算出斐波那契黃金分割回撤支撐位（0.236、0.382、0.5、0.618）與波段延伸停利目標價（1.272、1.618），並支援W底/頭肩底箱型突破等幅測距計算。">
+  <meta name="keywords" content="斐波那契回撤計算機, 黃金分割率股票計算, 0.618支撐位試算, 1.618延伸目標價, 技術分析等幅測距, W底箱型突破目標價, 支撐壓力計算器, Price Action價格行為工具, 免費股票技術分析工具">
+  <link rel="canonical" href="https://ambientedit.com/fibonacci-pivot-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="斐波那契回撤計算機｜黃金分割 0.382/0.618 支撐壓力位＆箱型W底等幅測距目標價試算｜常溫編集所">
+  <meta property="og:description" content="免費線上股票與期貨技術分析計算機：輸入波段起漲低點與前高點（或起跌高點與低點），一秒算出斐波那契黃金分割回撤支撐位（0.236、0.382、0.5、0.618）與波段延伸停利目標價（1.272、1.618），並支援W底/頭肩底箱型突破等幅測距計算。">
+  <meta property="og:url" content="https://ambientedit.com/fibonacci-pivot-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="斐波那契回撤計算機｜黃金分割 0.382/0.618 支撐壓力位＆箱型W底等幅測距目標價試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上股票與期貨技術分析計算機：輸入波段起漲低點與前高點（或起跌高點與低點），一秒算出斐波那契黃金分割回撤支撐位（0.236、0.382、0.5、0.618）與波段延伸停利目標價（1.272、1.618），並支援W底/頭肩底箱型突破等幅測距計算。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/fibonacci-pivot-calc#app",
+      "name": "技術分析斐波那契回撤＆型態支撐壓力目標價計算機",
+      "url": "https://ambientedit.com/fibonacci-pivot-calc",
+      "description": "免費線上股票與期貨技術分析計算機：輸入波段起漲低點與前高點（或起跌高點與低點），一秒算出斐波那契黃金分割回撤支撐位（0.236、0.382、0.5、0.618）與波段延伸停利目標價（1.272、1.618），並支援W底/頭肩底箱型突破等幅測距計算。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "斐波那契回撤計算機, 黃金分割率股票計算, 0.618支撐位試算, 1.618延伸目標價, 技術分析等幅測距, W底箱型突破目標價, 支撐壓力計算器, Price Action價格行為工具, 免費股票技術分析工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/fibonacci-pivot-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術分析與波段工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "技術分析斐波那契回撤＆型態支撐壓力目標價計算機",
+          "item": "https://ambientedit.com/fibonacci-pivot-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/fibonacci-pivot-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "斐波那契回撤的 0.382 跟 0.618 分別代表什麼多頭強弱訊號？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在上升趨勢拉回時：① 若股價僅回撤到「0.382（淺回檔）」就縮量止跌上攻，代表多頭買盤極度強勢；②「0.5 ～ 0.618 黃金口袋區（Golden Pocket）」是最經典、盈虧比極佳的波段拉回佈局區；③ 一旦帶量跌破 0.618 甚至 0.786，代表原多頭結構已遭破壞，應嚴格停損出場而非繼續攤平。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "W 底、頭肩底或箱型突破的「等幅測距滿足價」怎麼算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準型態學 1:1 等幅測距公式為：「突破目標價 ＝ 頸線突破價 ＋（頸線價 － 底部最低價）」。例如底部 100 元、頸線壓力 120 元（箱體高度 20 元），一旦帶量有效站穩 120 元頸線，第一波最小技術滿足點即上看 120 + 20 ＝ 140 元！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼有時候股價一突破頸線我去追，隔天就跌回來（假突破）？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "避免買到假突破的兩大濾網：① 看收盤是否站穩且成交量大於 5 日均量 1.5 倍以上；② 更穩健的 Price Action 做法是等待「突破後縮量回測頸線（原壓力轉為新支撐）不破且出現下影線拒絕下跌訊號」時再進場，停損直接設在頸線下方 2%～3%，風險極小、盈虧比極高！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>技術分析斐波那契回撤＆型態支撐壓力目標價計算機</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · K線型態學 × Price Action 實戰</span>
+    <h1>技術分析斐波那契回撤＆型態支撐壓力目標價計算機</h1>
+    <p>強勢股拉回哪裡是健康的「黃金分割買點」？突破 W 底頸線或箱型整理區後，第一波等幅滿足目標價該看哪裡？輸入波段高低點，一秒畫出機構交易員緊盯的關鍵價位地圖！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-chart-line" aria-hidden="true"></i> 輸入波段起訖高低點位</h2>
+      <div class="field">
+        <div class="field-top"><span>目前主要趨勢方向</span></div>
+        <select id="fb-dir">
+          <option value="up" selected>📈 多頭上升波段（由低點漲至高點 → 找拉回支撐＆創高目標）</option>
+          <option value="down">📉 空頭下跌波段（由高點跌至低點 → 找反彈壓力＆續跌目標）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>波段低點 Swing Low</span></div><input type="number" id="fb-low" value="150" step="0.5"></div>
+        <div class="field"><div class="field-top"><span>波段高點／頸線價 Swing High</span></div><input type="number" id="fb-high" value="210" step="0.5"></div>
+      </div>
+      <div class="insight-box" style="margin-top:8px">
+        <b>型態等幅測距同步帶出：</b>若將上方「低點」視為 W 底／箱型下緣、「高點」視為突破頸線價，右側將同步算出 <b>1 : 1 型態突破等幅滿足目標價</b>！
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage">
+        <div class="rh-label" id="fb-hero-tag">多頭拉回黃金口袋支撐區（0.500 ～ 0.618）</div>
+        <div class="rh-num" id="fb-pocket">172.9 ～ 180.0</div>
+        <div class="rh-sub" id="fb-meas">突破前高/頸線 1:1 等幅滿足價：270.0｜1.618 波段延伸目標：247.1</div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>關鍵斐波那契支撐／壓力階梯圖</span><span style="font-size:11.5px;color:#6b625f" id="fb-span-txt">波段振幅：60.0 點</span></h3>
+        <svg id="fb-svg" viewBox="0 0 500 185" role="img" aria-label="斐波那契回撤與延伸關鍵價位階梯圖"></svg>
+      </div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/support-resistance-fibonacci-price-action">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>支撐跌破變壓力、假突破怎麼分辨？圖解價格行為學（Price Action）與斐波那契黃金回撤實戰</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="技術分析斐波那契回撤＆型態支撐壓力目標價計算機 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">技術分析斐波那契回撤＆型態支撐壓力目標價計算機｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">《技術分析型態學完全指南》與《價格行為學（Price Action）》指出：市場之所以經常在 0.382、0.5 與 0.618 回檔位置出現強勁支撐反彈，是因為全球量化程式與法人大戶都在相同關鍵位掛單防守。搭配型態學「頸線突破 1:1 等幅測距」，能讓你的拉回低接、停損設點與分批停利完全有據可依，不再憑感覺追高殺低。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>斐波那契回撤的 0.382 跟 0.618 分別代表什麼多頭強弱訊號？</summary><p>在上升趨勢拉回時：① 若股價僅回撤到「0.382（淺回檔）」就縮量止跌上攻，代表多頭買盤極度強勢；②「0.5 ～ 0.618 黃金口袋區（Golden Pocket）」是最經典、盈虧比極佳的波段拉回佈局區；③ 一旦帶量跌破 0.618 甚至 0.786，代表原多頭結構已遭破壞，應嚴格停損出場而非繼續攤平。</p></details>
+    <details class="ae-seo-faq"><summary>W 底、頭肩底或箱型突破的「等幅測距滿足價」怎麼算？</summary><p>標準型態學 1:1 等幅測距公式為：「突破目標價 ＝ 頸線突破價 ＋（頸線價 － 底部最低價）」。例如底部 100 元、頸線壓力 120 元（箱體高度 20 元），一旦帶量有效站穩 120 元頸線，第一波最小技術滿足點即上看 120 + 20 ＝ 140 元！</p></details>
+    <details class="ae-seo-faq"><summary>為什麼有時候股價一突破頸線我去追，隔天就跌回來（假突破）？</summary><p>避免買到假突破的兩大濾網：① 看收盤是否站穩且成交量大於 5 日均量 1.5 倍以上；② 更穩健的 Price Action 做法是等待「突破後縮量回測頸線（原壓力轉為新支撐）不破且出現下影線拒絕下跌訊號」時再進場，停損直接設在頸線下方 2%～3%，風險極小、盈虧比極高！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/support-resistance-fibonacci-price-action" class="ae-seo-rel-link is-article">📖 圖解價格行為學（Price Action）支撐壓力互換與斐波那契黃金回撤</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/kelly-expectancy-calc" class="ae-seo-rel-link">交易策略正期望值＆半凱利公式計算機</a>
+      <a href="/trade-friction-calc" class="ae-seo-rel-link">台股交易手續費證交稅＆損益兩平計算機</a>
+      <a href="/futures-margin-calc" class="ae-seo-rel-link">台指期貨實質槓桿＆保證金維持率計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#斐波那契回撤計算機</span><span class="ae-seo-kw">#黃金分割率股票計算</span><span class="ae-seo-kw">#0.618支撐位試算</span><span class="ae-seo-kw">#1.618延伸目標價</span><span class="ae-seo-kw">#技術分析等幅測距</span><span class="ae-seo-kw">#W底箱型突破目標價</span><span class="ae-seo-kw">#支撐壓力計算器</span><span class="ae-seo-kw">#Price Action價格行為工具</span><span class="ae-seo-kw">#免費股票技術分析工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function calc(){
+    var dir = document.getElementById('fb-dir').value;
+    var a = +document.getElementById('fb-low').value || 150;
+    var b = +document.getElementById('fb-high').value || 210;
+    var low = Math.min(a, b), high = Math.max(a, b);
+    var diff = Math.max(0.01, high - low);
+
+    var levels = [];
+    if (dir === 'up') {
+      var r382 = high - diff * 0.382;
+      var r500 = high - diff * 0.500;
+      var r618 = high - diff * 0.618;
+      var e1272 = low + diff * 1.272;
+      var e1618 = low + diff * 1.618;
+      var m100 = high + diff;
+      document.getElementById('fb-hero-tag').textContent = '多頭拉回黃金口袋支撐區（0.500 ～ 0.618 防守帶）';
+      document.getElementById('fb-pocket').textContent = r618.toFixed(2) + ' ～ ' + r500.toFixed(2);
+      document.getElementById('fb-meas').textContent = '1.618 延伸停利目標：' + e1618.toFixed(2) + '｜箱型/W底 1:1 等幅突破目標：' + m100.toFixed(2);
+      levels = [
+        { name:'1.618 強勢延伸停利目標', p:e1618, c:'#243830' },
+        { name:'1.272 第一延伸停利位', p:e1272, c:'#4b7b66' },
+        { name:'波段前高 / 突破頸線 (0%)', p:high, c:'#556b7a' },
+        { name:'0.382 強勢淺回檔支撐', p:r382, c:'#8da399' },
+        { name:'0.500 中軸對稱支撐', p:r500, c:'#a36d60' },
+        { name:'0.618 黃金分割最後防線', p:r618, c:'#986357' },
+        { name:'波段起漲低點 (跌破轉空)', p:low, c:'#6b625f' }
+      ];
+    } else {
+      var b382 = low + diff * 0.382;
+      var b500 = low + diff * 0.500;
+      var b618 = low + diff * 0.618;
+      var d1618 = high - diff * 1.618;
+      var dm100 = low - diff;
+      document.getElementById('fb-hero-tag').textContent = '空頭反彈黃金壓力區（0.500 ～ 0.618 遇壓減碼帶）';
+      document.getElementById('fb-pocket').textContent = b500.toFixed(2) + ' ～ ' + b618.toFixed(2);
+      document.getElementById('fb-meas').textContent = '1.618 空方延伸目標：' + d1618.toFixed(2) + '｜M頭/箱型跌破 1:1 等幅目標：' + dm100.toFixed(2);
+      levels = [
+        { name:'波段起跌高點 (突破翻多)', p:high, c:'#6b625f' },
+        { name:'0.618 黃金分割強壓力線', p:b618, c:'#986357' },
+        { name:'0.500 中軸反彈壓力', p:b500, c:'#a36d60' },
+        { name:'0.382 弱勢反彈壓力', p:b382, c:'#8da399' },
+        { name:'波段前低 / 頸線支撐', p:low, c:'#556b7a' },
+        { name:'1.618 破底延伸滿足位', p:d1618, c:'#243830' }
+      ];
+    }
+
+    document.getElementById('fb-span-txt').textContent = '波段振幅：' + diff.toFixed(2);
+    var svg = '<rect width="500" height="185" rx="10" fill="#faf8f5"/>';
+    levels.forEach(function(lv, i){
+      var y = 18 + i * (156 / Math.max(1, levels.length - 1));
+      svg += '<line x1="18" y1="'+y.toFixed(1)+'" x2="482" y2="'+y.toFixed(1)+'" stroke="'+lv.c+'" stroke-width="1.6" stroke-dasharray="'+(i===0||i===levels.length-1?'none':'5 3')+'"/>' +
+        '<rect x="18" y="'+(y-10).toFixed(1)+'" width="205" height="19" rx="4" fill="#faf8f5"/>' +
+        '<text x="22" y="'+(y+4).toFixed(1)+'" font-size="11.5" font-weight="600" fill="'+lv.c+'" font-family="Noto Sans TC,sans-serif">'+lv.name+'</text>' +
+        '<rect x="408" y="'+(y-10).toFixed(1)+'" width="74" height="19" rx="4" fill="'+lv.c+'"/>' +
+        '<text x="445" y="'+(y+4).toFixed(1)+'" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">'+lv.p.toFixed(2)+'</text>';
+    });
+    document.getElementById('fb-svg').innerHTML = svg;
+  }
+
+  ['fb-dir','fb-low','fb-high'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

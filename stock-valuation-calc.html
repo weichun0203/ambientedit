@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股票估值計算機｜本益比河流區間、股價淨值比、現金殖利率＆DCF折現合理價試算｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費線上個股基本面估值計算機：輸入目前股價、預估每股盈餘 EPS、每股現金股利、每股淨值 BPS 與預期盈餘成長率，一秒算出本益比（P/E）、PEG、股價淨值比（P/B）、殖利率及兩階段 DCF 自由現金流折現合理價與 20% 安全邊際買點。">
+  <meta name="keywords" content="股票估值計算機, 本益比合理價計算, DCF現金流折現計算機, 股價淨值比PB試算, PEG本益成長比計算, 股票殖利率計算機, 安全邊際買進價試算, 個股基本面分析工具, 免費價值投資工具">
+  <link rel="canonical" href="https://ambientedit.com/stock-valuation-calc">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="股票估值計算機｜本益比河流區間、股價淨值比、現金殖利率＆DCF折現合理價試算｜常溫編集所">
+  <meta property="og:description" content="免費線上個股基本面估值計算機：輸入目前股價、預估每股盈餘 EPS、每股現金股利、每股淨值 BPS 與預期盈餘成長率，一秒算出本益比（P/E）、PEG、股價淨值比（P/B）、殖利率及兩階段 DCF 自由現金流折現合理價與 20% 安全邊際買點。">
+  <meta property="og:url" content="https://ambientedit.com/stock-valuation-calc">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="股票估值計算機｜本益比河流區間、股價淨值比、現金殖利率＆DCF折現合理價試算｜常溫編集所">
+  <meta name="twitter:description" content="免費線上個股基本面估值計算機：輸入目前股價、預估每股盈餘 EPS、每股現金股利、每股淨值 BPS 與預期盈餘成長率，一秒算出本益比（P/E）、PEG、股價淨值比（P/B）、殖利率及兩階段 DCF 自由現金流折現合理價與 20% 安全邊際買點。">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/stock-valuation-calc#app",
+      "name": "個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價）",
+      "url": "https://ambientedit.com/stock-valuation-calc",
+      "description": "免費線上個股基本面估值計算機：輸入目前股價、預估每股盈餘 EPS、每股現金股利、每股淨值 BPS 與預期盈餘成長率，一秒算出本益比（P/E）、PEG、股價淨值比（P/B）、殖利率及兩階段 DCF 自由現金流折現合理價與 20% 安全邊際買點。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "股票估值計算機, 本益比合理價計算, DCF現金流折現計算機, 股價淨值比PB試算, PEG本益成長比計算, 股票殖利率計算機, 安全邊際買進價試算, 個股基本面分析工具, 免費價值投資工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/stock-valuation-calc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "股票基本面分析工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價）",
+          "item": "https://ambientedit.com/stock-valuation-calc"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/stock-valuation-calc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "本益比（P/E）越低的股票就代表越便宜值得買嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "千萬小心「低本益比價值陷阱」！航運、鋼鐵、面板等景氣循環股在獲利最高峰時，EPS 暴衝會讓本益比看起來只有 4～5 倍，但隔年景氣反轉 EPS 腰斬股價反而暴跌；景氣循環股應改看「股價淨值比（P/B）」低檔買進，穩健成長股才適合用「預估未來 12 個月 EPS × 歷史合理本益比」估價。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是彼得・林區推崇的「PEG 本益成長比」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PEG ＝ 本益比（P/E）÷ 預估未來年複合成長率（%）。例如一家公司本益比 20 倍，但每年獲利成長高達 25%，PEG ＝ 20 ÷ 25 ＝ 0.8（小於 1 代表成長性尚未被高估）；反之本益比 25 倍但成長率僅 5%，PEG 高達 5.0 就明顯偏貴。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是「20% 安全邊際（Margin of Safety）」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因為我們對未來 5 年成長率的預測難免有誤差，若 DCF 或合理本益比算出的企業內在價值為 100 元，耐心等待市場恐慌修正至 8 折（80 元以下）才分批買進，那 20% 折價就是保護你免於預測失準的防撞緩衝墊！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li><a href="/tools/" class="active" aria-current="page">全部工具</a></li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/tools/" class="drawer-link active"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價）</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 財報基本面與安全邊際估價</span>
+    <h1>個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價）</h1>
+    <p>看中一家好公司卻不知道現在股價是便宜還是過熱？輸入股價、EPS、配息與成長率，一次算出「本益比倍數區間、PEG 本益成長比、殖利率」與「簡化 DCF 折現內在價值＋八折安全邊際價」！</p>
+  </section>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <h2><i class="ph ph-magnifying-glass-dollar ph-chart-bar" aria-hidden="true"></i> 輸入個股財報關鍵指標</h2>
+      <div class="preset-row">
+        <button type="button" class="preset-btn on" data-p="980" data-eps="46" data-div="18" data-bps="175" data-g="18" data-pe="22">AI 科技成長股範例</button>
+        <button type="button" class="preset-btn" data-p="42" data-eps="3.1" data-div="2.4" data-bps="26" data-g="5" data-pe="14">穩健金融定存股範例</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>目前市價 Price (元)</span></div><input type="number" id="sv-p" value="980" min="1" step="1"></div>
+        <div class="field"><div class="field-top"><span>預估未來一年 EPS (元)</span></div><input type="number" id="sv-eps" value="46" step="0.5"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><div class="field-top"><span>每股現金股利 (元)</span></div><input type="number" id="sv-div" value="18" min="0" step="0.5"></div>
+        <div class="field"><div class="field-top"><span>每股淨值 BPS (元)</span></div><input type="number" id="sv-bps" value="175" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <div class="field-top"><span>預估未來 5 年年化盈餘成長率（g）</span><span class="field-val" id="sv-v-g">18.0%</span></div>
+        <input type="range" id="sv-g" min="0" max="35" step="1" value="18">
+      </div>
+      <div class="field">
+        <div class="field-top"><span>同業／歷史平均合理本益比倍數（折現率 10%）</span><span class="field-val" id="sv-v-pe">22 倍</span></div>
+        <input type="range" id="sv-pe" min="8" max="35" step="1" value="22">
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="result-hero sage" id="sv-hero">
+        <div class="rh-label" id="sv-zone-tag">估值位階診斷 · 綜合合理價值＆八折安全邊際價</div>
+        <div class="rh-num" id="sv-fair">合理價 NT$ 1,038</div>
+        <div class="rh-sub" id="sv-mos">20% 安全邊際甜美買點：≤ NT$ 830｜目前市價折溢價：-5.6%（合理偏低）</div>
+      </div>
+
+      <div class="stat-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-box">
+          <div class="sb-l">目前預估本益比 P/E</div>
+          <div class="sb-v" id="sv-cur-pe">21.3 倍</div>
+          <div class="sb-s" id="sv-peg">PEG = 1.18（合理）</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">現金股利殖利率</div>
+          <div class="sb-v" id="sv-yield">1.84%</div>
+          <div class="sb-s" id="sv-payout">配息率 39%</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-l">股價淨值比 P/B</div>
+          <div class="sb-v" id="sv-pb">5.60 倍</div>
+          <div class="sb-s" id="sv-roe">隱含 ROE 約 26.3%</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3><span>本益比河流位階尺標（便宜 ← 目前股價 → 昂貴）</span></h3>
+        <svg id="sv-svg" viewBox="0 0 500 84" role="img" aria-label="個股本益比河流估值區間位階尺標"></svg>
+      </div>
+
+      <div class="insight-box" id="sv-insight"></div>
+    </div>
+  </div>
+
+  <a class="paired-article" href="/articles/dcf-valuation-pe-river-chart-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>好公司買太貴一樣賠錢！圖解「本益比河流圖」與現金流折現（DCF）安全邊際估價法</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價） 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">個股基本面估值計算機（P/E・P/B・殖利率・DCF 合理價）｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">價值投資大師巴菲特與葛拉漢強調：「買進價格決定你的報酬率，即使最偉大的企業買在泡沫天價也會十年不賺錢。」本工具為《投資中級課程：財報、估值與總經》配套實作計算機，整合相對估值法（歷史本益比區間與彼得林區 PEG < 1 法則）及絕對估值法（兩階段盈餘/現金流折現模型），幫你在下單前建立理性價格錨點。</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>本益比（P/E）越低的股票就代表越便宜值得買嗎？</summary><p>千萬小心「低本益比價值陷阱」！航運、鋼鐵、面板等景氣循環股在獲利最高峰時，EPS 暴衝會讓本益比看起來只有 4～5 倍，但隔年景氣反轉 EPS 腰斬股價反而暴跌；景氣循環股應改看「股價淨值比（P/B）」低檔買進，穩健成長股才適合用「預估未來 12 個月 EPS × 歷史合理本益比」估價。</p></details>
+    <details class="ae-seo-faq"><summary>什麼是彼得・林區推崇的「PEG 本益成長比」？</summary><p>PEG ＝ 本益比（P/E）÷ 預估未來年複合成長率（%）。例如一家公司本益比 20 倍，但每年獲利成長高達 25%，PEG ＝ 20 ÷ 25 ＝ 0.8（小於 1 代表成長性尚未被高估）；反之本益比 25 倍但成長率僅 5%，PEG 高達 5.0 就明顯偏貴。</p></details>
+    <details class="ae-seo-faq"><summary>什麼是「20% 安全邊際（Margin of Safety）」？</summary><p>因為我們對未來 5 年成長率的預測難免有誤差，若 DCF 或合理本益比算出的企業內在價值為 100 元，耐心等待市場恐慌修正至 8 折（80 元以下）才分批買進，那 20% 折價就是保護你免於預測失準的防撞緩衝墊！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/dcf-valuation-pe-river-chart-guide" class="ae-seo-rel-link is-article">📖 圖解「本益比河流圖」與現金流折現（DCF）安全邊際估價法</a>
+      <a href="/stock-position-sizer" class="ae-seo-rel-link">股票部位停損風控計算機</a>
+      <a href="/stock-analysis" class="ae-seo-rel-link">定期定額存股成本與微笑曲線分析</a>
+      <a href="/trade-friction-calc" class="ae-seo-rel-link">台股交易成本摩擦＆損益兩平計算機</a>
+      <a href="/dividend-investing" class="ae-seo-rel-link">存股加薪與股息被動收入計算機</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#股票估值計算機</span><span class="ae-seo-kw">#本益比合理價計算</span><span class="ae-seo-kw">#DCF現金流折現計算機</span><span class="ae-seo-kw">#股價淨值比PB試算</span><span class="ae-seo-kw">#PEG本益成長比計算</span><span class="ae-seo-kw">#股票殖利率計算機</span><span class="ae-seo-kw">#安全邊際買進價試算</span><span class="ae-seo-kw">#個股基本面分析工具</span><span class="ae-seo-kw">#免費價值投資工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  function calc(){
+    var p = Math.max(0.1, +document.getElementById('sv-p').value || 100);
+    var eps = Math.max(0.01, +document.getElementById('sv-eps').value || 5);
+    var div = Math.max(0, +document.getElementById('sv-div').value || 0);
+    var bps = Math.max(0.1, +document.getElementById('sv-bps').value || 20);
+    var g = (+document.getElementById('sv-g').value || 10) / 100;
+    var refPe = +document.getElementById('sv-pe').value || 16;
+
+    document.getElementById('sv-v-g').textContent = (g*100).toFixed(1) + '%';
+    document.getElementById('sv-v-pe').textContent = refPe + ' 倍';
+
+    var curPe = p / eps;
+    var peg = g > 0.005 ? (curPe / (g * 100)) : 9.9;
+    var yld = (div / p) * 100;
+    var pb = p / bps;
+    var roe = (eps / bps) * 100;
+
+    // 2-stage simplified DCF (5yr growth g, terminal multiple = min(refPe, 18), discount rate r = 10%)
+    var disc = 0.10;
+    var pvSum = 0, cf = eps;
+    for (var t = 1; t <= 5; t++) {
+      cf = cf * (1 + g);
+      pvSum += (cf * 0.7) / Math.pow(1 + disc, t); // conservative 70% FCF conversion
+    }
+    var termVal = (cf * Math.min(refPe, 18)) / Math.pow(1 + disc, 5);
+    var dcfVal = pvSum + termVal;
+    var peFair = eps * refPe;
+    var blendFair = (peFair * 0.55 + dcfVal * 0.45);
+    var mosPrice = blendFair * 0.80;
+    var prem = ((p - blendFair) / blendFair) * 100;
+
+    var zone = prem <= -20 ? '🟢 進入安全邊際便宜區' : (prem <= 8 ? '⚖️ 處於合理價值區間' : '🔴 高於合理價（追高留意風險）');
+    document.getElementById('sv-zone-tag').textContent = zone + ' · 綜合本益比與 DCF 折現模型';
+    document.getElementById('sv-fair').textContent = '綜合合理價 NT$ ' + Math.round(blendFair).toLocaleString('zh-TW');
+    document.getElementById('sv-mos').textContent = '八折安全邊際價：≤ NT$ ' + Math.round(mosPrice).toLocaleString('zh-TW') + '｜目前市價偏離合理價：' + (prem>=0?'+':'') + prem.toFixed(1) + '%';
+
+    document.getElementById('sv-cur-pe').textContent = curPe.toFixed(1) + ' 倍';
+    document.getElementById('sv-peg').textContent = g > 0.005 ? ('PEG = ' + peg.toFixed(2) + (peg <= 1.0 ? ' (成長低估!)' : (peg <= 1.5 ? ' (合理)' : ' (偏高)'))) : '低成長股看殖利率';
+    document.getElementById('sv-yield').textContent = yld.toFixed(2) + '%';
+    document.getElementById('sv-payout').textContent = '盈餘配發率 ' + Math.round(div/eps*100) + '%';
+    document.getElementById('sv-pb').textContent = pb.toFixed(2) + ' 倍';
+    document.getElementById('sv-roe').textContent = '隱含股東權益報酬率 ROE ' + roe.toFixed(1) + '%';
+
+    // River gauge SVG: cheap (0.7x fair) to expensive (1.4x fair)
+    var minP = blendFair * 0.6, maxP = blendFair * 1.45;
+    var pos = Math.max(0.03, Math.min(0.97, (p - minP) / (maxP - minP)));
+    var px = 20 + pos * 460;
+    var svg = '<rect width="500" height="84" rx="10" fill="#faf8f5"/>' +
+      '<rect x="20" y="24" width="150" height="18" rx="4" fill="#4b7b66"/>' +
+      '<rect x="172" y="24" width="160" height="18" fill="#d4b483"/>' +
+      '<rect x="334" y="24" width="146" height="18" rx="4" fill="#c98f83"/>' +
+      '<circle cx="'+px.toFixed(1)+'" cy="33" r="8" fill="#2c2826" stroke="#fff" stroke-width="2.5"/>' +
+      '<text x="95" y="64" font-size="11" fill="#2f6f55" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">便宜區 (≤$'+Math.round(mosPrice)+')</text>' +
+      '<text x="252" y="64" font-size="11" fill="#8a6528" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">合理區 ($'+Math.round(blendFair)+')</text>' +
+      '<text x="407" y="64" font-size="11" fill="#986357" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">過熱昂貴區 (≥$'+Math.round(blendFair*1.2)+')</text>';
+    document.getElementById('sv-svg').innerHTML = svg;
+
+    document.getElementById('sv-insight').innerHTML =
+      '<b>基本面檢核提醒：</b>本益比估值法為 <b>NT$ ' + Math.round(peFair).toLocaleString('zh-TW') + '</b>，5 年 DCF 折現估值為 <b>NT$ ' + Math.round(dcfVal).toLocaleString('zh-TW') + '</b>。下單前請多確認一句：這家公司的 EPS 成長是來自「本業毛利率與營收實質成長」，還是「一次性賣土地業外收益」？排除一次性業外，估值才不會失真！';
+  }
+
+  ['sv-p','sv-eps','sv-div','sv-bps','sv-g','sv-pe'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      document.getElementById('sv-p').value = btn.dataset.p;
+      document.getElementById('sv-eps').value = btn.dataset.eps;
+      document.getElementById('sv-div').value = btn.dataset.div;
+      document.getElementById('sv-bps').value = btn.dataset.bps;
+      document.getElementById('sv-g').value = btn.dataset.g;
+      document.getElementById('sv-pe').value = btn.dataset.pe;
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

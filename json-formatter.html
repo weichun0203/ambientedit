@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON 格式化與語法驗證工具｜線上排版美化、壓縮＆LINE Webhook Payload 範例檢視｜常溫編集所</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="免費免登入線上 JSON 格式化與語法除錯工具（JSON Formatter & Validator）：100% 瀏覽器本地運算不外洩 API 金鑰或客戶個資，一鍵排版美化（2/4 空白縮排）、壓縮單行（Minify）、精準定位 JSON 語法錯誤位置，並內建 LINE Messaging API Webhook Event 與 Flex Message 標準範本！">
+  <meta name="keywords" content="JSON格式化, JSON線上驗證, JSON美化壓縮, LINE Webhook JSON範例, Flex Message JSON測試, GAS JSON.parse除錯, API Payload檢視器, 本地端JSON工具, 免費開發者工具">
+  <link rel="canonical" href="https://ambientedit.com/json-formatter">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON 格式化與語法驗證工具｜線上排版美化、壓縮＆LINE Webhook Payload 範例檢視｜常溫編集所">
+  <meta property="og:description" content="免費免登入線上 JSON 格式化與語法除錯工具（JSON Formatter & Validator）：100% 瀏覽器本地運算不外洩 API 金鑰或客戶個資，一鍵排版美化（2/4 空白縮排）、壓縮單行（Minify）、精準定位 JSON 語法錯誤位置，並內建 LINE Messaging API Webhook Event 與 Flex Message 標準範本！">
+  <meta property="og:url" content="https://ambientedit.com/json-formatter">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON 格式化與語法驗證工具｜線上排版美化、壓縮＆LINE Webhook Payload 範例檢視｜常溫編集所">
+  <meta name="twitter:description" content="免費免登入線上 JSON 格式化與語法除錯工具（JSON Formatter & Validator）：100% 瀏覽器本地運算不外洩 API 金鑰或客戶個資，一鍵排版美化（2/4 空白縮排）、壓縮單行（Minify）、精準定位 JSON 語法錯誤位置，並內建 LINE Messaging API Webhook Event 與 Flex Message 標準範本！">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <style>
+    .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
+    .tool-hero { text-align: center; padding: 18px 0 30px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212,165,154,0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .tool-hero h1 { font-size: clamp(25px, 4.4vw, 36px); font-weight: 600; margin: 12px 0 10px; line-height: 1.32; color: var(--charcoal); }
+    .tool-hero p { max-width: 650px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif; font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 24px; align-items: start; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--cream-dark); border-radius: 18px;
+      padding: 26px 24px; box-shadow: 0 6px 24px rgba(44,40,38,0.05);
+    }
+    .calc-panel h2 { font-size: 17px; font-weight: 600; margin-bottom: 16px; color: var(--charcoal); display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; color: var(--charcoal-soft); gap: 8px; }
+    .field-val { font-weight: 700; color: var(--charcoal); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; accent-color: var(--rose-dark); cursor: pointer; height: 6px; }
+    .field input[type="number"], .field input[type="text"], .field input[type="url"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--cream-dark); border-radius: 10px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--charcoal); background: #faf8f5;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #8da399; box-shadow: 0 0 0 3px rgba(141,163,153,0.18); background: #fff; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cream-dark);
+      background: #faf8f5; color: var(--charcoal-soft); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.on { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #2c2826 0%, #423a37 100%);
+      color: var(--cream); border-radius: 16px; padding: 22px 22px; margin-bottom: 16px;
+    }
+    .result-hero.sage { background: linear-gradient(135deg, #243830 0%, #1b2420 100%); }
+    .result-hero.blue { background: linear-gradient(135deg, #435765 0%, #2f404b 100%); }
+    .rh-label { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--rose-light); margin-bottom: 6px; }
+    .result-hero.sage .rh-label { color: #b8d0c5; }
+    .result-hero.blue .rh-label { color: #c5d6e2; }
+    .rh-num { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; color: #e2c29d; line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .rh-sub { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: #ded7d3; margin-top: 8px; line-height: 1.6; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 12px; padding: 13px 15px; }
+    .stat-box .sb-l { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .stat-box .sb-v { font-family: 'Noto Sans TC', sans-serif; font-size: 17.5px; font-weight: 700; color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .stat-box .sb-s { font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; color: var(--rose-text); margin-top: 3px; line-height: 1.45; }
+
+    .chart-box { background: #faf8f5; border: 1px solid var(--cream-dark); border-radius: 14px; padding: 15px 16px; margin-bottom: 16px; }
+    .chart-box h3 { font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .insight-box {
+      background: rgba(212,165,154,0.13); border-left: 3px solid var(--rose-dark);
+      border-radius: 10px; padding: 13px 15px; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; line-height: 1.75; color: var(--charcoal-soft);
+    }
+
+    .act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--charcoal);
+      background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .act-btn:hover { background: #a36d60; border-color: #a36d60; }
+    .act-btn.ghost { background: #faf8f5; color: var(--charcoal); border-color: var(--cream-dark); }
+    .act-btn.ghost:hover { border-color: var(--charcoal); background: #fff; }
+
+    .paired-article {
+      margin-top: 32px; background: #fff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+    
+      .code-area { width:100%; min-height:250px; font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace; font-size:13px; line-height:1.65; padding:14px; border-radius:12px; border:1px solid var(--cream-dark); background:#1e2227; color:#e6edf3; resize:vertical; }
+      .code-area:focus { outline:2px solid #556b7a; }
+      .preset-row { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
+      .mini-btn { padding:6px 12px; border-radius:999px; border:1px solid var(--cream-dark); background:#faf8f5; font-size:12px; font-weight:600; color:var(--charcoal); cursor:pointer; transition:all .15s; }
+      .mini-btn:hover { border-color:#556b7a; background:#eef3f6; }
+      .mini-btn.pri { background:var(--charcoal); color:#fff; border-color:var(--charcoal); }
+      .mini-btn.pri:hover { background:var(--rose-cta); border-color:var(--rose-cta); }
+    
+    @media (max-width: 840px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .tool-wrap { padding: 16px 16px 40px; }
+      .calc-panel { padding: 20px 16px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" id="ae-seo-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ambientedit.com/json-formatter#app",
+      "name": "JSON 格式化驗證＆LINE Webhook / API Payload 檢視器",
+      "url": "https://ambientedit.com/json-formatter",
+      "description": "免費免登入線上 JSON 格式化與語法除錯工具（JSON Formatter & Validator）：100% 瀏覽器本地運算不外洩 API 金鑰或客戶個資，一鍵排版美化（2/4 空白縮排）、壓縮單行（Minify）、精準定位 JSON 語法錯誤位置，並內建 LINE Messaging API Webhook Event 與 Flex Message 標準範本！",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-TW",
+      "isAccessibleForFree": true,
+      "keywords": "JSON格式化, JSON線上驗證, JSON美化壓縮, LINE Webhook JSON範例, Flex Message JSON測試, GAS JSON.parse除錯, API Payload檢視器, 本地端JSON工具, 免費開發者工具",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ambientedit.com/assets/icons/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ambientedit.com/json-formatter#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "常溫編集所",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "程式開發與資料格式化工具",
+          "item": "https://ambientedit.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JSON 格式化驗證＆LINE Webhook / API Payload 檢視器",
+          "item": "https://ambientedit.com/json-formatter"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ambientedit.com/json-formatter#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "貼上含有 API Token 或客戶資料的 JSON 安全嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100% 安全！本工具完全使用您瀏覽器內建的原生 JavaScript 引擎（JSON.parse 與 JSON.stringify）在本地記憶體完成解析與排版，不發送任何網路請求，斷網狀態下亦能正常運作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼我的 JSON 在 JavaScript 物件裡可以跑，丟進 JSON.parse 卻報錯？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準 JSON 規範比一般 JS Object 嚴格許多：① 所有屬性名稱（Key）與字串都必須使用「雙引號 \" \"」包覆（不可用單引號）；② 最後一個屬性後面「絕對不能留尾隨逗號（Trailing Comma）」；③ 不可包含 // 註解或 undefined。本工具會直接為您標出錯誤字元位置。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "GAS 接收 LINE Webhook 時要從哪個欄位抓使用者傳來的文字與 replyToken？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可點選工具上方的「載入 LINE Webhook 範本」直接對照：在 doPost(e) 中執行 const data = JSON.parse(e.postData.contents) 後，回覆權杖位於 data.events[0].replyToken，使用者訊息則位於 data.events[0].message.text！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style id="ae-seo-guide-css">
+.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
+.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ae-seo-faq summary::-webkit-details-marker{display:none}
+.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+.ae-seo-faq[open] summary::after{content:"−"}
+.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
+@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
+@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div>
+      <span class="nav-logo-text">常溫編集所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li class="nav-has-sub">
+        <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
+          <a href="/tools/" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
+          </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
+          <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
+          </a>
+        </div>
+      </li>
+      <li><a href="/articles/">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li class="drawer-has-sub">
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (140)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>JSON 格式化驗證＆LINE Webhook / API Payload 檢視器</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">DEV · 前端除錯 × GAS Webhook 自動化必備</span>
+    <h1>JSON 格式化驗證＆LINE Webhook / API Payload 檢視器</h1>
+    <p>串接 Google Apps Script（GAS）與 LINE Webhook 或除錯前端 API 時，少一個逗號或多一個雙引號就讓 JSON.parse 直接報錯？貼上原始字串立即美化排版、統計節點深度，所有資料 100% 留在本機瀏覽器絕不上傳伺服器！</p>
+  </section>
+
+undefined
+
+  <a class="paired-article" href="/articles/gas-line-webhook-json-api-guide">
+    <div>
+      <div class="pa-tag">延伸閱讀 · 圖解專欄指南</div>
+      <h3>Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構</h3>
+    </div>
+    <span class="pa-btn">閱讀完整圖解 →</span>
+  </a>
+</main>
+
+<!-- AE-SEO-START -->
+<section class="ae-seo-guide" id="ae-seo-guide" aria-label="JSON 格式化驗證＆LINE Webhook / API Payload 檢視器 使用指南與常見問題">
+  <p class="ae-seo-eyebrow">Tool Guide &amp; FAQ · 常溫工具指南</p>
+  <h2 class="ae-seo-title">JSON 格式化驗證＆LINE Webhook / API Payload 檢視器｜使用情境與常見問題</h2>
+  <p class="ae-seo-intro">在現代 Web 前端開發與無伺服器自動化（如 Google Apps Script 串接 LINE Messaging API、Make、Zapier 或 OpenAI API）中，JSON（JavaScript Object Notation）是所有系統溝通的共通語言。然而多數線上 JSON 排版網站會將內容傳回遠端或埋設大量追蹤腳本，貼上含有 Access Token 或客戶 User ID 的 Webhook Log 極易造成資安外洩。本工具採純前端引擎執行，並內建台灣開發者最常用的 LINE Webhook 與 Flex Message 結構範本，助你一秒驗證無誤！</p>
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open><summary>貼上含有 API Token 或客戶資料的 JSON 安全嗎？</summary><p>100% 安全！本工具完全使用您瀏覽器內建的原生 JavaScript 引擎（JSON.parse 與 JSON.stringify）在本地記憶體完成解析與排版，不發送任何網路請求，斷網狀態下亦能正常運作。</p></details>
+    <details class="ae-seo-faq"><summary>為什麼我的 JSON 在 JavaScript 物件裡可以跑，丟進 JSON.parse 卻報錯？</summary><p>標準 JSON 規範比一般 JS Object 嚴格許多：① 所有屬性名稱（Key）與字串都必須使用「雙引號 " "」包覆（不可用單引號）；② 最後一個屬性後面「絕對不能留尾隨逗號（Trailing Comma）」；③ 不可包含 // 註解或 undefined。本工具會直接為您標出錯誤字元位置。</p></details>
+    <details class="ae-seo-faq"><summary>GAS 接收 LINE Webhook 時要從哪個欄位抓使用者傳來的文字與 replyToken？</summary><p>可點選工具上方的「載入 LINE Webhook 範本」直接對照：在 doPost(e) 中執行 const data = JSON.parse(e.postData.contents) 後，回覆權杖位於 data.events[0].replyToken，使用者訊息則位於 data.events[0].message.text！</p></details>
+  </div>
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
+    <div class="ae-seo-rel-grid">
+      <a href="/articles/gas-line-webhook-json-api-guide" class="ae-seo-rel-link is-article">📖 圖解 GAS 串接 LINE Webhook：看懂 doPost(e) 與 JSON Payload 解析</a>
+      <a href="/regex-tester" class="ae-seo-rel-link">JavaScript / GAS 正規表達式即時測試器</a>
+      <a href="/css-layout-generator" class="ae-seo-rel-link">CSS Flexbox / Grid ＆ 8pt 排版產生器</a>
+      <a href="/flow-chart" class="ae-seo-rel-link">系統邏輯與 Webhook 流程圖設計工具</a>
+      <a href="/coding-roadmap" class="ae-seo-rel-link">常溫程式開發與自動化學習地圖</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 92 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#JSON格式化</span><span class="ae-seo-kw">#JSON線上驗證</span><span class="ae-seo-kw">#JSON美化壓縮</span><span class="ae-seo-kw">#LINE Webhook JSON範例</span><span class="ae-seo-kw">#Flex Message JSON測試</span><span class="ae-seo-kw">#GAS JSON.parse除錯</span><span class="ae-seo-kw">#API Payload檢視器</span><span class="ae-seo-kw">#本地端JSON工具</span><span class="ae-seo-kw">#免費開發者工具</span></div>
+  </div>
+</section>
+<!-- AE-SEO-END -->
+
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具</a><a href="/articles/">文章專區</a><a href="/courses/">常溫學苑課程</a><a href="/knoted">KNOTED</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+
+(function(){
+  var PRESETS = {
+    webhook: JSON.stringify({
+      destination: "U1234567890abcdef1234567890abcdef",
+      events: [{
+        type: "message",
+        message: { type: "text", id: "468789577898262530", text: "預約本週五下午兩點諮詢" },
+        webhookEventId: "01H8K9J2M4N6P8Q0R2S4T6V8W0",
+        deliveryContext: { isRedelivery: false },
+        timestamp: 1734393600000,
+        source: { type: "user", userId: "U8899aabbccddeeff0011223344556677" },
+        replyToken: "757913772c4646b784d4b7ce46d12671",
+        mode: "active"
+      }]
+    }, null, 2),
+    flex: JSON.stringify({
+      type: "bubble",
+      size: "mega",
+      body: {
+        type: "box",
+        layout: "vertical",
+        contents: [
+          { type: "text", text: "常溫編集所 · 預約確認", weight: "bold", size: "lg", color: "#2c2826" },
+          { type: "text", text: "您的 LINE 自動化通知已成功串接！", size: "sm", color: "#6b625f", margin: "md", wrap: true }
+        ]
+      }
+    }, null, 2),
+    schema: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: "常溫線上工具",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "All",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" }
+    }, null, 2)
+  };
+
+  var inEl = document.getElementById('jf-in');
+  var outEl = document.getElementById('jf-out');
+  inEl.value = PRESETS.webhook;
+
+  function inspectTree(val, depth){
+    if (val === null || typeof val !== 'object') return { keys: 0, maxDepth: depth };
+    var keys = 0, maxD = depth + 1;
+    if (Array.isArray(val)) {
+      for (var i = 0; i < val.length; i++) {
+        var r = inspectTree(val[i], depth + 1);
+        keys += r.keys;
+        if (r.maxDepth > maxD) maxD = r.maxDepth;
+      }
+    } else {
+      var ks = Object.keys(val);
+      keys += ks.length;
+      for (var j = 0; j < ks.length; j++) {
+        var r2 = inspectTree(val[ks[j]], depth + 1);
+        keys += r2.keys;
+        if (r2.maxDepth > maxD) maxD = r2.maxDepth;
+      }
+    }
+    return { keys: keys, maxDepth: maxD };
+  }
+
+  function runFormat(indent){
+    var raw = inEl.value.trim();
+    var box = document.getElementById('jf-status-box');
+    if (!raw) {
+      document.getElementById('jf-status').textContent = '等待輸入 JSON...';
+      outEl.value = '';
+      return;
+    }
+    try {
+      var parsed = JSON.parse(raw);
+      var formatted = indent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
+      var minified = JSON.stringify(parsed);
+      outEl.value = formatted;
+
+      var rootType = Array.isArray(parsed) ? ('Array (' + parsed.length + ' 筆)') : (parsed === null ? 'null' : typeof parsed === 'object' ? 'Object' : typeof parsed);
+      var topKeys = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? Object.keys(parsed) : [];
+      var info = inspectTree(parsed, 0);
+      var rawBytes = new Blob([formatted]).size;
+      var minBytes = new Blob([minified]).size;
+      var savePct = rawBytes > 0 ? Math.max(0, Math.round((1 - minBytes / rawBytes) * 100)) : 0;
+
+      box.className = 'result-hero sage';
+      document.getElementById('jf-status').textContent = '✓ 合法標準 JSON';
+      document.getElementById('jf-meta').textContent = '根型別：' + rootType + ' · 頂層欄位：' + topKeys.length + ' · 最大巢狀深度：' + info.maxDepth + ' 層';
+      document.getElementById('jf-bytes').textContent = rawBytes.toLocaleString() + ' B';
+      document.getElementById('jf-saved').textContent = 'Minify 單行壓縮後為 ' + minBytes.toLocaleString() + ' B（省 ' + savePct + '%）';
+      document.getElementById('jf-keys').textContent = info.keys + ' 個';
+      document.getElementById('jf-paths').textContent = topKeys.length ? ('頂層：' + topKeys.slice(0, 4).join(', ')) : '陣列或基本型別';
+    } catch (err) {
+      box.className = 'result-hero';
+      document.getElementById('jf-status').textContent = '⚠️ JSON 語法錯誤';
+      document.getElementById('jf-meta').textContent = err.message;
+      outEl.value = '/* 語法解析失敗：' + err.message + '\n   提示：可點選左側「🔧 修正常見單引號/尾逗號」嘗試自動修復 */';
+    }
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      inEl.value = PRESETS[btn.getAttribute('data-preset')] || '';
+      runFormat(2);
+    });
+  });
+  document.getElementById('jf-pretty2').addEventListener('click', function(){ runFormat(2); });
+  document.getElementById('jf-pretty4').addEventListener('click', function(){ runFormat(4); });
+  document.getElementById('jf-min').addEventListener('click', function(){ runFormat(0); });
+  document.getElementById('jf-fix').addEventListener('click', function(){
+    var fixed = inEl.value
+      .replace(/,\s*([}\]])/g, '$1')
+      .replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"')
+      .replace(/([{,]\s*)([a-zA-Z_$][a-zA-Z0-9_$]*)\s*:/g, '$1"$2":');
+    inEl.value = fixed;
+    runFormat(2);
+  });
+  document.getElementById('jf-copy').addEventListener('click', function(){
+    if (!outEl.value) return;
+    navigator.clipboard.writeText(outEl.value);
+    var b = document.getElementById('jf-copy');
+    b.textContent = '✓ 已複製！';
+    setTimeout(function(){ b.textContent = '📋 一鍵複製結果'; }, 1600);
+  });
+  inEl.addEventListener('input', function(){ runFormat(2); });
+  runFormat(2);
+})();
+</script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+</body>
+</html>

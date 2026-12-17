@@ -53,18 +53,18 @@
     { id: 'marriage-money-life-partnership', t: '長期伴侶與婚姻經營：金錢、原生家庭與親密保鮮', cat: '感情關係', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/couple-expense-split', '雙薪生活費分攤'], d: '婚前必談 10 大議題、三帳戶比例分攤制、原生家庭防火牆、家務情緒勞動與長期親密保鮮。' },
 
     // --- 影音與攝影 (7) ---
-    { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: null, d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },
-    { id: 'photography-begin', t: '攝影入門完全指南：從看懂相機到拍好照片', cat: '影音攝影', lvl: '入門', price: 0, min: 105, chCount: 11, on: true, tool: null, d: '直覺理解光圈景深、快門凝結、ISO 感光、構圖三分法與自然光人像實拍。' },
-    { id: 'shorts_strategy', t: '自媒體短影片策略系統', cat: '影音攝影', lvl: '入門', price: 490, min: 85, chCount: 6, on: true, tool: null, d: '結合行銷、創業與商業思維，規劃高轉換率的 Reels / Shorts / TikTok 內容矩陣。' },
-    { id: 'video-editing-complete-guide', t: '影片剪輯完全指南：六大面向秒數公式', cat: '影音攝影', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: null, d: '拆解文字、聲音、字幕、顏色、節奏、敘事六大核心與上片前最終檢查表。' },
+    { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: ['/aspect-ratio-sizer', '影音尺寸安全區'], d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },
+    { id: 'photography-begin', t: '攝影入門完全指南：從看懂相機到拍好照片', cat: '影音攝影', lvl: '入門', price: 0, min: 105, chCount: 11, on: true, tool: ['/aspect-ratio-sizer', '構圖長寬比換算'], d: '直覺理解光圈景深、快門凝結、ISO 感光、構圖三分法與自然光人像實拍。' },
+    { id: 'shorts_strategy', t: '自媒體短影片策略系統', cat: '影音攝影', lvl: '入門', price: 490, min: 85, chCount: 6, on: true, tool: ['/social-engagement-calc', '互動率與報價試算'], d: '結合行銷、創業與商業思維，規劃高轉換率的 Reels / Shorts / TikTok 內容矩陣。' },
+    { id: 'video-editing-complete-guide', t: '影片剪輯完全指南：六大面向秒數公式', cat: '影音攝影', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: ['/character-seo-counter', '口播秒數與字數'], d: '拆解文字、聲音、字幕、顏色、節奏、敘事六大核心與上片前最終檢查表。' },
     { id: 'video-editing-sop', t: '影片剪輯 SOP 完全指南', cat: '影音攝影', lvl: '進階', price: 590, min: 120, chCount: 11, on: true, tool: ['/flow-chart', '流程圖設計工具'], d: '打造專業團隊級檔案分類、代理素材加速、粗剪精剪流程標準化與高效交付規範。' },
-    { id: 'video-hook-design-course', t: '短影音開場鉤子（HOOK）108 種公式', cat: '影音攝影', lvl: '進階', price: 590, min: 125, chCount: 11, on: true, tool: null, d: '從注意力心理原理出發，整理反常識、痛點提問、視覺反差等 108 組即套即用開場句型。' },
-    { id: 'shorts-editing-hook-guide', t: '短影音剪輯與鉤子設計全攻略', cat: '影音攝影', lvl: '進階', price: 790, min: 170, chCount: 13, on: true, tool: null, d: '整合機位運鏡、節奏卡點、爆款腳本拆解與 AI 輔助提示詞包，一站打通短影音實戰。' },
+    { id: 'video-hook-design-course', t: '短影音開場鉤子（HOOK）108 種公式', cat: '影音攝影', lvl: '進階', price: 590, min: 125, chCount: 11, on: true, tool: ['/character-seo-counter', '開場口播秒數檢測'], d: '從注意力心理原理出發，整理反常識、痛點提問、視覺反差等 108 組即套即用開場句型。' },
+    { id: 'shorts-editing-hook-guide', t: '短影音剪輯與鉤子設計全攻略', cat: '影音攝影', lvl: '進階', price: 790, min: 170, chCount: 13, on: true, tool: ['/aspect-ratio-sizer', 'Reels/Shorts 安全區'], d: '整合機位運鏡、節奏卡點、爆款腳本拆解與 AI 輔助提示詞包，一站打通短影音實戰。' },
 
     // --- 行銷與市調 (3) ---
     { id: 'marketing-4p-startup-course', t: '行銷 4P 實戰應用：新創與品牌必修', cat: '行銷企劃', lvl: '入門', price: 590, min: 110, chCount: 10, on: true, tool: ['/logo-design', 'LOGO 設計思考'], d: '深入拆解產品價值、定價錨點、虛實通路與推廣策略協同作戰，完成第一份 4P 提案。' },
     { id: 'marketing-plan-guide', t: '行銷企劃書完全指南（15 章完整架構）', cat: '行銷企劃', lvl: '進階', price: 690, min: 165, chCount: 15, on: true, tool: ['/mandala-chart', '曼陀羅九宮格'], d: '15 章節帶你完成 SWOT/STP 分析、受眾洞察、創意主軸、預算配置與成效預估表。' },
-    { id: 'survey_course', t: '問卷調查完全指南：從小白到研究專家', cat: '行銷企劃', lvl: '進階', price: 590, min: 135, chCount: 11, on: true, tool: null, d: '掌握問卷結構邏輯、李克特量表設計、抽樣代表性與交叉分析，挖出商業洞察。' },
+    { id: 'survey_course', t: '問卷調查完全指南：從小白到研究專家', cat: '行銷企劃', lvl: '進階', price: 590, min: 135, chCount: 11, on: true, tool: ['/ab-test-significance', '統計顯著性檢定'], d: '掌握問卷結構邏輯、李克特量表設計、抽樣代表性與交叉分析，挖出商業洞察。' },
 
     // --- 職場與管理 (3) ---
     { id: 'execution-mastery', t: '提升執行力課程：從「知道」到「做到」', cat: '職場管理', lvl: '入門', price: 590, min: 130, chCount: 12, on: true, tool: ['/daily-task', '生活任務小卡'], d: '結合認知科學與行動設計，拆解拖延迴路、建立最小可行行動與高專注時間系統。' },
@@ -72,8 +72,8 @@
     { id: 'supply-chain-management', t: '供應鏈管理實務框架：從預測到韌性', cat: '職場管理', lvl: '專精', price: 690, min: 150, chCount: 11, on: true, tool: ['/shipping-fee-calculator', '運費成本報價'], d: '掌握需求預測、EOQ 與安全庫存計算、供應商評估、物流成本與斷鏈風險韌性管理。' },
 
     // --- 技術開發與自動化 (2) ---
-    { id: 'web-layout-basics', t: '網頁排版入門課程：排版邏輯與「為什麼這樣做」', cat: '技術開發', lvl: '入門', price: 590, min: 180, chCount: 11, on: true, tool: ['/text-poster', 'A4 圖片產生器'], d: '11 章互動實驗室：從視覺層級、F/Z 視線動線、12 欄網格、8pt 留白、字體色彩對比到 Flexbox/Grid 實作。' },
-    { id: 'gas_line_systems', t: 'GAS × LINE@ 十大功能系統完全手冊', cat: '技術開發', lvl: '進階', price: 790, min: 160, chCount: 10, on: true, tool: null, d: '用免費 Google Apps Script 串接試算表與 LINE 官方帳號，實作十大自動化工作流。' }
+    { id: 'web-layout-basics', t: '網頁排版入門課程：排版邏輯與「為什麼這樣做」', cat: '技術開發', lvl: '入門', price: 590, min: 180, chCount: 11, on: true, tool: ['/css-layout-generator', 'Flex/Grid 排版產生器'], d: '11 章互動實驗室：從視覺層級、F/Z 視線動線、12 欄網格、8pt 留白、字體色彩對比到 Flexbox/Grid 實作。' },
+    { id: 'gas_line_systems', t: 'GAS × LINE@ 十大功能系統完全手冊', cat: '技術開發', lvl: '進階', price: 790, min: 160, chCount: 10, on: true, tool: ['/json-formatter', 'JSON Webhook 檢視'], d: '用免費 Google Apps Script 串接試算表與 LINE 官方帳號，實作十大自動化工作流。' }
   ];
 
   var DEFAULT_SITE_PRICE = 1980;
@@ -633,15 +633,23 @@
         '<a class="cw-brand" href="#home"><span class="cw-brand-dot"></span>課程天地</a>' +
         '<nav class="cw-nav" aria-label="課程天地導覽">' +
         '  <a href="#home"' + (hash === 'home' || !hash ? ' aria-current="page"' : '') + '>課程總覽</a>' +
-        '  <a href="/finance-roadmap">🧭 理財學習地圖</a>' +
+        '  <a href="/finance-roadmap">🧭 理財地圖</a>' +
+        '  <a href="/psychology-roadmap">🧠 心理地圖</a>' +
+        '  <a href="/design-roadmap">🎨 設計地圖</a>' +
+        '  <a href="/coding-roadmap">💻 程式地圖</a>' +
         '  <a href="#me"' + (hash === 'me' ? ' aria-current="page"' : '') + '>我的學習</a>' +
         (S.role === 'admin' ? '  <a href="#admin"' + (hash === 'admin' ? ' aria-current="page"' : '') + '>後台管理</a>' : '') +
         '</nav>';
     } else {
-      var isFinCourse = currentCourse && (currentCourse.cat === '投資理財' || currentCourse.id === 'marriage-money-life-partnership');
+      var rmHref = '/finance-roadmap', rmText = '🧭 理財地圖';
+      if (currentCourse) {
+        if (currentCourse.cat === '感情關係' || currentCourse.id === 'execution-mastery') { rmHref = '/psychology-roadmap'; rmText = '🧠 心理學地圖'; }
+        else if (currentCourse.cat === '影音攝影' || currentCourse.cat === '行銷企劃') { rmHref = '/design-roadmap'; rmText = '🎨 設計地圖'; }
+        else if (currentCourse.cat === '技術開發' || currentCourse.id === 'project-management-course') { rmHref = '/coding-roadmap'; rmText = '💻 程式地圖'; }
+      }
       navHTML =
         '<a class="cw-btn sm" href="/courses/" title="返回課程天地列表">← 課程天地</a>' +
-        (isFinCourse ? '<a class="cw-nav-sub" href="/finance-roadmap" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">🧭 理財地圖</a>' : '') +
+        '<a class="cw-nav-sub" href="' + rmHref + '" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">' + rmText + '</a>' +
         '<a class="cw-nav-sub" href="/courses/#me" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">我的學習</a>' +
         (S.role === 'admin' ? '<a href="/courses/#admin" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">後台</a>' : '');
     }

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不會後端也能寫出實用網頁小工具！圖解 HTML + Vanilla JS「狀態管理、DOM 即時試算與 localStorage 本機儲存」三層架構｜常溫專欄</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="零框架前端實戰教學：拆解如何只用一個 HTML 檔案搭配原生 JavaScript（Vanilla JS），打造載入零延遲、支援表單防呆驗證、即時互動圖表渲染與 localStorage 本機自動存檔的高實用度線上小工具，並免費部署上 Cloudflare Pages。">
+  <meta name="keywords" content="Vanilla JS小工具開發, localStorage本機儲存教學, 前端入門專案練習, HTML單檔小工具, JavaScript即時計算機寫法, Cloudflare Pages免費部署, 前端作品集Side Project">
+  <link rel="canonical" href="https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="不會後端也能寫出實用網頁小工具！圖解 HTML + Vanilla JS「狀態管理、DOM 即時試算與 localStorage 本機儲存」三層架構｜常溫專欄">
+  <meta property="og:description" content="零框架前端實戰教學：拆解如何只用一個 HTML 檔案搭配原生 JavaScript（Vanilla JS），打造載入零延遲、支援表單防呆驗證、即時互動圖表渲染與 localStorage 本機自動存檔的高實用度線上小工具，並免費部署上 Cloudflare Pages。">
+  <meta property="og:url" content="https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide#article",
+      "headline": "不會後端也能寫出實用網頁小工具！圖解 HTML + Vanilla JS「狀態管理、DOM 即時試算與 localStorage 本機儲存」三層架構",
+      "description": "零框架前端實戰教學：拆解如何只用一個 HTML 檔案搭配原生 JavaScript（Vanilla JS），打造載入零延遲、支援表單防呆驗證、即時互動圖表渲染與 localStorage 本機自動存檔的高實用度線上小工具，並免費部署上 Cloudflare Pages。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "zh-TW",
+      "keywords": "Vanilla JS小工具開發, localStorage本機儲存教學, 前端入門專案練習, HTML單檔小工具, JavaScript即時計算機寫法, Cloudflare Pages免費部署, 前端作品集Side Project",
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/"
+      },
+      "mainEntityOfPage": "https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章專區",
+          "item": "https://ambientedit.com/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "不會後端也能寫出實用網頁小工具！圖解 Vanilla JS「狀態、即時試算與 localStorage」三層架構",
+          "item": "https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "不學 React 或 Vue，直接寫原生 Vanilla JS 做作品集會不會太陽春？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全不會！能不靠第三方套件就用原生 JavaScript 把「狀態同步、無障礙鍵盤操作、SVG 動態圖表、localStorage 持久化與 SEO 結構化資料」寫得乾淨俐落，反而最能證明你紮實的底層前端基本功，而且網頁 Lighthouse 效能分數幾乎都是滿分 100 分！"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "localStorage 可以存多少資料？會不會過期消失？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每個網域約可儲存 5MB 的純文字／JSON 字串（足以存下數千筆待辦任務或筆記），且沒有過期時間限制，除非使用者手動清除瀏覽器網站資料。重要紀錄建議再搭配一個「匯出 JSON / 複製摘要」按鈕就萬無一失了！"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo"><div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div><span class="nav-logo-text">常溫編集所</span></a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li class="nav-has-sub">
+        <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
+          <a href="/tools/" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
+          </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
+          <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
+          </a>
+        </div>
+      </li>
+      <li><a href="/articles/" class="active">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單"><i class="ph ph-list" aria-hidden="true"></i></button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li class="drawer-has-sub">
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li><a href="/articles/" class="drawer-link active"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/articles/">文章專區</a> / <span>前端開發實戰</span></div>
+  <article class="post-article">
+    <header class="post-head">
+      <span class="tag">前端開發實戰</span>
+      <h1>不會後端也能寫出實用網頁小工具！圖解 HTML + Vanilla JS「狀態管理、DOM 即時試算與 localStorage 本機儲存」三層架構</h1>
+      <div class="post-meta"><span>2026.12.17</span><span>·</span><span>約 7 分鐘閱讀</span><span>·</span><span>作者：廖瑋群 Daniel Liao</span></div>
+    </header>
+    <p class="lead">學程式最容易半途而廢的原因，是一開始就陷入複雜的打包工具與後端資料庫設定，寫了一個月還沒做出一個能給朋友用的東西。其實像常溫編集所上近百款秒開好用的計算機與看板工具，全都是用「原生 HTML + CSS + Vanilla JavaScript」三層清晰架構打造出來的！</p>
+    
+    <div class="svg-diagram-box">
+      <div class="svg-diagram-head">
+        <span class="svg-diagram-title">圖解：零伺服器成本、秒開高隱私的「純前端小工具三層架構」</span>
+        <span class="svg-diagram-badge">Vanilla JS Architecture</span>
+      </div>
+      <svg viewBox="0 0 680 160" role="img" aria-label="純前端小工具三層架構圖">
+        <rect width="680" height="160" rx="12" fill="#faf8f5"/>
+        <rect x="24" y="34" width="188" height="92" rx="10" fill="#ffffff" stroke="#dfd7cd"/>
+        <text x="118" y="64" font-size="13" font-weight="700" fill="#2c2826" text-anchor="middle" font-family="Noto Sans TC,sans-serif">1. 輸入與防呆層 (Input)</text>
+        <text x="118" y="86" font-size="11.5" fill="#6b625f" text-anchor="middle" font-family="Noto Sans TC,sans-serif">input / range / Regex 驗證</text>
+        <text x="118" y="106" font-size="11" fill="#a36d60" text-anchor="middle" font-family="Consolas,monospace">addEventListener('input')</text>
+
+        <text x="230" y="84" font-size="18" font-weight="700" fill="#556b7a" text-anchor="middle">→</text>
+
+        <rect x="248" y="34" width="184" height="92" rx="10" fill="#26404d"/>
+        <text x="340" y="64" font-size="13" font-weight="700" fill="#e2c29d" text-anchor="middle" font-family="Noto Sans TC,sans-serif">2. 純函式運算層 (State)</text>
+        <text x="340" y="86" font-size="11.5" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">不碰 DOM 的乾淨數學邏輯</text>
+        <text x="340" y="106" font-size="11" fill="#cbd5e1" text-anchor="middle" font-family="Consolas,monospace">JSON.stringify 寫入本機</text>
+
+        <text x="450" y="84" font-size="18" font-weight="700" fill="#556b7a" text-anchor="middle">→</text>
+
+        <rect x="468" y="34" width="188" height="92" rx="10" fill="#4b7b66"/>
+        <text x="562" y="64" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">3. 視覺渲染層 (Render)</text>
+        <text x="562" y="86" font-size="11.5" fill="#eef6f2" text-anchor="middle" font-family="Noto Sans TC,sans-serif">textContent 更新數字</text>
+        <text x="562" y="106" font-size="11" fill="#d8ebe2" text-anchor="middle" font-family="Noto Sans TC,sans-serif">動態產生 SVG 圖表</text>
+      </svg>
+      <div class="svg-diagram-cap">把這單一 .html 檔案推上 GitHub 並連結 Cloudflare Pages，30 秒就能擁有全球 CDN 加速的專屬線上作品！</div>
+    </div>
+
+    <h2>一、新手寫互動工具最該養成的 3 個工程好習慣</h2>
+    <ol>
+      <li><strong>用 <code>textContent</code> 取代 <code>innerHTML</code> 輸出使用者輸入的文字</strong>：天生免疫 XSS 跨站腳本注入風險，效能也更快。</li>
+      <li><strong>讀寫 <code>localStorage</code> 永遠包在 <code>try { ... } catch(e) {}</code> 裡</strong>：因為部分手機無痕模式會禁用本機儲存，包上防護才能確保工具在任何環境都不會白畫面卡死。</li>
+      <li><strong>所有數字輸入都做邊界夾制（Clamping）</strong>：用 <code>Math.max(0, Number(el.value) || 0)</code> 防止除以零產生 <code>NaN</code> 或 <code>Infinity</code>。</li>
+    </ol>
+    <div class="tool-cta" style="background:#243830;color:#fdfbf7;border-radius:16px;padding:24px 26px;margin:28px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="max-width:480px">
+        <div style="font-size:11px;letter-spacing:0.16em;color:#e2c29d;text-transform:uppercase;font-weight:700;margin-bottom:4px">Frontend Utility · 表單驗證與字串解析</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:4px">JavaScript / GAS 正規表達式即時測試＆代碼產生器</div>
+        <div style="font-size:13.5px;color:#d2ded8;line-height:1.65">一鍵測試台灣手機、Email、身分證與擷取群組，直接生成乾淨 JS 驗證碼！</div>
+      </div>
+      <a href="/regex-tester" style="background:#e2c29d;color:#1b2420;padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap">立即開啟工具 →</a>
+    </div>
+    <h2>常見問題 FAQ</h2>
+    <h3>Q：不學 React 或 Vue，直接寫原生 Vanilla JS 做作品集會不會太陽春？</h3><p>完全不會！能不靠第三方套件就用原生 JavaScript 把「狀態同步、無障礙鍵盤操作、SVG 動態圖表、localStorage 持久化與 SEO 結構化資料」寫得乾淨俐落，反而最能證明你紮實的底層前端基本功，而且網頁 Lighthouse 效能分數幾乎都是滿分 100 分！</p>
+    <h3>Q：localStorage 可以存多少資料？會不會過期消失？</h3><p>每個網域約可儲存 5MB 的純文字／JSON 字串（足以存下數千筆待辦任務或筆記），且沒有過期時間限制，除非使用者手動清除瀏覽器網站資料。重要紀錄建議再搭配一個「匯出 JSON / 複製摘要」按鈕就萬無一失了！</p>
+    <hr style="border:none;border-top:1px solid var(--cream-dark);margin:32px 0">
+    <p style="font-size:14px">延伸學習路線：<a href="/coding-roadmap"><strong>💻 常溫程式開發與自動化學習地圖 →</strong></a> ｜ 搭配系統課：<a href="/courses/web-layout-basics"><strong>《網頁排版入門課程：排版邏輯與「為什麼這樣做」》 →</strong></a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具 (92)</a><a href="/articles/">文章專區 (144)</a><a href="/courses/">常溫學苑</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+</script>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/profile-drawer.js" defer></script>
+</body>
+</html>

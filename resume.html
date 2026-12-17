@@ -561,26 +561,26 @@
       .sec-block { margin-top: 28px; }
     }
   
-    /* Dropdown submenu under 全部工具 */
+    /* Dropdown submenu under 全部工具 (4 Domain Learning Roadmaps) */
     .nav-links li.nav-has-sub { position: relative; display: inline-flex; align-items: center; }
     .nav-caret { font-size: 10px; margin-left: 4px; opacity: 0.72; transition: transform 0.2s ease, opacity 0.2s ease; line-height: 1; }
     .nav-has-sub:hover .nav-caret, .nav-has-sub:focus-within .nav-caret { transform: rotate(180deg); opacity: 1; }
     .nav-submenu {
       position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(6px);
-      min-width: 272px; padding: 8px; background: rgba(253, 251, 247, 0.98);
+      min-width: 280px; padding: 8px; background: rgba(253, 251, 247, 0.98);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--cream-dark, #ede7df); border-radius: 16px;
       box-shadow: 0 16px 40px rgba(44, 40, 38, 0.13);
       opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
-      z-index: 220; display: flex; flex-direction: column; gap: 4px;
+      z-index: 220; display: flex; flex-direction: column; gap: 3px;
     }
     .nav-submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
     .nav-has-sub:hover .nav-submenu, .nav-has-sub:focus-within .nav-submenu {
       opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0);
     }
     .nav-links .nav-submenu a.nav-sub-item {
-      display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px;
+      display: flex; align-items: flex-start; gap: 11px; padding: 9px 11px;
       border-radius: 11px; width: 100%; text-decoration: none;
       transition: background 0.18s ease, color 0.18s ease;
     }
@@ -595,10 +595,13 @@
     .nav-sub-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.35; }
     .nav-sub-text strong { font-size: 13px; font-weight: 600; color: var(--charcoal, #2c2826); letter-spacing: 0.03em; }
     .nav-sub-text small { font-size: 11.5px; font-weight: 400; color: var(--gray, #6b625f); letter-spacing: 0.01em; }
+    .nav-sub-divider { margin: 3px 6px 1px; padding-top: 6px; border-top: 1px solid var(--cream-dark, #ede7df); display: flex; align-items: center; }
+    .nav-sub-label { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--rose-text, #986357); padding: 0 6px 2px; }
     .mobile-drawer ul li.drawer-has-sub { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+    .mobile-drawer ul .drawer-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-left: 10px; }
     .mobile-drawer ul a.drawer-sublink {
-      margin-left: 14px; padding: 10px 14px; min-height: 40px; font-size: 12.5px;
-      background: rgba(255, 255, 255, 0.58); border: 1px dashed var(--rose, #d4a59a);
+      margin-left: 0; padding: 9px 12px; min-height: 40px; font-size: 12px;
+      background: rgba(255, 255, 255, 0.62); border: 1px dashed var(--rose, #d4a59a);
     }
   </style>
 </head>
@@ -614,14 +617,27 @@
         <li><a href="/">首頁</a></li>
         <li class="nav-has-sub">
         <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
-        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
           <a href="/tools/" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧰</span>
-            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
           </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
           <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧭</span>
-            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
           </a>
         </div>
       </li>
@@ -677,11 +693,11 @@
     <!-- Key Proof Numbers -->
     <section class="stats-band" aria-label="實戰交付成果指標">
       <div class="stat-card">
-        <div class="stat-num">88+</div>
+        <div class="stat-num">92+</div>
         <div class="stat-lbl">獨立企劃開發互動工具</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">141+</div>
+        <div class="stat-num">144+</div>
         <div class="stat-lbl">SEO 結構化深度專欄</div>
       </div>
       <div class="stat-card">
@@ -729,7 +745,7 @@
             <span class="exp-role-badge">負責人 Founder</span>
           </div>
           <ul class="exp-bullets">
-            <li>從零獨立打造並營運全站數位內容與工具平台（<code>ambientedit.com</code>），整合 88+ 款免費理財決策互動工具、141+ 篇 SEO 深度專欄與 43 堂互動課程會員系統。</li>
+            <li>從零獨立打造並營運全站數位內容與工具平台（<code>ambientedit.com</code>），整合 92+ 款免費理財決策互動工具、144+ 篇 SEO 深度專欄與 43 堂互動課程會員系統。</li>
             <li>設計「SEO 知識長文 → 嵌入式互動試算工具 → 圖卡匯出社群擴散 → LINE@／會員名單沉澱」的完整自然流量與線索轉換閉環。</li>
             <li>規劃並建置旗下選物與內容專區 <strong>KNOTED</strong>，串聯品牌故事、商品展示與多管道導購動線。</li>
           </ul>
@@ -797,7 +813,7 @@
         <a href="/articles/" class="port-card">
           <div>
             <span class="port-tag">Content Funnel & Organic Growth</span>
-            <h3>141+ 篇 SEO 圖解專欄與工具導流系統</h3>
+            <h3>144+ 篇 SEO 圖解專欄與工具導流系統</h3>
             <p>每篇專欄皆配置結構化 FAQ 與對應互動工具行動呼籲（CTA），讓搜尋流量無縫轉化為工具深度使用者。</p>
           </div>
           <span class="port-link">檢視專欄內容矩陣 →</span>

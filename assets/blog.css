@@ -434,18 +434,39 @@ nav.primary-nav {
   color: var(--gray, #6b625f);
   letter-spacing: 0.01em;
 }
+.nav-sub-divider {
+  margin: 3px 6px 1px;
+  padding-top: 6px;
+  border-top: 1px solid var(--cream-dark, #ede7df);
+  display: flex;
+  align-items: center;
+}
+.nav-sub-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--rose-text, #986357);
+  padding: 0 6px 2px;
+}
 .mobile-drawer ul li.drawer-has-sub {
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+.mobile-drawer ul .drawer-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-left: 10px;
+}
 .mobile-drawer ul a.drawer-sublink {
-  margin-left: 14px;
-  padding: 10px 14px;
+  margin-left: 0;
+  padding: 9px 12px;
   min-height: 40px;
-  font-size: 12.5px;
-  background: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.62);
   border: 1px dashed var(--rose, #d4a59a);
 }
 .nav-cta {

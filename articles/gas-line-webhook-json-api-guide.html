@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4042172773515358" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構｜常溫專欄</title>
+  <meta name="author" content="廖瑋群 Daniel Liao｜常溫編集所 Ambient Edit Studio">
+  <meta name="description" content="新手也能零成本架設 LINE 官方帳號自動化機器人！完整圖解 Google Apps Script（GAS）Web App 部署、doPost(e) 接收 LINE Messaging API JSON Payload、replyToken 免費回覆訊息與 Google Sheets 試算表資料庫寫入教學。">
+  <meta name="keywords" content="GAS串接LINE教學, LINE Webhook設定, Google Apps Script自動化, doPost JSON解析, LINE Messaging API免費回覆, replyToken教學, 免伺服器LINE機器人">
+  <link rel="canonical" href="https://ambientedit.com/articles/gas-line-webhook-json-api-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構｜常溫專欄">
+  <meta property="og:description" content="新手也能零成本架設 LINE 官方帳號自動化機器人！完整圖解 Google Apps Script（GAS）Web App 部署、doPost(e) 接收 LINE Messaging API JSON Payload、replyToken 免費回覆訊息與 Google Sheets 試算表資料庫寫入教學。">
+  <meta property="og:url" content="https://ambientedit.com/articles/gas-line-webhook-json-api-guide">
+  <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://ambientedit.com/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
+  <meta name="theme-color" content="#d4a59a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ambientedit.com/articles/gas-line-webhook-json-api-guide#article",
+      "headline": "Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構",
+      "description": "新手也能零成本架設 LINE 官方帳號自動化機器人！完整圖解 Google Apps Script（GAS）Web App 部署、doPost(e) 接收 LINE Messaging API JSON Payload、replyToken 免費回覆訊息與 Google Sheets 試算表資料庫寫入教學。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "zh-TW",
+      "keywords": "GAS串接LINE教學, LINE Webhook設定, Google Apps Script自動化, doPost JSON解析, LINE Messaging API免費回覆, replyToken教學, 免伺服器LINE機器人",
+      "author": {
+        "@type": "Person",
+        "name": "廖瑋群",
+        "alternateName": "Daniel Liao",
+        "url": "https://ambientedit.com/resume"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "常溫編集所 Ambient Edit Studio",
+        "url": "https://ambientedit.com/"
+      },
+      "mainEntityOfPage": "https://ambientedit.com/articles/gas-line-webhook-json-api-guide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://ambientedit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "文章專區",
+          "item": "https://ambientedit.com/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e) 與 JSON 解析",
+          "item": "https://ambientedit.com/articles/gas-line-webhook-json-api-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "用 Reply API 回覆跟 Push API 主動推播在費用上有什麼差別？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "差別極大！只要是客人主動傳訊息或點選圖文選單觸發 Webhook，你在 30 秒內拿該次事件的 replyToken 呼叫 Reply API 回覆（最多可一次回 5 個氣泡或 Flex 圖卡），「完全免費、不扣每月訊息額度」！只有半夜排程主動呼叫 Push API 推播提醒，才會計入官方帳號免費 200 則／付費額度。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "GAS 當作 LINE Webhook 會有執行次數或速度限制嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "免費版 Google 帳號每天可處理數千次輕量 Webhook 請求，對中小型品牌、診所預約、課程客服與內部通知綽綽有餘；若未來單日互動破萬筆，再無痛遷移至 Cloudflare Workers 即可。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="primary-nav" aria-label="主要導覽">
+    <a href="/" class="nav-logo"><div class="nav-logo-mark"><img src="/assets/icons/icon-192.png" alt="常溫編集所 Logo" width="32" height="32"></div><span class="nav-logo-text">常溫編集所</span></a>
+    <ul class="nav-links">
+      <li><a href="/">首頁</a></li>
+      <li class="nav-has-sub">
+        <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
+          <a href="/tools/" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
+          </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
+          <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
+          </a>
+        </div>
+      </li>
+      <li><a href="/articles/" class="active">文章專區</a></li>
+      <li><a href="/about">關於我</a></li>
+      <li><a href="/knoted" class="nav-cta nav-cta-knoted">KNOTED</a></li>
+      <li><a href="/courses/" class="nav-cta">常溫學苑</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單"><i class="ph ph-list" aria-hidden="true"></i></button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
+    <ul>
+      <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
+      <li class="drawer-has-sub">
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li><a href="/articles/" class="drawer-link active"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-ctas">
+      <a href="/knoted" class="mobile-drawer-cta knoted"><i class="ph ph-storefront" aria-hidden="true"></i> KNOTED</a>
+      <a href="/courses/" class="mobile-drawer-cta"><i class="ph ph-graduation-cap" aria-hidden="true"></i> 常溫學苑</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/articles/">文章專區</a> / <span>程式與自動化</span></div>
+  <article class="post-article">
+    <header class="post-head">
+      <span class="tag">程式與自動化</span>
+      <h1>Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構</h1>
+      <div class="post-meta"><span>2026.12.17</span><span>·</span><span>約 7 分鐘閱讀</span><span>·</span><span>作者：廖瑋群 Daniel Liao</span></div>
+    </header>
+    <p class="lead">許多一人公司與店家以為開發 LINE 官方帳號自動預約、關鍵字查庫存或客戶名單收集系統，一定得每月花錢租 AWS 主機並請工程師架後端資料庫。其實 Google 免費提供的 Google Apps Script（GAS）內建 HTTPS Webhook 網址，只要 30 行 JavaScript 就能把 Google 試算表變成你的全自動雲端後台！</p>
+    
+    <div class="svg-diagram-box">
+      <div class="svg-diagram-head">
+        <span class="svg-diagram-title">圖解：0 元免租主機！LINE 官方帳號 × GAS Webhook × Google 試算表自動化資料流</span>
+        <span class="svg-diagram-badge">Serverless Webhook Flow</span>
+      </div>
+      <svg viewBox="0 0 680 165" role="img" aria-label="LINE Webhook 與 Google Apps Script 自動化架構圖">
+        <rect width="680" height="165" rx="12" fill="#faf8f5"/>
+        <rect x="20" y="38" width="138" height="88" rx="10" fill="#1e3a2f"/>
+        <text x="89" y="72" font-size="13" font-weight="700" fill="#86efac" text-anchor="middle" font-family="Noto Sans TC,sans-serif">1. LINE 使用者</text>
+        <text x="89" y="94" font-size="11.5" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">傳送「預約 0912...」</text>
+        <text x="89" y="112" font-size="10.5" fill="#cbd5e1" text-anchor="middle" font-family="Noto Sans TC,sans-serif">觸發 Webhook POST</text>
+
+        <text x="176" y="86" font-size="16" font-weight="700" fill="#a36d60" text-anchor="middle">→</text>
+
+        <rect x="194" y="38" width="155" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="271" y="68" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle" font-family="Noto Sans TC,sans-serif">2. JSON Payload</text>
+        <text x="271" y="90" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas,monospace">events[0].replyToken</text>
+        <text x="271" y="108" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas,monospace">events[0].message.text</text>
+
+        <text x="367" y="86" font-size="16" font-weight="700" fill="#a36d60" text-anchor="middle">→</text>
+
+        <rect x="385" y="38" width="135" height="88" rx="10" fill="#26404d"/>
+        <text x="452" y="70" font-size="12.5" font-weight="700" fill="#e2c29d" text-anchor="middle" font-family="Noto Sans TC,sans-serif">3. GAS doPost(e)</text>
+        <text x="452" y="92" font-size="11" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">JSON.parse 解析</text>
+        <text x="452" y="110" font-size="10.5" fill="#cbd5e1" text-anchor="middle" font-family="Noto Sans TC,sans-serif">Regex 擷取欄位</text>
+
+        <text x="536" y="86" font-size="16" font-weight="700" fill="#a36d60" text-anchor="middle">⇄</text>
+
+        <rect x="552" y="38" width="110" height="88" rx="10" fill="#4b7b66"/>
+        <text x="607" y="72" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">4. 試算表資料庫</text>
+        <text x="607" y="94" font-size="11" fill="#eef6f2" text-anchor="middle" font-family="Noto Sans TC,sans-serif">appendRow 寫入</text>
+        <text x="607" y="112" font-size="10.5" fill="#d8ebe2" text-anchor="middle" font-family="Noto Sans TC,sans-serif">0 元秒回 Flex 圖卡</text>
+      </svg>
+      <div class="svg-diagram-cap">關鍵省錢眉角：使用 Webhook 當下附贈的 replyToken 呼叫 Reply API 回覆客人，完全不計入 LINE 官方帳號每月付費推播則數！</div>
+    </div>
+
+    <h2>一、為什麼 GAS 部署更新程式碼後，LINE 卻還在跑舊版邏輯？</h2>
+    <p>這是 90% 初學者第一次寫 GAS Web App 必踩的坑：在 Google Apps Script 點選「部署 → 管理部署作業」修改程式碼後，必須明確選擇<strong>「建立新版本（New Version）」</strong>而非僅儲存草稿，否則原本那串以 <code>/exec</code> 結尾的 Webhook 網址永遠只會執行舊版快照！</p>
+
+    <h2>二、先在本地格式化看懂 JSON 階層，再動手寫取值路徑</h2>
+    <p>LINE 傳來的 Webhook JSON 是一個多層巢狀物件（而且同一秒可能包含多筆 <code>events</code> 陣列，或客人傳貼圖時沒有 <code>message.text</code> 欄位）。養成好習慣：先把 Log 抓到的 JSON 貼進<strong>本地端 JSON 格式化檢視器</strong>展開確認欄位階層，並在程式碼加上 <code>if (!event || event.type !== 'message') return;</code> 防護，你的自動化系統就會穩如泰山。</p>
+    <div class="tool-cta" style="background:#243830;color:#fdfbf7;border-radius:16px;padding:24px 26px;margin:28px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="max-width:480px">
+        <div style="font-size:11px;letter-spacing:0.16em;color:#e2c29d;text-transform:uppercase;font-weight:700;margin-bottom:4px">Developer Tool · 本地端除錯神器</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:4px">JSON 格式化驗證＆LINE Webhook Payload 檢視器</div>
+        <div style="font-size:13.5px;color:#d2ded8;line-height:1.65">內建 LINE Webhook 事件與 Flex Message 標準結構範本，100% 本地端驗證不外洩 Token！</div>
+      </div>
+      <a href="/json-formatter" style="background:#e2c29d;color:#1b2420;padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap">立即開啟工具 →</a>
+    </div>
+    <h2>常見問題 FAQ</h2>
+    <h3>Q：用 Reply API 回覆跟 Push API 主動推播在費用上有什麼差別？</h3><p>差別極大！只要是客人主動傳訊息或點選圖文選單觸發 Webhook，你在 30 秒內拿該次事件的 replyToken 呼叫 Reply API 回覆（最多可一次回 5 個氣泡或 Flex 圖卡），「完全免費、不扣每月訊息額度」！只有半夜排程主動呼叫 Push API 推播提醒，才會計入官方帳號免費 200 則／付費額度。</p>
+    <h3>Q：GAS 當作 LINE Webhook 會有執行次數或速度限制嗎？</h3><p>免費版 Google 帳號每天可處理數千次輕量 Webhook 請求，對中小型品牌、診所預約、課程客服與內部通知綽綽有餘；若未來單日互動破萬筆，再無痛遷移至 Cloudflare Workers 即可。</p>
+    <hr style="border:none;border-top:1px solid var(--cream-dark);margin:32px 0">
+    <p style="font-size:14px">延伸學習路線：<a href="/coding-roadmap"><strong>💻 常溫程式開發與自動化學習地圖 →</strong></a> ｜ 搭配系統課：<a href="/courses/gas_line_systems"><strong>《GAS × LINE@ 十大功能系統完全手冊》 →</strong></a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <p>© 2026 常溫編集所 Ambient Edit Studio</p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/tools/">全部工具 (92)</a><a href="/articles/">文章專區 (144)</a><a href="/courses/">常溫學苑</a><a href="/privacy">隱私權政策</a></p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
+  if(t&&d){
+    var ic=t.querySelector('i');
+    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
+    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
+    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  }
+})();
+</script>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/profile-drawer.js" defer></script>
+</body>
+</html>

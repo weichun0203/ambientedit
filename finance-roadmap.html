@@ -294,7 +294,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261216b">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
 
   <style>
     .rm-wrap { max-width: 1160px; margin: 0 auto; padding: 20px 24px 84px; font-family: 'Noto Sans TC', 'PingFang TC', sans-serif; }
@@ -618,14 +618,27 @@
       <li><a href="/">首頁</a></li>
       <li class="nav-has-sub">
         <a href="/tools/" class="nav-sub-trigger active" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
-        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
           <a href="/tools/" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧰</span>
-            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
           </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
           <a href="/finance-roadmap" class="nav-sub-item active" role="menuitem" aria-current="page">
             <span class="nav-sub-icon" aria-hidden="true">🧭</span>
-            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
           </a>
         </div>
       </li>
@@ -641,10 +654,15 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽選單">
     <ul>
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
-      <li><a href="/articles/" class="drawer-link"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
       <li class="drawer-has-sub">
-        <a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a>
-        <a href="/finance-roadmap" class="drawer-link drawer-sublink active" aria-current="page"><span>↳ 🧭 理財學習地圖（7 階段路線）</span><span aria-hidden="true">→</span></a>
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink active" aria-current="page"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
@@ -658,6 +676,37 @@
 
 <main class="rm-wrap">
   <div class="breadcrumb" style="margin-top:4px"><a href="/">首頁</a> / <a href="/tools/">全部工具箱</a> / <span>常溫理財全景學習地圖</span></div>
+
+  <nav class="rm-suite-nav" aria-label="四大領域階段式學習地圖切換" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0 18px;">
+    <a href="/finance-roadmap" aria-current="page" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;text-decoration:none;border:1.5px solid #243830;background:#243830;color:#fdfbf7;box-shadow:0 6px 18px rgba(36,56,48,0.16);transition:all .18s;">
+      <span style="font-size:19px;line-height:1;flex-shrink:0;">🧭</span>
+      <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3;">
+        <strong style="font-size:13px;font-weight:700;color:#ffffff;">理財學習地圖</strong>
+        <small style="font-size:11px;color:#d3e0da;">7 階段財商與投資</small>
+      </span>
+    </a>
+    <a href="/psychology-roadmap" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;text-decoration:none;border:1.5px solid var(--cream-dark,#ede7df);background:#ffffff;color:var(--charcoal,#2c2826);box-shadow:0 2px 8px rgba(44,40,38,0.03);transition:all .18s;">
+      <span style="font-size:19px;line-height:1;flex-shrink:0;">🧠</span>
+      <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3;">
+        <strong style="font-size:13px;font-weight:700;color:var(--charcoal,#2c2826);">心理學學習地圖</strong>
+        <small style="font-size:11px;color:var(--gray,#6b625f);">6 階段關係與認知</small>
+      </span>
+    </a>
+    <a href="/design-roadmap" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;text-decoration:none;border:1.5px solid var(--cream-dark,#ede7df);background:#ffffff;color:var(--charcoal,#2c2826);box-shadow:0 2px 8px rgba(44,40,38,0.03);transition:all .18s;">
+      <span style="font-size:19px;line-height:1;flex-shrink:0;">🎨</span>
+      <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3;">
+        <strong style="font-size:13px;font-weight:700;color:var(--charcoal,#2c2826);">設計學習地圖</strong>
+        <small style="font-size:11px;color:var(--gray,#6b625f);">6 階段排版與視覺</small>
+      </span>
+    </a>
+    <a href="/coding-roadmap" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;text-decoration:none;border:1.5px solid var(--cream-dark,#ede7df);background:#ffffff;color:var(--charcoal,#2c2826);box-shadow:0 2px 8px rgba(44,40,38,0.03);transition:all .18s;">
+      <span style="font-size:19px;line-height:1;flex-shrink:0;">💻</span>
+      <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3;">
+        <strong style="font-size:13px;font-weight:700;color:var(--charcoal,#2c2826);">程式學習地圖</strong>
+        <small style="font-size:11px;color:var(--gray,#6b625f);">6 階段前端與自動化</small>
+      </span>
+    </a>
+  </nav>
 
   <!-- Hero -->
   <section class="rm-hero" aria-labelledby="rm-h1">
@@ -2162,7 +2211,7 @@
 
 <footer class="site-footer">
   <p>© 2026 常溫編集所 Ambient Edit Studio · 把複雜的計算交給程式，將時間留給生活中的美好事物。</p>
-  <p style="margin-top:8px"><a href="/">首頁</a><a href="/finance-roadmap">理財學習地圖</a><a href="/tools/">全部工具 (88)</a><a href="/articles/">文章專區 (141)</a><a href="/courses/">常溫學苑 (43堂課)</a><a href="/privacy">隱私權政策</a></p>
+  <p style="margin-top:8px"><a href="/">首頁</a><a href="/finance-roadmap">理財學習地圖</a><a href="/tools/">全部工具 (92)</a><a href="/articles/">文章專區 (144)</a><a href="/courses/">常溫學苑 (43堂課)</a><a href="/privacy">隱私權政策</a></p>
 </footer>
 
 <div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">

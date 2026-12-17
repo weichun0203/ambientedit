@@ -7,11 +7,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>文章專區｜常溫編集所 Ambient Edit — 理財投資、決策思考、商業設計與生活專欄</title>
-  <meta name="description" content="常溫編集所文章專區：收錄 141 篇涵蓋 K 線入門、ETF 股債再平衡、退休金 4% 法則、定期定額、買車成本、接案報價、QR Code 導流、圖卡排版、微習慣、決策疲勞、鄧巴數字與陪病照護的深度專欄，每篇搭配免費線上工具立即試算。">
+  <meta name="description" content="常溫編集所文章專區：收錄 144 篇涵蓋 K 線入門、ETF 股債再平衡、退休金 4% 法則、定期定額、買車成本、接案報價、QR Code 導流、圖卡排版、微習慣、決策疲勞、鄧巴數字與陪病照護的深度專欄，每篇搭配免費線上工具立即試算。">
   <link rel="canonical" href="https://ambientedit.com/articles/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="文章專區｜常溫編集所 Ambient Edit — 理財投資、決策思考、商業設計與生活專欄">
-  <meta property="og:description" content="把工具背後的觀念寫清楚：141 篇理財規劃、生產力決策、商業設計與關係專欄，每篇搭配免費線上工具立即試算。">
+  <meta property="og:description" content="把工具背後的觀念寫清楚：144 篇理財規劃、生產力決策、商業設計與關係專欄，每篇搭配免費線上工具立即試算。">
   <meta property="og:url" content="https://ambientedit.com/articles/">
   <meta property="og:site_name" content="常溫編集所 Ambient Edit Studio">
   <meta property="og:locale" content="zh_TW">
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261216b">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,6 +39,9 @@
     "url": "https://ambientedit.com/"
   },
   "blogPost": [
+    { "@type": "BlogPosting", "headline": "Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e)、JSON Payload 解析與免伺服器自動化架構", "url": "https://ambientedit.com/articles/gas-line-webhook-json-api-guide", "datePublished": "2026-12-17" },
+    { "@type": "BlogPosting", "headline": "網頁排版不再靠感覺微調！圖解「CSS Flexbox vs Grid 選擇時機」與 8pt 網格系統實戰", "url": "https://ambientedit.com/articles/css-flexbox-grid-8pt-layout-guide", "datePublished": "2026-12-17" },
+    { "@type": "BlogPosting", "headline": "不會後端也能寫出實用網頁小工具！圖解 HTML + Vanilla JS「狀態管理、DOM 即時試算與 localStorage 本機儲存」三層架構", "url": "https://ambientedit.com/articles/javascript-dom-localstorage-tool-guide", "datePublished": "2026-12-17" },
     { "@type": "BlogPosting", "headline": "股災跌 20% 就失眠想砍倉？圖解真實「投資風險承受度」兩大維度與睡得著的股債黃金比例", "url": "https://ambientedit.com/articles/investor-risk-tolerance-stock-bond-ratio", "datePublished": "2026-12-16" },
     { "@type": "BlogPosting", "headline": "高股息領現金再買回，為什麼追不上市值型複利？圖解「配息稅費拖累（Tax Drag）」與總報酬真相", "url": "https://ambientedit.com/articles/drip-dividend-reinvestment-tax-drag", "datePublished": "2026-12-16" },
     { "@type": "BlogPosting", "headline": "好公司買太貴一樣賠錢！圖解「本益比河流圖」與現金流折現（DCF）安全邊際估價法", "url": "https://ambientedit.com/articles/dcf-valuation-pe-river-chart-guide", "datePublished": "2026-12-16" },
@@ -198,14 +201,27 @@
       <li><a href="/">首頁</a></li>
       <li class="nav-has-sub">
         <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
-        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
           <a href="/tools/" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧰</span>
-            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
           </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
           <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧭</span>
-            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
           </a>
         </div>
       </li>
@@ -224,10 +240,15 @@
     <ul>
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
       <li class="drawer-has-sub">
-        <a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a>
-        <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財學習地圖（7 階段路線）</span><span aria-hidden="true">→</span></a>
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link active" aria-current="page"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
@@ -249,16 +270,20 @@
 </header>
 
 <main class="wrap-wide">
-      <a href="/finance-roadmap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;margin:0 0 22px;border-radius:16px;background:linear-gradient(135deg,#243830 0%,#304a3f 100%);color:#f7f3ee;text-decoration:none;box-shadow:0 10px 26px rgba(36,56,48,0.14);">
-      <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-        <span style="width:42px;height:42px;border-radius:12px;background:rgba(226,194,157,0.18);border:1px solid rgba(226,194,157,0.4);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🧭</span>
-        <div style="min-width:0;">
-          <div style="font-size:11.5px;letter-spacing:0.08em;color:#e2c29d;font-weight:600;margin-bottom:3px;">FINANCE LEARNING ROADMAP · 7 大階段循序修煉</div>
-          <div style="font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;">常溫理財全景學習地圖：串聯 25 堂理財課 × 47 款試算工具 × 67 篇圖解專欄</div>
+      <div class="ae-roadmaps-suite-banner" style="padding:18px 22px;margin:0 0 22px;border-radius:18px;background:linear-gradient(135deg,#243830 0%,#2b2927 100%);color:#f7f3ee;box-shadow:0 10px 26px rgba(36,56,48,0.14);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.12em;color:#e2c29d;font-weight:700;margin-bottom:2px;">LEARNING ROADMAPS · 常溫四大領域階段式學習地圖</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;">串聯全站 43 堂系統課程 × 92 款實作工具 × 144 篇圖解專欄，按階段打勾推進！</div>
         </div>
       </div>
-      <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:#e2c29d;color:#1f2e28;font-size:12.5px;font-weight:700;white-space:nowrap;">開啟學習地圖 →</span>
-    </a>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+        <a href="/finance-roadmap" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(226,194,157,0.32);color:#fff;text-decoration:none;font-size:13px;font-weight:600;"><span>🧭 理財學習地圖（7 階）</span><span style="color:#e2c29d">→</span></a>
+        <a href="/psychology-roadmap" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(226,194,157,0.32);color:#fff;text-decoration:none;font-size:13px;font-weight:600;"><span>🧠 心理學學習地圖（6 階）</span><span style="color:#e2c29d">→</span></a>
+        <a href="/design-roadmap" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(226,194,157,0.32);color:#fff;text-decoration:none;font-size:13px;font-weight:600;"><span>🎨 設計學習地圖（6 階）</span><span style="color:#e2c29d">→</span></a>
+        <a href="/coding-roadmap" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(226,194,157,0.32);color:#fff;text-decoration:none;font-size:13px;font-weight:600;"><span>💻 程式學習地圖（6 階）</span><span style="color:#e2c29d">→</span></a>
+      </div>
+    </div>
   <!-- 精選置頂文章 -->
   <a class="featured-post" href="/articles/retirement-4-percent-rule">
     <div>
@@ -287,19 +312,49 @@
   <div class="blog-toolbar">
     <div class="blog-search-wrap">
       <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" id="blog-search" class="blog-search" placeholder="搜尋 141 篇專欄文章（例：K線、ETF再平衡、報價單、QR Code、圖卡、微習慣、決策疲勞、朋友圈、陪病）…" aria-label="搜尋專欄文章">
+      <input type="search" id="blog-search" class="blog-search" placeholder="搜尋 144 篇專欄文章（例：K線、ETF再平衡、報價單、QR Code、圖卡、微習慣、決策疲勞、朋友圈、陪病）…" aria-label="搜尋專欄文章">
     </div>
     <div class="cat-filter" role="tablist" aria-label="文章分類篩選">
-      <button type="button" class="on" data-f="all">全部文章 (141)</button>
+      <button type="button" class="on" data-f="all">全部文章 (144)</button>
       <button type="button" data-f="finance">理財投資 (58)</button>
-      <button type="button" data-f="productivity">生產力與決策 (26)</button>
-      <button type="button" data-f="business">商業與設計 (25)</button>
+      <button type="button" data-f="productivity">生產力與決策 (28)</button>
+      <button type="button" data-f="business">商業與設計 (26)</button>
       <button type="button" data-f="relationship">感情、職涯與關係 (32)</button>
     </div>
   </div>
 
   <!-- 29 篇專欄文章列表 -->
   <div class="post-grid" id="posts">
+    <a class="post-card" data-cat="productivity" href="/articles/gas-line-webhook-json-api-guide">
+      <div class="post-card-top">
+        <span class="tag">程式與自動化</span>
+        <i class="ph ph-webhooks-logo icon" aria-hidden="true"></i>
+      </div>
+      <h2>Google Apps Script 串接 LINE Webhook 入門：一張圖看懂 doPost(e) 與 JSON 解析</h2>
+      <p>不用租雲端主機也能打造 LINE 自動預約與查單機器人！圖解 Webhook 事件流、replyToken 與試算表資料庫寫入架構。</p>
+      <span class="tool-pill"><i class="ph ph-wrench" aria-hidden="true"></i> 搭配工具：JSON 格式化驗證＆LINE Webhook Payload 檢視器</span>
+      <div class="meta"><span>2026.12.17</span><span>約 7 分鐘閱讀</span></div>
+    </a>
+    <a class="post-card" data-cat="business" href="/articles/css-flexbox-grid-8pt-layout-guide">
+      <div class="post-card-top">
+        <span class="tag">設計與前端排版</span>
+        <i class="ph ph-layout icon" aria-hidden="true"></i>
+      </div>
+      <h2>網頁排版不再靠感覺微調！圖解「CSS Flexbox vs Grid 選擇時機」與 8pt 網格系統</h2>
+      <p>導覽列用 Flexbox、卡片牆用 CSS Grid！學會一行免 Media Query 自動響應桌機與窄手機的現代佈局公式。</p>
+      <span class="tool-pill"><i class="ph ph-wrench" aria-hidden="true"></i> 搭配工具：CSS Flexbox / Grid 響應式排版＆8pt 間距代碼產生器</span>
+      <div class="meta"><span>2026.12.17</span><span>約 7 分鐘閱讀</span></div>
+    </a>
+    <a class="post-card" data-cat="productivity" href="/articles/javascript-dom-localstorage-tool-guide">
+      <div class="post-card-top">
+        <span class="tag">前端開發實戰</span>
+        <i class="ph ph-code icon" aria-hidden="true"></i>
+      </div>
+      <h2>不會後端也能寫出實用網頁小工具！圖解 Vanilla JS「狀態、即時試算與 localStorage」三層架構</h2>
+      <p>不用裝龐大框架！看懂單一 HTML 檔案如何靠純淨 JavaScript 完成即時互動試算、Regex 防呆與本機自動記憶。</p>
+      <span class="tool-pill"><i class="ph ph-wrench" aria-hidden="true"></i> 搭配工具：JavaScript / GAS 正規表達式即時測試＆代碼產生器</span>
+      <div class="meta"><span>2026.12.17</span><span>約 7 分鐘閱讀</span></div>
+    </a>
     <a class="post-card" data-cat="finance" href="/articles/investor-risk-tolerance-stock-bond-ratio">
       <div class="post-card-top">
         <span class="tag">理財投資 · 行為財務學</span>

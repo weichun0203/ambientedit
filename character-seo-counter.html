@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261216b">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -265,14 +265,27 @@
       <li><a href="/">首頁</a></li>
       <li class="nav-has-sub">
         <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
-        <div class="nav-submenu" role="menu" aria-label="全部工具子選單">
+        <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
           <a href="/tools/" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧰</span>
-            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>88 款免費線上計算與決策工具</small></span>
+            <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>92 款免費線上計算與決策工具</small></span>
           </a>
+          <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
           <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
             <span class="nav-sub-icon" aria-hidden="true">🧭</span>
-            <span class="nav-sub-text"><strong>常溫理財學習地圖</strong><small>7 階段串聯 25 堂課 × 47 工具 × 67 專欄</small></span>
+            <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
+          </a>
+          <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
+          </a>
+          <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
+          </a>
+          <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
+            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
           </a>
         </div>
       </li>
@@ -289,10 +302,15 @@
     <ul>
       <li><a href="/" class="drawer-link"><span>常溫首頁</span><span aria-hidden="true">→</span></a></li>
       <li class="drawer-has-sub">
-        <a href="/tools/" class="drawer-link"><span>全部工具 (88)</span><span aria-hidden="true">→</span></a>
-        <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財學習地圖（7 階段路線）</span><span aria-hidden="true">→</span></a>
+        <a href="/tools/" class="drawer-link"><span>全部工具 (92)</span><span aria-hidden="true">→</span></a>
+        <div class="drawer-subgrid">
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+        </div>
       </li>
-      <li><a href="/articles/" class="drawer-link"><span>文章專區 (141)</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/articles/" class="drawer-link"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/about" class="drawer-link"><span>關於常溫</span><span aria-hidden="true">→</span></a></li>
       <li><a href="/privacy" class="drawer-link"><span>隱私權政策</span><span aria-hidden="true">→</span></a></li>
     </ul>
@@ -315,7 +333,7 @@
     <div class="calc-panel">
       <h2><i class="ph ph-textbox" aria-hidden="true"></i> 貼上文章、腳本或社群貼文內容</h2>
       <div class="field">
-        <textarea id="cs-text" rows="8" style="width:100%;padding:12px;border:1px solid var(--cream-dark);border-radius:12px;background:#faf8f5;font-family:'Noto Sans TC',sans-serif;font-size:14px;line-height:1.75;resize:vertical" placeholder="在此輸入或貼上你的文章段落、短影音腳本、自傳或 Threads 貼文...">把複雜的計算交給程式，將時間留給生活中的美好事物。常溫編集所提供 78 款免費線上理財與決策工具，支援 Google SEO 結構化資料與 Mobile-First 響應式體驗，免登入即開即用！</textarea>
+        <textarea id="cs-text" rows="8" style="width:100%;padding:12px;border:1px solid var(--cream-dark);border-radius:12px;background:#faf8f5;font-family:'Noto Sans TC',sans-serif;font-size:14px;line-height:1.75;resize:vertical" placeholder="在此輸入或貼上你的文章段落、短影音腳本、自傳或 Threads 貼文...">把複雜的計算交給程式，將時間留給生活中的美好事物。常溫編集所提供 92 款免費線上理財與決策工具，支援 Google SEO 結構化資料與 Mobile-First 響應式體驗，免登入即開即用！</textarea>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
         <button type="button" class="act-btn" id="cs-space"><i class="ph ph-magic-wand" aria-hidden="true"></i> 中英數自動補空格美化</button>
@@ -404,7 +422,7 @@
       <a href="/text-poster" class="ae-seo-rel-link">A4 文字排版與社群金句圖卡產生器</a>
       <a href="/reading-speed-goal" class="ae-seo-rel-link">年度閱讀計畫與每日頁數計算機</a>
       <a href="/aspect-ratio-sizer" class="ae-seo-rel-link">社群圖卡尺寸速查＆圖片長寬比例換算器</a>
-      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 88 款免費工具 →</a>
+      <a href="/tools/" class="ae-seo-rel-link">瀏覽全部 92 款免費工具 →</a>
     </div>
     <div class="ae-seo-kw-row" aria-label="相關搜尋主題"><span class="ae-seo-kw">#字數計算線上</span><span class="ae-seo-kw">#中文字數統計工具</span><span class="ae-seo-kw">#SEO標題長度檢測</span><span class="ae-seo-kw">#Meta Description字數檢查</span><span class="ae-seo-kw">#Threads字數限制計算</span><span class="ae-seo-kw">#文章閱讀時間計算器</span><span class="ae-seo-kw">#演講稿口播時間換算</span><span class="ae-seo-kw">#中英文自動加空格工具</span><span class="ae-seo-kw">#免費文案排版工具</span></div>
   </div>

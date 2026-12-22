@@ -13,7 +13,7 @@
   <meta name="keywords" content="股票質押最佳成數, 股票質押槓桿試算, 買進再設質維持率, 質押130%追繳補錢計算, 166%維持率回補試算, ETF質押複利計算機, 股票質押負利差風險, 半凱利槓桿比例, 台股不限用途款項借貸試算">
   <link rel="canonical" href="https://ambientedit.com/stock-pledge-leverage">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#d4a59a">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icons/icon-192.png">
 
@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="免費台灣股市專用「股票質押與槓桿最佳平衡試算儀表板」：比較單純質押 vs 買進再設質維持率差異，結合抗股災爆倉紅線、薪資現金流防線與半凱利公式自動算出最佳安全質押成數，內建多年度淨資產複利折線圖與跌破 130% 補錢拉回 166% 救援試算！">
   <meta name="twitter:image" content="https://ambientedit.com/assets/og-cover.png">
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="ae-seo-jsonld">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -121,222 +121,200 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261222b">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/blog.css?v=20261222c">
 
   <style>
-    /* Modern Fintech Dashboard Scoping & Tabular Numerals */
-    .fintech-page-bg {
-      background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 45%, #f7f3ee 100%);
-      font-family: 'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif;
-      color: #0f172a;
+    /* =====================================================================
+       Ambient Minimalism Design System Tokens (100% Aligned with Site)
+       ===================================================================== */
+    .tool-wrap { max-width: 1260px; margin: 0 auto; padding: 24px 24px 44px; }
+    .tool-hero { text-align: center; padding: 16px 0 28px; }
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rose-text);
+      background: rgba(212, 165, 154, 0.18); padding: 5px 14px; border-radius: 999px; font-weight: 600;
     }
-    .fintech-hero {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 20px 20px 10px;
+    .tool-hero h1 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(25px, 4.2vw, 36px); font-weight: 600; margin: 12px 0 10px;
+      line-height: 1.32; color: var(--charcoal); letter-spacing: 0.04em;
     }
-    .fh-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #134e4a 100%);
-      color: #f8fafc;
-      border-radius: 22px;
-      padding: 28px 32px;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .fh-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #5eead4;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(94, 234, 212, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .fh-banner h1 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(22px, 3.2vw, 31px);
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-    .fh-banner p {
-      font-size: 14px;
-      color: #cbd5e1;
-      max-width: 760px;
-      line-height: 1.7;
+    .tool-hero p {
+      max-width: 700px; margin: 0 auto; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14.5px; color: var(--charcoal-soft); line-height: 1.78;
     }
 
-    /* React Dashboard Styles */
+    /* React Dashboard Container */
     .sp-shell {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 12px 20px 44px;
+      font-family: 'Noto Sans TC', 'PingFang TC', sans-serif;
       font-variant-numeric: tabular-nums;
+      color: var(--charcoal);
     }
+
+    /* Top Preset Strip */
     .sp-preset-bar {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 13px 18px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 4px 20px rgba(44, 40, 38, 0.04);
     }
     .sp-preset-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sp-preset-label {
-      font-size: 12.5px; font-weight: 700; color: #475569;
+      font-size: 12.5px; font-weight: 700; color: var(--charcoal-soft);
       display: inline-flex; align-items: center; gap: 5px;
     }
     .sp-preset-btn {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 13px; border-radius: 999px;
-      border: 1px solid #cbd5e1; background: #f8fafc;
-      font-size: 12.5px; font-weight: 600; color: #1e293b;
-      cursor: pointer; transition: all 0.16s ease;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--cream-dark); background: #faf8f5;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12.5px; font-weight: 600; color: var(--charcoal-soft);
+      cursor: pointer; transition: all 0.18s ease;
     }
-    .sp-preset-btn:hover { border-color: #0f766e; background: #f0fdfa; }
+    .sp-preset-btn:hover { border-color: var(--rose); background: #ffffff; color: var(--charcoal); }
     .sp-preset-btn.active {
-      background: #0f172a; border-color: #0f172a; color: #ffffff;
+      background: var(--charcoal); border-color: var(--charcoal); color: var(--cream);
     }
     .sp-preset-tag {
-      font-size: 10.5px; padding: 1px 7px; border-radius: 999px;
-      background: rgba(15, 118, 110, 0.12); color: #0f766e; font-weight: 700;
+      font-size: 10.5px; padding: 1px 8px; border-radius: 999px;
+      background: rgba(212, 165, 154, 0.22); color: var(--rose-text); font-weight: 700;
     }
-    .sp-preset-btn.active .sp-preset-tag { background: rgba(94, 234, 212, 0.2); color: #5eead4; }
+    .sp-preset-btn.active .sp-preset-tag { background: rgba(226, 194, 157, 0.22); color: #e2c29d; }
     .sp-reset-btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 14px; border-radius: 999px;
-      border: 1px solid #cbd5e1; background: #ffffff;
-      font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer;
+      border: 1px solid var(--cream-dark); background: #faf8f5;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12.5px; font-weight: 600; color: var(--gray); cursor: pointer; transition: all 0.18s;
     }
-    .sp-reset-btn:hover { border-color: #0f172a; color: #0f172a; background: #f8fafc; }
+    .sp-reset-btn:hover { border-color: var(--charcoal); color: var(--charcoal); background: #ffffff; }
 
-    /* Negative Spread Alert */
+    /* Ambient Brick-Red Negative Spread Alert (DESIGN_SYSTEM §2.3.3) */
     .sp-neg-alert {
-      background: #fef2f2;
-      border: 1.5px solid #f87171;
-      border-left: 6px solid #dc2626;
+      background: #fdf2f0;
+      border: 1px solid #e8c0ba;
+      border-left: 5px solid #a94438;
       border-radius: 16px;
-      padding: 15px 18px;
-      margin-bottom: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: flex-start;
       gap: 13px;
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.08);
+      box-shadow: 0 6px 20px rgba(169, 68, 56, 0.06);
     }
-    .sp-neg-icon { color: #dc2626; flex-shrink: 0; margin-top: 2px; }
-    .sp-neg-body strong { display: block; font-size: 14.5px; color: #991b1b; margin-bottom: 3px; }
-    .sp-neg-body p { font-size: 13px; color: #7f1d1d; line-height: 1.65; margin: 0; }
+    .sp-neg-icon { color: #a94438; flex-shrink: 0; margin-top: 2px; }
+    .sp-neg-body strong { display: block; font-size: 14.5px; color: #8c342a; margin-bottom: 4px; }
+    .sp-neg-body p { font-size: 13px; color: #5c3a36; line-height: 1.7; margin: 0; }
 
     /* 2-Column Main Grid */
     .sp-main-grid {
       display: grid;
-      grid-template-columns: 390px minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: 385px minmax(0, 1fr);
+      gap: 22px;
       align-items: start;
     }
 
     /* Left Input Panel */
     .sp-left-panel {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 6px 24px rgba(44, 40, 38, 0.05);
       position: sticky;
-      top: 72px;
+      top: 74px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 16px;
     }
     .sp-panel-head {
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--cream-dark);
     }
     .sp-panel-head h2 {
-      font-size: 16px; font-weight: 700; color: #0f172a;
-      display: flex; align-items: center; gap: 7px; margin-bottom: 2px;
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 17.5px; font-weight: 700; color: var(--charcoal);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 3px;
     }
-    .sp-panel-head span { font-size: 12px; color: #64748b; }
+    .sp-panel-head span { font-size: 12px; color: var(--gray); }
 
     .sp-ctrl { display: flex; flex-direction: column; gap: 6px; }
     .sp-ctrl-stress {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 13px;
+      background: #faf8f5; border: 1px solid #e6dfd7; border-radius: 14px; padding: 13px 14px;
     }
-    .sp-stress-subhead { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+    .sp-stress-subhead { font-family: 'Noto Serif TC', serif; font-size: 13.5px; font-weight: 700; color: var(--charcoal); }
     .sp-ctrl-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .sp-ctrl-top label {
-      font-size: 13px; font-weight: 600; color: #1e293b;
-      display: inline-flex; align-items: center; gap: 4px; line-height: 1.35;
+      font-size: 13px; font-weight: 600; color: var(--charcoal-soft);
+      display: inline-flex; align-items: center; gap: 4px; line-height: 1.4;
     }
     .sp-ctrl-top label em {
-      font-style: italic; color: #0f766e; font-weight: 700; margin-left: 2px;
+      font-style: italic; color: var(--rose-text); font-weight: 700; margin-left: 2px;
     }
     .sp-num-box {
       display: inline-flex; align-items: center; gap: 4px;
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px;
-      padding: 4px 8px; flex-shrink: 0;
+      background: #faf8f5; border: 1px solid #dfd7cd; border-radius: 10px;
+      padding: 5px 9px; flex-shrink: 0; transition: border-color 0.18s, box-shadow 0.18s;
     }
-    .sp-num-box:focus-within { border-color: #0f766e; background: #ffffff; box-shadow: 0 0 0 2px rgba(15,118,110,0.15); }
+    .sp-num-box:focus-within {
+      border-color: #8da399; background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(141, 163, 153, 0.18);
+    }
     .sp-num-box input {
-      width: 96px; border: none; background: transparent; text-align: right;
-      font-size: 13.5px; font-weight: 700; color: #0f172a; outline: none;
+      width: 94px; border: none; background: transparent; text-align: right;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px; font-weight: 700; color: var(--charcoal); outline: none;
+      font-variant-numeric: tabular-nums;
     }
-    .sp-num-box.sm input { width: 54px; }
-    .sp-prefix, .sp-suffix { font-size: 11.5px; font-weight: 600; color: #64748b; }
+    .sp-num-box.sm input { width: 52px; }
+    .sp-prefix, .sp-suffix { font-size: 11.5px; font-weight: 600; color: var(--gray); }
 
     .sp-range {
-      width: 100%; height: 6px; border-radius: 99px; accent-color: #0f766e; cursor: pointer;
+      width: 100%; height: 6px; border-radius: 99px; accent-color: var(--rose-dark); cursor: pointer;
     }
-    .sp-range-danger { accent-color: #dc2626; }
+    .sp-range-danger { accent-color: #a94438; }
     .sp-range-ends {
-      display: flex; justify-content: space-between; font-size: 11px; color: #64748b;
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--gray);
     }
 
     .sp-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sp-mode-btn {
-      text-align: left; padding: 10px 11px; border-radius: 12px;
-      border: 1.5px solid #e2e8f0; background: #f8fafc; cursor: pointer;
-      display: flex; flex-direction: column; gap: 3px; transition: all 0.16s;
+      text-align: left; padding: 11px 12px; border-radius: 12px;
+      border: 1.5px solid #e6dfd7; background: #faf8f5; cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px; transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
     }
-    .sp-mode-btn:hover { border-color: #94a3b8; }
+    .sp-mode-btn:hover { border-color: var(--rose); background: #ffffff; }
     .sp-mode-btn.on {
-      border-color: #0f766e; background: #f0fdfa;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+      border-color: #5b7a6b; background: #f2f7f4;
+      box-shadow: 0 0 0 2px rgba(141, 163, 153, 0.18);
     }
-    .sp-mode-btn strong { font-size: 12.5px; color: #0f172a; }
-    .sp-mode-btn small { font-size: 11px; color: #64748b; line-height: 1.4; }
+    .sp-mode-btn strong { font-size: 12.5px; color: var(--charcoal); }
+    .sp-mode-btn small { font-size: 11px; color: var(--gray); line-height: 1.45; }
 
-    .sp-quick-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .sp-quick-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
     .sp-qtag {
-      padding: 4px 9px; border-radius: 999px; border: 1px solid #cbd5e1;
-      background: #f8fafc; font-size: 11.5px; font-weight: 600; color: #334155; cursor: pointer;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #dfd7cd;
+      background: #faf8f5; font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11.5px; font-weight: 600; color: var(--charcoal-soft); cursor: pointer; transition: all 0.16s;
     }
-    .sp-qtag:hover { border-color: #0f766e; }
-    .sp-qtag.on { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    .sp-qtag:hover { border-color: var(--rose-dark); background: #ffffff; }
+    .sp-qtag.on { background: var(--charcoal); border-color: var(--charcoal); color: var(--cream); }
 
     /* Right Dashboard */
-    .sp-right-dash { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .sp-right-dash { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
     /* 5 KPI Cards */
     .sp-kpi-grid {
@@ -346,86 +324,90 @@
     }
     .sp-kpi-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 15px 15px 14px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--cream-dark);
+      border-radius: 16px;
+      padding: 16px 15px 14px;
+      box-shadow: 0 4px 18px rgba(44, 40, 38, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
       min-width: 0;
     }
+    /* Deep Forest Ink × Champagne Gold Hero Card (DESIGN_SYSTEM §2.3.2 & .result-hero.sage) */
     .sp-kpi-highlight {
-      background: linear-gradient(155deg, #0f172a 0%, #134e4a 100%);
-      color: #ffffff;
-      border-color: #0f766e;
+      background: linear-gradient(135deg, #243830 0%, #1b2420 100%);
+      color: var(--cream);
+      border-color: rgba(226, 194, 157, 0.32);
     }
     .sp-kpi-top {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
     }
     .sp-kpi-label {
-      font-size: 12px; font-weight: 600; color: #475569;
+      font-size: 12px; font-weight: 600; color: var(--gray);
       display: inline-flex; align-items: center; gap: 4px; line-height: 1.35;
     }
-    .sp-kpi-highlight .sp-kpi-label { color: #ccfbf1; }
+    .sp-kpi-highlight .sp-kpi-label { color: #b8d0c5; }
     .sp-kpi-val {
       font-size: clamp(22px, 2.2vw, 27px);
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.18;
+      font-variant-numeric: tabular-nums;
     }
-    .sp-kpi-highlight .sp-kpi-val { color: #5eead4; }
-    .sp-kpi-sub { font-size: 11.5px; color: #64748b; line-height: 1.45; }
+    .sp-kpi-highlight .sp-kpi-val { color: #e2c29d; }
+    .sp-kpi-sub { font-size: 11.5px; color: var(--gray); line-height: 1.45; }
     .sp-apply-btn {
-      width: 100%; padding: 6px 10px; border-radius: 999px; border: none;
-      background: #14b8a6; color: #042f2e; font-size: 12px; font-weight: 800;
-      cursor: pointer; transition: background 0.16s;
+      width: 100%; padding: 7px 11px; border-radius: 999px; border: none;
+      background: #e2c29d; color: #1b2420;
+      font-family: 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: background 0.18s, transform 0.18s;
     }
-    .sp-apply-btn:hover:not(:disabled) { background: #2dd4bf; }
-    .sp-apply-btn:disabled { background: rgba(255,255,255,0.16); color: #cbd5e1; cursor: default; }
+    .sp-apply-btn:hover:not(:disabled) { background: #edd2b2; transform: translateY(-1px); }
+    .sp-apply-btn:disabled { background: rgba(255,255,255,0.14); color: #b8d0c5; cursor: default; }
 
-    /* Traffic Light Risk Badges */
+    /* Low-Saturation Ambient Semantic Traffic-Light Badges (DESIGN_SYSTEM §2.3.3) */
     .sp-badge {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
     }
     .sp-dot { width: 7px; height: 7px; border-radius: 50%; }
-    .sp-badge-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .sp-badge-green .sp-dot { background: #10b981; }
-    .sp-badge-yellow { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .sp-badge-yellow .sp-dot { background: #f59e0b; }
-    .sp-badge-red { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .sp-badge-red .sp-dot { background: #ef4444; }
+    .sp-badge-green { background: #edf5f1; color: #2f6f55; border: 1px solid #b7d4c6; }
+    .sp-badge-green .sp-dot { background: #3d8b6c; }
+    .sp-badge-yellow { background: #fdf6ec; color: #9a6728; border: 1px solid #ebd3b0; }
+    .sp-badge-yellow .sp-dot { background: #c98a3c; }
+    .sp-badge-red { background: #fdf2f0; color: #a94438; border: 1px solid #e8c0ba; }
+    .sp-badge-red .sp-dot { background: #c45547; }
 
-    .sp-txt-emerald { color: #047857 !important; font-weight: 700; }
-    .sp-txt-amber { color: #b45309 !important; font-weight: 700; }
-    .sp-txt-red { color: #dc2626 !important; font-weight: 700; }
-    .sp-ico-emerald { color: #10b981; flex-shrink: 0; }
-    .sp-ico-blue { color: #0284c7; flex-shrink: 0; }
-    .sp-ico-amber { color: #d97706; flex-shrink: 0; }
+    .sp-txt-emerald { color: #2f6f55 !important; font-weight: 700; }
+    .sp-txt-amber { color: #9a6728 !important; font-weight: 700; }
+    .sp-txt-red { color: #a94438 !important; font-weight: 700; }
+    .sp-ico-emerald { color: #4b7b66; flex-shrink: 0; }
+    .sp-kpi-highlight .sp-ico-emerald { color: #e2c29d; }
+    .sp-ico-blue { color: #556b7a; flex-shrink: 0; }
+    .sp-ico-amber { color: #a36d60; flex-shrink: 0; }
 
     /* Dashboard Module Cards */
     .sp-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(44, 40, 38, 0.05);
     }
     .sp-card-head {
       display: flex; align-items: flex-start; justify-content: space-between;
       gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
     }
     .sp-card-head h3 {
-      font-size: 16px; font-weight: 700; color: #0f172a;
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 17px; font-weight: 700; color: var(--charcoal);
       display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
     }
-    .sp-card-head p { font-size: 13px; color: #64748b; line-height: 1.6; margin: 0; }
+    .sp-card-head p { font-size: 13px; color: var(--gray); line-height: 1.65; margin: 0; }
     .sp-bottleneck-pill {
-      background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
-      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+      background: rgba(212, 165, 154, 0.18); border: 1px solid rgba(163, 109, 96, 0.35); color: #8c4a3c;
+      font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 999px; white-space: nowrap;
     }
 
     /* 3 Red Lines Grid */
@@ -433,83 +415,87 @@
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
     }
     .sp-rl-box {
-      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px;
+      background: #faf8f5; border: 1.5px solid #e6dfd7; border-radius: 14px; padding: 15px;
     }
     .sp-rl-box.binding {
-      background: #fff1f2; border-color: #fb7185;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08);
+      background: #fdf5f3; border-color: #d4a59a;
+      box-shadow: 0 4px 16px rgba(163, 109, 96, 0.08);
     }
     .sp-rl-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
-    .sp-rl-name { font-size: 12.5px; font-weight: 700; color: #1e293b; display: inline-flex; align-items: center; gap: 4px; }
-    .sp-rl-tag { background: #e11d48; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
-    .sp-rl-num { font-size: 21px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .sp-rl-num small { font-size: 11px; font-weight: 600; color: #64748b; margin-left: 4px; }
-    .sp-rl-bar { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
-    .sp-rl-fill { height: 100%; background: #0f766e; border-radius: 99px; }
-    .sp-rl-box.binding .sp-rl-fill { background: #e11d48; }
-    .sp-rl-desc { font-size: 11.5px; color: #64748b; line-height: 1.45; }
+    .sp-rl-name { font-size: 12.5px; font-weight: 700; color: var(--charcoal); display: inline-flex; align-items: center; gap: 4px; }
+    .sp-rl-tag { background: #a36d60; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .sp-rl-num { font-size: 21px; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; }
+    .sp-rl-num small { font-size: 11px; font-weight: 500; color: var(--gray); margin-left: 4px; }
+    .sp-rl-bar { height: 6px; background: #e8e0d6; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .sp-rl-fill { height: 100%; background: #688878; border-radius: 99px; }
+    .sp-rl-box.binding .sp-rl-fill { background: #a36d60; }
+    .sp-rl-desc { font-size: 11.5px; color: var(--gray); line-height: 1.5; }
 
     /* Recharts Summary Footer */
-    .sp-chart-wrap { width: 100%; margin: 6px 0 14px; }
+    .sp-chart-wrap {
+      width: 100%; margin: 4px 0 14px;
+      background: #faf8f5; border: 1px solid #ede7df; border-radius: 14px; padding: 14px 10px 8px 2px;
+    }
     .sp-chart-summary {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 16px;
+      background: #faf8f5; border: 1px solid #e6dfd7; border-radius: 14px; padding: 14px 16px;
     }
-    .sp-cs-item span { display: block; font-size: 12px; color: #64748b; margin-bottom: 2px; }
-    .sp-cs-item strong { font-size: 17px; font-weight: 800; color: #0f172a; }
-    .sp-cs-item.pos strong { color: #047857; }
-    .sp-cs-item.neg strong { color: #dc2626; }
+    .sp-cs-item span { display: block; font-size: 12px; color: var(--gray); margin-bottom: 3px; }
+    .sp-cs-item strong { font-size: 17.5px; font-weight: 700; color: var(--charcoal); }
+    .sp-cs-item.pos strong { color: #2f6f55; }
+    .sp-cs-item.neg strong { color: #a94438; }
 
     /* Stress Test Gauge */
     .sp-crash-presets { display: flex; gap: 6px; flex-wrap: wrap; }
     .sp-stress-slider-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+      background: #faf8f5; border: 1px solid #e6dfd7; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
     }
     .sp-gauge-wrap { margin-bottom: 16px; }
     .sp-gauge-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
       font-size: 13.5px; margin-bottom: 10px;
     }
-    .sp-gauge-legend { font-size: 12px; color: #64748b; }
+    .sp-gauge-legend { font-size: 12px; color: var(--gray); }
     .sp-gauge-track {
-      position: relative; height: 22px; background: #e2e8f0; border-radius: 999px; margin-bottom: 24px;
+      position: relative; height: 20px; background: #eae3da; border-radius: 999px; margin-bottom: 26px;
     }
     .sp-gauge-fill {
       height: 100%; border-radius: 999px; transition: width 0.2s ease, background 0.2s ease;
     }
-    .sp-gauge-fill.emerald { background: linear-gradient(90deg, #10b981, #0d9488); }
-    .sp-gauge-fill.amber { background: linear-gradient(90deg, #f59e0b, #d97706); }
-    .sp-gauge-fill.red { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+    .sp-gauge-fill.emerald { background: linear-gradient(90deg, #6e9281, #3d6b58); }
+    .sp-gauge-fill.amber { background: linear-gradient(90deg, #d8a35d, #b57b32); }
+    .sp-gauge-fill.red { background: linear-gradient(90deg, #cc6b5e, #a94438); }
 
     .sp-gauge-marker {
       position: absolute; top: -4px; bottom: -4px; width: 2.5px; z-index: 5;
     }
-    .sp-gauge-marker.call { background: #dc2626; }
-    .sp-gauge-marker.safe { background: #d97706; }
+    .sp-gauge-marker.call { background: #a94438; }
+    .sp-gauge-marker.safe { background: #9a6728; }
     .sp-gauge-marker span {
-      position: absolute; top: 28px; transform: translateX(-50%);
+      position: absolute; top: 26px; transform: translateX(-50%);
       font-size: 11px; font-weight: 700; white-space: nowrap;
     }
-    .sp-gauge-marker.call span { color: #dc2626; }
-    .sp-gauge-marker.safe span { color: #b45309; }
+    .sp-gauge-marker.call span { color: #a94438; }
+    .sp-gauge-marker.safe span { color: #9a6728; }
 
     .sp-rescue-alert {
-      background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 14px; padding: 16px;
+      background: #fdf2f0; border: 1px solid #e8c0ba; border-left: 4px solid #a94438;
+      border-radius: 14px; padding: 16px 18px;
     }
     .sp-rescue-title {
-      font-size: 13.5px; font-weight: 700; color: #991b1b;
+      font-size: 13.5px; font-weight: 700; color: #8c342a;
       display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
     }
     .sp-rescue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .sp-rescue-card {
-      background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 13px 15px;
+      background: #ffffff; border: 1px solid #ebd0cb; border-radius: 12px; padding: 13px 15px;
     }
-    .sp-rescue-card span { display: block; font-size: 12px; color: #7f1d1d; font-weight: 600; }
-    .sp-rescue-card strong { display: block; font-size: 21px; font-weight: 800; color: #dc2626; margin: 4px 0; }
-    .sp-rescue-card small { font-size: 12px; color: #475569; }
+    .sp-rescue-card span { display: block; font-size: 12px; color: #6e3b34; font-weight: 600; }
+    .sp-rescue-card strong { display: block; font-size: 21px; font-weight: 700; color: #a94438; margin: 4px 0; }
+    .sp-rescue-card small { font-size: 12px; color: var(--charcoal-soft); }
 
     .sp-rescue-safe {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      background: #edf5f1; border: 1px solid #b7d4c6; color: #245742;
       border-radius: 12px; padding: 12px 15px; font-size: 13px; font-weight: 600;
       display: flex; align-items: center; gap: 8px;
     }
@@ -518,49 +504,94 @@
     .sp-table-wrap { overflow-x: auto; }
     .sp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
     .sp-table th {
-      text-align: left; padding: 11px 12px; background: #f8fafc;
-      border-bottom: 2px solid #e2e8f0; font-size: 12px; font-weight: 700; color: #475569; white-space: nowrap;
+      text-align: left; padding: 11px 12px; background: #faf8f5;
+      border-bottom: 2px solid #e6dfd7; font-size: 12px; font-weight: 700; color: var(--gray); white-space: nowrap;
     }
     .sp-table td {
-      padding: 12px; border-bottom: 1px solid #e2e8f0; color: #1e293b; cursor: pointer;
+      padding: 12px; border-bottom: 1px solid #efe9e1; color: var(--charcoal); cursor: pointer;
     }
-    .sp-table tbody tr:hover td { background: #f8fafc; }
-    .sp-table tbody tr.is-opt td { background: #ecfdf5; }
-    .sp-table tbody tr.is-cur td { box-shadow: inset 0 0 0 1.5px #0f172a; font-weight: 600; }
+    .sp-table tbody tr:hover td { background: #faf8f5; }
+    .sp-table tbody tr.is-opt td { background: #edf5f1; }
+    .sp-table tbody tr.is-cur td { box-shadow: inset 0 0 0 1.5px #a36d60; background: #fdf8f6; font-weight: 600; }
+    .sp-table tbody tr.is-opt.is-cur td { background: #e8f3ed; box-shadow: inset 0 0 0 1.5px #2f6f55; }
     .sp-td-ltv { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .sp-row-pill {
-      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .sp-row-pill.opt { background: #059669; color: #ffffff; }
-    .sp-row-pill.cur { background: #0f172a; color: #ffffff; }
-    .sp-td-sub { color: #64748b; font-size: 12px; }
+    .sp-row-pill.opt { background: #2f6f55; color: #ffffff; }
+    .sp-row-pill.cur { background: #a36d60; color: #ffffff; }
+    .sp-td-sub { color: var(--gray); font-size: 12px; }
 
-    /* Tooltip Popover */
+    /* Warm Charcoal & Champagne Tooltip Popover */
     .sp-tip-wrap { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
     .sp-tip-btn {
-      border: none; background: transparent; color: #94a3b8; cursor: pointer;
+      border: none; background: transparent; color: #9c928e; cursor: pointer;
       display: inline-flex; align-items: center; padding: 2px; border-radius: 50%;
     }
-    .sp-tip-btn:hover { color: #0f766e; background: rgba(15,118,110,0.08); }
-    .sp-kpi-highlight .sp-tip-btn { color: #99f6e4; }
+    .sp-tip-btn:hover { color: var(--rose-text); background: rgba(212, 165, 154, 0.16); }
+    .sp-kpi-highlight .sp-tip-btn { color: #b8d0c5; }
     .sp-tip-pop {
       position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-      width: 265px; background: #0f172a; color: #f8fafc; padding: 11px 13px;
-      border-radius: 12px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+      width: 268px; background: #2c2826; color: #f7f3ee; padding: 12px 14px;
+      border-radius: 12px; box-shadow: 0 14px 32px rgba(44, 40, 38, 0.24);
+      border: 1px solid rgba(226, 194, 157, 0.28);
       z-index: 90; display: flex; flex-direction: column; gap: 5px;
-      font-weight: 400; text-align: left; pointer-events: none;
+      font-family: 'Noto Sans TC', sans-serif; font-weight: 400; text-align: left; pointer-events: none;
     }
-    .sp-tip-title { font-size: 12px; font-weight: 700; color: #5eead4; }
+    .sp-tip-title { font-size: 12px; font-weight: 700; color: #e2c29d; }
     .sp-tip-code {
       font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
-      background: rgba(255,255,255,0.1); padding: 4px 7px; border-radius: 6px; color: #fde68a;
+      background: rgba(255,255,255,0.09); padding: 4px 7px; border-radius: 6px; color: #f3d9b1;
     }
-    .sp-tip-note { font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+    .sp-tip-note { font-size: 11.5px; color: #ded7d3; line-height: 1.55; }
 
     .sp-disclaimer {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 13px 18px; font-size: 12.5px; color: #475569; line-height: 1.65;
+      background: rgba(212, 165, 154, 0.12);
+      border: 1px solid #e6dfd7;
+      border-left: 3px solid var(--rose-dark);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 12.5px;
+      color: var(--charcoal-soft);
+      line-height: 1.7;
     }
+
+    /* Paired Article Banner (matching all other Ambient tools) */
+    .paired-article {
+      margin-top: 28px; background: #ffffff; border: 1px solid var(--cream-dark);
+      border-radius: 16px; padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap; text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .paired-article:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .paired-article .pa-tag { font-family: 'Noto Sans TC', sans-serif; font-size: 11px; color: var(--rose-text); font-weight: 600; letter-spacing: 0.1em; }
+    .paired-article h3 { font-family: 'Noto Serif TC', serif; font-size: 16.5px; color: var(--charcoal); margin: 4px 0 0; line-height: 1.45; }
+    .paired-article .pa-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--charcoal); color: var(--cream);
+      font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap;
+    }
+
+    /* Standard Ambient SEO Guide Block */
+    .ae-seo-guide{max-width:1260px;width:calc(100% - 48px);margin:8px auto 44px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC",sans-serif;color:#2c2826;line-height:1.75}
+    .ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
+    .ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
+    .ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
+    .ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+    .ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
+    .ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .ae-seo-faq summary::-webkit-details-marker{display:none}
+    .ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
+    .ae-seo-faq[open] summary::after{content:"−"}
+    .ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
+    .ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
+    .ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
+    .ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
+    .ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
+    .ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
+    .ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
+    .ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+    .ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
 
     @media (max-width: 1200px) {
       .sp-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -571,15 +602,16 @@
       .sp-redlines-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
+      .tool-wrap { padding: 16px 16px 32px; }
       .sp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sp-kpi-highlight { grid-column: 1 / -1; }
       .sp-chart-summary, .sp-rescue-grid, .sp-mode-grid { grid-template-columns: 1fr; }
-      .fh-banner { padding: 22px 20px; }
       .sp-tip-pop { left: 0; transform: none; width: 235px; }
+      .ae-seo-guide { width: calc(100% - 32px); padding: 20px 16px; }
     }
   </style>
 </head>
-<body class="fintech-page-bg">
+<body>
 
 <header class="site-header">
   <nav class="primary-nav" aria-label="主要導覽">
@@ -647,34 +679,58 @@
   </div>
 </header>
 
-<div class="fintech-hero">
-  <div class="breadcrumb" style="margin:0 0 12px"><a href="/">首頁</a> / <a href="/tools/">全部工具箱</a> / <span>台股股票質押與槓桿最佳平衡試算</span></div>
-  <section class="fh-banner">
-    <div>
-      <span class="fh-pill">🇹🇼 TAIWAN STOCK PLEDGE & LEVERAGE OPTIMIZER</span>
-      <h1>股票質押與槓桿最佳平衡試算儀表板</h1>
-      <p>專為台灣股市與 ETF 存股族打造的機構級風控模擬器：同時納入「130% 追繳抗跌紅線」、「每月薪資現金流防線」與「半凱利波動率上限」，在放大長期複利 ROE 與睡得安穩之間找出最理性的黃金平衡點。</p>
-    </div>
+<main class="tool-wrap">
+  <div class="breadcrumb"><a href="/">首頁</a> / <a href="/tools/">全部工具</a> / <span>股票質押與槓桿最佳平衡試算</span></div>
+  <section class="tool-hero">
+    <span class="tool-badge">INVEST · 台股質押維持率 × 半凱利槓桿平衡</span>
+    <h1>股票質押與槓桿最佳平衡試算儀表板</h1>
+    <p>專為台灣股市與 ETF 存股族設計的常溫風控模擬器：同時檢核「130% 追繳抗跌紅線」、「每月薪資現金流防線」與「半凱利波動率上限」，在放大長期複利 ROE 與睡得安穩之間找出剛剛好的黃金平衡點。</p>
   </section>
-</div>
 
-<main id="sp-react-root" aria-live="polite"></main>
+  <div id="sp-react-root" aria-live="polite"></div>
 
-<!-- SEO Knowledge Guide & Internal Links -->
-<section style="max-width:1360px;margin:0 auto 56px;padding:0 20px" id="ae-seo-guide">
-  <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:28px 30px">
-    <h2 style="font-family:'Noto Serif TC',serif;font-size:21px;color:#0f172a;margin-bottom:10px">台股股票質押三大黃金風控法則：為什麼「最佳成數」比「借滿六成」賺更久？</h2>
-    <p style="font-size:14.5px;color:#334155;line-height:1.85;margin-bottom:12px">
-      在台灣券商辦理「不限用途款項借貸（股票質押）」雖然最高可借出擔保品市值的 <strong>60%</strong>（初始維持率僅 166.7%），但若一開倉就借滿 6 成且未將買進部位再設質，只要遇到大盤回檔 <strong>22%</strong> 就會立刻跌破 <strong>130% 追繳線</strong>！真正成熟的長期指數投資人會同時守住三條防線：① <strong>抗股災爆倉上限</strong>（確保台股重挫 -45% 仍不觸發追繳）、② <strong>薪資現金流防線</strong>（每月利息支出不超過自由結餘 25%，半年展延繳息零壓力）、以及 ③ <strong>半凱利理論上限</strong>（確保正利差足以覆蓋標的波動耗損）。
-    </p>
-    <p style="font-size:13.5px;color:#475569;line-height:1.8">
-      延伸搭配學習：
-      <a href="/articles/stock-pledge-risk-guide"><strong>〈股票質押是什麼？看懂維持率 130%、追繳斷頭價與安全水位〉</strong></a> ·
-      <a href="/pledge-of-shares"><strong>單筆張數與股價斷頭速算器</strong></a> ·
-      <a href="/kelly-expectancy-calc"><strong>正期望值與半凱利資金控管計算機</strong></a> ·
-      <a href="/etf-compare-calc"><strong>市值型 vs 高股息 ETF 稅後總報酬比較</strong></a> ·
-      <a href="/finance-roadmap"><strong>🧭 常溫理財全景學習地圖 →</strong></a>
-    </p>
+  <a class="paired-article" href="/articles/stock-pledge-risk-guide">
+    <div>
+      <span class="pa-tag">AMBIENT JOURNAL · 搭配深度圖解專欄</span>
+      <h3>股票質押是什麼？看懂「維持率 130%」、追繳斷頭價與安心睡覺的 4 條風控原則</h3>
+    </div>
+    <span class="pa-btn">閱讀圖解指南 →</span>
+  </a>
+</main>
+
+<section class="ae-seo-guide" id="ae-seo-guide" aria-labelledby="ae-seo-heading">
+  <p class="ae-seo-eyebrow">Ambient Financial Guide · 工具原理與常見問題</p>
+  <h2 class="ae-seo-title" id="ae-seo-heading">台股股票質押三大黃金風控法則：為什麼「最佳平衡成數」比「借滿六成」走得更遠？</h2>
+  <p class="ae-seo-intro">在台灣券商辦理「不限用途款項借貸（股票質押）」雖然最高可借出擔保品市值的 60%（初始維持率僅 166.7%），但若一開倉就借滿 6 成且未將買進部位再設質，只要遇到大盤回檔 22% 就會立刻跌破 130% 追繳線！真正成熟的長期指數投資人會同時守住三條防線：① 抗股災爆倉上限（確保台股重挫 -45% 仍不觸發追繳）、② 薪資現金流防線（每月利息支出不超過自由結餘 25%，半年展延繳息零壓力）、以及 ③ 半凱利理論上限（確保正利差足以覆蓋標的波動耗損）。</p>
+
+  <div class="ae-seo-faq-list">
+    <details class="ae-seo-faq" open>
+      <summary>「單純質押（模式 A）」與「買進再設質（模式 B）」為什麼維持率差了整整 100%？</summary>
+      <p>假設自有 100 萬股票借出 40 萬（成數 L = 40%）：若借出的 40 萬未匯回設質（模式 A），擔保品僅 100 萬，初始維持率為 100 ÷ 40 = 250%（跌 48% 追繳）；若將借出的 40 萬買進同檔 ETF 並一併匯入券商設質（模式 B），擔保品總值放大為 140 萬、借款仍為 40 萬，初始維持率立刻拉高至 140 ÷ 40 = 350%（可扛高達 62.9% 跌幅才追繳）！</p>
+    </details>
+    <details class="ae-seo-faq">
+      <summary>為什麼預設 6% 質押利率時，系統推薦的最佳質押成數是 0%？</summary>
+      <p>這正是許多散戶忽略的「波動耗損與凱利風險溢酬陷阱」！當質押利率高達 6%、預期報酬 8% 時，帳面正利差僅 2%，但股票每年承受 25% 波動率（σ² = 6.25%），根據半凱利公式 (0.02 / 0.0625 - 1 < 0)，微薄的 2% 利差完全不足以補償震盪洗盤與斷頭風險。唯有取得券商優質 ETF 專案低利（約 2.15%～2.65%）且搭配低波動寬基指數時，適度質押才具備數學正期望值。</p>
+    </details>
+    <details class="ae-seo-faq">
+      <summary>台股質押維持率一旦跌破 130% 追繳線，補錢只要補回 130% 就好嗎？</summary>
+      <p>不是！依據台灣券商不限用途款項借貸作業規範，整戶維持率低於 130% 發出追繳通知後，若僅補回 130%～165% 仍無法撤銷追繳紀錄，必須在 2 個營業日內償還部分本金或補入擔保股票，使整戶維持率一舉回到「166% 以上」才算正式解除追繳警報。本儀表板已為您直接精算拉回 166% 所需的現金與股票金額。</p>
+    </details>
+  </div>
+
+  <div class="ae-seo-links-box">
+    <p class="ae-seo-subhead">延伸搭配試算與學習路線</p>
+    <div class="ae-seo-rel-grid">
+      <a class="ae-seo-rel-link is-article" href="/articles/stock-pledge-risk-guide">📖 股票質押維持率 130% 與風控圖解</a>
+      <a class="ae-seo-rel-link" href="/pledge-of-shares">🧮 單筆張數與股價斷頭速算器</a>
+      <a class="ae-seo-rel-link" href="/kelly-expectancy-calc">🎯 正期望值與半凱利資金控管</a>
+      <a class="ae-seo-rel-link" href="/etf-compare-calc">⚖️ 市值型 vs 高股息 ETF 稅後比較</a>
+      <a class="ae-seo-rel-link" href="/finance-roadmap">🧭 常溫理財全景學習地圖</a>
+      <a class="ae-seo-rel-link" href="/tools/">🧰 瀏覽全部 94 款免費工具 →</a>
+    </div>
+    <div class="ae-seo-kw-row" aria-label="相關搜尋主題">
+      <span class="ae-seo-kw">#股票質押最佳成數</span><span class="ae-seo-kw">#股票質押槓桿試算</span><span class="ae-seo-kw">#買進再設質維持率</span><span class="ae-seo-kw">#質押130%追繳補錢計算</span><span class="ae-seo-kw">#166%維持率回補試算</span><span class="ae-seo-kw">#ETF質押複利計算機</span><span class="ae-seo-kw">#股票質押負利差風險</span><span class="ae-seo-kw">#半凱利槓桿比例</span><span class="ae-seo-kw">#台股不限用途款項借貸試算</span>
+    </div>
   </div>
 </section>
 
@@ -682,6 +738,12 @@
   <p>© 2026 常溫編集所 Ambient Edit Studio · 把複雜的計算交給程式，將時間留給生活中的美好事物。</p>
   <p style="margin-top:8px"><a href="/">首頁</a><a href="/finance-roadmap">理財地圖</a><a href="/tools/">全部工具 (94)</a><a href="/articles/">文章專區 (144)</a><a href="/courses/">常溫學苑</a><a href="/privacy">隱私權政策</a></p>
 </footer>
+
+<div class="floating-dock no-btt" aria-label="快速聯絡與賣場捷徑">
+  <a href="https://myship.7-11.com.tw/general/detail/GM2601131963313" target="_blank" rel="noopener" class="floating-btn fb-shop" aria-label="前往 7-11 賣貨便賣場" title="7-11 賣貨便賣場"><i class="ph ph-storefront" aria-hidden="true"></i><span class="floating-label">賣貨便</span></a>
+  <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
+  <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
+</div>
 
 <script>
 (function(){
@@ -694,7 +756,7 @@
   }
 })();
 </script>
-<script src="/assets/stock-pledge-leverage.bundle.js?v=20261222"></script>
+<script src="/assets/stock-pledge-leverage.bundle.js?v=20261222b"></script>
 <script src="/assets/i18n.js" defer></script>
 <script src="/assets/profile-drawer.js" defer></script>
 </body>

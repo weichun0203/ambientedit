@@ -34,7 +34,7 @@
     instagram: 'https://www.instagram.com/ambientedit_/?hl=zh-tw',
     line: 'https://line.me/R/ti/p/@890mvlvl',
     metrics: [
-      { num: '92+', label: '獨立開發工具' },
+      { num: '93+', label: '獨立開發工具' },
       { num: '144+', label: 'SEO 專欄文章' },
       { num: 'E2E', label: '線索＆網站交付' }
     ],
@@ -50,7 +50,7 @@
       {
         role: '負責人 Founder',
         org: '常溫編集所 Ambient Edit',
-        highlight: '獨立完成全站架構、92+ 款互動引流工具、144 篇 SEO 專欄與 KNOTED 電商選物線索漏斗。',
+        highlight: '獨立完成全站架構、93+ 款互動引流工具、144 篇 SEO 專欄與 KNOTED 電商選物線索漏斗。',
         current: true
       },
       {

@@ -54,7 +54,7 @@
 
     // --- 影音與攝影 (7) ---
     { id: 'video-editing-basics', t: '影片剪輯入門課程：從邏輯到手感', cat: '影音攝影', lvl: '入門', price: 0, min: 95, chCount: 11, on: true, tool: ['/aspect-ratio-sizer', '影音尺寸安全區'], d: '建立剪接點選擇、轉場自然度、敘事蒙太奇、基礎調色與人聲背景音樂混音基本功。' },
-    { id: 'photography-begin', t: '攝影入門完全指南：從看懂相機到拍好照片', cat: '影音攝影', lvl: '入門', price: 0, min: 105, chCount: 11, on: true, tool: ['/aspect-ratio-sizer', '構圖長寬比換算'], d: '直覺理解光圈景深、快門凝結、ISO 感光、構圖三分法與自然光人像實拍。' },
+    { id: 'photography-begin', t: '攝影入門完全指南：從看懂相機到拍好照片', cat: '影音攝影', lvl: '入門', price: 0, min: 105, chCount: 11, on: true, tool: ['/polaroid-booth', '常溫拍立得照相館'], d: '直覺理解光圈景深、快門凝結、ISO 感光、構圖三分法與自然光人像實拍。' },
     { id: 'shorts_strategy', t: '自媒體短影片策略系統', cat: '影音攝影', lvl: '入門', price: 490, min: 85, chCount: 6, on: true, tool: ['/social-engagement-calc', '互動率與報價試算'], d: '結合行銷、創業與商業思維，規劃高轉換率的 Reels / Shorts / TikTok 內容矩陣。' },
     { id: 'video-editing-complete-guide', t: '影片剪輯完全指南：六大面向秒數公式', cat: '影音攝影', lvl: '進階', price: 590, min: 130, chCount: 11, on: true, tool: ['/character-seo-counter', '口播秒數與字數'], d: '拆解文字、聲音、字幕、顏色、節奏、敘事六大核心與上片前最終檢查表。' },
     { id: 'video-editing-sop', t: '影片剪輯 SOP 完全指南', cat: '影音攝影', lvl: '進階', price: 590, min: 120, chCount: 11, on: true, tool: ['/flow-chart', '流程圖設計工具'], d: '打造專業團隊級檔案分類、代理素材加速、粗剪精剪流程標準化與高效交付規範。' },

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -225,30 +225,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -428,97 +404,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  function calc(){
-    var cap = +document.getElementById('ls-cap').value || 60; // 萬
-    var dcaMonths = +document.getElementById('ls-mo').value || 12;
-    var scen = document.getElementById('ls-scen').value;
-    var yrs = +document.getElementById('ls-yrs').value || 10;
-    var totalMonths = Math.max(dcaMonths + 6, yrs * 12);
-
-    document.getElementById('ls-v-cap').textContent = 'NT$ ' + cap + ' 萬';
-    document.getElementById('ls-v-mo').textContent = '分 ' + dcaMonths + ' 個月（每月 ' + (cap/dcaMonths).toFixed(1) + ' 萬）';
-    document.getElementById('ls-v-yrs').textContent = yrs + ' 年（長期年化 8%）';
-
-    // Build monthly price path
-    var prices = [100];
-    var mLong = Math.pow(1.08, 1/12) - 1;
-    for (var m = 1; m <= totalMonths; m++) {
-      var r = mLong;
-      if (scen === 'dip') {
-        if (m <= 6) r = -0.04; // drops ~22% over 6 months
-        else if (m <= 14) r = 0.036; // V-recovery
-      } else if (scen === 'flat') {
-        if (m <= 12) r = (m % 2 === 0 ? 0.012 : -0.011);
-      }
-      prices.push(prices[m-1] * (1 + r));
-    }
-
-    // Lump sum: buy all at month 0
-    var lumpShares = cap / prices[0];
-    var lumpEnd = lumpShares * prices[totalMonths];
-
-    // DCA: buy over dcaMonths, idle cash earns 1.6%/yr
-    var cashRate = 0.016 / 12;
-    var dcaShares = 0, cashPool = cap, slice = cap / dcaMonths;
-    for (var t = 0; t < dcaMonths; t++) {
-      var buy = (t === dcaMonths - 1) ? cashPool : Math.min(cashPool, slice);
-      dcaShares += buy / prices[t];
-      cashPool = Math.max(0, cashPool - buy) * (1 + cashRate);
-    }
-    var dcaEnd = dcaShares * prices[totalMonths] + cashPool;
-    var halfEnd = (lumpEnd + dcaEnd) / 2;
-
-    var lumpWins = lumpEnd >= dcaEnd;
-    var diff = Math.abs(lumpEnd - dcaEnd);
-    document.getElementById('ls-win-tag').textContent = (lumpWins ? '常態向上單筆投入勝出' : '先跌後漲微笑曲線・分批進場勝出') + ' · ' + yrs + ' 年期末總值';
-    document.getElementById('ls-best').textContent = (lumpWins ? '單筆投入 ' : '分批進場 ') + 'NT$ ' + Math.max(lumpEnd, dcaEnd).toFixed(1) + ' 萬';
-    document.getElementById('ls-sub').textContent = '兩者期末差距 NT$ ' + diff.toFixed(1) + ' 萬｜50/50 折衷方案穩拿 NT$ ' + halfEnd.toFixed(1) + ' 萬';
-
-    document.getElementById('ls-v1').textContent = lumpEnd.toFixed(1) + ' 萬';
-    document.getElementById('ls-v2').textContent = halfEnd.toFixed(1) + ' 萬';
-    document.getElementById('ls-v3').textContent = dcaEnd.toFixed(1) + ' 萬';
-
-    var maxV = Math.max(lumpEnd, halfEnd, dcaEnd, 1);
-    var bars = [
-      { l:'100% 單筆投入', v:lumpEnd, c:'#4b7b66' },
-      { l:'50%單筆 + 50%分批', v:halfEnd, c:'#556b7a' },
-      { l:'100% 分'+dcaMonths+'期進場', v:dcaEnd, c:'#c98f83' }
-    ];
-    var svg = '<rect width="500" height="135" rx="10" fill="#faf8f5"/>';
-    bars.forEach(function(b, i){
-      var y = 16 + i * 38;
-      var w = Math.max(20, (b.v / maxV) * 265);
-      svg += '<text x="14" y="'+(y+17)+'" font-size="12" fill="#2c2826" font-family="Noto Sans TC,sans-serif">'+b.l+'</text>';
-      svg += '<rect x="148" y="'+y+'" width="'+w.toFixed(1)+'" height="23" rx="6" fill="'+b.c+'"/>';
-      svg += '<text x="'+(156+w).toFixed(1)+'" y="'+(y+16)+'" font-size="12" font-weight="700" fill="#2c2826" font-family="Noto Sans TC,sans-serif">'+b.v.toFixed(1)+' 萬</text>';
-    });
-    document.getElementById('ls-svg').innerHTML = svg;
-
-    document.getElementById('ls-insight').innerHTML =
-      '<b>常溫實戰結論：</b>拉長到 ' + yrs + ' 年來看，三種進場策略都遠勝過「因為害怕高點而把 ' + cap + ' 萬永遠放在定存（期末僅約 ' + (cap * Math.pow(1.016, yrs)).toFixed(1) + ' 萬）」！若這筆錢佔你總資產超過 30% 會讓你睡不著，強烈推薦採用中間的「<b>50% 單筆先上車 ＋ 50% 分 ' + dcaMonths + ' 個月扣款</b>」。';
-  }
-
-  ['ls-cap','ls-mo','ls-scen','ls-yrs'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-    document.getElementById(id).addEventListener('change', calc);
-  });
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

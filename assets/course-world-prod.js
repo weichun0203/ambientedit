@@ -1,16 +1,20 @@
 /* ==========================================================================
-   常溫編集所 · 課程天地 (Course World) Shared Engine
+   常溫編集所 · 課程天地 (Course World) Shared Engine v2.0
    - Appearance Prefs: Palette (paper/work/warm), Size (s/m/l), Theme (auto/light/dark), Font (sans/serif)
    - Paid Membership & Auth: Guest / Single-Course Member / All-Access Pass (NT$ 1,980/yr) / Admin
-   - Chapter 1 Free Preview + Chapter 2+ Unlock Gate on All Real Courses
-   - Real-Time Progress Sync across /courses/ Portal, My Learning, and Admin Dashboard
+   - Chapter 1 Free Preview + Chapter 2+ Unlock Gate on All Static & Dynamic Courses
+   - Dynamic No-Code Course Engine: Loads /assets/courses-custom.json + Admin Studio CRUD + 1-Click GitHub Cloud Publish
+   - Real-Time Progress Sync across /courses/ Portal, My Learning, Roadmaps, and Admin Dashboard
    ========================================================================== */
 (function () {
   'use strict';
 
   var STATE_KEY = 'ambient-cw-prod-v1';
   var PREF_KEY = 'ambient-cw-prefs-v1';
+  var GH_TOKEN_KEY = 'ambient_gh_pat';
+  var GH_REPO_DEFAULT = 'weichun0203/ambientedit';
   var SUPER_ADMIN = 'weichun0203@gmail.com';
+
   try { localStorage.removeItem('ambient-cw-state-v1'); } catch (e) {}
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -45,7 +49,6 @@
     { id: 'fire-retirement-blueprint', t: 'FIRE 財務自由與提早退休實戰藍圖', cat: '投資理財', lvl: '進階', price: 690, min: 145, chCount: 10, on: true, tool: ['/fire-number-calc', 'Coast FIRE 試算'], d: '深入五種 FIRE 流派、儲蓄率核彈效應、4% 動態護欄提領、三桶金防股災與台灣勞保勞退三支柱試算。' },
     { id: 'solo-business-cashflow-course', t: '一人公司與副業財務現金流實戰', cat: '投資理財', lvl: '進階', price: 690, min: 140, chCount: 10, on: true, tool: ['/freelance-quote', '接案報價計算機'], d: '從公私帳分流、真實保底時薪公式、損益兩平點、個人發薪日平滑法到副業轉全職 12 個月安全跑道。' },
 
-    
     // --- 感情關係 (4) ---
     { id: 'attachment-theory-love-course', t: '依附理論與親密關係修復實戰', cat: '感情關係', lvl: '入門', price: 590, min: 135, chCount: 10, on: true, tool: ['/love-language', '五種愛之語指南'], d: '拆解安全型、焦慮型、逃避型與混亂型依附，打破追逃宿命循環，修煉後天獲得型安全依附。' },
     { id: 'nonviolent-communication-couples', t: '伴侶高情商溝通與衝突修復課', cat: '感情關係', lvl: '入門', price: 590, min: 140, chCount: 10, on: true, tool: ['/decision-matrix-analysis', '雙人共識矩陣'], d: '結合高特曼末日四騎士解藥、非暴力溝通（NVC）四步驟、健康暫停機制與四段式深度道歉。' },
@@ -76,8 +79,13 @@
     { id: 'gas_line_systems', t: 'GAS × LINE@ 十大功能系統完全手冊', cat: '技術開發', lvl: '進階', price: 790, min: 160, chCount: 10, on: true, tool: ['/json-formatter', 'JSON Webhook 檢視'], d: '用免費 Google Apps Script 串接試算表與 LINE 官方帳號，實作十大自動化工作流。' }
   ];
 
+  var BUILTIN_IDS = {};
   var DEFAULT_SITE_PRICE = 1980;
-  CW_COURSES.forEach(function (c) { c.defaultPrice = c.price; });
+  CW_COURSES.forEach(function (c) {
+    c.defaultPrice = c.price;
+    c.isCustom = false;
+    BUILTIN_IDS[c.id] = true;
+  });
 
   // --- Persistent Production State ---
   var S = {
@@ -95,13 +103,16 @@
     sitePrice: DEFAULT_SITE_PRICE,
     wl: [SUPER_ADMIN],
     pay: false,
-    checkoutUrl: ''
+    checkoutUrl: '',
+    customCourses: [],
+    deletedCustomIds: [],
+    ghRepo: GH_REPO_DEFAULT
   };
 
   try {
     var saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
     if (saved) {
-      ['role', 'email', 'owned', 'site', 'P', 'memberProgress', 'members', 'offIds', 'prices', 'sitePrice', 'wl', 'pay', 'checkoutUrl'].forEach(function (k) {
+      ['role', 'email', 'owned', 'site', 'P', 'memberProgress', 'members', 'offIds', 'prices', 'sitePrice', 'wl', 'pay', 'checkoutUrl', 'customCourses', 'deletedCustomIds', 'ghRepo'].forEach(function (k) {
         if (saved[k] !== undefined) S[k] = saved[k];
       });
     }
@@ -113,6 +124,9 @@
   if (!Array.isArray(S.wl)) S.wl = [SUPER_ADMIN];
   if (S.wl.indexOf(SUPER_ADMIN) < 0) S.wl.unshift(SUPER_ADMIN);
   if (!Array.isArray(S.members)) S.members = [];
+  if (!Array.isArray(S.customCourses)) S.customCourses = [];
+  if (!Array.isArray(S.deletedCustomIds)) S.deletedCustomIds = [];
+  if (!S.ghRepo) S.ghRepo = GH_REPO_DEFAULT;
   if (!S.members.some(function (m) { return m.e === SUPER_ADMIN; })) {
     S.members.unshift({ e: SUPER_ADMIN, role: 'admin', plan: '總管理員', own: ['全部'], last: '系統管理員' });
   }
@@ -122,13 +136,111 @@
     S.email = '';
   }
 
-  // Sync offIds and custom prices to CW_COURSES
-  CW_COURSES.forEach(function (c) {
-    c.on = S.offIds.indexOf(c.id) < 0;
+  // Normalize a custom course object
+  function normalizeCustomCourse(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var cleanId = String(raw.id || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!cleanId || cleanId === 'index' || cleanId === 'lesson' || BUILTIN_IDS[cleanId]) return null;
+
+    var rawChs = Array.isArray(raw.chapters) && raw.chapters.length ? raw.chapters : [
+      { title: '第 1 章：課程核心觀念與試讀導覽', subtitle: '免費試讀章節', icon: '📖', time: '10 分鐘', body: '請於後台編輯本章節講義內容。', quiz: [] }
+    ];
+
+    var chapters = rawChs.map(function (ch, idx) {
+      var quizList = Array.isArray(ch && ch.quiz) ? ch.quiz.filter(function (q) {
+        return q && String(q.q || '').trim();
+      }).map(function (q) {
+        var opts = Array.isArray(q.opts) ? q.opts.map(function (o) { return String(o || '').trim(); }) : [];
+        while (opts.length < 4) opts.push('選項 ' + (opts.length + 1));
+        var ans = Math.max(0, Math.min(opts.length - 1, Number(q.ans) || 0));
+        return {
+          q: String(q.q || '').trim(),
+          opts: opts.slice(0, 4),
+          ans: ans,
+          exp: String(q.exp || '').trim()
+        };
+      }) : [];
+
+      return {
+        id: idx,
+        title: String((ch && ch.title) || ('第 ' + (idx + 1) + ' 章')).trim(),
+        subtitle: String((ch && ch.subtitle) || '').trim(),
+        icon: String((ch && ch.icon) || (idx === 0 ? '🗺️' : '📘')).trim(),
+        time: String((ch && ch.time) || '10 分鐘').trim(),
+        body: String((ch && ch.body) || '').trim(),
+        blocks: Array.isArray(ch && ch.blocks) ? ch.blocks : [],
+        quiz: quizList
+      };
+    });
+
+    var priceNum = Math.max(0, Math.round(Number(raw.price) || 0));
+    var defPrice = raw.defaultPrice !== undefined ? Math.max(0, Math.round(Number(raw.defaultPrice) || 0)) : priceNum;
+    var toolArr = Array.isArray(raw.tool) && raw.tool[0]
+      ? [String(raw.tool[0]).trim(), String(raw.tool[1] || '配對工具').trim()]
+      : null;
+
+    return {
+      id: cleanId,
+      t: String(raw.t || '未命名新課程').trim(),
+      cat: String(raw.cat || '投資理財').trim(),
+      lvl: String(raw.lvl || '入門').trim(),
+      price: priceNum,
+      defaultPrice: defPrice,
+      min: Math.max(5, Math.round(Number(raw.min) || (chapters.length * 12))),
+      chCount: chapters.length,
+      on: raw.on !== false,
+      tool: toolArr,
+      d: String(raw.d || '常溫編集所精選線上實戰課程。').trim(),
+      roadmap: String(raw.roadmap || '').trim(),
+      roadmapStage: String(raw.roadmapStage || 'stage-1').trim(),
+      chapters: chapters,
+      isCustom: true,
+      updatedAt: String(raw.updatedAt || new Date().toISOString().slice(0, 10))
+    };
+  }
+
+  function applyCourseOverrides(c) {
+    if (S.offIds.indexOf(c.id) > -1) c.on = false;
     if (S.prices[c.id] !== undefined) {
       c.price = Math.max(0, Math.round(Number(S.prices[c.id]) || 0));
     }
-  });
+  }
+
+  // Sync offIds and custom prices to built-in CW_COURSES
+  CW_COURSES.forEach(applyCourseOverrides);
+
+  // Mount any locally saved custom courses immediately (zero-latency preview)
+  function syncCustomCoursesIntoCatalog(remoteList) {
+    var mergedMap = {};
+    if (Array.isArray(remoteList)) {
+      remoteList.forEach(function (rc) {
+        var norm = normalizeCustomCourse(rc);
+        if (norm && S.deletedCustomIds.indexOf(norm.id) < 0) {
+          mergedMap[norm.id] = norm;
+        }
+      });
+    }
+    // Local admin edits override remote versions until published
+    S.customCourses.forEach(function (lc) {
+      var norm = normalizeCustomCourse(lc);
+      if (norm && S.deletedCustomIds.indexOf(norm.id) < 0) {
+        mergedMap[norm.id] = norm;
+      }
+    });
+
+    // Rebuild CW_COURSES in-place so external references to CW.COURSES stay valid
+    for (var i = CW_COURSES.length - 1; i >= 0; i--) {
+      if (CW_COURSES[i].isCustom) CW_COURSES.splice(i, 1);
+    }
+    Object.keys(mergedMap).forEach(function (cid) {
+      var c = mergedMap[cid];
+      applyCourseOverrides(c);
+      CW_COURSES.push(c);
+    });
+  }
+
+  var remoteCoursesCache = [];
+  syncCustomCoursesIntoCatalog([]);
 
   function saveState() {
     S.offIds = CW_COURSES.filter(function (c) { return !c.on; }).map(function (c) { return c.id; });
@@ -143,7 +255,9 @@
         role: S.role, email: S.email, owned: S.owned, site: S.site,
         P: S.P, memberProgress: S.memberProgress, members: S.members,
         offIds: S.offIds, prices: S.prices, sitePrice: S.sitePrice,
-        wl: S.wl, pay: S.pay, checkoutUrl: S.checkoutUrl
+        wl: S.wl, pay: S.pay, checkoutUrl: S.checkoutUrl,
+        customCourses: S.customCourses, deletedCustomIds: S.deletedCustomIds,
+        ghRepo: S.ghRepo
       }));
     } catch (e) {}
   }
@@ -184,7 +298,6 @@
     try { localStorage.setItem(PREF_KEY, JSON.stringify(PR)); } catch (e) {}
   }
 
-  // Apply immediately to avoid FOUC
   applyPrefs();
 
   // --- Helpers ---
@@ -195,6 +308,15 @@
 
   function getCourse(id) {
     return CW_COURSES.find(function (c) { return c.id === id; }) || null;
+  }
+  function courseHref(c) {
+    if (!c) return '/courses/';
+    if (typeof c === 'string') {
+      var obj = getCourse(c);
+      if (obj) return courseHref(obj);
+      return BUILTIN_IDS[c] ? ('/courses/' + c) : ('/courses/lesson?id=' + encodeURIComponent(c));
+    }
+    return c.isCustom ? ('/courses/lesson?id=' + encodeURIComponent(c.id)) : ('/courses/' + c.id);
   }
   function nt(n) {
     return 'NT$ ' + Number(n || 0).toLocaleString('en-US');
@@ -232,7 +354,12 @@
   function setCoursePrice(courseId, newPrice) {
     var c = getCourse(courseId);
     if (!c) return false;
-    c.price = Math.max(0, Math.round(Number(newPrice) || 0));
+    var p = Math.max(0, Math.round(Number(newPrice) || 0));
+    c.price = p;
+    if (c.isCustom) {
+      var lc = S.customCourses.find(function (x) { return x.id === courseId; });
+      if (lc) lc.price = p;
+    }
     saveState();
     notify();
     return true;
@@ -249,6 +376,166 @@
     saveState();
     notify();
   }
+
+  // --- Custom Course CRUD & Cloud Publishing API ---
+  function upsertCustomCourse(rawCourse) {
+    var norm = normalizeCustomCourse(rawCourse);
+    if (!norm) return null;
+    S.deletedCustomIds = S.deletedCustomIds.filter(function (id) { return id !== norm.id; });
+    var idx = S.customCourses.findIndex(function (x) { return x.id === norm.id; });
+    if (idx > -1) S.customCourses[idx] = norm;
+    else S.customCourses.push(norm);
+    // Keep price synced
+    delete S.prices[norm.id];
+    if (norm.on) S.offIds = S.offIds.filter(function (id) { return id !== norm.id; });
+    else if (S.offIds.indexOf(norm.id) < 0) S.offIds.push(norm.id);
+    syncCustomCoursesIntoCatalog(remoteCoursesCache);
+    refreshCurrentCourseRef();
+    saveState();
+    notify();
+    return norm;
+  }
+
+  function deleteCustomCourse(courseId) {
+    if (!courseId || BUILTIN_IDS[courseId]) return false;
+    S.customCourses = S.customCourses.filter(function (x) { return x.id !== courseId; });
+    if (S.deletedCustomIds.indexOf(courseId) < 0) S.deletedCustomIds.push(courseId);
+    delete S.prices[courseId];
+    S.offIds = S.offIds.filter(function (id) { return id !== courseId; });
+    syncCustomCoursesIntoCatalog(remoteCoursesCache);
+    refreshCurrentCourseRef();
+    saveState();
+    notify();
+    return true;
+  }
+
+  function getCustomCoursesList() {
+    return CW_COURSES.filter(function (c) { return c.isCustom; });
+  }
+
+  function buildCustomCoursesPayload() {
+    var list = getCustomCoursesList().map(function (c) {
+      return {
+        id: c.id,
+        t: c.t,
+        cat: c.cat,
+        lvl: c.lvl,
+        price: c.price,
+        defaultPrice: c.price,
+        min: c.min,
+        chCount: c.chapters ? c.chapters.length : c.chCount,
+        on: c.on !== false,
+        tool: c.tool || null,
+        d: c.d,
+        roadmap: c.roadmap || '',
+        roadmapStage: c.roadmapStage || 'stage-1',
+        updatedAt: new Date().toISOString().slice(0, 10),
+        chapters: c.chapters || []
+      };
+    });
+    return {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      courses: list
+    };
+  }
+
+  function importCustomCoursesJSON(jsonStrOrObj) {
+    var data = typeof jsonStrOrObj === 'string' ? JSON.parse(jsonStrOrObj) : jsonStrOrObj;
+    var arr = Array.isArray(data) ? data : (data && Array.isArray(data.courses) ? data.courses : null);
+    if (!arr) throw new Error('JSON 格式不正確，找不到 courses 陣列');
+    var imported = [];
+    arr.forEach(function (item) {
+      var norm = normalizeCustomCourse(item);
+      if (norm) imported.push(norm);
+    });
+    S.deletedCustomIds = [];
+    S.customCourses = imported;
+    syncCustomCoursesIntoCatalog(remoteCoursesCache);
+    refreshCurrentCourseRef();
+    saveState();
+    notify();
+    return imported.length;
+  }
+
+  function utf8ToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunkSize = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(bin);
+  }
+
+  function getSavedGitHubToken() {
+    try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setSavedGitHubToken(tok) {
+    try {
+      if (tok) localStorage.setItem(GH_TOKEN_KEY, tok.trim());
+      else localStorage.removeItem(GH_TOKEN_KEY);
+    } catch (e) {}
+  }
+
+  function publishCustomCoursesToGitHub(patToken, customRepo) {
+    var token = String(patToken || getSavedGitHubToken() || '').trim();
+    if (!token) return Promise.reject(new Error('請先輸入 GitHub Personal Access Token'));
+    var repo = String(customRepo || S.ghRepo || GH_REPO_DEFAULT).trim();
+    var apiUrl = 'https://api.github.com/repos/' + repo + '/contents/assets/courses-custom.json';
+    var payloadObj = buildCustomCoursesPayload();
+    var jsonContent = JSON.stringify(payloadObj, null, 2) + '\n';
+    var headers = {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token
+    };
+
+    return fetch(apiUrl + '?ref=main&_=' + Date.now(), { headers: headers, cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404) return { sha: null };
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (err) {
+            throw new Error(err.message || ('GitHub 讀取失敗 (' + res.status + ')'));
+          });
+        }
+        return res.json();
+      })
+      .then(function (meta) {
+        var body = {
+          message: 'chore(courses): update custom courses (' + payloadObj.courses.length + ' courses) via Course World Studio',
+          content: utf8ToBase64(jsonContent),
+          branch: 'main'
+        };
+        if (meta && meta.sha) body.sha = meta.sha;
+        return fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+      })
+      .then(function (putRes) {
+        if (!putRes.ok) {
+          return putRes.json().catch(function () { return {}; }).then(function (err) {
+            throw new Error(err.message || ('GitHub 寫入失敗 (' + putRes.status + ')'));
+          });
+        }
+        return putRes.json();
+      })
+      .then(function (result) {
+        // Cloud now matches local customCourses! Clear deletedCustomIds and refresh remote cache
+        remoteCoursesCache = payloadObj.courses.slice();
+        S.customCourses = payloadObj.courses.slice();
+        S.deletedCustomIds = [];
+        saveState();
+        notify();
+        return result;
+      });
+  }
+
   function upsertMember(rawEmail, planType, courseIds) {
     var em = String(rawEmail || '').trim().toLowerCase();
     if (!em || em === SUPER_ADMIN) return false;
@@ -298,7 +585,6 @@
     return true;
   }
   function getAdminMembers() {
-    // Ensure every email in S.wl has a member record
     S.wl.forEach(function (em) {
       if (!S.members.some(function (m) { return m.e === em; })) {
         S.members.push({
@@ -326,8 +612,7 @@
         var doneCh = getDoneChaptersFromMap(pMap, c);
         var pct = Math.min(100, Math.round((doneCh / Math.max(1, c.chCount)) * 100));
         var hasRecord = doneCh > 0;
-        if (!isAll && !ownedSet[c.id] && !hasRecord && c.price > 0) return;
-        if (!isAll && !ownedSet[c.id] && !hasRecord && c.price === 0) return;
+        if (!isAll && !ownedSet[c.id] && !hasRecord) return;
 
         courseStats.push({
           id: c.id,
@@ -389,7 +674,7 @@
     t.setAttribute('role', 'status');
     t.textContent = msg;
     document.body.appendChild(t);
-    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2800);
   }
 
   // --- Auth & Session ---
@@ -410,7 +695,6 @@
       S.site = true;
       S.owned = [];
       if (!S.memberProgress[SUPER_ADMIN]) S.memberProgress[SUPER_ADMIN] = {};
-      // Merge any guest trial progress read right before logging in
       Object.keys(S.P).forEach(function (cid) {
         if (!S.memberProgress[SUPER_ADMIN][cid]) S.memberProgress[SUPER_ADMIN][cid] = [];
         (S.P[cid] || []).forEach(function (done, idx) {
@@ -567,8 +851,25 @@
 
   // --- Global Top Bar & Appearance Popover Injection ---
   var isPortalIndex = /\/courses\/?(?:index\.html)?$/i.test(location.pathname);
-  var currentSlug = isPortalIndex ? '' : location.pathname.replace(/^.*\/courses\//, '').replace(/\.html$/, '');
+
+  function resolveCurrentSlug() {
+    if (isPortalIndex) return '';
+    try {
+      var qId = new URLSearchParams(location.search).get('id');
+      if (qId) return qId.trim().toLowerCase();
+    } catch (e) {}
+    var rawPathSlug = location.pathname.replace(/^.*\/courses\//, '').replace(/\.html$/, '').replace(/\/+$/, '');
+    if (rawPathSlug === 'lesson' || rawPathSlug === 'index') return '';
+    return rawPathSlug;
+  }
+
+  var currentSlug = resolveCurrentSlug();
   var currentCourse = currentSlug ? getCourse(currentSlug) : null;
+
+  function refreshCurrentCourseRef() {
+    currentSlug = resolveCurrentSlug();
+    currentCourse = currentSlug ? getCourse(currentSlug) : null;
+  }
 
   function buildAppearanceHTML() {
     return (
@@ -625,6 +926,7 @@
   function renderGlobalChrome() {
     var inner = document.getElementById('cw-bar-inner');
     if (!inner) return;
+    refreshCurrentCourseRef();
 
     var hash = (location.hash || '#home').replace('#', '');
     var navHTML = '';
@@ -643,15 +945,30 @@
     } else {
       var rmHref = '/finance-roadmap', rmText = '🧭 理財地圖';
       if (currentCourse) {
-        if (currentCourse.cat === '感情關係' || currentCourse.id === 'execution-mastery') { rmHref = '/psychology-roadmap'; rmText = '🧠 心理學地圖'; }
-        else if (currentCourse.cat === '影音攝影' || currentCourse.cat === '行銷企劃') { rmHref = '/design-roadmap'; rmText = '🎨 設計地圖'; }
-        else if (currentCourse.cat === '技術開發' || currentCourse.id === 'project-management-course') { rmHref = '/coding-roadmap'; rmText = '💻 程式地圖'; }
+        if (currentCourse.roadmap) {
+          var rmNames = {
+            '/finance-roadmap': '🧭 理財地圖',
+            '/psychology-roadmap': '🧠 心理學地圖',
+            '/design-roadmap': '🎨 設計地圖',
+            '/coding-roadmap': '💻 程式地圖'
+          };
+          if (rmNames[currentCourse.roadmap]) {
+            rmHref = currentCourse.roadmap;
+            rmText = rmNames[currentCourse.roadmap];
+          }
+        } else if (currentCourse.cat === '感情關係' || currentCourse.id === 'execution-mastery') {
+          rmHref = '/psychology-roadmap'; rmText = '🧠 心理學地圖';
+        } else if (currentCourse.cat === '影音攝影' || currentCourse.cat === '行銷企劃') {
+          rmHref = '/design-roadmap'; rmText = '🎨 設計地圖';
+        } else if (currentCourse.cat === '技術開發' || currentCourse.id === 'project-management-course') {
+          rmHref = '/coding-roadmap'; rmText = '💻 程式地圖';
+        }
       }
       navHTML =
         '<a class="cw-btn sm" href="/courses/" title="返回課程天地列表">← 課程天地</a>' +
         '<a class="cw-nav-sub" href="' + rmHref + '" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">' + rmText + '</a>' +
         '<a class="cw-nav-sub" href="/courses/#me" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">我的學習</a>' +
-        (S.role === 'admin' ? '<a href="/courses/#admin" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">後台</a>' : '');
+        (S.role === 'admin' ? '<a href="/courses/' + (currentCourse && currentCourse.isCustom ? '?edit=' + encodeURIComponent(currentCourse.id) : '') + '#admin" style="text-decoration:none;color:var(--accent);font-weight:600;font-size:calc(13px*var(--fz));padding:4px 8px;">' + (currentCourse && currentCourse.isCustom ? '✏️ 編輯本課' : '後台') + '</a>' : '');
     }
 
     var courseBadge = (!isPortalIndex && currentCourse) ? statusPillHTML(currentCourse) : '';
@@ -664,7 +981,6 @@
         (S.role === 'admin' ? '<span class="cw-pill own">總管理員</span>' : '') +
         '<b>' + S.email + '</b><button type="button" class="cw-btn sm" id="cw-logout-btn">登出</button></div>';
 
-    // 100% Unified "回常溫首頁" button on EVERY page!
     var homeBtnHTML = '<a class="cw-btn sm" href="/">🏠 常溫首頁</a>';
 
     inner.innerHTML =
@@ -676,7 +992,6 @@
       authHTML +
       buildAppearanceHTML();
 
-    // Bind events
     var loginBtn = document.getElementById('cw-login-btn');
     if (loginBtn) loginBtn.onclick = function () { openLoginModal(currentCourse); };
 
@@ -726,23 +1041,31 @@
     }
   }
 
-  function initClassroomIntegration() {
+  var classroomBoundSlug = '';
+
+  function initClassroomIntegration(explicitCourse) {
+    if (explicitCourse) currentCourse = explicitCourse;
+    else refreshCurrentCourseRef();
+
     if (isPortalIndex || !currentCourse) return;
+    if (classroomBoundSlug === currentCourse.id && !explicitCourse) return;
+    classroomBoundSlug = currentCourse.id;
+
     document.documentElement.classList.add('cw-classroom');
     if (document.getElementById('sidebar')) {
       document.documentElement.classList.add('cw-has-sidebar');
     }
 
-    // Remove older manual sticky strip if present on standalone courses
     var legacyStrip = document.querySelector('body > div[style*="position:sticky"][style*="rgba(44,40,38"]');
     if (legacyStrip) legacyStrip.remove();
 
     var chArr = resolveGlobalChapters();
 
-    // Case 1: Chapter-based interactive classroom (28 courses)
+    // Case 1: Chapter-based interactive classroom (static & dynamic lesson.html)
     if (typeof window.goChapter === 'function' && chArr) {
       currentCourse.chCount = chArr.length;
-      var origRenderSidebar = window.renderSidebar;
+      var origRenderSidebar = window.__cwOrigRenderSidebar || window.renderSidebar;
+      window.__cwOrigRenderSidebar = origRenderSidebar;
 
       window.renderSidebar = function () {
         if (origRenderSidebar) origRenderSidebar();
@@ -781,11 +1104,9 @@
         var topTitle = document.getElementById('topbar-title');
         if (topTitle) topTitle.textContent = (chObj.icon ? chObj.icon + ' ' : '') + chObj.title;
 
-        // Close mobile sidebar
         var sb = document.getElementById('sidebar');
         if (sb) sb.classList.remove('open');
 
-        // Check paywall for locked chapters
         if (!canReadChapter(currentCourse, id, chArr)) {
           setGlobalCurrentChapter(id);
           window.renderSidebar();
@@ -818,7 +1139,6 @@
           return;
         }
 
-        // Allowed! Render chapter and sync progress
         markChapterDone(currentCourse.id, id);
         addGlobalCompletedChapter(id);
         setGlobalCurrentChapter(id);
@@ -835,20 +1155,20 @@
         window.scrollTo(0, 0);
       };
 
-      // Re-render current chapter whenever auth/ownership state changes!
       onChange(function () {
-        window.goChapter(activeIdx);
+        if (currentCourse) window.goChapter(activeIdx);
       });
 
-      // Refresh initial sidebar locks & prepend trial banner on initial load
       window.renderSidebar();
       var initContent = document.getElementById('content');
-      if (initContent && currentCourse.price > 0 && !owns(currentCourse) && !document.getElementById('cw-trial-buy-btn')) {
+      if (initContent && !initContent.innerHTML.trim()) {
+        window.goChapter(0);
+      } else if (initContent && currentCourse.price > 0 && !owns(currentCourse) && !document.getElementById('cw-trial-buy-btn')) {
         initContent.insertAdjacentHTML('afterbegin', buildTrialStripHTML());
         bindTrialStrip();
       }
     } else if (typeof window.showSystem === 'function' && currentCourse.price > 0) {
-      // Case 2A: GAS × LINE@ 10 Systems course (System 1 free trial, Systems 2-10 locked until owned)
+      // Case 2A: GAS × LINE@ 10 Systems course
       var origShowSystem = window.showSystem;
       var origShowHome = window.showHome;
       var activeSysId = 0;
@@ -902,7 +1222,6 @@
           return;
         }
 
-        // Locked System 2..10
         var hp = document.getElementById('home-page');
         if (hp) hp.style.display = 'none';
         var sc = document.getElementById('sys-container');
@@ -981,7 +1300,6 @@
         }
       }
 
-      // Hook internal section nav links when locked so clicking '#series' scrolls smoothly to the paywall gate!
       document.querySelectorAll('.nav-links .nav-link').forEach(function (btn, idx) {
         if (idx >= 1) {
           btn.addEventListener('click', function () {
@@ -996,22 +1314,43 @@
       syncStandaloneGate();
       onChange(syncStandaloneGate);
     } else {
-      // Free standalone course (invest_course_map, financial-ethics-practice): record visit progress
       markChapterDone(currentCourse.id, 0);
     }
   }
 
-  // Expose public API for /courses/index.html Portal
+  // Async loader for /assets/courses-custom.json
+  var readyPromise = (typeof fetch === 'function')
+    ? fetch('/assets/courses-custom.json?t=' + Math.floor(Date.now() / 15000), { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { courses: [] }; })
+        .then(function (data) {
+          remoteCoursesCache = (data && Array.isArray(data.courses)) ? data.courses : [];
+          syncCustomCoursesIntoCatalog(remoteCoursesCache);
+          refreshCurrentCourseRef();
+          notify();
+          return CW_COURSES;
+        })
+        .catch(function () {
+          return CW_COURSES;
+        })
+    : Promise.resolve(CW_COURSES);
+
+  // Expose public API for /courses/index.html Portal & /courses/lesson.html Dynamic Classroom
   window.CourseWorld = {
     COURSES: CW_COURSES,
+    BUILTIN_IDS: BUILTIN_IDS,
     SUPER_ADMIN: SUPER_ADMIN,
     DEFAULT_SITE_PRICE: DEFAULT_SITE_PRICE,
     S: S,
     PR: PR,
     ICON: ICON,
+    ready: readyPromise,
     nt: nt,
     getCourse: getCourse,
+    courseHref: courseHref,
+    resolveCurrentSlug: resolveCurrentSlug,
     owns: owns,
+    canReadChapter: canReadChapter,
+    markChapterDone: markChapterDone,
     getDoneChapters: getDoneChapters,
     getProg: getProg,
     getAdminMembers: getAdminMembers,
@@ -1020,6 +1359,15 @@
     setCoursePrice: setCoursePrice,
     setSitePrice: setSitePrice,
     resetAllPrices: resetAllPrices,
+    upsertCustomCourse: upsertCustomCourse,
+    deleteCustomCourse: deleteCustomCourse,
+    getCustomCoursesList: getCustomCoursesList,
+    buildCustomCoursesPayload: buildCustomCoursesPayload,
+    importCustomCoursesJSON: importCustomCoursesJSON,
+    getSavedGitHubToken: getSavedGitHubToken,
+    setSavedGitHubToken: setSavedGitHubToken,
+    publishCustomCoursesToGitHub: publishCustomCoursesToGitHub,
+    rebindClassroom: initClassroomIntegration,
     statusPillHTML: statusPillHTML,
     saveState: saveState,
     loginWithEmail: loginWithEmail,

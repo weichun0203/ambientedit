@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -228,30 +228,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -412,93 +388,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  var tasks = [
-    { name: '企劃架構與文案定稿', o: 6, m: 10, p: 18 },
-    { name: '視覺 UI 與響應式切版', o: 12, m: 18, p: 30 },
-    { name: '表單串接、SEO 與修改驗收', o: 8, m: 14, p: 26 }
-  ];
-
-  function renderRows(){
-    var el = document.getElementById('pt-list');
-    el.innerHTML = tasks.map(function(t, i){
-      return '<div class="pt-row">' +
-        '<input type="text" data-i="'+i+'" data-k="name" value="'+t.name+'">' +
-        '<input type="number" data-i="'+i+'" data-k="o" value="'+t.o+'" min="0.5" step="1">' +
-        '<input type="number" data-i="'+i+'" data-k="m" value="'+t.m+'" min="0.5" step="1">' +
-        '<input type="number" data-i="'+i+'" data-k="p" value="'+t.p+'" min="0.5" step="1">' +
-        (tasks.length > 1 ? '<button type="button" data-del="'+i+'" style="border:none;background:none;color:#a36d60;cursor:pointer">✕</button>' : '<span></span>') +
-      '</div>';
-    }).join('');
-    el.querySelectorAll('input').forEach(function(inp){
-      inp.addEventListener('input', function(){
-        var idx = +inp.dataset.i, k = inp.dataset.k;
-        tasks[idx][k] = k === 'name' ? inp.value : Math.max(0.5, +inp.value || 1);
-        calc();
-      });
-    });
-    el.querySelectorAll('[data-del]').forEach(function(b){
-      b.addEventListener('click', function(){ tasks.splice(+b.dataset.del, 1); renderRows(); calc(); });
-    });
-  }
-
-  function calc(){
-    var hpd = +document.getElementById('pt-hpd').value || 5.5;
-    document.getElementById('pt-v-hpd').textContent = hpd.toFixed(1) + ' 小時 / 工作日';
-
-    var sumOpt = 0, sumExp = 0, sumVar = 0;
-    tasks.forEach(function(t){
-      var o = Math.min(t.o, t.m, t.p);
-      var p = Math.max(t.o, t.m, t.p);
-      var m = t.m;
-      var e = (o + 4 * m + p) / 6;
-      var sd = (p - o) / 6;
-      sumOpt += o;
-      sumExp += e;
-      sumVar += sd * sd;
-    });
-    var totalSd = Math.sqrt(sumVar);
-    var p85 = sumExp + 1.04 * totalSd;
-    var p95 = sumExp + 1.65 * totalSd;
-
-    var daysOpt = Math.ceil(sumOpt / hpd);
-    var days85 = Math.ceil(p85 / hpd);
-    var days95 = Math.ceil(p95 / hpd);
-    var weeks95 = (days95 / 5).toFixed(1);
-
-    document.getElementById('pt-safe').textContent = p95.toFixed(1) + ' 小時（約 ' + days95 + ' 個工作天）';
-    document.getElementById('pt-exp-sub').textContent = 'PERT 加權期望工時：' + sumExp.toFixed(1) + ' 小時｜專案總標準差 σ：' + totalSd.toFixed(1) + ' 小時';
-    document.getElementById('pt-opt').textContent = sumOpt.toFixed(1) + ' 小時';
-    document.getElementById('pt-opt-d').textContent = '僅抓 ' + daysOpt + ' 天 → 高機率超時爆肝！';
-    document.getElementById('pt-p85').textContent = p85.toFixed(1) + ' 小時';
-    document.getElementById('pt-p85-d').textContent = '約 ' + days85 + ' 個工作天（內部排程目標）';
-
-    document.getElementById('pt-insight').innerHTML =
-      '<b>雙軌時程管理技巧：</b>建議將「<b>內部團隊衝刺目標定在 ' + days85 + ' 個工作天</b>」，但對外向客戶承諾的合約交付日壓在 <b>95% 安全水位（' + days95 + ' 個工作天，約 ' + weeks95 + ' 週）</b>，並把 <b>' + Math.ceil(p95) + ' 小時</b> 帶入接案報價單計算總費用，才能優雅提早交件、贏得口碑！';
-  }
-
-  document.getElementById('pt-add').addEventListener('click', function(){
-    tasks.push({ name: '新增階段 ' + (tasks.length+1), o: 4, m: 8, p: 16 });
-    renderRows(); calc();
-  });
-  document.getElementById('pt-hpd').addEventListener('input', calc);
-  renderRows();
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

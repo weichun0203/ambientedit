@@ -1,13 +1,18 @@
-const CACHE_NAME = 'ambient-toolbox-v44';
+const CACHE_NAME = 'ambient-toolbox-v45';
 
 const urlsToCache = [
   '/',
   '/manifest.json',
   '/assets/blog.css',
+  '/assets/ae-seo-guide.css',
+  '/assets/site-core.js',
+  '/assets/site-config.json',
+  '/assets/courses-custom.json',
   '/assets/i18n.js',
   '/assets/profile-drawer.js',
   '/assets/course-world-prod.css',
   '/assets/course-world-prod.js',
+  '/assets/course-studio.js',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
   '/assets/og-cover.png'
@@ -40,7 +45,7 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.json');
 
-  // HTML / CSS / JS 採用 Network-First + no-cache 重新驗證，確保正式站更新即時生效
+  // HTML / CSS / JS / JSON 採用 Network-First + no-cache 重新驗證，確保正式站更新與動態上架課程即時生效
   if (isCodeOrDoc) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' })

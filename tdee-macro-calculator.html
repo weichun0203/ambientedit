@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -225,30 +225,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -445,93 +421,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  function calc(){
-    var sex = document.getElementById('td-sex').value;
-    var age = Math.max(12, +document.getElementById('td-age').value || 31);
-    var h = Math.max(120, +document.getElementById('td-h').value || 172);
-    var w = Math.max(30, +document.getElementById('td-w').value || 68);
-    var act = +document.getElementById('td-act').value || 1.375;
-    var goal = document.getElementById('td-goal').value;
-
-    var bmr = Math.round(10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161));
-    var tdee = Math.round(bmr * act);
-    var target = tdee;
-    var proPerKg = 1.8;
-    var fatRatio = 0.28;
-    var label = '維持目前體態每日建議熱量';
-    var pace = '熱量收支平衡，適合長期維持精神與肌肉量';
-
-    if (goal === 'cut') {
-      target = Math.max(bmr + 80, Math.round(tdee * 0.82));
-      proPerKg = 1.95;
-      fatRatio = 0.27;
-      label = '溫和減脂建議每日攝取熱量（安全高於 BMR）';
-      var deficit = Math.max(0, tdee - target);
-      pace = '每日赤字 ' + deficit + ' kcal → 預估每月穩定減脂約 ' + (deficit * 30 / 7700).toFixed(1) + ' kg';
-    } else if (goal === 'bulk') {
-      target = Math.round(tdee * 1.12);
-      proPerKg = 1.85;
-      fatRatio = 0.26;
-      label = '乾淨增肌建議每日攝取熱量';
-      pace = '每日盈餘 +' + (target - tdee) + ' kcal → 搭配重訓每月穩健增重約 ' + ((target - tdee) * 30 / 7700).toFixed(1) + ' kg';
-    }
-
-    var proG = Math.round(w * proPerKg);
-    var proK = proG * 4;
-    var fatK = Math.round(target * fatRatio);
-    var fatG = Math.round(fatK / 9);
-    var carbK = Math.max(120, target - proK - fatK);
-    var carbG = Math.round(carbK / 4);
-    var realTotal = proK + fatK + carbK;
-
-    document.getElementById('td-goal-label').textContent = label;
-    document.getElementById('td-target').textContent = realTotal.toLocaleString('zh-TW') + ' kcal / 日';
-    document.getElementById('td-bmr-sub').textContent = '基礎代謝率 BMR：' + bmr.toLocaleString('zh-TW') + ' kcal｜維持總消耗 TDEE：' + tdee.toLocaleString('zh-TW') + ' kcal';
-    document.getElementById('td-pro').textContent = proG + ' g';
-    document.getElementById('td-pro-k').textContent = proK + ' kcal (' + Math.round(proK/realTotal*100) + '%)';
-    document.getElementById('td-carb').textContent = carbG + ' g';
-    document.getElementById('td-carb-k').textContent = carbK + ' kcal (' + Math.round(carbK/realTotal*100) + '%)';
-    document.getElementById('td-fat').textContent = fatG + ' g';
-    document.getElementById('td-fat-k').textContent = fatK + ' kcal (' + Math.round(fatK/realTotal*100) + '%)';
-    document.getElementById('td-pace').textContent = pace;
-
-    var W = 472, pW = (proK/realTotal)*W, cW = (carbK/realTotal)*W, fW = W - pW - cW;
-    var svg = '<rect width="500" height="68" rx="10" fill="#faf8f5"/>' +
-      '<rect x="14" y="14" width="'+pW.toFixed(1)+'" height="24" rx="5" fill="#4b7b66"/>' +
-      '<rect x="'+(14+pW).toFixed(1)+'" y="14" width="'+cW.toFixed(1)+'" height="24" fill="#556b7a"/>' +
-      '<rect x="'+(14+pW+cW).toFixed(1)+'" y="14" width="'+fW.toFixed(1)+'" height="24" rx="5" fill="#c98f83"/>' +
-      '<text x="14" y="55" font-size="11.5" fill="#4b7b66" font-weight="700" font-family="Noto Sans TC,sans-serif">● 蛋白質 ' + Math.round(proK/realTotal*100) + '%</text>' +
-      '<text x="165" y="55" font-size="11.5" fill="#556b7a" font-weight="700" font-family="Noto Sans TC,sans-serif">● 碳水 ' + Math.round(carbK/realTotal*100) + '%</text>' +
-      '<text x="305" y="55" font-size="11.5" fill="#986357" font-weight="700" font-family="Noto Sans TC,sans-serif">● 脂肪 ' + Math.round(fatK/realTotal*100) + '%</text>';
-    document.getElementById('td-svg').innerHTML = svg;
-
-    var chickenEq = (proG / 23).toFixed(1);
-    var riceEq = (carbG / 60).toFixed(1);
-    document.getElementById('td-food').innerHTML =
-      '<b>台灣外食直覺份量換算：</b>每日 <b>' + proG + 'g 蛋白質</b> 約等於「無糖豆漿 1 瓶 + 茶葉蛋 2 顆 + 雞胸肉/掌心肉類 ' + Math.max(1, Math.round((proG-28)/23)) + ' 份」（或相當於 ' + chickenEq + ' 包超商雞胸肉）；<b>' + carbG + 'g 碳水</b> 約相當於一天合計 <b>' + riceEq + ' 碗白飯／地瓜等值主食</b>。';
-  }
-
-  ['td-sex','td-age','td-h','td-w','td-act','td-goal'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-    document.getElementById(id).addEventListener('change', calc);
-  });
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

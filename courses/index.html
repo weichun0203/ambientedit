@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/course-world-prod.css?v=20261203p">
+  <link rel="stylesheet" href="/assets/course-world-prod.css?v=20261224">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -569,7 +569,8 @@
     </div>
   </footer>
 
-  <script src="/assets/course-world-prod.js?v=20261222"></script>
+  <script src="/assets/course-world-prod.js?v=20261224"></script>
+  <script src="/assets/course-studio.js?v=20261224"></script>
   <script>
     (function () {
       var CW = window.CourseWorld;
@@ -588,6 +589,7 @@
         q: '',
         pathIdx: 0,
         adminTab: 'ov',
+        studioEditId: '',
         admCourseQ: '',
         admMemQ: '',
         admMemCourse: 'all',
@@ -641,7 +643,7 @@
               '  <div><span class="eyebrow">歡迎回來 · 繼續學習</span><h3 style="margin-top:6px">' + activeCourse.t + '</h3></div>' +
               '  <div>' + progBar(ap) + '<div class="muted num" style="font-size:calc(12.5px*var(--fz));margin-top:6px">目前學習進度 ' + ap + '% · ' + (S.site || S.role === 'vip' ? '全站年費會員' : S.role === 'admin' ? '管理者權限' : '已開通單課') + '</div></div>' +
               '  <div style="display:flex;gap:8px;flex-wrap:wrap">' +
-              '    <a class="cw-btn pri" href="/courses/' + activeCourse.id + '">繼續上課 →</a>' +
+              '    <a class="cw-btn pri" href="' + CW.courseHref(activeCourse) + '">繼續上課 →</a>' +
               '    <a class="cw-btn" href="#me">我的學習清單</a>' +
               '  </div>' +
               '</div>';
@@ -665,7 +667,7 @@
           var c = CW.getCourse(cid);
           if (!c) return '';
           return (
-            '<a class="path-step" href="/courses/' + c.id + '">' +
+            '<a class="path-step" href="' + CW.courseHref(c) + '">' +
             '  <div>' +
             '    <div class="ps-top"><span>STEP 0' + (idx + 1) + '</span>' + CW.statusPillHTML(c) + '</div>' +
             '    <h3 style="margin:8px 0 6px">' + c.t + '</h3>' +
@@ -705,7 +707,7 @@
                 '      <button type="button" class="fav-icon-btn' + (isFav ? ' on' : '') + '" data-fav="' + c.id + '" aria-label="收藏課程">' + (isFav ? '★' : '☆') + '</button>' +
                 '    </div>' +
                 '  </div>' +
-                '  <a class="c-main" href="/courses/' + c.id + '">' +
+                '  <a class="c-main" href="' + CW.courseHref(c) + '">' +
                 '    <h3>' + c.t + '</h3>' +
                 '    <p>' + c.d + '</p>' +
                 '  </a>' +
@@ -715,7 +717,7 @@
                 '    <span class="num">' + c.chCount + ' 章 · 約 ' + c.min + ' 分鐘</span>' +
                 '    <div class="c-foot-actions">' +
                 (!isOwned && c.price > 0 ? '<button type="button" class="cw-btn sm" data-buy="' + c.id + '">開通</button>' : '') +
-                '      <a class="c-go" href="/courses/' + c.id + '">' + (p > 0 ? '繼續 (' + p + '%) →' : isOwned ? '開始上課 →' : '試讀第 1 章 →') + '</a>' +
+                '      <a class="c-go" href="' + CW.courseHref(c) + '">' + (p > 0 ? '繼續 (' + p + '%) →' : isOwned ? '開始上課 →' : '試讀第 1 章 →') + '</a>' +
                 '    </div>' +
                 '  </div>' +
                 '</article>'
@@ -908,9 +910,9 @@
                 return (
                   '<article class="c-card">' +
                   '  <div class="c-row"><span class="c-cat">' + c.cat + '</span>' + CW.statusPillHTML(c) + '</div>' +
-                  '  <a class="c-main" href="/courses/' + c.id + '"><h3>' + c.t + '</h3><p>' + c.d + '</p></a>' +
+                  '  <a class="c-main" href="' + CW.courseHref(c) + '"><h3>' + c.t + '</h3><p>' + c.d + '</p></a>' +
                      progBar(p) +
-                  '  <div class="c-foot"><span class="num">完成進度 ' + p + '%</span><a class="c-go" href="/courses/' + c.id + '">進入教室 →</a></div>' +
+                  '  <div class="c-foot"><span class="num">完成進度 ' + p + '%</span><a class="c-go" href="' + CW.courseHref(c) + '">進入教室 →</a></div>' +
                   '</article>'
                 );
               }).join('')
@@ -946,6 +948,7 @@
 
         var tabs = [
           ['ov', '營運總覽'],
+          ['studio', '✨ 新增／編輯課程（免寫程式）'],
           ['co', '課程與定價管理 (' + CW.COURSES.length + ')'],
           ['me', '學員個別完成率'],
           ['wl', '學員授權與白名單 (' + S.wl.length + ')'],
@@ -957,7 +960,9 @@
         var adminMembers = CW.getAdminMembers();
 
         var bodyHTML = '';
-        if (UI.adminTab === 'ov') {
+        if (UI.adminTab === 'studio') {
+          bodyHTML = '<div id="cw-studio-mount"></div>';
+        } else if (UI.adminTab === 'ov') {
           bodyHTML =
             '<div class="kpi-grid">' +
             '  <div class="kpi-card"><small>已上架總課程</small><b class="num">' + onCount + '</b></div>' +
@@ -1005,6 +1010,7 @@
             (S.sitePrice !== CW.DEFAULT_SITE_PRICE ? '<span class="adm-custom-tag">已自訂 · 預設 ' + CW.nt(CW.DEFAULT_SITE_PRICE) + '</span>' : '<span class="muted" style="font-size:12px">（設定後全站彈窗與橫幅即時同步）</span>') +
             '  </div>' +
             '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+            '    <button type="button" class="cw-btn sm pri" id="adm-jump-studio">✨ ＋ 免寫程式新增課程</button>' +
             '    <input type="search" id="adm-course-q" class="cw-field" style="width:220px;padding:6px 12px" placeholder="搜尋課程名稱或分類…" value="' + UI.admCourseQ.replace(/"/g, '&quot;') + '" aria-label="搜尋後台課程">' +
             (customCount > 0 ? '<button type="button" class="cw-btn sm" id="adm-reset-prices">↺ 恢復全部預設價格 (' + customCount + ')</button>' : '') +
             '  </div>' +
@@ -1016,7 +1022,9 @@
                  var defLabel = c.defaultPrice === 0 ? '原免費' : '原 ' + CW.nt(c.defaultPrice);
                  return (
                    '<tr>' +
-                   '  <td><b>' + c.t + '</b>' + (isCustom ? '<span class="adm-custom-tag">已自訂 · ' + defLabel + '</span>' : '') + '</td>' +
+                   '  <td><b>' + c.t + '</b>' +
+                   (c.isCustom ? '<span class="adm-custom-tag" style="background:rgba(94,122,111,.15);color:var(--hi)">✨ 自建新課</span>' : '') +
+                   (isCustom ? '<span class="adm-custom-tag">已自訂 · ' + defLabel + '</span>' : '') + '</td>' +
                    '  <td style="white-space:nowrap">' + c.cat + ' · ' + c.lvl + '</td>' +
                    '  <td>' +
                    '    <div class="adm-price-box">' +
@@ -1029,7 +1037,10 @@
                    '  </td>' +
                    '  <td class="num" style="white-space:nowrap">' + (c.price ? '<b>' + CW.nt(c.price) + '</b>' : '<span style="color:var(--good);font-weight:700">免費課程</span>') + '</td>' +
                    '  <td class="num">' + c.chCount + '</td>' +
-                   '  <td style="white-space:nowrap"><a href="/courses/' + c.id + '" style="color:var(--accent);font-weight:600">進入教室 ↗</a></td>' +
+                   '  <td style="white-space:nowrap;display:flex;gap:8px;align-items:center">' +
+                   '    <a href="' + CW.courseHref(c) + '" style="color:var(--accent);font-weight:600">進入教室 ↗</a>' +
+                   (c.isCustom ? '<button type="button" class="cw-btn sm" data-edit-studio="' + c.id + '">✏️ 編輯講義</button>' : '') +
+                   '  </td>' +
                    '  <td><button type="button" class="cw-switch" role="switch" data-toggle-course="' + c.id + '" aria-checked="' + c.on + '" aria-label="切換上架"></button></td>' +
                    '</tr>'
                  );
@@ -1105,7 +1116,7 @@
                                var statusText = cs.pct >= 100 ? '100% ✓ 已完課' : cs.pct > 0 ? cs.pct + '% 學習中' : '0% 尚未開始';
                                return (
                                  '<div class="stu-c-row">' +
-                                 '  <div class="stu-c-title"><a href="/courses/' + cs.id + '">' + cs.t + '</a><span class="stu-c-cat">' + cs.cat + '</span></div>' +
+                                 '  <div class="stu-c-title"><a href="' + CW.courseHref(cs.id) + '">' + cs.t + '</a><span class="stu-c-cat">' + cs.cat + '</span></div>' +
                                  '  <span class="muted num" style="font-size:calc(12.5px*var(--fz));white-space:nowrap">已完成 ' + cs.doneCh + ' / ' + cs.totalCh + ' 章</span>' +
                                  '  <div class="stu-c-bar">' + progBar(cs.pct) + '</div>' +
                                  '  <span class="stu-pct ' + statusClass + '">' + statusText + '</span>' +
@@ -1202,7 +1213,35 @@
           '</section>';
 
         document.querySelectorAll('[data-adm-tab]').forEach(function (b) {
-          b.onclick = function () { UI.adminTab = b.getAttribute('data-adm-tab'); renderAdmin(); };
+          b.onclick = function () {
+            UI.adminTab = b.getAttribute('data-adm-tab');
+            if (UI.adminTab !== 'studio') UI.studioEditId = '';
+            renderAdmin();
+          };
+        });
+
+        if (UI.adminTab === 'studio' && window.CourseWorldStudio) {
+          var studioMount = document.getElementById('cw-studio-mount');
+          var editTarget = UI.studioEditId;
+          UI.studioEditId = '';
+          window.CourseWorldStudio.mount(studioMount, { editId: editTarget });
+          return;
+        }
+
+        var jumpStudioBtn = document.getElementById('adm-jump-studio');
+        if (jumpStudioBtn) {
+          jumpStudioBtn.onclick = function () {
+            UI.studioEditId = '';
+            UI.adminTab = 'studio';
+            renderAdmin();
+          };
+        }
+        document.querySelectorAll('[data-edit-studio]').forEach(function (b) {
+          b.onclick = function () {
+            UI.studioEditId = b.getAttribute('data-edit-studio');
+            UI.adminTab = 'studio';
+            renderAdmin();
+          };
         });
 
         // Overview -> Member Completion shortcuts
@@ -1418,18 +1457,28 @@
         window.scrollTo(0, 0);
       });
 
-      // Support ?category= URL deep links
+      // Support ?category= and ?edit= URL deep links
       var params = new URLSearchParams(location.search);
       var catMap = { invest: '投資理財', relationship: '感情關係', creator: '影音攝影', marketing: '行銷企劃', business: '職場管理', tech: '技術開發' };
       if (params.get('category') && catMap[params.get('category')]) {
         UI.cat = catMap[params.get('category')];
       }
+      if (params.get('edit')) {
+        UI.studioEditId = params.get('edit');
+        UI.adminTab = 'studio';
+      }
 
-      CW.onChange(renderRoute);
+      CW.onChange(function () {
+        // Avoid wiping active Course Studio typing session when background remote JSON resolves
+        if ((location.hash || '').replace('#', '') === 'admin' && UI.adminTab === 'studio' && document.getElementById('cws-title')) {
+          return;
+        }
+        renderRoute();
+      });
       renderRoute();
     })();
   </script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
 </body>
 </html>

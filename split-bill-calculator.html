@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -231,30 +231,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -435,195 +411,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  var STORAGE_KEY = 'ae_split_bill_v1';
-  var defaultState = {
-    members: ['瑋群', '小安', '柏翰', '雅婷'],
-    cur: 'TWD',
-    fx: 1,
-    expenses: [
-      { title: '高鐵團體票代訂', twd: 5320, raw: 'NT$ 5,320', payer: '瑋群', split: ['瑋群', '小安', '柏翰', '雅婷'] },
-      { title: '民宿包棟尾款', twd: 7200, raw: 'NT$ 7,200', payer: '小安', split: ['瑋群', '小安', '柏翰', '雅婷'] },
-      { title: '深夜居酒屋小酌', twd: 2400, raw: 'NT$ 2,400', payer: '柏翰', split: ['瑋群', '柏翰', '雅婷'] }
-    ]
-  };
-
-  var state;
-  try {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    state = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultState));
-    if (!state.members || state.members.length < 2) state = JSON.parse(JSON.stringify(defaultState));
-  } catch (e) {
-    state = JSON.parse(JSON.stringify(defaultState));
-  }
-
-  function save(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
-  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
-
-  function renderUI(){
-    document.getElementById('sb-members').innerHTML = state.members.map(function(m, i){
-      return '<span class="sb-chip">' + m + (state.members.length > 2 ? ' <button type="button" data-rmm="'+i+'" aria-label="移除">×</button>' : '') + '</span>';
-    }).join('');
-    document.querySelectorAll('[data-rmm]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var name = state.members[+b.dataset.rmm];
-        state.members.splice(+b.dataset.rmm, 1);
-        state.expenses = state.expenses.filter(function(e){ return e.payer !== name; }).map(function(e){
-          e.split = e.split.filter(function(s){ return s !== name; });
-          if (!e.split.length) e.split = state.members.slice();
-          return e;
-        });
-        save(); renderUI();
-      });
-    });
-
-    var payerSel = document.getElementById('sb-payer');
-    var curPayer = payerSel.value;
-    payerSel.innerHTML = state.members.map(function(m){ return '<option value="'+m+'">'+m+'</option>'; }).join('');
-    if (state.members.indexOf(curPayer) >= 0) payerSel.value = curPayer;
-
-    document.getElementById('sb-splitters').innerHTML = state.members.map(function(m){
-      return '<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="sb-sp-chk" value="'+m+'" checked> ' + m + '</label>';
-    }).join('');
-
-    document.getElementById('sb-exp-list').innerHTML = state.expenses.length
-      ? state.expenses.map(function(e, idx){
-          return '<div class="sb-exp-item">' +
-            '<div><b>' + e.title + '</b> <span style="color:#8a8280;font-size:12px">（' + e.payer + ' 先付 → 分給 ' + e.split.join('、') + '）</span></div>' +
-            '<div style="display:flex;align-items:center;gap:8px"><b class="tabular-nums">NT$ ' + fmt(e.twd) + '</b><button type="button" data-rme="'+idx+'" style="border:none;background:none;color:#a36d60;cursor:pointer;font-weight:700">✕</button></div>' +
-          '</div>';
-        }).join('')
-      : '<p style="font-size:12.5px;color:#8a8280;text-align:center;padding:8px">尚無帳單，請從上方新增第一筆消費</p>';
-
-    document.querySelectorAll('[data-rme]').forEach(function(b){
-      b.addEventListener('click', function(){
-        state.expenses.splice(+b.dataset.rme, 1);
-        save(); renderUI();
-      });
-    });
-
-    // Settle net balances
-    var net = {};
-    state.members.forEach(function(m){ net[m] = 0; });
-    var total = 0;
-    state.expenses.forEach(function(e){
-      var validSplit = e.split.filter(function(m){ return net.hasOwnProperty(m); });
-      if (!validSplit.length || !net.hasOwnProperty(e.payer)) return;
-      total += e.twd;
-      net[e.payer] += e.twd;
-      var share = e.twd / validSplit.length;
-      validSplit.forEach(function(m){ net[m] -= share; });
-    });
-
-    document.getElementById('sb-total').textContent = 'NT$ ' + fmt(total);
-    document.getElementById('sb-avg').textContent = '平均每人約 NT$ ' + fmt(total / Math.max(1, state.members.length)) + '｜共 ' + state.expenses.length + ' 筆消費紀錄';
-
-    var debtors = [], creditors = [];
-    Object.keys(net).forEach(function(m){
-      var v = Math.round(net[m]);
-      if (v < -1) debtors.push({ name: m, amt: -v });
-      else if (v > 1) creditors.push({ name: m, amt: v });
-    });
-    debtors.sort(function(a,b){ return b.amt - a.amt; });
-    creditors.sort(function(a,b){ return b.amt - a.amt; });
-
-    var transfers = [];
-    var i = 0, j = 0;
-    while (i < debtors.length && j < creditors.length) {
-      var pay = Math.min(debtors[i].amt, creditors[j].amt);
-      if (pay >= 1) {
-        transfers.push({ from: debtors[i].name, to: creditors[j].name, amt: Math.round(pay) });
-      }
-      debtors[i].amt -= pay;
-      creditors[j].amt -= pay;
-      if (debtors[i].amt <= 1) i++;
-      if (creditors[j].amt <= 1) j++;
-    }
-
-    document.getElementById('sb-transfers').innerHTML = transfers.length
-      ? transfers.map(function(t){
-          return '<div class="sb-transfer"><span><b>' + t.from + '</b> <span style="color:#8a8280;margin:0 6px">轉帳給 →</span> <b>' + t.to + '</b></span><b class="tabular-nums" style="color:#986357;font-size:16px">NT$ ' + fmt(t.amt) + '</b></div>';
-        }).join('')
-      : '<div class="sb-transfer" style="justify-content:center;color:#2f6f55;font-weight:600">🎉 目前帳目已完全平衡，無須任何轉帳！</div>';
-
-    var balText = state.members.map(function(m){
-      var v = Math.round(net[m]);
-      return m + '（' + (v >= 0 ? '應收回 +' + fmt(v) : '應補付 ' + fmt(v)) + '）';
-    }).join(' · ');
-    document.getElementById('sb-balances').innerHTML = '<b>各成員代墊淨差額驗算：</b>' + balText;
-
-    window.__sbSummaryText = '【常溫分帳結算明細】\n總消費：NT$ ' + fmt(total) + '（共 ' + state.expenses.length + ' 筆）\n' +
-      (transfers.length ? transfers.map(function(t){ return '👉 ' + t.from + ' 轉給 ' + t.to + '：NT$ ' + fmt(t.amt); }).join('\n') : '帳目已結清！') +
-      '\n— 由 ambientedit.com/split-bill-calculator 自動結算';
-  }
-
-  document.getElementById('sb-add-mem').addEventListener('click', function(){
-    var inp = document.getElementById('sb-new-mem');
-    var name = inp.value.trim();
-    if (!name || state.members.indexOf(name) >= 0) return;
-    state.members.push(name);
-    inp.value = '';
-    save(); renderUI();
-  });
-
-  document.querySelectorAll('.preset-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('on'); });
-      btn.classList.add('on');
-      state.cur = btn.dataset.cur;
-      state.fx = +btn.dataset.fx;
-      document.getElementById('sb-fx').value = state.fx;
-      save();
-    });
-  });
-  document.getElementById('sb-fx').addEventListener('input', function(){ state.fx = +this.value || 1; save(); });
-
-  document.getElementById('sb-add-exp').addEventListener('click', function(){
-    var title = document.getElementById('sb-item-title').value.trim() || ('消費 #' + (state.expenses.length+1));
-    var rawAmt = +document.getElementById('sb-item-amt').value || 0;
-    if (rawAmt <= 0) return;
-    var payer = document.getElementById('sb-payer').value;
-    var checked = Array.from(document.querySelectorAll('.sb-sp-chk:checked')).map(function(c){ return c.value; });
-    if (!checked.length) checked = state.members.slice();
-    var fx = +document.getElementById('sb-fx').value || 1;
-    var twd = Math.round(rawAmt * fx);
-    state.expenses.push({ title: title, twd: twd, raw: state.cur + ' ' + fmt(rawAmt), payer: payer, split: checked });
-    document.getElementById('sb-item-title').value = '';
-    document.getElementById('sb-item-amt').value = '';
-    save(); renderUI();
-  });
-
-  document.getElementById('sb-reset').addEventListener('click', function(){
-    state = JSON.parse(JSON.stringify(defaultState));
-    save(); renderUI();
-  });
-
-  document.getElementById('sb-copy').addEventListener('click', function(){
-    if (navigator.clipboard && window.__sbSummaryText) {
-      navigator.clipboard.writeText(window.__sbSummaryText).then(function(){
-        var m = document.getElementById('sb-copy-msg');
-        m.textContent = '✓ 已複製！可直接貼上 LINE 群組';
-        setTimeout(function(){ m.textContent = ''; }, 2600);
-      });
-    }
-  });
-
-  renderUI();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

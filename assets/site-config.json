@@ -1,0 +1,508 @@
+{
+  "brandName": "常溫編集所 Ambient Edit Studio",
+  "githubRepo": "weichun0203/ambientedit",
+  "githubBranch": "main",
+  "stats": {
+    "tools": 94,
+    "articles": 144,
+    "baseCourses": 43
+  },
+  "roadmaps": [
+    {
+      "slug": "finance-roadmap",
+      "icon": "🧭",
+      "title": "理財學習地圖",
+      "stages": 7
+    },
+    {
+      "slug": "psychology-roadmap",
+      "icon": "🧠",
+      "title": "心理學學習地圖",
+      "stages": 6
+    },
+    {
+      "slug": "design-roadmap",
+      "icon": "🎨",
+      "title": "設計學習地圖",
+      "stages": 6
+    },
+    {
+      "slug": "coding-roadmap",
+      "icon": "💻",
+      "title": "程式學習地圖",
+      "stages": 6
+    }
+  ],
+  "toolsCatalog": [
+    {
+      "slug": "stock-pledge-leverage",
+      "tag": "Invest",
+      "name": "股票質押＆槓桿最佳平衡試算"
+    },
+    {
+      "slug": "polaroid-booth",
+      "tag": "Design",
+      "name": "常溫拍立得照相館＆人生四格"
+    },
+    {
+      "slug": "json-formatter",
+      "tag": "Tool",
+      "name": "JSON 格式化＆LINE Webhook 檢視"
+    },
+    {
+      "slug": "regex-tester",
+      "tag": "Tool",
+      "name": "JS / GAS 正規表達式即時測試器"
+    },
+    {
+      "slug": "css-layout-generator",
+      "tag": "Design",
+      "name": "CSS Flexbox / Grid 8pt 排版產生器"
+    },
+    {
+      "slug": "color-contrast-checker",
+      "tag": "Design",
+      "name": "WCAG 對比度＆60-30-10 色票檢測"
+    },
+    {
+      "slug": "cognitive-bias",
+      "tag": "Invest",
+      "name": "投資認知偏誤＆風險承受度測驗"
+    },
+    {
+      "slug": "etf-compare-calc",
+      "tag": "Invest",
+      "name": "市值型 vs 高股息 ETF 稅後比較"
+    },
+    {
+      "slug": "stock-valuation-calc",
+      "tag": "Invest",
+      "name": "個股基本面估值＆DCF 合理價"
+    },
+    {
+      "slug": "trade-friction-calc",
+      "tag": "Invest",
+      "name": "台股手續費證交稅＆兩平計算機"
+    },
+    {
+      "slug": "fibonacci-pivot-calc",
+      "tag": "Invest",
+      "name": "斐波那契回撤＆型態目標價試算"
+    },
+    {
+      "slug": "kelly-expectancy-calc",
+      "tag": "Invest",
+      "name": "交易正期望值＆半凱利資金控管"
+    },
+    {
+      "slug": "futures-margin-calc",
+      "tag": "Invest",
+      "name": "台指期大/小/微台實質槓桿風控"
+    },
+    {
+      "slug": "options-payoff-calc",
+      "tag": "Invest",
+      "name": "台指選擇權＆垂直價差損益試算"
+    },
+    {
+      "slug": "crypto-dca-tax-calc",
+      "tag": "Invest",
+      "name": "加密貨幣衛星配置＆出金稅務試算"
+    },
+    {
+      "slug": "property-gain-tax-calc",
+      "tag": "Invest",
+      "name": "房地合一稅 2.0 ＆重購退稅試算"
+    },
+    {
+      "slug": "nhi-supplement-calc",
+      "tag": "Invest",
+      "name": "二代健保 2.11%＆定存拆單試算"
+    },
+    {
+      "slug": "lump-sum-vs-dca",
+      "tag": "Invest",
+      "name": "單筆投入 vs 分批定期定額試算"
+    },
+    {
+      "slug": "insurance-gap-calc",
+      "tag": "Invest",
+      "name": "保險雙十法則＆家庭保額健檢"
+    },
+    {
+      "slug": "fx-average-cost",
+      "tag": "Invest",
+      "name": "外幣分批均價＆海外刷卡損益"
+    },
+    {
+      "slug": "saas-mrr-churn-calc",
+      "tag": "Business",
+      "name": "訂閱制 MRR 成長＆流失率試算"
+    },
+    {
+      "slug": "ab-test-significance",
+      "tag": "Business",
+      "name": "A/B 測試 95% 統計顯著性檢定"
+    },
+    {
+      "slug": "project-time-estimator",
+      "tag": "Planning",
+      "name": "專案工時 PERT 三點安全估算"
+    },
+    {
+      "slug": "character-seo-counter",
+      "tag": "Tool",
+      "name": "中英字數統計＆SEO 標題檢測"
+    },
+    {
+      "slug": "fasting-window-planner",
+      "tag": "Growth",
+      "name": "168 / 1410 輕斷食時段規劃器"
+    },
+    {
+      "slug": "couple-expense-split",
+      "tag": "Daily",
+      "name": "伴侶同居＆雙薪生活費分攤器"
+    },
+    {
+      "slug": "labor-insurance-annuity",
+      "tag": "Invest",
+      "name": "勞保老年年金月領 vs 一次領"
+    },
+    {
+      "slug": "debt-snowball-calc",
+      "tag": "Invest",
+      "name": "負債還款雪球 vs 雪崩試算"
+    },
+    {
+      "slug": "portfolio-rebalance",
+      "tag": "Invest",
+      "name": "ETF 資產配置再平衡計算機"
+    },
+    {
+      "slug": "split-bill-calculator",
+      "tag": "Daily",
+      "name": "旅遊聚餐 AA 分帳結算器"
+    },
+    {
+      "slug": "utm-builder",
+      "tag": "Business",
+      "name": "UTM 追蹤網址＆GA4 預檢器"
+    },
+    {
+      "slug": "funnel-conversion-calc",
+      "tag": "Business",
+      "name": "行銷漏斗＆名單成本 CPL 試算"
+    },
+    {
+      "slug": "eisenhower-board",
+      "tag": "Planning",
+      "name": "艾森豪四象限任務優先看板"
+    },
+    {
+      "slug": "tdee-macro-calculator",
+      "tag": "Growth",
+      "name": "TDEE 熱量＆減脂營養素計算"
+    },
+    {
+      "slug": "aspect-ratio-sizer",
+      "tag": "Design",
+      "name": "社群圖卡尺寸＆長寬比換算"
+    },
+    {
+      "slug": "wedding-red-envelope",
+      "tag": "Daily",
+      "name": "台灣婚禮紅包行情＆禮金簿"
+    },
+    {
+      "slug": "fire-number-calc",
+      "tag": "Invest",
+      "name": "Coast FIRE 滑行自由計算"
+    },
+    {
+      "slug": "unit-price-compare",
+      "tag": "Daily",
+      "name": "超市量販單價比價機"
+    },
+    {
+      "slug": "social-engagement-calc",
+      "tag": "Business",
+      "name": "自媒體互動率與業配報價"
+    },
+    {
+      "slug": "goal-countdown",
+      "tag": "Planning",
+      "name": "年度進度與目標倒數"
+    },
+    {
+      "slug": "net-worth-tracker",
+      "tag": "Invest",
+      "name": "個人資產負債與淨值表"
+    },
+    {
+      "slug": "meeting-cost-calc",
+      "tag": "Business",
+      "name": "會議隱形成本試算機"
+    },
+    {
+      "slug": "reading-speed-goal",
+      "tag": "Growth",
+      "name": "年度閱讀頁數計算機"
+    },
+    {
+      "slug": "rent-budget-ratio",
+      "tag": "Daily",
+      "name": "租屋預算與押金試算機"
+    },
+    {
+      "slug": "water-sleep-calc",
+      "tag": "Daily",
+      "name": "飲水與睡眠週期計算機"
+    },
+    {
+      "slug": "ad-roas-calculator",
+      "tag": "Business",
+      "name": "廣告 ROAS 與保本 CPA"
+    },
+    {
+      "slug": "habit-streak-planner",
+      "tag": "Growth",
+      "name": "21 天微習慣打卡板"
+    },
+    {
+      "slug": "pomodoro-focus",
+      "tag": "Planning",
+      "name": "番茄鐘與深度工作計時"
+    },
+    {
+      "slug": "roi-break-even",
+      "tag": "Business",
+      "name": "創業損益兩平計算機"
+    },
+    {
+      "slug": "salary-negotiation",
+      "tag": "Growth",
+      "name": "轉職談薪與 TC 比較"
+    },
+    {
+      "slug": "taiwan-income-tax",
+      "tag": "Invest",
+      "name": "台灣所得稅級距試算"
+    },
+    {
+      "slug": "labor-pension-calculator",
+      "tag": "Invest",
+      "name": "勞退自提 6% 試算機"
+    },
+    {
+      "slug": "stock-position-sizer",
+      "tag": "Invest",
+      "name": "股票部位停損風控計算"
+    },
+    {
+      "slug": "emergency-fund",
+      "tag": "Invest",
+      "name": "緊急預備金計算機"
+    },
+    {
+      "slug": "inflation-calculator",
+      "tag": "Invest",
+      "name": "通膨購買力試算機"
+    },
+    {
+      "slug": "mortgage-calculator",
+      "tag": "Invest",
+      "name": "房貸本息與寬限期試算"
+    },
+    {
+      "slug": "etf-fee-calculator",
+      "tag": "Invest",
+      "name": "ETF 內扣費用侵蝕試算"
+    },
+    {
+      "slug": "shipping-fee-calculator",
+      "tag": "Business",
+      "name": "運費成本報價"
+    },
+    {
+      "slug": "dividend-investing",
+      "tag": "Invest",
+      "name": "存股加薪計算"
+    },
+    {
+      "slug": "daily-budget",
+      "tag": "Invest",
+      "name": "薪資分配計算"
+    },
+    {
+      "slug": "compound-interest",
+      "tag": "Invest",
+      "name": "複利股價計算"
+    },
+    {
+      "slug": "time-value-of-money",
+      "tag": "Invest",
+      "name": "時間價值換算"
+    },
+    {
+      "slug": "decision-matrix-analysis",
+      "tag": "Planning",
+      "name": "決策矩陣分析"
+    },
+    {
+      "slug": "mandala-chart",
+      "tag": "Planning",
+      "name": "曼陀羅九宮格"
+    },
+    {
+      "slug": "logo-design",
+      "tag": "Design",
+      "name": "LOGO 設計思考"
+    },
+    {
+      "slug": "career-exploration",
+      "tag": "Growth",
+      "name": "職涯探索羅盤"
+    },
+    {
+      "slug": "taiwanese-food",
+      "tag": "Daily",
+      "name": "食間・菜單"
+    },
+    {
+      "slug": "love-style",
+      "tag": "Growth",
+      "name": "愛的基礎原型"
+    },
+    {
+      "slug": "money-stack",
+      "tag": "Invest",
+      "name": "理財金字塔"
+    },
+    {
+      "slug": "daily-task",
+      "tag": "Daily",
+      "name": "生活任務小卡"
+    },
+    {
+      "slug": "patient-care-log",
+      "tag": "Product",
+      "name": "病人照護 APP"
+    },
+    {
+      "slug": "time-expenses",
+      "tag": "Product",
+      "name": "時間記帳 APP"
+    },
+    {
+      "slug": "love-coupon",
+      "tag": "Tool",
+      "name": "貼心票卷產生"
+    },
+    {
+      "slug": "task-generator",
+      "tag": "Tool",
+      "name": "任務懸賞產生"
+    },
+    {
+      "slug": "love-language",
+      "tag": "Growth",
+      "name": "愛的六種方式"
+    },
+    {
+      "slug": "stock-analysis",
+      "tag": "Invest",
+      "name": "定期定額成本"
+    },
+    {
+      "slug": "qr-code",
+      "tag": "Tool",
+      "name": "QR-code 產生"
+    },
+    {
+      "slug": "friend-zone",
+      "tag": "Product",
+      "name": "朋友圈 APP"
+    },
+    {
+      "slug": "shipping-order",
+      "tag": "Business",
+      "name": "訂購單 APP"
+    },
+    {
+      "slug": "cashflow-quadrant",
+      "tag": "Invest",
+      "name": "現金流四象限"
+    },
+    {
+      "slug": "time-tracker",
+      "tag": "Product",
+      "name": "時光記帳 APP"
+    },
+    {
+      "slug": "neo-dji",
+      "tag": "Planning",
+      "name": "DJI NEO2 購買決策"
+    },
+    {
+      "slug": "text-poster",
+      "tag": "Tool",
+      "name": "A4 圖片產生器"
+    },
+    {
+      "slug": "retirement",
+      "tag": "Invest",
+      "name": "退休規劃計算機"
+    },
+    {
+      "slug": "flow-chart",
+      "tag": "Tool",
+      "name": "流程圖設計工具"
+    },
+    {
+      "slug": "who-is-the-spy",
+      "tag": "Game",
+      "name": "誰是臥底"
+    },
+    {
+      "slug": "car-purchase",
+      "tag": "Invest",
+      "name": "通勤抉擇計算機"
+    },
+    {
+      "slug": "project-manager",
+      "tag": "Product",
+      "name": "專案管理系統"
+    },
+    {
+      "slug": "pledge-of-shares",
+      "tag": "Invest",
+      "name": "股票質押計算機"
+    },
+    {
+      "slug": "buy-vs-rent",
+      "tag": "Invest",
+      "name": "買房租房決策"
+    },
+    {
+      "slug": "subscription-audit",
+      "tag": "Daily",
+      "name": "訂閱斷捨離盤點"
+    },
+    {
+      "slug": "wheel-of-life",
+      "tag": "Growth",
+      "name": "人生平衡輪健檢"
+    },
+    {
+      "slug": "freelance-quote",
+      "tag": "Business",
+      "name": "接案報價產生器"
+    },
+    {
+      "slug": "brand-moodboard",
+      "tag": "Design",
+      "name": "品牌色票字體卡"
+    }
+  ]
+}

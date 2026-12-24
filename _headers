@@ -18,5 +18,8 @@
 /assets/*.css
   Cache-Control: public, max-age=0, must-revalidate
 
+/assets/*.json
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/icons/*
   Cache-Control: public, max-age=31536000, immutable

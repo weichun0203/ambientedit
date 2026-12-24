@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -226,30 +226,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -431,110 +407,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  var LUCKY = [1200, 1600, 2000, 2200, 2600, 3200, 3600, 6000, 6600, 8000, 8800, 10000, 12000, 16000, 20000];
-  var KEY = 'ae_red_envelope_logs_v1';
-  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
-
-  function pickLucky(raw){
-    for (var i = 0; i < LUCKY.length; i++) {
-      if (LUCKY[i] >= raw) return i;
-    }
-    return LUCKY.length - 1;
-  }
-
-  function calc(){
-    var v = +document.getElementById('re-venue').value; // 0, 1, 2
-    var r = +document.getElementById('re-rel').value;   // 0, 1, 2, 3
-    var a = +document.getElementById('re-att').value;   // 0, 0.5, 1, 2, 2.5
-    var prev = Math.max(0, +document.getElementById('re-prev').value || 0);
-
-    var seatCost = [1500, 2200, 3100][v];
-    var relBonus = [400, 900, 1600, 4200][r];
-    var target = 0;
-
-    if (a === 0) {
-      target = [1200, 1800, 2600, 3600][r] + v * 200;
-    } else if (a === 0.5) {
-      target = [1600, 2200, 3000, 6000][r] + v * 200;
-    } else {
-      target = seatCost * a + relBonus * (a >= 2 ? 0.75 : 1);
-    }
-    if (prev > 0) target = Math.max(target, prev);
-
-    var idx = pickLucky(target);
-    var rec = LUCKY[idx];
-    var low = LUCKY[Math.max(0, idx - 1)];
-    if (prev > 0 && low < prev) low = rec;
-    var high = LUCKY[Math.min(LUCKY.length - 1, idx + 1)];
-
-    document.getElementById('re-ans').textContent = 'NT$ ' + fmt(rec);
-    document.getElementById('re-amt').value = rec;
-    document.getElementById('re-range').textContent = '得體彈性區間：實惠 NT$ ' + fmt(low) + ' ～ 大方祝福 NT$ ' + fmt(high);
-
-    var seatTotal = a >= 1 ? Math.round(seatCost * a) : (a === 0.5 ? 700 : 0);
-    document.getElementById('re-tip').innerHTML =
-      '<b>禮俗與桌錢試算分析：</b>該場地＋喜餅預估新人招待成本約 <b>NT$ ' + fmt(seatTotal) + '</b>；建議包 <b>NT$ ' + fmt(rec) + '</b> 既符合台灣傳統避開「4（死）」與「單數／8別爭議」的吉祥雙數，也讓新人能實質感受到你的溫暖祝福' +
-      (prev > 0 ? '（且已確保不低於對方曾包給你的 NT$ ' + fmt(prev) + ' 回禮底線）' : '') + '。';
-  }
-
-  function renderLogs(){
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){}
-    var el = document.getElementById('re-logs');
-    if (!list.length) {
-      el.innerHTML = '<p style="font-size:12px;color:#8a8280">尚無禮金紀錄，輸入姓名按「+」即可儲存在你的瀏覽器本機。</p>';
-      return;
-    }
-    el.innerHTML = list.map(function(it, i){
-      return '<div class="re-log-item"><span><b>' + it.who + '</b> <span style="color:#6b625f;font-size:12px">(' + it.dir + ' · ' + it.date + ')</span></span>' +
-        '<span><b class="tabular-nums">NT$ ' + fmt(it.amt) + '</b> <button type="button" data-rml="'+i+'" style="border:none;background:none;color:#a36d60;cursor:pointer;margin-left:6px">✕</button></span></div>';
-    }).join('');
-    el.querySelectorAll('[data-rml]').forEach(function(b){
-      b.addEventListener('click', function(){
-        list.splice(+b.dataset.rml, 1);
-        try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
-        renderLogs();
-      });
-    });
-  }
-
-  ['re-venue','re-rel','re-att','re-prev'].forEach(function(id){
-    document.getElementById(id).addEventListener('change', calc);
-    document.getElementById(id).addEventListener('input', calc);
-  });
-
-  document.getElementById('re-save').addEventListener('click', function(){
-    var who = document.getElementById('re-who').value.trim();
-    var amt = +document.getElementById('re-amt').value || 0;
-    var dir = document.getElementById('re-dir').value;
-    if (!who || amt <= 0) return;
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){}
-    var d = new Date();
-    list.unshift({ who: who, amt: amt, dir: dir, date: d.getFullYear() + '/' + (d.getMonth()+1) });
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
-    document.getElementById('re-who').value = '';
-    renderLogs();
-  });
-
-  calc();
-  renderLogs();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

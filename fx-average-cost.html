@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -225,30 +225,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -424,98 +400,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  function styleBatchInputs(){
-    document.querySelectorAll('#fx-batches input').forEach(function(el){
-      el.style.cssText = 'width:100%;padding:9px 11px;border:1px solid #ede7df;border-radius:10px;background:#faf8f5;font-size:14px;font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums';
-    });
-  }
-
-  function calc(){
-    var twds = Array.from(document.querySelectorAll('.fx-twd')).map(function(i){ return Math.max(0, +i.value || 0); });
-    var rs = Array.from(document.querySelectorAll('.fx-r')).map(function(i){ return Math.max(0.0001, +i.value || 1); });
-    var dep = (+document.getElementById('fx-dep').value || 0) / 100;
-    var nowR = Math.max(0.0001, +document.getElementById('fx-now').value || 0.215);
-    var cc = (+document.getElementById('fx-cc').value || 3.0) / 100;
-    var netCc = cc - 0.015;
-
-    document.getElementById('fx-v-dep').textContent = (dep*100).toFixed(2) + '%';
-    document.getElementById('fx-v-cc').textContent = (cc*100).toFixed(1) + '%（扣1.5%手續費淨 ' + (netCc >= 0 ? '+' : '') + (netCc*100).toFixed(1) + '%）';
-
-    var sumTwd = 0, sumFx = 0;
-    twds.forEach(function(t, idx){
-      if (t > 0 && rs[idx] > 0) {
-        sumTwd += t;
-        sumFx += t / rs[idx];
-      }
-    });
-    var avgR = sumFx > 0 ? (sumTwd / sumFx) : nowR;
-    var digits = avgR < 1 ? 4 : 3;
-
-    var fxAfterDep = sumFx * (1 + dep);
-    var breakEvenR = fxAfterDep > 0 ? (sumTwd / fxAfterDep) : avgR;
-    var markToMarket = fxAfterDep * nowR;
-    var pnl = markToMarket - sumTwd;
-
-    var ccEffectiveR = nowR * (1 - netCc);
-
-    document.getElementById('fx-avg').textContent = avgR.toFixed(digits);
-    document.getElementById('fx-tot-sub').textContent = '總投入 NT$ ' + Math.round(sumTwd).toLocaleString('zh-TW') + ' → 共換得 ' + Math.round(sumFx).toLocaleString('zh-TW') + ' 外幣（目前市值約 NT$ ' + Math.round(markToMarket).toLocaleString('zh-TW') + '，損益 ' + (pnl>=0?'+':'') + Math.round(pnl).toLocaleString('zh-TW') + ' 元）';
-
-    document.getElementById('fx-be').textContent = breakEvenR.toFixed(digits);
-    document.getElementById('fx-be-s').textContent = dep > 0
-      ? '含 ' + (dep*100).toFixed(2) + '% 利息緩衝，可承受匯率下跌 ' + ((1 - breakEvenR/avgR)*100).toFixed(1) + '%'
-      : '未計定存利息，匯率高於均價即獲利';
-
-    document.getElementById('fx-cc-eff').textContent = ccEffectiveR.toFixed(digits);
-    var cardBetter = ccEffectiveR < avgR;
-    document.getElementById('fx-cc-cmp').textContent = cardBetter
-      ? '刷這張高回饋卡比你已換的外幣更省！'
-      : '你分批換的低價外幣比現在刷卡更便宜！';
-
-    document.getElementById('fx-insight').innerHTML = cardBetter
-      ? '<b>出國支付建議：</b>目前刷這張 <b>' + (cc*100).toFixed(1) + '% 回饋信用卡</b> 扣除 1.5% 海外手續費後的等效匯率（<b>' + ccEffectiveR.toFixed(digits) + '</b>）比你手上的換匯均價還甜！建議在能刷卡的百貨餐廳優先刷卡（記得結帳一定選當地外幣、拒絕刷台幣 DCC），已換的外幣留給只收現金的名店或下趟旅程。'
-      : '<b>漂亮的分批佈局！</b>你手上的外幣加權均價（<b>' + avgR.toFixed(digits) + '</b>）比現在直接刷卡的等效匯率（<b>' + ccEffectiveR.toFixed(digits) + '</b>）更便宜，旅途中可直接優先使用雙幣卡扣外幣帳戶或外幣現鈔消費鎖住匯率優勢！';
-  }
-
-  styleBatchInputs();
-  document.querySelectorAll('#fx-batches input, #fx-dep, #fx-now, #fx-cc').forEach(function(el){
-    el.addEventListener('input', calc);
-  });
-
-  document.getElementById('fx-jpy').addEventListener('click', function(){
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
-    var t = document.querySelectorAll('.fx-twd'), r = document.querySelectorAll('.fx-r');
-    t[0].value=20000; r[0].value=0.222; t[1].value=20000; r[1].value=0.214; t[2].value=30000; r[2].value=0.208;
-    document.getElementById('fx-dep').value = 0;
-    document.getElementById('fx-now').value = 0.215;
-    calc();
-  });
-  document.getElementById('fx-usd').addEventListener('click', function(){
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
-    var t = document.querySelectorAll('.fx-twd'), r = document.querySelectorAll('.fx-r');
-    t[0].value=100000; r[0].value=32.65; t[1].value=100000; r[1].value=32.20; t[2].value=100000; r[2].value=31.95;
-    document.getElementById('fx-dep').value = 4.25;
-    document.getElementById('fx-now').value = 32.15;
-    calc();
-  });
-
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

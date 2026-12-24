@@ -2665,31 +2665,7 @@
 
 <script>
   (function () {
-    // Mobile navigation drawer
-    const navToggle = document.getElementById('nav-toggle');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    const toggleIcon = navToggle.querySelector('i');
-
-    function setDrawerOpen(open) {
-      mobileDrawer.classList.toggle('open', open);
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
-      toggleIcon.className = open ? 'ph ph-x' : 'ph ph-list';
-    }
-
-    navToggle.addEventListener('click', () => {
-      setDrawerOpen(!mobileDrawer.classList.contains('open'));
-    });
-
-    mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setDrawerOpen(false));
-    });
-
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
-        setDrawerOpen(false);
-        navToggle.focus();
-      }
       if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         e.preventDefault();
         searchInput.focus();
@@ -2902,7 +2878,8 @@
     }
   })();
 </script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

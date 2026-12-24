@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -225,30 +225,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -428,91 +404,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
-  function calc(){
-    var bud = Math.max(1, +document.getElementById('fn-bud').value || 60000);
-    var imp = Math.max(100, +document.getElementById('fn-imp').value || 250000);
-    var ctr = (+document.getElementById('fn-ctr').value || 1.6) / 100;
-    var cvr = (+document.getElementById('fn-cvr').value || 3.5) / 100;
-    var cls = (+document.getElementById('fn-cls').value || 20) / 100;
-    var aov = Math.max(1, +document.getElementById('fn-aov').value || 18000);
-
-    document.getElementById('fn-v-ctr').textContent = (ctr*100).toFixed(1) + '%';
-    document.getElementById('fn-v-cvr').textContent = (cvr*100).toFixed(1) + '%';
-    document.getElementById('fn-v-cls').textContent = Math.round(cls*100) + '%';
-
-    var clicks = Math.round(imp * ctr);
-    var leads = Math.max(0, clicks * cvr);
-    var deals = leads * cls;
-    var rev = deals * aov;
-    var roas = rev / bud;
-    var cpc = clicks > 0 ? (bud / clicks) : 0;
-    var cpl = leads > 0 ? (bud / leads) : 0;
-    var cac = deals > 0 ? (bud / deals) : 0;
-
-    document.getElementById('fn-rev').textContent = 'NT$ ' + fmt(rev);
-    document.getElementById('fn-roas').textContent = '投入預算 NT$ ' + fmt(bud) + ' → 預估成交 ' + deals.toFixed(1) + ' 單（投報倍數 ' + roas.toFixed(2) + 'x）';
-    document.getElementById('fn-cpl').textContent = leads >= 0.5 ? ('NT$ ' + fmt(cpl)) : '尚無名單';
-    document.getElementById('fn-leads').textContent = '進站 ' + fmt(clicks) + ' 人 → 留單 ' + leads.toFixed(1) + ' 筆';
-    document.getElementById('fn-cac').textContent = deals >= 0.5 ? ('NT$ ' + fmt(cac)) : '尚無成交';
-    document.getElementById('fn-cpc').textContent = '前端平均點擊成本 CPC：NT$ ' + fmt(cpc) + '（佔單價 ' + Math.round(cac/aov*100) + '% CAC）';
-
-    var stages = [
-      { name: '1. 總曝光 Impressions', val: fmt(imp) + ' 次', w: 420, c: '#859aa8' },
-      { name: '2. 進站點擊 Clicks ('+(ctr*100).toFixed(1)+'%)', val: fmt(clicks) + ' 人', w: 310, c: '#556b7a' },
-      { name: '3. 潛在名單 Leads ('+(cvr*100).toFixed(1)+'%)', val: leads.toFixed(1) + ' 筆', w: 215, c: '#a36d60' },
-      { name: '4. 簽約成交 Deals ('+Math.round(cls*100)+'%)', val: deals.toFixed(1) + ' 單', w: 145, c: '#4b7b66' }
-    ];
-    var svg = '<rect width="500" height="155" rx="10" fill="#faf8f5"/>';
-    stages.forEach(function(st, i){
-      var y = 12 + i * 35;
-      var x = (500 - st.w) / 2;
-      svg += '<rect x="' + x + '" y="' + y + '" width="' + st.w + '" height="27" rx="7" fill="' + st.c + '"/>';
-      svg += '<text x="250" y="' + (y+18) + '" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + st.name + '：' + st.val + '</text>';
-    });
-    document.getElementById('fn-svg').innerHTML = svg;
-
-    var bottleneck = '';
-    if (ctr < 0.01) bottleneck = '目前瓶頸在「<b>前端點擊率 CTR 偏低（<' + (ctr*100).toFixed(1) + '%）</b>」，建議測試更具痛點反差的廣告首圖與前 3 秒標題鉤子。';
-    else if (cvr < 0.025) bottleneck = '目前最大槓桿在「<b>著陸頁留單率 CVR（' + (cvr*100).toFixed(1) + '%）</b>」！建議在頁面首屏加入免費試算工具或案例證明，並將表單欄位刪減至 3～4 欄以內，CPL 可望直接砍半。';
-    else if (cls < 0.12) bottleneck = '名單數充足但「<b>後端成交率（' + Math.round(cls*100) + '%）偏低</b>」，建議在客戶填單後 15 分鐘內透過自動化歡迎信或 LINE@ 提供報價區間與成功案例預熱。';
-    else bottleneck = '<b>漏斗體質極佳！</b>你的 CAC（NT$ ' + fmt(cac) + '）僅佔客單價 ' + Math.round(cac/aov*100) + '%（遠優於健康基準 33%），具備穩定放大廣告預算的擴張條件。';
-    document.getElementById('fn-insight').innerHTML = '<b>漏斗瓶頸診斷：</b>' + bottleneck;
-  }
-
-  ['fn-bud','fn-imp','fn-ctr','fn-cvr','fn-cls','fn-aov'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-  });
-  document.querySelectorAll('.preset-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('on'); });
-      btn.classList.add('on');
-      document.getElementById('fn-bud').value = btn.dataset.b;
-      document.getElementById('fn-imp').value = btn.dataset.imp;
-      document.getElementById('fn-ctr').value = btn.dataset.ctr;
-      document.getElementById('fn-cvr').value = btn.dataset.cvr;
-      document.getElementById('fn-cls').value = btn.dataset.cls;
-      document.getElementById('fn-aov').value = btn.dataset.aov;
-      calc();
-    });
-  });
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

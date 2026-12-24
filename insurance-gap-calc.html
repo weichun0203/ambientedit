@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -225,30 +225,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -419,74 +395,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  function calc(){
-    var inc = Math.max(10, +document.getElementById('ig-inc').value || 90);
-    var prem = Math.max(0, +document.getElementById('ig-prem').value || 0);
-    var debt = +document.getElementById('ig-debt').value || 0;
-    var fam = +document.getElementById('ig-fam').value || 0;
-    var cur = +document.getElementById('ig-cur').value || 0;
-
-    document.getElementById('ig-v-debt').textContent = debt.toLocaleString('zh-TW') + ' 萬';
-    document.getElementById('ig-v-fam').textContent = fam.toLocaleString('zh-TW') + ' 萬';
-    document.getElementById('ig-v-cur').textContent = cur.toLocaleString('zh-TW') + ' 萬';
-
-    var need = debt + fam + 30; // +30萬基本喪葬緊急周轉緩衝
-    if (debt === 0 && fam === 0) need = Math.max(100, inc * 2);
-    var gap = Math.max(0, need - cur);
-    var maxPrem = inc * 0.1;
-    var premRatio = (prem / inc) * 100;
-    var covPct = need > 0 ? Math.min(100, (cur / need) * 100) : 100;
-
-    document.getElementById('ig-gap').textContent = gap === 0 ? '🎉 保障已足額覆蓋！' : ('NT$ ' + gap.toLocaleString('zh-TW') + ' 萬');
-    document.getElementById('ig-sub').textContent = '家庭總責任需求 ' + need.toLocaleString('zh-TW') + ' 萬 － 現有壽險與淨存款 ' + cur.toLocaleString('zh-TW') + ' 萬';
-    document.getElementById('ig-max-p').textContent = 'NT$ ' + maxPrem.toFixed(1) + ' 萬 / 年';
-    document.getElementById('ig-p-status').textContent = '目前保費佔年收 ' + premRatio.toFixed(1) + '%（' + (premRatio <= 10 ? '符合 ≤10% 黃金上限' : '⚠️ 超出 10% 上限，留意儲蓄險排擠') + '）';
-    document.getElementById('ig-ten-cov').textContent = 'NT$ ' + (inc * 10).toLocaleString('zh-TW') + ' 萬';
-    document.getElementById('ig-cov-pct').textContent = '防護覆蓋率 ' + covPct.toFixed(1) + '%';
-
-    var maxBar = Math.max(need, cur, 1);
-    var wNeed = (need / maxBar) * 355;
-    var wCur = (cur / maxBar) * 355;
-    var svg = '<rect width="500" height="95" rx="10" fill="#faf8f5"/>' +
-      '<text x="14" y="32" font-size="12" fill="#2c2826" font-family="Noto Sans TC,sans-serif">責任總需求</text>' +
-      '<rect x="92" y="16" width="'+wNeed.toFixed(1)+'" height="22" rx="5" fill="#c98f83"/>' +
-      '<text x="'+(98+wNeed).toFixed(1)+'" y="32" font-size="12" font-weight="700" fill="#986357" font-family="Noto Sans TC,sans-serif">'+need+' 萬</text>' +
-      '<text x="14" y="72" font-size="12" fill="#2c2826" font-family="Noto Sans TC,sans-serif">現有防護網</text>' +
-      '<rect x="92" y="56" width="'+Math.max(6,wCur).toFixed(1)+'" height="22" rx="5" fill="#4b7b66"/>' +
-      '<text x="'+(98+Math.max(6,wCur)).toFixed(1)+'" y="72" font-size="12" font-weight="700" fill="#2f6f55" font-family="Noto Sans TC,sans-serif">'+cur+' 萬</text>';
-    document.getElementById('ig-svg').innerHTML = svg;
-
-    var diag = '';
-    if (premRatio > 12 && gap > 200) {
-      diag = '⚠️ <b>典型「高保費、低保障」警訊：</b>你每年保費已佔收入 <b>' + premRatio.toFixed(1) + '%</b>，卻仍有 <b>' + gap + ' 萬</b> 家庭責任缺口！建議檢視保單是否買了過多終身還本／儲蓄險，並優先用便宜的「定期壽險」把房貸與育兒防護網補齊。';
-    } else if (gap > 0) {
-      diag = '<b>補強建議：</b>針對 <b>' + gap + ' 萬元</b> 的責任缺口，無須購買昂貴終身險；透過一年期或 20 年期「定期壽險（或遞減型房貸壽險）」，每月通常只需約幾百至千餘元保費，就能讓家人在你打拚期間完全無後顧之憂。';
-    } else {
-      diag = '<b>財務防護極度穩健！</b>你的現有資產與保障已 100% 覆蓋家庭責任，隨著未來投資淨值持續長大，還可逐年自然調降定期壽險額度（自我保險），把省下的保費全數滾入長期複利。';
-    }
-    document.getElementById('ig-insight').innerHTML = diag;
-  }
-
-  ['ig-inc','ig-prem','ig-debt','ig-fam','ig-cur'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-  });
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

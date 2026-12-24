@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/blog.css?v=20261217">
+  <link rel="stylesheet" href="/assets/blog.css?v=20261224">
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 24px 24px 52px; }
     .tool-hero { text-align: center; padding: 18px 0 30px; }
@@ -233,30 +233,6 @@
   ]
 }
   </script>
-  <style id="ae-seo-guide-css">
-.ae-seo-guide{max-width:1012px;width:calc(100% - 32px);margin:12px auto 36px;padding:28px 26px;background:rgba(255,255,255,0.88);border:1px solid #e6dfd7;border-radius:18px;box-shadow:0 4px 20px rgba(44,40,38,0.04);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2c2826;line-height:1.75;text-align:left}
-.ae-seo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#986357;margin:0 0 6px}
-.ae-seo-title{font-family:"Noto Serif TC",Georgia,serif;font-size:20px;font-weight:700;color:#2c2826;margin:0 0 10px;line-height:1.4}
-.ae-seo-intro{font-size:13.5px;color:#4a4240;margin:0 0 20px;line-height:1.8}
-.ae-seo-faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.ae-seo-faq{border:1px solid #ede7df;border-radius:12px;background:#fdfbf7;padding:12px 15px}
-.ae-seo-faq summary{font-size:14px;font-weight:600;color:#2c2826;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ae-seo-faq summary::-webkit-details-marker{display:none}
-.ae-seo-faq summary::after{content:"+";font-size:16px;font-weight:700;color:#a36d60;flex-shrink:0}
-.ae-seo-faq[open] summary::after{content:"−"}
-.ae-seo-faq p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e6dfd7;font-size:13px;color:#574f4c;line-height:1.78}
-.ae-seo-links-box{padding-top:16px;border-top:1px solid #ede7df;display:flex;flex-direction:column;gap:12px}
-.ae-seo-subhead{font-size:12px;font-weight:700;color:#6b625f;letter-spacing:.06em;margin:0}
-.ae-seo-rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.ae-seo-rel-link{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#f7f3ee;border:1px solid #e2dad0;color:#2c2826 !important;font-size:12.5px;font-weight:500;text-decoration:none !important;transition:all .2s ease}
-.ae-seo-rel-link:hover{background:#2c2826;color:#fdfbf7 !important;border-color:#2c2826}
-.ae-seo-rel-link.is-article{background:rgba(212,165,154,0.16);border-color:rgba(163,109,96,0.35);color:#7d4e43 !important;font-weight:600}
-.ae-seo-rel-link.is-article:hover{background:#a36d60;color:#fff !important;border-color:#a36d60}
-.ae-seo-kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.ae-seo-kw{font-size:11px;color:#8a8280;background:rgba(237,231,223,0.55);padding:2px 9px;border-radius:6px}
-@media (max-width:640px){.ae-seo-guide{padding:20px 16px;margin:10px auto 24px;width:calc(100% - 24px)}.ae-seo-title{font-size:17.5px}.ae-seo-faq summary{font-size:13.5px}}
-@media print{.ae-seo-guide,.site-header,.floating-dock,.paired-article,.no-print{display:none !important}}
-  </style>
 </head>
 <body>
 <header class="site-header">
@@ -425,149 +401,8 @@
   <a href="https://line.me/R/ti/p/@890mvlvl" target="_blank" rel="noopener" class="floating-btn fb-line" aria-label="加入官方 LINE@" title="加入官方 LINE@"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><span class="floating-label">LINE@</span></a>
   <a href="https://www.instagram.com/ambientedit_" target="_blank" rel="noopener" class="floating-btn fb-ig" aria-label="追蹤常溫編集所 Instagram" title="追蹤常溫編集所 Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="floating-label">追蹤 IG</span></a>
 </div>
-
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), d=document.getElementById('mobile-drawer');
-  if(t&&d){
-    var ic=t.querySelector('i');
-    function set(o){ d.classList.toggle('open',o); t.setAttribute('aria-expanded',String(o)); if(ic) ic.className=o?'ph ph-x':'ph ph-list'; }
-    t.addEventListener('click',function(){ set(!d.classList.contains('open')); });
-    d.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  }
-})();
-
-(function(){
-  var assets = [
-    { name: '台股市值 ETF (0050/006208)', val: 460000, target: 40, color: '#4b7b66' },
-    { name: '全球/美股 ETF (VT/VOO)', val: 400000, target: 40, color: '#556b7a' },
-    { name: '中期美債 ETF (BND/IEF)', val: 100000, target: 15, color: '#c98f83' },
-    { name: '高利活存 / 短債現金', val: 40000, target: 5, color: '#d4b483' }
-  ];
-  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
-
-  function renderInputs(){
-    var wrap = document.getElementById('rb-rows');
-    wrap.innerHTML = assets.map(function(a, i){
-      return '<div class="rb-row">' +
-        '<input type="text" data-i="'+i+'" data-k="name" value="'+a.name+'" aria-label="資產名稱">' +
-        '<input type="number" data-i="'+i+'" data-k="val" value="'+a.val+'" min="0" step="10000" aria-label="目前市值">' +
-        '<input type="number" data-i="'+i+'" data-k="target" value="'+a.target+'" min="0" max="100" step="1" aria-label="目標百分比">' +
-      '</div>';
-    }).join('');
-    wrap.querySelectorAll('input').forEach(function(inp){
-      inp.addEventListener('input', function(){
-        var idx = +inp.dataset.i, k = inp.dataset.k;
-        assets[idx][k] = k === 'name' ? inp.value : Math.max(0, +inp.value || 0);
-        calc();
-      });
-    });
-  }
-
-  function calc(){
-    var addCash = Math.max(0, +document.getElementById('rb-cash').value || 0);
-    var mode = document.getElementById('rb-mode').value;
-    document.getElementById('rb-v-cash').textContent = 'NT$ ' + fmt(addCash);
-
-    var curSum = assets.reduce(function(s,a){ return s + a.val; }, 0);
-    var tSum = assets.reduce(function(s,a){ return s + a.target; }, 0);
-    var warnEl = document.getElementById('rb-sum-warn');
-    if (Math.abs(tSum - 100) > 0.1) {
-      warnEl.style.display = 'block';
-      warnEl.textContent = '提醒：目前目標比例總和為 ' + tSum + '%（系統將自動依權重比例正規化為 100% 計算）。';
-    } else {
-      warnEl.style.display = 'none';
-    }
-    var normT = assets.map(function(a){ return tSum > 0 ? (a.target / tSum) : (1 / assets.length); });
-    var finalTotal = curSum + addCash;
-
-    var deltas = [];
-    if (mode === 'full' || addCash === 0 && mode === 'full') {
-      deltas = assets.map(function(a, i){ return (finalTotal * normT[i]) - a.val; });
-    } else {
-      // No-sell mode: distribute addCash only to underweight buckets proportionally to deficit
-      var deficits = assets.map(function(a, i){ return Math.max(0, (finalTotal * normT[i]) - a.val); });
-      var defSum = deficits.reduce(function(s,d){ return s+d; }, 0);
-      if (addCash === 0) {
-        deltas = assets.map(function(){ return 0; });
-      } else if (defSum > 0) {
-        deltas = deficits.map(function(d){ return addCash * (d / defSum); });
-      } else {
-        deltas = normT.map(function(t){ return addCash * t; });
-      }
-    }
-
-    var maxDrift = 0;
-    var tbody = '';
-    assets.forEach(function(a, i){
-      var curPct = curSum > 0 ? (a.val / curSum * 100) : 0;
-      var tarPct = normT[i] * 100;
-      var drift = curPct - tarPct;
-      if (Math.abs(drift) > Math.abs(maxDrift)) maxDrift = drift;
-      var newVal = a.val + deltas[i];
-      var newPct = finalTotal > 0 ? (newVal / finalTotal * 100) : 0;
-      var d = Math.round(deltas[i]);
-      var badge = Math.abs(d) < 100
-        ? '<span class="tag-hold">維持不動</span>'
-        : (d > 0 ? '<span class="tag-buy">買進 +' + fmt(d) + '</span>' : '<span class="tag-sell">賣出 ' + fmt(d) + '</span>');
-      tbody += '<tr><td><b>' + a.name + '</b><div style="font-size:11px;color:#8a8280">目標 ' + tarPct.toFixed(0) + '%</div></td>' +
-        '<td>' + curPct.toFixed(1) + '% → <b>' + newPct.toFixed(1) + '%</b></td>' +
-        '<td>' + badge + '</td></tr>';
-    });
-    document.getElementById('rb-tbody').innerHTML = tbody;
-
-    document.getElementById('rb-mode-label').textContent = (mode === 'nosell' ? '不賣出・新資金補低配模式' : '買賣雙向精準再平衡') + ' · 調整後總市值';
-    document.getElementById('rb-total').textContent = 'NT$ ' + fmt(finalTotal);
-    var absDrift = Math.abs(maxDrift);
-    document.getElementById('rb-drift-sub').textContent = '目前最大權重偏離度：' + (maxDrift >= 0 ? '+' : '') + maxDrift.toFixed(1) + '%（' + (absDrift >= 5 ? '已超過 ±5% 建議執行再平衡' : '仍在 ±5% 容許區間內，可僅用新資金微調') + '）';
-
-    // Stacked bar SVG
-    var svg = '<rect width="500" height="115" rx="10" fill="#faf8f5"/>';
-    svg += '<text x="12" y="34" font-size="11.5" fill="#4a4240" font-family="Noto Sans TC,sans-serif">調整前</text>';
-    svg += '<text x="12" y="76" font-size="11.5" fill="#4a4240" font-family="Noto Sans TC,sans-serif">調整後</text>';
-    var x1 = 62, x2 = 62, barW = 424;
-    assets.forEach(function(a, i){
-      var w1 = curSum > 0 ? (a.val / curSum) * barW : (barW / assets.length);
-      var w2 = finalTotal > 0 ? ((a.val + deltas[i]) / finalTotal) * barW : (barW / assets.length);
-      if (w1 > 0.5) {
-        svg += '<rect x="' + x1.toFixed(1) + '" y="18" width="' + w1.toFixed(1) + '" height="24" fill="' + a.color + '"/>';
-        if (w1 > 36) svg += '<text x="' + (x1 + w1/2).toFixed(1) + '" y="34" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + Math.round(w1/barW*100) + '%</text>';
-      }
-      if (w2 > 0.5) {
-        svg += '<rect x="' + x2.toFixed(1) + '" y="60" width="' + w2.toFixed(1) + '" height="24" fill="' + a.color + '"/>';
-        if (w2 > 36) svg += '<text x="' + (x2 + w2/2).toFixed(1) + '" y="76" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" font-family="Noto Sans TC,sans-serif">' + Math.round(w2/barW*100) + '%</text>';
-      }
-      x1 += w1; x2 += w2;
-    });
-    document.getElementById('rb-svg').innerHTML = svg;
-
-    document.getElementById('rb-insight').innerHTML = (mode === 'nosell' && addCash === 0 && absDrift >= 5)
-      ? '<b>提示：</b>目前新投入資金為 0 元且偏離度達 <b>' + absDrift.toFixed(1) + '%</b>；若近期沒有新現金流入，可切換上方選單為「<b>買賣雙向精準再平衡</b>」獲利了結部分超漲部位轉入防禦資產。'
-      : '<b>常溫再平衡心法：</b>再平衡不是預測市場高低點，而是讓投資組合維持在「就算明天遇到股災 -30%，你依然睡得著覺」的風險水位。';
-  }
-
-  document.getElementById('rb-p1').addEventListener('click', function(){
-    assets[0].target=40; assets[1].target=40; assets[2].target=15; assets[3].target=5;
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
-    renderInputs(); calc();
-  });
-  document.getElementById('rb-p2').addEventListener('click', function(){
-    assets[0].target=30; assets[1].target=30; assets[2].target=30; assets[3].target=10;
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
-    renderInputs(); calc();
-  });
-  document.getElementById('rb-p3').addEventListener('click', function(){
-    assets[0].target=35; assets[1].target=35; assets[2].target=25; assets[3].target=5;
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('on');}); this.classList.add('on');
-    renderInputs(); calc();
-  });
-  document.getElementById('rb-cash').addEventListener('input', calc);
-  document.getElementById('rb-mode').addEventListener('change', calc);
-  renderInputs();
-  calc();
-})();
-</script>
-<script src="/assets/i18n.js?v=20261210b" defer></script>
-<script src="/assets/profile-drawer.js?v=20261214" defer></script>
+<script src="/assets/i18n.js?v=20261224" defer></script>
+<script src="/assets/profile-drawer.js?v=20261224" defer></script>
+<script src="/assets/site-core.js?v=20261224" defer></script>
 </body>
 </html>

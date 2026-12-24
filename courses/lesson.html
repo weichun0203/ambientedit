@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+  <script src="/assets/preloader.js?v=20261224"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F079YMSFW"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F079YMSFW');</script>
   <meta charset="UTF-8">
@@ -239,7 +240,7 @@
     <nav id="sidebar" aria-label="課程章節目錄">
       <div class="sidebar-header">
         <div class="sidebar-logo" id="sb-cat">📚 常溫課程天地</div>
-        <div class="sidebar-title" id="sb-title">載入課程內容中…</div>
+        <div class="sidebar-title" id="sb-title">&nbsp;</div>
         <div class="progress-bar-wrap">
           <div class="progress-label"><span>學習完成進度</span><span id="progress-pct">0%</span></div>
           <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
@@ -253,16 +254,14 @@
       <div id="topbar">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
           <button type="button" id="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="開啟章節目錄">☰</button>
-          <span class="topbar-chapter" id="topbar-title">載入中…</span>
+          <span class="topbar-chapter" id="topbar-title">&nbsp;</span>
         </div>
         <div class="topbar-actions">
           <button type="button" class="btn btn-ghost" id="btn-prev-ch">← 上一章</button>
           <button type="button" class="btn btn-primary" id="btn-next-ch">下一章 →</button>
         </div>
       </div>
-      <div id="content">
-        <div class="card" style="text-align:center;padding:48px 24px;color:var(--mute);">正在載入課程章節講義…</div>
-      </div>
+      <div id="content"></div>
     </div>
   </div>
 
@@ -716,10 +715,12 @@
         '</div>';
     }
 
+    if (window.AEPreloader) window.AEPreloader.hold();
     CW.ready.then(function () {
       var slug = CW.resolveCurrentSlug();
       if (!slug) {
         renderNotFound('');
+        if (window.AEPreloader) window.AEPreloader.done();
         return;
       }
       // If someone opened /courses/lesson?id=invest-starter (a static built-in course), redirect cleanly to its static classroom!
@@ -730,9 +731,11 @@
       var course = CW.getCourse(slug);
       if (!course) {
         renderNotFound(slug);
+        if (window.AEPreloader) window.AEPreloader.done();
         return;
       }
       mountDynamicCourse(course);
+      if (window.AEPreloader) window.AEPreloader.done();
     });
   })();
   </script>

@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎯 行銷4P實戰課</div>
+    <div class="sidebar-logo">行銷4P實戰課</div>
     <div class="sidebar-title">行銷4P實戰應用<br>新創上路必修課程</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,16 +248,16 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'行銷4P是什麼', subtitle:'行銷組合的核心邏輯與思考順序', icon:'🎯', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'Product 產品策略', subtitle:'從顧客需求出發，打造差異化定位', icon:'📦', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'Price 定價策略', subtitle:'訂價模型、心理定價與新創常見誤區', icon:'💰', time:'18 分鐘', level:'進階', content: renderCh3 },
-  { id:4, title:'Place 通路策略', subtitle:'選對通路，讓顧客在對的地方找到你', icon:'🚚', time:'18 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'Promotion 推廣策略', subtitle:'小預算也能做出大聲量的推廣組合', icon:'📣', time:'18 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'4P協同作戰', subtitle:'讓四個P互相呼應，而不是各做各的', icon:'🔗', time:'15 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'新創最常踩的4P誤區', subtitle:'從真實案例看常見錯誤與避雷方法', icon:'⚠️', time:'15 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'實戰演練：寫出你的4P提案', subtitle:'用一頁式模板整理你的創業行銷策略', icon:'🚀', time:'20 分鐘', level:'實作', content: renderCh8 },
-  { id:9, title:'總複習與行動計畫', subtitle:'把知識整合成可以立刻上路的計畫', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh9 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'行銷4P是什麼', subtitle:'行銷組合的核心邏輯與思考順序', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'Product 產品策略', subtitle:'從顧客需求出發，打造差異化定位', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'Price 定價策略', subtitle:'訂價模型、心理定價與新創常見誤區', icon:'', time:'18 分鐘', level:'進階', content: renderCh3 },
+  { id:4, title:'Place 通路策略', subtitle:'選對通路，讓顧客在對的地方找到你', icon:'', time:'18 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'Promotion 推廣策略', subtitle:'小預算也能做出大聲量的推廣組合', icon:'', time:'18 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'4P協同作戰', subtitle:'讓四個P互相呼應，而不是各做各的', icon:'', time:'15 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'新創最常踩的4P誤區', subtitle:'從真實案例看常見錯誤與避雷方法', icon:'', time:'15 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'實戰演練：寫出你的4P提案', subtitle:'用一頁式模板整理你的創業行銷策略', icon:'', time:'20 分鐘', level:'實作', content: renderCh8 },
+  { id:9, title:'總複習與行動計畫', subtitle:'把知識整合成可以立刻上路的計畫', icon:'', time:'15 分鐘', level:'總複習', content: renderCh9 }
 ];
 
 let currentChapter = 0;
@@ -333,7 +333,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -347,13 +347,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>行銷4P實戰應用<br>新創上路必修課程</h1>
   <p class="desc">這是一套專為準備創業或剛起步的新創團隊設計的實戰課程。不談大公司的行銷理論，而是聚焦在「資源有限時，如何用Product、Price、Place、Promotion把行銷資源用在刀口上」，並在最後一章直接產出你自己的4P行動計畫。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合準備創業或剛上路的新創團隊</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">10 個章節</div>
+    <div class="meta-item">適合準備創業或剛上路的新創團隊</div>
   </div>
 </div>
 
@@ -373,35 +373,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🎯 建立核心觀念（第1章）</div>
+        <div class="step-title">建立核心觀念（第1章）</div>
         <div class="step-desc">搞懂4P是什麼、彼此的關係，以及新創在思考行銷時應該從哪個P開始想起。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">📦💰 產品與定價（第2-3章）</div>
+        <div class="step-title">產品與定價（第2-3章）</div>
         <div class="step-desc">從顧客需求出發設計產品定位，並學習幾種實用的訂價模型與心理定價技巧。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🚚📣 通路與推廣（第4-5章）</div>
+        <div class="step-title">通路與推廣（第4-5章）</div>
         <div class="step-desc">在有限資源下選對通路、設計出能被小預算執行的推廣組合。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🔗⚠️ 整合與避雷（第6-7章）</div>
+        <div class="step-title">整合與避雷（第6-7章）</div>
         <div class="step-desc">學習讓四個P互相呼應而非互相矛盾，並認識新創最常犯的4P錯誤。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🚀📝 實作與總複習（第8-9章）</div>
+        <div class="step-title">實作與總複習（第8-9章）</div>
         <div class="step-desc">用一頁式模板寫出自己的4P提案，並完成總複習測驗，確認觀念是否穩固。</div>
       </div>
     </div>
@@ -413,16 +413,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1章的思考框架，會決定你後面每個P怎麼做決策。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊寫：準備好你正在構思或已經在做的產品／服務，邊看邊套用到自己身上。</li>
-        <li><span class="check-icon">✅</span>第8章請務必動手做：那是把整套課程轉成真正可執行提案的關鍵一步。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1章的思考框架，會決定你後面每個P怎麼做決策。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊寫：準備好你正在構思或已經在做的產品／服務，邊看邊套用到自己身上。</li>
+        <li><span class="check-icon"></span>第8章請務必動手做：那是把整套課程轉成真正可執行提案的關鍵一步。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程提供的是行銷策略思考框架與一般性教學內容，並非針對特定產業、法規（如廣告法規、定價法規）的專業意見。實際執行前，請依自身產業狀況審慎評估，必要時諮詢相關領域的專業顧問。</p>
   </div>
 </div>
@@ -440,12 +440,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>行銷4P是什麼<br>行銷組合的核心邏輯與思考順序</h1>
   <p class="desc">4P（Product、Price、Place、Promotion）是行銷組合最經典的框架，幫助你把「怎麼賣」這件事拆成四個可以分別思考、又互相牽動的構面。這一章帶你建立整體地圖，並學會新創該用什麼順序思考4P。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -453,28 +453,28 @@ return `
   <div class="section-title">認識四個P</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📦</div>
+      
       <div class="card-title">Product 產品</div>
       <div class="card-body">你賣的到底是什麼？包含功能、品質、外觀、服務體驗，以及它解決了顧客的什麼問題。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">Price 價格</div>
       <div class="card-body">顧客要付多少錢、用什麼方式付款，以及這個價格傳達出什麼樣的價值感受。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚚</div>
+      
       <div class="card-title">Place 通路</div>
       <div class="card-body">顧客在哪裡買得到？線上平台、實體店面、經銷商，都是通路要決定的問題。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📣</div>
+      
       <div class="card-title">Promotion 推廣</div>
       <div class="card-body">你如何讓顧客知道、產生興趣、進而願意購買？廣告、社群、公關、口碑都屬於這一塊。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>4P回答的是同一個問題的四個面向：「我賣什麼、賣多少錢、在哪裡賣、怎麼讓人知道」。四者環環相扣，改變其中一個，其他三個通常也要跟著調整。</p>
   </div>
 </div>
@@ -522,12 +522,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 新創常見迷思</div>
+  <div class="box-title">新創常見迷思</div>
   <p>很多新創一開始就把大部分預算投入Promotion（打廣告、下社群），卻沒有先確認Product是否真的解決顧客問題、Price是否合理。結果就是「花錢買流量，但顧客不買單或買了不回購」。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第一章測驗</span><span class="quiz-title">行銷4P基礎觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">行銷4P基礎觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 行銷4P分別指的是什麼？</div>
     <div class="quiz-options">
@@ -547,7 +547,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -563,12 +563,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📦 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>Product 產品策略<br>從顧客需求出發，打造差異化定位</h1>
   <p class="desc">產品策略不是「我想做什麼」，而是「顧客有什麼問題，我用什麼方式解決得比別人好」。這一章帶你用結構化的方式盤點產品核心價值，並找出屬於自己的差異化定位。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -585,7 +585,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>新創很容易只顧著把「實體產品」做好，卻忘了顧客買的其實是「核心利益」，而讓人願意回購、推薦的，往往是「附加價值」。</p>
   </div>
 </div>
@@ -595,17 +595,17 @@ return `
   <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">試著把自己與1-2個主要競爭者放進同一張表，誠實比較，找出真正屬於你的差異點，而不是自己想像出來的優勢。</p>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">競爭者在做什麼</div>
       <div class="card-body">列出2-3個主要競爭者的產品特色、價格帶、主要顧客群，越具體越好。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">顧客還沒被滿足的需求</div>
       <div class="card-body">從顧客訪談、評論、社群討論中，找出現有選項還沒解決好的痛點。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💎</div>
+      
       <div class="card-title">你能做到、別人難以複製的事</div>
       <div class="card-body">可能是專業技術、獨特通路關係、更貼近特定小眾族群的理解。</div>
     </div>
@@ -616,13 +616,13 @@ return `
   <div class="section-title">最小可行產品（MVP）的思考方式</div>
   <div class="formula">MVP = 用最少的功能，驗證核心價值是否真的被顧客需要</div>
   <div class="box box-success">
-    <div class="box-title">✅ 實戰建議</div>
+    <div class="box-title">實戰建議</div>
     <p>不需要一開始就做出「完整版」產品。先做出能解決核心問題的最小版本，讓真實顧客使用並給回饋，再依據數據與反應決定下一步要加強哪個部分，避免把資源投入顧客不在乎的功能。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📦 第二章測驗</span><span class="quiz-title">Product產品策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">Product產品策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 顧客購買產品時，最根本想要獲得的是？</div>
     <div class="quiz-options">
@@ -642,7 +642,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -658,12 +658,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💰 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>Price 定價策略<br>訂價模型、心理定價與新創常見誤區</h1>
   <p class="desc">價格不只是「成本加一點利潤」，更是傳遞產品定位與價值感的重要訊號。這一章帶你認識幾種常見的訂價模型，以及新創在定價時最容易犯的錯誤。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -680,7 +680,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>三種模型不互斥，實務上常是「先用成本加成算出底價，再用價值與競爭定價微調」，確保價格既能獲利、又貼近市場認知。</p>
   </div>
 </div>
@@ -689,23 +689,23 @@ return `
   <div class="section-title">常見心理定價技巧</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔢</div>
+      
       <div class="card-title">尾數定價</div>
       <div class="card-body">例如將售價定為299元而非300元，讓顧客感覺價格落在較低的區間。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">價格錨定</div>
       <div class="card-body">同時呈現一個較高價格的方案，讓主推方案顯得更划算、更容易被選擇。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📦</div>
+      
       <div class="card-title">組合定價</div>
       <div class="card-body">把多個產品或服務打包成方案，讓顧客感覺整體比分開購買更划算。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 使用心理定價的提醒</div>
+    <div class="box-title">使用心理定價的提醒</div>
     <p>心理定價可以提升轉換率，但前提是產品本身的價值要撐得起這個價格，否則只會換來短期成交、長期退貨或負評增加。</p>
   </div>
 </div>
@@ -727,7 +727,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💰 第三章測驗</span><span class="quiz-title">Price定價策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">Price定價策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「價值定價」的核心邏輯是？</div>
     <div class="quiz-options">
@@ -747,7 +747,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -763,12 +763,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚚 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>Place 通路策略<br>選對通路，讓顧客在對的地方找到你</h1>
   <p class="desc">通路決定了顧客能不能方便地買到你的產品。新創資源有限，與其想著鋪滿所有通路，不如先集中火力在顧客最常出現的1-2個通路把體驗做好。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -813,13 +813,13 @@ return `
     </div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實戰建議</div>
+    <div class="box-title">實戰建議</div>
     <p>新創初期建議先選定「一個主力通路」深耕，累積口碑與數據後，再考慮拓展第二、第三個通路，避免資源被分散稀釋。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚚 第四章測驗</span><span class="quiz-title">Place通路策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">Place通路策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 選擇通路時，最優先該考慮的是？</div>
     <div class="quiz-options">
@@ -839,7 +839,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -855,12 +855,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📣 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>Promotion 推廣策略<br>小預算也能做出大聲量的推廣組合</h1>
   <p class="desc">推廣不等於砸錢買廣告。這一章帶你認識常見的推廣工具組合，並學習如何在有限預算下，設計出能被小團隊實際執行的推廣計畫。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -868,22 +868,22 @@ return `
   <div class="section-title">推廣組合中常見的工具</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📱</div>
+      
       <div class="card-title">社群內容經營</div>
       <div class="card-body">透過穩定產出有價值的內容，累積關注與信任，成本低但需要時間累積。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💵</div>
+      
       <div class="card-title">付費廣告</div>
       <div class="card-body">能快速觸及精準受眾，效果可衡量，但需要持續投入預算並監控成效。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🤝</div>
+      
       <div class="card-title">口碑與推薦</div>
       <div class="card-body">滿意的顧客主動推薦，是成本最低、信任度最高的推廣方式之一。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📰</div>
+      
       <div class="card-title">公關與媒體曝光</div>
       <div class="card-body">透過新聞報導、KOL合作等方式提升品牌能見度與可信度。</div>
     </div>
@@ -923,13 +923,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>推廣的目的不是「讓越多人看到越好」，而是「讓對的人在對的時間看到，並願意採取下一步行動」。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📣 第五章測驗</span><span class="quiz-title">Promotion推廣策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">Promotion推廣策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 對於預算有限的新創，比較建議的推廣做法是？</div>
     <div class="quiz-options">
@@ -949,7 +949,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -965,12 +965,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔗 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>4P協同作戰<br>讓四個P互相呼應，而不是各做各的</h1>
   <p class="desc">單獨把每個P做好還不夠，真正有效的行銷策略，是讓Product、Price、Place、Promotion彼此一致、互相支持。這一章帶你用案例練習檢查4P之間是否協調。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -988,7 +988,7 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 為什麼這兩個案例都成立</div>
+    <div class="box-title">為什麼這兩個案例都成立</div>
     <p>兩者的4P雖然完全相反，但各自內部高度一致：案例A從產品到推廣都在強化「稀有精品」的形象；案例B則從產品到推廣都在強化「平價方便」的形象。一致性，比單一構面做得多驚艷更重要。</p>
   </div>
 </div>
@@ -1012,15 +1012,15 @@ return `
 <div class="section">
   <div class="section-title">自我檢查：你的4P一致嗎？</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我的產品定位（高階／平價／中階）與訂價區間是否一致？</li>
-    <li><span class="check-icon">✅</span>我選擇的通路，形象是否符合我想傳達的產品定位？</li>
-    <li><span class="check-icon">✅</span>我的推廣內容調性，是否符合目標顧客與價格區間的期待？</li>
-    <li><span class="check-icon">✅</span>如果顧客同時看到我的產品、價格、通路、廣告，會不會覺得「怪怪的」？</li>
+    <li><span class="check-icon"></span>我的產品定位（高階／平價／中階）與訂價區間是否一致？</li>
+    <li><span class="check-icon"></span>我選擇的通路，形象是否符合我想傳達的產品定位？</li>
+    <li><span class="check-icon"></span>我的推廣內容調性，是否符合目標顧客與價格區間的期待？</li>
+    <li><span class="check-icon"></span>如果顧客同時看到我的產品、價格、通路、廣告，會不會覺得「怪怪的」？</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔗 第六章測驗</span><span class="quiz-title">4P協同作戰檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">4P協同作戰檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 4P策略是否成功，最關鍵的判斷標準是？</div>
     <div class="quiz-options">
@@ -1040,7 +1040,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1056,12 +1056,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>新創最常踩的4P誤區<br>從常見錯誤看避雷方法</h1>
   <p class="desc">許多新創不是不懂4P理論，而是在實際執行時，因為資源壓力、時間緊迫而做出讓策略互相矛盾的決策。這一章整理幾個最常見的誤區，幫助你提前避開。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1094,12 +1094,12 @@ return `
 </div>
 
 <div class="box box-danger">
-  <div class="box-title">🚨 特別提醒</div>
+  <div class="box-title">特別提醒</div>
   <p>這些誤區背後最常見的根本原因，是「資源壓力下的短期思維」——為了快速看到成果，而犧牲了策略的一致性。花時間先想清楚4P的整體邏輯，長期反而更省資源。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚠️ 第七章測驗</span><span class="quiz-title">新創4P誤區檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">新創4P誤區檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「還沒驗證需求就急著大量推廣」最可能造成的問題是？</div>
     <div class="quiz-options">
@@ -1119,7 +1119,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1135,12 +1135,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚀 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>實戰演練：寫出你的4P提案<br>用一頁式模板整理你的創業行銷策略</h1>
   <p class="desc">這一章是整套課程最重要的實作環節。請拿出你正在構思或已經在做的產品／服務，依照下面的步驟，親手把4P策略寫出來，變成一份可以直接拿去執行、或跟夥伴討論的提案。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實作</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">實作</div>
   </div>
 </div>
 
@@ -1202,12 +1202,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 完成後你會得到什麼</div>
+  <div class="box-title">完成後你會得到什麼</div>
   <p>一份可以直接跟共同創辦人、投資人或團隊夥伴討論的「一頁式4P行銷提案」，不需要華麗的簡報，重點是邏輯清楚、四個P彼此一致。</p>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 小提醒</div>
+  <div class="box-title">小提醒</div>
   <p>如果你還沒有正式產品，也可以用「假設中的下一個創業點子」來練習，重點是熟悉這套思考流程，之後遇到真實情境就能快速套用。</p>
 </div>
 
@@ -1224,12 +1224,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>總複習與行動計畫<br>把知識整合成可以立刻上路的計畫</h1>
   <p class="desc">恭喜你完成整套課程！這一章帶你用SMART原則設定第一個行銷目標，並透過總複習測驗確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1252,16 +1252,16 @@ return `
 <div class="section">
   <div class="section-title">你的4P上路檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我已清楚定義目標顧客與他們的核心問題。</li>
-    <li><span class="check-icon">✅</span>我的Product核心價值與差異化定位已經寫清楚。</li>
-    <li><span class="check-icon">✅</span>我已決定訂價模型，並算出至少一個具體價格。</li>
-    <li><span class="check-icon">✅</span>我已選定1個主力通路，並了解其毛利結構。</li>
-    <li><span class="check-icon">✅</span>我已設計第一個月的推廣行動與追蹤方式。</li>
-    <li><span class="check-icon">✅</span>我已用一致性檢查表確認4P互相呼應，沒有矛盾。</li>
-    <li><span class="check-icon">✅</span>我打算至少每季回顧一次4P策略，依市場反應調整。</li>
+    <li><span class="check-icon"></span>我已清楚定義目標顧客與他們的核心問題。</li>
+    <li><span class="check-icon"></span>我的Product核心價值與差異化定位已經寫清楚。</li>
+    <li><span class="check-icon"></span>我已決定訂價模型，並算出至少一個具體價格。</li>
+    <li><span class="check-icon"></span>我已選定1個主力通路，並了解其毛利結構。</li>
+    <li><span class="check-icon"></span>我已設計第一個月的推廣行動與追蹤方式。</li>
+    <li><span class="check-icon"></span>我已用一致性檢查表確認4P互相呼應，沒有矛盾。</li>
+    <li><span class="check-icon"></span>我打算至少每季回顧一次4P策略，依市場反應調整。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把以上檢查表印出來或存到手機備忘錄，逐項確認。不需要一次全部到位，可以先從「完成第八章的一頁式4P提案」與「選定第一個月的推廣小額測試」這兩步驟做起。</p>
   </div>
 </div>
@@ -1269,7 +1269,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">行銷4P實戰應用課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">行銷4P實戰應用課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 對資源有限的新創來說，建議的4P思考順序最接近下列哪一項？</div>
       <div class="quiz-options">
@@ -1307,17 +1307,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性行銷教育之用，旨在協助建立4P策略的基礎思考框架，不構成針對特定產業、法規（如廣告法規、公平交易相關規定）或財務決策的專業意見。實際執行行銷與定價決策前，請依自身產業狀況、法規環境審慎評估，必要時可諮詢相關領域的專業顧問。
+ 免責聲明：本課程內容僅為一般性行銷教育之用，旨在協助建立4P策略的基礎思考框架，不構成針對特定產業、法規（如廣告法規、公平交易相關規定）或財務決策的專業意見。實際執行行銷與定價決策前，請依自身產業狀況、法規環境審慎評估，必要時可諮詢相關領域的專業顧問。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

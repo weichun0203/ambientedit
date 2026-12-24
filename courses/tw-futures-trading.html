@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📉 台灣期貨交易課</div>
+    <div class="sidebar-logo">台灣期貨交易課</div>
     <div class="sidebar-title">台灣期貨交易 Know-how<br>規格・保證金・價差・風控</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'期貨的本質', subtitle:'契約、多空雙向、到期與零和', icon:'📜', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'台灣期貨商品與規格', subtitle:'大台、小台、微台、個股期', icon:'📋', time:'20 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'保證金與槓桿', subtitle:'權益數、風險指標、追繳與砍倉', icon:'⚖️', time:'22 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'價差、結算與轉倉', subtitle:'正逆價差、除息季、結算日效應', icon:'🔄', time:'20 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'盤勢分析', subtitle:'現貨連動、夜盤、期權籌碼', icon:'🔭', time:'22 分鐘', level:'核心', content: renderCh5 },
-  { id:6, title:'交易策略', subtitle:'順勢、突破、區間與日內／波段', icon:'🎯', time:'22 分鐘', level:'實戰', content: renderCh6 },
-  { id:7, title:'風險與口數控管', subtitle:'每點價值、停損點數、口數公式', icon:'🛡️', time:'22 分鐘', level:'實戰', content: renderCh7 },
-  { id:8, title:'避險應用', subtitle:'用期貨保護股票部位', icon:'☂️', time:'18 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'交易心理與常見陷阱', subtitle:'凹單、過度槓桿、地下期貨', icon:'🧠', time:'18 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'交易計畫與總複習', subtitle:'例行流程、日誌、檢查表', icon:'📝', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'期貨的本質', subtitle:'契約、多空雙向、到期與零和', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'台灣期貨商品與規格', subtitle:'大台、小台、微台、個股期', icon:'', time:'20 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'保證金與槓桿', subtitle:'權益數、風險指標、追繳與砍倉', icon:'', time:'22 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'價差、結算與轉倉', subtitle:'正逆價差、除息季、結算日效應', icon:'', time:'20 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'盤勢分析', subtitle:'現貨連動、夜盤、期權籌碼', icon:'', time:'22 分鐘', level:'核心', content: renderCh5 },
+  { id:6, title:'交易策略', subtitle:'順勢、突破、區間與日內／波段', icon:'', time:'22 分鐘', level:'實戰', content: renderCh6 },
+  { id:7, title:'風險與口數控管', subtitle:'每點價值、停損點數、口數公式', icon:'', time:'22 分鐘', level:'實戰', content: renderCh7 },
+  { id:8, title:'避險應用', subtitle:'用期貨保護股票部位', icon:'', time:'18 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'交易心理與常見陷阱', subtitle:'凹單、過度槓桿、地下期貨', icon:'', time:'18 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'交易計畫與總複習', subtitle:'例行流程、日誌、檢查表', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,12 +350,12 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>台灣期貨交易 Domain Know-how<br>先懂規則與風險，再談獲利</h1>
   <p class="desc">這套課程整理交易台灣期貨（以台指期、小台、微台為主）需要的領域知識：契約規格與成本、保證金與槓桿的真實運作、正逆價差與結算、盤勢與期權籌碼判讀，以及真正決定能否長期存活的口數控管、避險應用與交易心理。不報明牌、不教速成，目標是讓你能寫出一份自己的期貨交易計畫。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>適合已有股票經驗、想了解或開始交易期貨的人</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">適合已有股票經驗、想了解或開始交易期貨的人</div>
   </div>
 </div>
 <div class="section">
@@ -370,23 +370,23 @@ return `
 <div class="section">
   <div class="section-title">完整學習路線圖</div>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">📜 本質與規格（第1-2章）</div><div class="step-desc">期貨契約的運作方式、多空雙向與到期特性，以及台灣主要期貨商品規格、交易時間、稅費與結算日。</div></div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">⚖️ 保證金、價差與結算（第3-4章）</div><div class="step-desc">保證金、權益數、風險指標與追繳砍倉機制；正逆價差的成因、除息季效應與轉倉。</div></div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">🔭 分析與策略（第5-6章）</div><div class="step-desc">現貨與夜盤連動、三大法人期貨未平倉與選擇權籌碼，並整理順勢、突破、區間等常見交易策略。</div></div></div>
-  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">🛡️ 風控與避險（第7-8章）</div><div class="step-desc">用「每點價值 × 停損點數」算出口數，控制跳空風險；學會用期貨替股票部位避險。</div></div></div>
-  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">🧠 心理與系統（第9-10章）</div><div class="step-desc">凹單、過度槓桿、地下期貨等陷阱，最後整合成一份可執行的交易計畫與例行流程。</div></div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">本質與規格（第1-2章）</div><div class="step-desc">期貨契約的運作方式、多空雙向與到期特性，以及台灣主要期貨商品規格、交易時間、稅費與結算日。</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">保證金、價差與結算（第3-4章）</div><div class="step-desc">保證金、權益數、風險指標與追繳砍倉機制；正逆價差的成因、除息季效應與轉倉。</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">分析與策略（第5-6章）</div><div class="step-desc">現貨與夜盤連動、三大法人期貨未平倉與選擇權籌碼，並整理順勢、突破、區間等常見交易策略。</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">風控與避險（第7-8章）</div><div class="step-desc">用「每點價值 × 停損點數」算出口數，控制跳空風險；學會用期貨替股票部位避險。</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">心理與系統（第9-10章）</div><div class="step-desc">凹單、過度槓桿、地下期貨等陷阱，最後整合成一份可執行的交易計畫與例行流程。</div></div></div>
 </div>
 <div class="section-title">如何使用本課程</div>
 <div class="card"><div class="card-body"><ul class="checklist">
-  <li><span class="check-icon">✅</span>第3章（保證金）與第7章（口數控管）是本課最重要的兩章，時間有限時優先精讀。</li>
-  <li><span class="check-icon">✅</span>期貨的槓桿讓錯誤代價很高，建議先從微台或模擬交易開始練習，而不是直接交易大台。</li>
-  <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-  <li><span class="check-icon">✅</span>搭配看盤軟體對照實際的台指期與加權指數走勢，理解價差與夜盤的變化。</li>
-  <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+  <li><span class="check-icon"></span>第3章（保證金）與第7章（口數控管）是本課最重要的兩章，時間有限時優先精讀。</li>
+  <li><span class="check-icon"></span>期貨的槓桿讓錯誤代價很高，建議先從微台或模擬交易開始練習，而不是直接交易大台。</li>
+  <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+  <li><span class="check-icon"></span>搭配看盤軟體對照實際的台指期與加權指數走勢，理解價差與夜盤的變化。</li>
+  <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
 </ul>
 </div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 開始前的提醒</div>
+  <div class="box-title">開始前的提醒</div>
   <p>本課程為個人學習用的期貨交易知識整理，不構成任何交易建議。期貨為高槓桿商品，虧損可能超過原始投入的保證金。文中的指數點位、保證金金額僅為說明用的假設數字，實際契約規格、保證金、稅費與交易時間會由臺灣期貨交易所（期交所）與期貨商調整，請以最新公告為準。</p>
 </div>
 
@@ -404,12 +404,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📜 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>期貨的本質<br>你買賣的不是股票，是一份「未來的約定」</h1>
   <p class="desc">期貨是約定在未來特定日期，以現在談好的價格買賣某個標的的標準化契約。理解它和股票的根本差異，是避開大多數新手錯誤的第一步。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
@@ -429,7 +429,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 一句話理解</div>
+  <div class="box-title">一句話理解</div>
   <p>買股票像是「買下一間店的股份」；買期貨像是「簽一份約，約定未來用某個價格買進」。價格上漲，做多的人賺價差；價格下跌，做空的人賺價差。</p>
 </div>
 
@@ -437,9 +437,9 @@ return `
 <div class="section">
   <div class="section-title">期貨市場的三種參與者</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">☂️</div><div class="card-title">避險者</div><div class="card-body">持有現貨部位、想鎖定價格或降低波動的人，例如持有大量台股的法人用台指期空單保護持股。</div></div>
-  <div class="card"><div class="card-icon">🎲</div><div class="card-title">投機者</div><div class="card-body">承擔價格風險、追求價差利潤的交易者。多數散戶屬於這一類，也提供了市場流動性。</div></div>
-  <div class="card"><div class="card-icon">⚖️</div><div class="card-title">套利者</div><div class="card-body">利用期貨與現貨、不同月份合約間的價格偏離賺取相對低風險的利潤，讓期貨價格不會長期偏離合理值。</div></div>
+  <div class="card"><div class="card-title">避險者</div><div class="card-body">持有現貨部位、想鎖定價格或降低波動的人，例如持有大量台股的法人用台指期空單保護持股。</div></div>
+  <div class="card"><div class="card-title">投機者</div><div class="card-body">承擔價格風險、追求價差利潤的交易者。多數散戶屬於這一類，也提供了市場流動性。</div></div>
+  <div class="card"><div class="card-title">套利者</div><div class="card-body">利用期貨與現貨、不同月份合約間的價格偏離賺取相對低風險的利潤，讓期貨價格不會長期偏離合理值。</div></div>
 </div>
 
 </div>
@@ -447,7 +447,7 @@ return `
   <div class="section-title">零和遊戲的真相</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">在不計交易成本的情況下，期貨市場是零和遊戲：多方賺的錢等於空方虧的錢。扣掉手續費與期交稅後，對全體參與者而言其實是「負和」。</p>
 <div class="box box-danger">
-  <div class="box-title">🚫 這代表什麼</div>
+  <div class="box-title">這代表什麼</div>
   <p>你的對手包括資金雄厚、資訊更快的法人與專業交易者。沒有明確優勢與嚴格風控的交易，長期結果通常是被成本和錯誤慢慢侵蝕。期貨不是「比較快賺錢的股票」，而是一個對紀律要求更高的戰場。</p>
 </div>
 
@@ -456,13 +456,13 @@ return `
   <div class="section-title">逐日洗價：每天都在結算</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">期貨每天收盤後，期貨商會依當日結算價計算你的未實現損益，直接反映在帳戶「權益數」中。賺的錢當天就進入權益數，虧的錢也當天扣掉；若權益數低於維持保證金，就會被要求補錢（見第三章）。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見誤解</div>
+  <div class="box-title">常見誤解</div>
   <p>「還沒平倉就不算虧」在期貨是錯的。股票帳面虧損可以放著不管，期貨帳面虧損會即時吃掉你的保證金，嚴重時期貨商會代為平倉，讓帳面虧損直接變成實際虧損。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📜 第一章測驗</span><span class="quiz-title">期貨本質觀念</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">期貨本質觀念</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 期貨與現股最根本的差異之一是什麼？</div>
     <div class="quiz-options">
@@ -482,7 +482,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(0)">← 課程總覽</button>
@@ -497,12 +497,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>台灣期貨商品與規格<br>同一個指數，三種不同的「尺寸」</h1>
   <p class="desc">在台灣最常交易的期貨是以臺灣加權股價指數為標的的台指期。它有大台、小台、微台三種規格，差別在於每一點的價值。選對規格，是控制風險的第一步。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
@@ -520,7 +520,7 @@ return `
 <div class="formula">契約價值 = 期貨指數點數 × 每點價值
 例（假設指數 20,000 點）：大台 400 萬元｜小台 100 萬元｜微台 20 萬元</div>
 <div class="box box-success">
-  <div class="box-title">✅ 重點結論</div>
+  <div class="box-title">重點結論</div>
   <p>1 口大台 = 4 口小台 = 20 口微台（曝險相當）。資金不大或還在練習時，用微台可以把每口風險縮小到大台的 1/20，讓你能照正確的風控比例操作，而不是被迫「一口就太大」。</p>
 </div>
 
@@ -528,19 +528,19 @@ return `
 <div class="section">
   <div class="section-title">其他常見期貨商品</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🏢 個股期貨</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>個股期貨</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">以個別上市櫃股票為標的，一般契約單位為 2,000 股（另有 100 股的小型個股期貨）。可用較少資金做多或做空個股，也能在除權息、股東會期間代替融券放空。但部分個股期貨流動性差、買賣價差大，交易前務必確認成交量與未平倉量。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💻 類股期貨</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>類股期貨</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">例如電子期、金融期等，以類股指數為標的。適合看好或看壞特定產業、或為類股部位避險。流動性通常不如台指期。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🌎 海外指數與商品期貨</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>海外指數與商品期貨</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">期交所也有以美股指數、黃金、匯率等為標的的商品，另外也可透過期貨商複委託交易海外期貨。這些商品的交易時間、規格與風險特性差異很大，交易前要個別研究。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📐 選擇權（台指選）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>選擇權（台指選）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">以台指為標的的選擇權，買方付權利金、賣方收權利金並繳保證金。它和期貨常一起出現在籌碼分析中（見第五章），但交易邏輯複雜很多，建議另外系統性學習後再操作。</p></div>
 </div>
 
@@ -548,10 +548,10 @@ return `
 <div class="section">
   <div class="section-title">交易時間與合約月份</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🌞</div><div class="card-title">一般交易時段</div><div class="card-body">8:45–13:45（比現股早 15 分鐘開盤、晚 15 分鐘收盤）。最後結算日的到期合約於 13:30 收盤。</div></div>
-  <div class="card"><div class="card-icon">🌙</div><div class="card-title">盤後交易時段（夜盤）</div><div class="card-body">15:00–次日 5:00。可因應美股與國際消息即時調整部位，但夜盤成交量較小，價格波動可能較劇烈。</div></div>
-  <div class="card"><div class="card-icon">📅</div><div class="card-title">合約月份</div><div class="card-body">同時掛牌多個月份（近月、次月及季月等）。一般交易最活躍的是近月合約；台指期另有週選擇權等短天期商品。</div></div>
-  <div class="card"><div class="card-icon">🏁</div><div class="card-title">最後交易日</div><div class="card-body">台指期為每個月的第三個週三。到期未平倉的部位會以最後結算價現金結算。</div></div>
+  <div class="card"><div class="card-title">一般交易時段</div><div class="card-body">8:45–13:45（比現股早 15 分鐘開盤、晚 15 分鐘收盤）。最後結算日的到期合約於 13:30 收盤。</div></div>
+  <div class="card"><div class="card-title">盤後交易時段（夜盤）</div><div class="card-body">15:00–次日 5:00。可因應美股與國際消息即時調整部位，但夜盤成交量較小，價格波動可能較劇烈。</div></div>
+  <div class="card"><div class="card-title">合約月份</div><div class="card-body">同時掛牌多個月份（近月、次月及季月等）。一般交易最活躍的是近月合約；台指期另有週選擇權等短天期商品。</div></div>
+  <div class="card"><div class="card-title">最後交易日</div><div class="card-body">台指期為每個月的第三個週三。到期未平倉的部位會以最後結算價現金結算。</div></div>
 </div>
 
 </div>
@@ -570,13 +570,13 @@ return `
 <div class="formula">期交稅（單邊）= 契約價值 × 0.00002
 例（指數 20,000 點）：大台約 80 元｜小台約 20 元｜微台約 4 元</div>
 <div class="box box-info">
-  <div class="box-title">💡 稅務補充</div>
+  <div class="box-title">稅務補充</div>
   <p>目前證券期貨交易所得稅為停徵狀態，個人期貨交易獲利一般不需申報所得稅，但稅制可能調整，請以財政部最新規定為準。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📋 第二章測驗</span><span class="quiz-title">商品規格與交易規則</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">商品規格與交易規則</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 小台（小型臺指期貨）每一點的價值是多少？</div>
     <div class="quiz-options">
@@ -596,7 +596,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(1)">← 第一章</button>
@@ -611,23 +611,23 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚖️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>保證金與槓桿<br>最關鍵、也最多人搞錯的一章</h1>
   <p class="desc">期貨用少量保證金控制大額契約，這讓獲利與虧損同步放大。這一章把原始保證金、維持保證金、權益數、風險指標、追繳與代沖銷（砍倉）的機制一次講清楚。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">保證金的三個層級</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🎟️</div><div class="card-title">原始保證金</div><div class="card-body">新建立一口部位時，帳戶至少要有的金額。可以想成「入場券」。</div></div>
-  <div class="card"><div class="card-icon">🧯</div><div class="card-title">維持保證金</div><div class="card-body">持有部位期間，權益數必須維持的最低水位，通常約為原始保證金的七成多。</div></div>
-  <div class="card"><div class="card-icon">🏛️</div><div class="card-title">結算保證金</div><div class="card-body">期貨商向結算機構繳交的保證金，一般交易人較少直接接觸。</div></div>
+  <div class="card"><div class="card-title">原始保證金</div><div class="card-body">新建立一口部位時，帳戶至少要有的金額。可以想成「入場券」。</div></div>
+  <div class="card"><div class="card-title">維持保證金</div><div class="card-body">持有部位期間，權益數必須維持的最低水位，通常約為原始保證金的七成多。</div></div>
+  <div class="card"><div class="card-title">結算保證金</div><div class="card-body">期貨商向結算機構繳交的保證金，一般交易人較少直接接觸。</div></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 保證金會變動</div>
+  <div class="box-title">保證金會變動</div>
   <p>期交所會依市場波動度調整保證金，行情劇烈時可能大幅調高。原本夠用的資金，可能在保證金調升後突然不夠。務必定期確認期交所公告與期貨商的通知。</p>
 </div>
 
@@ -648,7 +648,7 @@ return `
 </table>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 真正的槓桿看的是「帳戶總資金」</div>
+  <div class="box-title">真正的槓桿看的是「帳戶總資金」</div>
   <p>如果你帳戶有 100 萬，只做 1 口小台（契約價值 100 萬），實際槓桿只有約 1 倍；如果帳戶只放 8 萬剛好夠原始保證金，實際槓桿就是 12.5 倍。風險大小取決於你用多少資金「撐」這個部位，而不是保證金規定多少。</p>
 </div>
 
@@ -664,7 +664,7 @@ return `
   <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">盤中風險指標跌破 25% → 代為沖銷</div><div class="step-desc">行情急殺時，期貨商會在盤中直接以市價平倉你的部位（俗稱砍倉、斷頭），不會等你補錢。</div></div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 超額損失（倒債）</div>
+  <div class="box-title">超額損失（倒債）</div>
   <p>若行情跳空或連續劇烈波動，砍倉後的虧損可能超過帳戶內的保證金，帳戶變成負值，你仍需補足這筆欠款。這是期貨與現股最大的不同：虧損不以投入的錢為上限。</p>
 </div>
 
@@ -672,15 +672,15 @@ return `
 <div class="section">
   <div class="section-title">保證金管理原則</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>帳戶資金遠高於原始保證金，建議以「總資金」而非「保證金」計算風險。</li>
-  <li><span class="check-icon">✅</span>不要讓持倉把可用保證金用到接近上限，保留應付保證金調升與行情波動的緩衝。</li>
-  <li><span class="check-icon">✅</span>在自己的停損點出場，不要讓期貨商的砍倉機制替你停損。</li>
-  <li><span class="check-icon">✅</span>重大事件前（選舉、央行決議、重要財報、長假）考慮降低口數。</li>
+  <li><span class="check-icon"></span>帳戶資金遠高於原始保證金，建議以「總資金」而非「保證金」計算風險。</li>
+  <li><span class="check-icon"></span>不要讓持倉把可用保證金用到接近上限，保留應付保證金調升與行情波動的緩衝。</li>
+  <li><span class="check-icon"></span>在自己的停損點出場，不要讓期貨商的砍倉機制替你停損。</li>
+  <li><span class="check-icon"></span>重大事件前（選舉、央行決議、重要財報、長假）考慮降低口數。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚖️ 第三章測驗</span><span class="quiz-title">保證金與槓桿</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">保證金與槓桿</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 帳戶權益數跌破維持保證金時，通常會發生什麼事？</div>
     <div class="quiz-options">
@@ -700,7 +700,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(2)">← 第二章</button>
@@ -715,20 +715,20 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔄 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>價差、結算與轉倉<br>期貨價格為什麼和現貨不一樣</h1>
   <p class="desc">台指期和加權指數大多數時間並不相等，兩者的差距叫做「價差」或「基差」。懂得價差的成因，才能正確解讀盤勢、避開除息季的陷阱，並處理到期轉倉。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">正價差與逆價差</div>
 <div class="formula">價差 = 期貨價格 − 現貨指數</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">➕</div><div class="card-title">正價差（期貨 > 現貨）</div><div class="card-body">期貨價格高於現貨。理論上反映資金成本（持有現貨的利息），也常被解讀為市場情緒偏多。</div></div>
-  <div class="card"><div class="card-icon">➖</div><div class="card-title">逆價差（期貨 < 現貨）</div><div class="card-body">期貨價格低於現貨。常見原因是預期的現金股利（除息會讓指數下跌），也可能反映避險賣壓或悲觀情緒。</div></div>
+  <div class="card"><div class="card-title">正價差（期貨 > 現貨）</div><div class="card-body">期貨價格高於現貨。理論上反映資金成本（持有現貨的利息），也常被解讀為市場情緒偏多。</div></div>
+  <div class="card"><div class="card-title">逆價差（期貨 < 現貨）</div><div class="card-body">期貨價格低於現貨。常見原因是預期的現金股利（除息會讓指數下跌），也可能反映避險賣壓或悲觀情緒。</div></div>
 </div>
 <div class="formula">期貨理論價格 ≈ 現貨指數 + 持有成本（利息）− 到期前預期股利</div>
 
@@ -737,11 +737,11 @@ return `
   <div class="section-title">除息季的逆價差</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">台股每年約 6 到 9 月是除權息旺季，大量權值股除息會讓加權指數「機械性」下跌（指數計算未還原股利）。期貨價格會提前反映這些預期股利，因此夏季月份的台指期常出現明顯逆價差。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 別被表面數字誤導</div>
+  <div class="box-title">別被表面數字誤導</div>
   <p>除息季看到期貨比現貨低一兩百點，不一定代表市場看空，可能只是股利因素。判斷情緒時，要把預期股利造成的「合理逆價差」扣掉再解讀。</p>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 對不同部位的影響</div>
+  <div class="box-title">對不同部位的影響</div>
   <p>逆價差時做多期貨，到期時價差收斂，理論上有利；做空期貨則需承擔收斂的不利。但這只是理論，價差收斂之前實際走勢仍由市場決定。</p>
 </div>
 
@@ -761,7 +761,7 @@ return `
 </div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">因為最後結算價取決於現貨收盤前的平均價，結算日當天現貨尾盤有時會出現大戶拉抬或打壓的「結算行情」，選擇權的大量未平倉也可能讓指數在結算前被吸往特定價位。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 結算日注意事項</div>
+  <div class="box-title">結算日注意事項</div>
   <p>到期合約會在結算日消失，若你不想被強制結算，要在到期前自行平倉或轉倉。結算前幾天價格波動可能加大，且近月合約流動性會逐漸轉移到次月。</p>
 </div>
 
@@ -777,7 +777,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔄 第四章測驗</span><span class="quiz-title">價差、結算與轉倉</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">價差、結算與轉倉</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 台指期在每年 6-9 月經常出現逆價差，最主要的原因是什麼？</div>
     <div class="quiz-options">
@@ -797,7 +797,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(3)">← 第三章</button>
@@ -812,39 +812,39 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔭 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>盤勢分析<br>現貨、國際盤與期權籌碼的三層拼圖</h1>
   <p class="desc">台指期的走勢主要跟著現貨，而現貨又深受國際盤與權值股影響。台灣期交所每天公布法人期貨與選擇權部位，讓散戶也能觀察「大資金怎麼押注」。這一章整理最實用的觀察框架。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">第一層：現貨與權值股</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏗️</div><div class="card-title">權值股主導</div><div class="card-body">加權指數以市值加權，台積電等權值股的漲跌對指數影響巨大。交易台指期時要持續觀察前幾大權值股的走勢。</div></div>
-  <div class="card"><div class="card-icon">📊</div><div class="card-title">現貨成交值</div><div class="card-body">上漲放量、下跌縮量代表多方健康；高檔爆量不漲要留意。比較基準是近期平均，而不是絕對數字。</div></div>
-  <div class="card"><div class="card-icon">🧭</div><div class="card-title">趨勢與均線</div><div class="card-body">期貨同樣適用趨勢高低點、月線、季線等判讀方式（可參考波段課程第二、三章），但日內交易者更常看 5 分K、15 分K 與當日高低點。</div></div>
+  <div class="card"><div class="card-title">權值股主導</div><div class="card-body">加權指數以市值加權，台積電等權值股的漲跌對指數影響巨大。交易台指期時要持續觀察前幾大權值股的走勢。</div></div>
+  <div class="card"><div class="card-title">現貨成交值</div><div class="card-body">上漲放量、下跌縮量代表多方健康；高檔爆量不漲要留意。比較基準是近期平均，而不是絕對數字。</div></div>
+  <div class="card"><div class="card-title">趨勢與均線</div><div class="card-body">期貨同樣適用趨勢高低點、月線、季線等判讀方式（可參考波段課程第二、三章），但日內交易者更常看 5 分K、15 分K 與當日高低點。</div></div>
 </div>
 
 </div>
 <div class="section">
   <div class="section-title">第二層：國際盤與夜盤</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🌙 夜盤的價格發現</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>夜盤的價格發現</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">夜盤時段涵蓋美股交易時間，台指期夜盤會即時反映美股、費半的漲跌。隔天早盤開盤價常以夜盤收盤價為參考。但夜盤成交量較小，偶爾會出現過度反應，早盤再修正。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🇺🇸 美股與費半</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>美股與費半</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">台股與費城半導體指數、那斯達克連動度高。夜盤交易者會同時觀察美股期貨、美債殖利率與美元指數。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💱 匯率與外資</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>匯率與外資</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">新台幣急貶常伴隨外資匯出、現貨賣壓；匯率可作為資金流向的輔助指標，但不宜單獨作為進出場依據。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📰 重大事件</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>重大事件</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">美國聯準會利率決議、就業與通膨數據、重要科技公司財報，常在夜盤造成劇烈波動。事件前後要特別留意口數與停損設定。</p></div>
 </div>
 
@@ -863,17 +863,17 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 籌碼的正確用法</div>
+  <div class="box-title">籌碼的正確用法</div>
   <p>籌碼資料都是盤後公布、描述「昨天以前」的狀態，適合用來判斷偏多、偏空的背景環境，不適合當成精準的進場訊號。追蹤「連續多日的變化方向」比看單日數字有意義。</p>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 散戶指標的反向思考</div>
+  <div class="box-title">散戶指標的反向思考</div>
   <p>有些人會用「小台散戶多空比」作為反向指標：散戶越偏多，後市越可能偏弱。這類指標只是一種觀察角度，並不是可以單獨使用的交易訊號。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔭 第五章測驗</span><span class="quiz-title">盤勢分析</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">盤勢分析</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 外資台指期淨空單大增時，較嚴謹的解讀方式是？</div>
     <div class="quiz-options">
@@ -893,7 +893,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(4)">← 第四章</button>
@@ -908,12 +908,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>交易策略<br>先選好時間框架，再選打法</h1>
   <p class="desc">期貨交易的策略很多，但核心都離不開「趨勢跟隨」與「區間反轉」兩大類。這一章整理散戶最常用的幾種打法，並比較日內交易與波段持倉的差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
@@ -932,7 +932,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 選擇原則</div>
+  <div class="box-title">選擇原則</div>
   <p>選擇你「生活作息做得到」的時間框架。上班族若無法盯盤，硬做日內交易只會變成盤中偷看手機的衝動交易；波段持倉搭配預先設定的停損單，通常更適合。</p>
 </div>
 
@@ -960,13 +960,13 @@ return `
 <div class="section">
   <div class="section-title">下單方式</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🎯</div><div class="card-title">限價單</div><div class="card-body">指定價格成交，可控制成交價，但可能不成交。</div></div>
-  <div class="card"><div class="card-icon">⚡</div><div class="card-title">市價單 / 一定範圍市價單</div><div class="card-body">以當時市場價格快速成交，保證速度但可能有滑價。期交所的一定範圍市價單會限制成交價範圍，降低極端滑價。</div></div>
-  <div class="card"><div class="card-icon">🛑</div><div class="card-title">停損單 / 觸價單</div><div class="card-body">價格觸及設定價位後自動送出委託，是執行停損最重要的工具。注意觸發後仍可能因跳空或流動性不足而滑價。</div></div>
-  <div class="card"><div class="card-icon">⏳</div><div class="card-title">委託條件（ROD / IOC / FOK）</div><div class="card-body">當日有效、立即成交否則取消、全部成交否則取消。依策略需求選擇。</div></div>
+  <div class="card"><div class="card-title">限價單</div><div class="card-body">指定價格成交，可控制成交價，但可能不成交。</div></div>
+  <div class="card"><div class="card-title">市價單 / 一定範圍市價單</div><div class="card-body">以當時市場價格快速成交，保證速度但可能有滑價。期交所的一定範圍市價單會限制成交價範圍，降低極端滑價。</div></div>
+  <div class="card"><div class="card-title">停損單 / 觸價單</div><div class="card-body">價格觸及設定價位後自動送出委託，是執行停損最重要的工具。注意觸發後仍可能因跳空或流動性不足而滑價。</div></div>
+  <div class="card"><div class="card-title">委託條件（ROD / IOC / FOK）</div><div class="card-body">當日有效、立即成交否則取消、全部成交否則取消。依策略需求選擇。</div></div>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 進場的同時就掛停損</div>
+  <div class="box-title">進場的同時就掛停損</div>
   <p>最好的習慣是建立部位後立刻掛上停損單（或使用期貨商的智慧單、OCO 功能），而不是「等一下再掛」。期貨行情快速，猶豫幾分鐘可能就多虧數十點。</p>
 </div>
 
@@ -974,15 +974,15 @@ return `
 <div class="section">
   <div class="section-title">策略的驗證</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>把規則寫清楚到「別人照著做也會做出一樣決策」的程度。</li>
-  <li><span class="check-icon">✅</span>先用歷史資料回測或至少人工回顧 50 次以上的歷史情境。</li>
-  <li><span class="check-icon">✅</span>回測務必計入手續費、期交稅與滑價，日內策略尤其關鍵。</li>
-  <li><span class="check-icon">✅</span>以微台或模擬交易小規模實測，記錄 20-30 筆後再評估是否放大。</li>
+  <li><span class="check-icon"></span>把規則寫清楚到「別人照著做也會做出一樣決策」的程度。</li>
+  <li><span class="check-icon"></span>先用歷史資料回測或至少人工回顧 50 次以上的歷史情境。</li>
+  <li><span class="check-icon"></span>回測務必計入手續費、期交稅與滑價，日內策略尤其關鍵。</li>
+  <li><span class="check-icon"></span>以微台或模擬交易小規模實測，記錄 20-30 筆後再評估是否放大。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第六章測驗</span><span class="quiz-title">交易策略</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">交易策略</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 上班族無法盤中盯盤，較合理的做法是？</div>
     <div class="quiz-options">
@@ -1002,7 +1002,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(5)">← 第五章</button>
@@ -1017,12 +1017,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>風險與口數控管<br>用「點數 × 每點價值」算出你該做幾口</h1>
   <p class="desc">期貨的損益計算非常直接：點數乘上每點價值。這讓部位控管可以做得很精確。這一章教你把每筆虧損控制在總資金的固定比例，並處理期貨特有的跳空與流動性風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
@@ -1049,7 +1049,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 關鍵洞察</div>
+  <div class="box-title">關鍵洞察</div>
   <p>停損點數由盤勢與策略決定（放在「判斷錯誤」的位置），口數再由停損點數反推。當停損必須放得比較遠，就應該減少口數或改用更小的規格，而不是把停損硬縮短來「塞下」想做的口數。</p>
 </div>
 
@@ -1064,13 +1064,13 @@ return `
 <div class="section">
   <div class="section-title">期貨特有的風險</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🕳️</div><div class="card-title">跳空風險</div><div class="card-body">重大消息在收盤或夜盤後發生，早盤可能直接跳過你的停損價。留倉部位的實際虧損可能遠大於計畫。</div></div>
-  <div class="card"><div class="card-icon">💧</div><div class="card-title">流動性風險</div><div class="card-body">遠月合約、夜盤清淡時段、冷門個股期貨的買賣價差大，停損單可能嚴重滑價。</div></div>
-  <div class="card"><div class="card-icon">📈</div><div class="card-title">保證金調升</div><div class="card-body">波動加劇時期交所可能調高保證金，造成可用資金瞬間不足。</div></div>
-  <div class="card"><div class="card-icon">⏰</div><div class="card-title">時間與作息</div><div class="card-body">夜盤到凌晨 5 點，留倉者睡覺時部位仍在波動。需要事先設好停損單，並接受可能被夜盤洗出場。</div></div>
+  <div class="card"><div class="card-title">跳空風險</div><div class="card-body">重大消息在收盤或夜盤後發生，早盤可能直接跳過你的停損價。留倉部位的實際虧損可能遠大於計畫。</div></div>
+  <div class="card"><div class="card-title">流動性風險</div><div class="card-body">遠月合約、夜盤清淡時段、冷門個股期貨的買賣價差大，停損單可能嚴重滑價。</div></div>
+  <div class="card"><div class="card-title">保證金調升</div><div class="card-body">波動加劇時期交所可能調高保證金，造成可用資金瞬間不足。</div></div>
+  <div class="card"><div class="card-title">時間與作息</div><div class="card-body">夜盤到凌晨 5 點，留倉者睡覺時部位仍在波動。需要事先設好停損單，並接受可能被夜盤洗出場。</div></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 風控上限建議</div>
+  <div class="box-title">風控上限建議</div>
   <p>除了單筆 1-2% 的風險，也建議設定「單日最大虧損」（例如 3%）與「單月最大虧損」（例如 8-10%），觸及就停止交易、回頭檢討。留倉部位還要評估「若跳空 3-5%」時帳戶能否承受。</p>
 </div>
 
@@ -1083,7 +1083,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第七章測驗</span><span class="quiz-title">口數計算與風控</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">口數計算與風控</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 總資金 50 萬、單筆風險 1%、停損 50 點，交易小台（每點 50 元）最多可做幾口？</div>
     <div class="quiz-options">
@@ -1103,7 +1103,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(6)">← 第六章</button>
@@ -1118,20 +1118,20 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">☂️ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>避險應用<br>期貨不只是投機工具，也是保險</h1>
   <p class="desc">期貨最初的設計目的就是避險。持有台股部位的人，可以在不賣出股票的情況下，用台指期或小台空單降低市場下跌的衝擊。這一章教你計算避險口數，並了解避險的代價與限制。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">什麼時候需要避險</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📅</div><div class="card-title">重大事件前</div><div class="card-body">選舉、央行決議、地緣政治緊張、長假前，想保留股票但擔心短期大跌。</div></div>
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">不想賣股票的理由</div><div class="card-body">長期看好持股、不想觸發交易成本、或持股有其他用途（例如參與股東會、領股利）。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">大盤轉弱但個股仍強</div><div class="card-body">判斷系統性風險升高，但持股的個別題材仍有潛力，想保留個股超額報酬、對沖大盤風險。</div></div>
+  <div class="card"><div class="card-title">重大事件前</div><div class="card-body">選舉、央行決議、地緣政治緊張、長假前，想保留股票但擔心短期大跌。</div></div>
+  <div class="card"><div class="card-title">不想賣股票的理由</div><div class="card-body">長期看好持股、不想觸發交易成本、或持股有其他用途（例如參與股東會、領股利）。</div></div>
+  <div class="card"><div class="card-title">大盤轉弱但個股仍強</div><div class="card-body">判斷系統性風險升高，但持股的個別題材仍有潛力，想保留個股超額報酬、對沖大盤風險。</div></div>
 </div>
 
 </div>
@@ -1151,7 +1151,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 Beta 是什麼</div>
+  <div class="box-title">Beta 是什麼</div>
   <p>Beta 衡量股票相對大盤的波動程度。Beta 1.2 代表大盤漲跌 1% 時，該股平均漲跌約 1.2%。組合 Beta 可用各持股 Beta 依市值加權平均估算；Beta 是歷史統計值，未來可能改變。</p>
 </div>
 
@@ -1168,11 +1168,11 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 避險不是免費的</div>
+  <div class="box-title">避險不是免費的</div>
   <p>避險在保護下跌的同時，也放棄了上漲的收益。此外還有交易成本、轉倉成本、逆價差或正價差變化，以及「基差風險」：你的持股和大盤走勢不會完全一致，避險後仍可能出現虧損。</p>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 避險部位同樣需要保證金</div>
+  <div class="box-title">避險部位同樣需要保證金</div>
   <p>如果大盤大漲，期貨空單會虧損並可能被追繳，但股票獲利並不會自動補進期貨帳戶。要預留足夠的期貨帳戶資金，避免避險部位被砍倉、在最糟時機失去保護。</p>
 </div>
 
@@ -1180,25 +1180,25 @@ return `
 <div class="section">
   <div class="section-title">避險的其他工具</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📐 買進賣權（Put）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>買進賣權（Put）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">付出權利金，換取下跌時的保護，上漲時損失最多只有權利金，但權利金會隨時間流逝。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💻 類股期貨</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>類股期貨</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">持股集中在電子或金融時，用對應的類股期貨避險，可降低基差風險。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🏢 個股期貨</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>個股期貨</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">針對單一重壓持股避險，契約單位為 2,000 股（小型為 100 股），可精準對沖特定個股。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💵 直接減碼</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>直接減碼</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">最單純的避險就是降低持股、提高現金。如果避險操作讓你感到複雜或不安，減碼往往是更好的選擇。</p></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">☂️ 第八章測驗</span><span class="quiz-title">避險應用</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">避險應用</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 持股市值 200 萬、Beta 1.0，指數 20,000 點，用小台避險約需幾口？</div>
     <div class="quiz-options">
@@ -1218,7 +1218,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
@@ -1233,12 +1233,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>交易心理與常見陷阱<br>槓桿會放大你的每一個壞習慣</h1>
   <p class="desc">在股票市場可以慢慢犯的錯，在期貨市場會被槓桿加速。這一章整理期貨交易者最常見的心理陷阱，以及台灣常見的非法期貨與詐騙手法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -1268,29 +1268,29 @@ return `
 <div class="section">
   <div class="section-title">紀律工具</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>進場同時掛停損單，讓系統替你執行，而不是靠當下意志力。</li>
-  <li><span class="check-icon">✅</span>設定單日虧損上限，觸及就關掉交易軟體，當天不再下單。</li>
-  <li><span class="check-icon">✅</span>連續停損 3 次後強制休息，回頭檢查是規則問題還是執行問題。</li>
-  <li><span class="check-icon">✅</span>把最大口數寫在紙上貼在螢幕旁，任何情況都不超過。</li>
-  <li><span class="check-icon">✅</span>每週固定檢討交易日誌，把「違反規則的交易」單獨統計損益。</li>
+  <li><span class="check-icon"></span>進場同時掛停損單，讓系統替你執行，而不是靠當下意志力。</li>
+  <li><span class="check-icon"></span>設定單日虧損上限，觸及就關掉交易軟體，當天不再下單。</li>
+  <li><span class="check-icon"></span>連續停損 3 次後強制休息，回頭檢查是規則問題還是執行問題。</li>
+  <li><span class="check-icon"></span>把最大口數寫在紙上貼在螢幕旁，任何情況都不超過。</li>
+  <li><span class="check-icon"></span>每週固定檢討交易日誌，把「違反規則的交易」單獨統計損益。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">地下期貨與投資詐騙</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🕶️</div><div class="card-title">地下期貨（對賭）</div><div class="card-body">未經許可的業者以低保證金、低手續費吸引客戶，實際上是和你對賭，不進入期交所市場。獲利時可能拒絕出金或捲款潛逃，而且參與本身也有法律風險。</div></div>
-  <div class="card"><div class="card-icon">📱</div><div class="card-title">代操與老師群</div><div class="card-body">聲稱穩定月獲利、要求交出帳號密碼代操或匯款到個人帳戶。合法的全權委託有嚴格規範，任何保證獲利都是警訊。</div></div>
-  <div class="card"><div class="card-icon">🌐</div><div class="card-title">假海外平台</div><div class="card-body">以高槓桿海外期貨、差價合約（CFD）或虛擬貨幣合約為號召，App 看起來很專業，最後以各種名義要求繳費而無法出金。</div></div>
+  <div class="card"><div class="card-title">地下期貨（對賭）</div><div class="card-body">未經許可的業者以低保證金、低手續費吸引客戶，實際上是和你對賭，不進入期交所市場。獲利時可能拒絕出金或捲款潛逃，而且參與本身也有法律風險。</div></div>
+  <div class="card"><div class="card-title">代操與老師群</div><div class="card-body">聲稱穩定月獲利、要求交出帳號密碼代操或匯款到個人帳戶。合法的全權委託有嚴格規範，任何保證獲利都是警訊。</div></div>
+  <div class="card"><div class="card-title">假海外平台</div><div class="card-body">以高槓桿海外期貨、差價合約（CFD）或虛擬貨幣合約為號召，App 看起來很專業，最後以各種名義要求繳費而無法出金。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 辨識原則</div>
+  <div class="box-title">辨識原則</div>
   <p>在台灣合法交易期貨，只能透過金管會許可的期貨商開戶，資金存入期貨商的客戶保證金專戶。可在期交所或金管會網站查詢合法業者；疑似詐騙可撥打 165 反詐騙諮詢專線查證。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第九章測驗</span><span class="quiz-title">心理與陷阱</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">心理與陷阱</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 期貨交易中「凹單」最嚴重的後果是什麼？</div>
     <div class="quiz-options">
@@ -1310,7 +1310,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
@@ -1325,12 +1325,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>交易計畫與總複習<br>把知識組裝成一套可執行的流程</h1>
   <p class="desc">恭喜走到最後一章！期貨交易系統要回答：交易什麼規格、在什麼時間框架、用什麼策略、每筆冒多少風險、何時停止交易。這一章幫你把它寫下來，並完成總複習。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 <div class="section">
@@ -1366,14 +1366,14 @@ return `
 <div class="section">
   <div class="section-title">交易日誌要記什麼</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>日期、商品與月份、方向、口數、進出場點數與時間。</li>
-  <li><span class="check-icon">✅</span>使用的策略類型、進場理由、當時的盤勢背景（趨勢、價差、籌碼）。</li>
-  <li><span class="check-icon">✅</span>停損點數、1R 金額、實際結果（R 值）、手續費與期交稅。</li>
-  <li><span class="check-icon">✅</span>是否遵守規則？若沒有，當時的情緒與原因。</li>
-  <li><span class="check-icon">✅</span>每累積 20-30 筆，統計勝率、平均獲利與虧損、期望值，依數據調整策略。</li>
+  <li><span class="check-icon"></span>日期、商品與月份、方向、口數、進出場點數與時間。</li>
+  <li><span class="check-icon"></span>使用的策略類型、進場理由、當時的盤勢背景（趨勢、價差、籌碼）。</li>
+  <li><span class="check-icon"></span>停損點數、1R 金額、實際結果（R 值）、手續費與期交稅。</li>
+  <li><span class="check-icon"></span>是否遵守規則？若沒有，當時的情緒與原因。</li>
+  <li><span class="check-icon"></span>每累積 20-30 筆，統計勝率、平均獲利與虧損、期望值，依數據調整策略。</li>
 </ul>
 <div class="box box-info">
-  <div class="box-title">💡 建議行動</div>
+  <div class="box-title">建議行動</div>
   <p>先用一頁紙寫下交易計畫模板的八個答案，接著用微台或模擬交易照計畫執行一個月，完整記錄日誌。一個月後依數據修正規則，確認能穩定遵守後再考慮提高規格或口數。</p>
 </div>
 
@@ -1381,7 +1381,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
 <div class="quiz-card" style="margin-top:0;">
-  <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">台灣期貨交易總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">台灣期貨交易總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 1 口大台的曝險，約等於幾口微台？</div>
     <div class="quiz-options">
@@ -1428,16 +1428,16 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 </div>
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容為個人學習用的期貨交易知識整理，不構成對任何期貨、選擇權或金融商品的交易建議，亦不保證任何報酬。期貨為高槓桿商品，虧損可能超過原始投入的保證金。文中指數點位、保證金、Beta 等數字均為說明用的假設值，過去的統計與型態不代表未來表現。契約規格、保證金、稅費、交易時間與風險控管規定可能隨時調整，請以臺灣期貨交易所、金管會及往來期貨商之最新公告為準。
+ 免責聲明：本課程內容為個人學習用的期貨交易知識整理，不構成對任何期貨、選擇權或金融商品的交易建議，亦不保證任何報酬。期貨為高槓桿商品，虧損可能超過原始投入的保證金。文中指數點位、保證金、Beta 等數字均為說明用的假設值，過去的統計與型態不代表未來表現。契約規格、保證金、稅費、交易時間與風險控管規定可能隨時調整，請以臺灣期貨交易所、金管會及往來期貨商之最新公告為準。
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

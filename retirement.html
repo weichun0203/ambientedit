@@ -420,7 +420,7 @@
                         <div>
                             <div class="text-xs text-brand-ink/60 font-medium mb-2 tracking-wide">資產存續狀況</div>
                             <div class="text-2xl font-bold font-serif tracking-tight" id="val-depletion-age">永續存續</div>
-                            <div class="text-xs mt-2 font-medium" id="sub-depletion-age">✅ 資產持續成長</div>
+                            <div class="text-xs mt-2 font-medium" id="sub-depletion-age">資產持續成長</div>
                         </div>
                         <div id="extra-depletion" class="hidden mt-4 pt-3 border-t border-brand-sand/50 w-full">
                             <div class="text-[10px] font-bold text-brand-clay mb-1 flex items-center gap-1">
@@ -469,7 +469,7 @@
                                 <span class="flex items-center gap-2"><span class="w-3 h-3 border border-brand-clay rounded-full relative"><span class="absolute inset-0 bg-brand-clay opacity-20 rounded-full"></span></span> 財務自由門檻</span>
                                 <span class="flex items-center gap-2"><span class="w-3 h-3 bg-brand-ink/20 rounded-full"></span> 本金投入</span>
                             </div>
-                            <p id="msg-log" class="hidden text-brand-sage bg-brand-sage/10 px-3 py-1.5 rounded-lg font-medium tracking-wide">💡 目前為對數座標模式，Y軸刻度為指數增長，可清晰觀察初期資產變化。</p>
+                            <p id="msg-log" class="hidden text-brand-sage bg-brand-sage/10 px-3 py-1.5 rounded-lg font-medium tracking-wide">目前為對數座標模式，Y軸刻度為指數增長，可清晰觀察初期資產變化。</p>
                         </div>
                     </div>
 
@@ -579,7 +579,7 @@
   <div class="ae-seo-links-box">
     <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
     <div class="ae-seo-rel-grid">
-      <a href="/articles/retirement-4-percent-rule" class="ae-seo-rel-link is-article">📖 專欄圖解：退休金要存多少才夠？用「4% 法則」與通膨試算你的財務自由數字 →</a>
+      <a href="/articles/retirement-4-percent-rule" class="ae-seo-rel-link is-article">專欄圖解：退休金要存多少才夠？用「4% 法則」與通膨試算你的財務自由數字 →</a>
       <a href="/fire-number-calc" class="ae-seo-rel-link">Coast FIRE 滑行財務自由計算機</a>
       <a href="/labor-pension-calculator" class="ae-seo-rel-link">勞退新制＆自提 6% 退休金試算機</a>
       <a href="/dividend-investing" class="ae-seo-rel-link">存股加薪與股息被動收入計算機</a>
@@ -789,14 +789,14 @@
 
             if (res.depletionAge) {
                 vDep.innerText = `${res.depletionAge} 歲耗盡`;
-                sDep.innerText = "⚠️ 無法支撐至 95 歲";
+                sDep.innerText = "無法支撐至 95 歲";
                 cDep.className = "bg-[#fffafa] p-5 rounded-2xl border border-brand-clay/30 shadow-sm flex flex-col justify-between transition-colors";
                 vDep.classList.add('text-brand-clay');
                 vDep.classList.remove('text-brand-sage');
                 sDep.className = "text-xs mt-2 font-medium text-brand-clay";
             } else {
                 vDep.innerText = "永續存續";
-                sDep.innerText = "✅ 資產持續成長";
+                sDep.innerText = "資產持續成長";
                 cDep.className = "bg-brand-paper p-5 rounded-2xl border border-brand-sage shadow-sm flex flex-col justify-between transition-colors";
                 vDep.classList.add('text-brand-sage');
                 vDep.classList.remove('text-brand-clay');
@@ -984,11 +984,11 @@
                     let status = [];
                     let rowClass = "hover:bg-brand-paper/50";
                     
-                    if (age === state.currentAge) status.push("🏁 起始");
-                    if (age === freedomAge) { status.push("🎉 財務自由"); rowClass="bg-brand-sage/10"; }
-                    if (age === state.retireAge) { status.push("🌴 退休"); rowClass="bg-brand-sand/30"; }
-                    if (age === depletionAge) { status.push("⚠️ 耗盡"); rowClass="bg-brand-clay/10"; }
-                    if (age === 95) status.push("🏁 結束");
+                    if (age === state.currentAge) status.push("起始");
+                    if (age === freedomAge) { status.push("財務自由"); rowClass="bg-brand-sage/10"; }
+                    if (age === state.retireAge) { status.push("退休"); rowClass="bg-brand-sand/30"; }
+                    if (age === depletionAge) { status.push("耗盡"); rowClass="bg-brand-clay/10"; }
+                    if (age === 95) status.push("結束");
 
                     const coverageRatio = (row.monthlyIncome / row.monthlyExpenseNeeded) * 100;
                     

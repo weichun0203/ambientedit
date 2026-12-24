@@ -227,7 +227,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📊 技術分析入門課</div>
+    <div class="sidebar-logo">技術分析入門課</div>
     <div class="sidebar-title">股票技術分析入門課程<br>看懂K線、均線與量價關係</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -256,16 +256,16 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'K線基礎', subtitle:'紅K、綠K、影線代表什麼', icon:'🕯️', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'均線系統(MA)', subtitle:'MA5/10/20/30與多空排列', icon:'📈', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'量價關係', subtitle:'成交量如何驗證價格走勢', icon:'📊', time:'18 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'趨勢與型態判讀', subtitle:'支撐、壓力、突破與拉回', icon:'🧭', time:'20 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'常見技術指標', subtitle:'KD、MACD、RSI快速入門', icon:'🧮', time:'20 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'實戰讀圖演練', subtitle:'用一張真實K線圖走一次分析流程', icon:'🔍', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'常見誤區與心理陷阱', subtitle:'技術分析不是萬能，別掉進這些坑', icon:'🧠', time:'18 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'風險管理與紀律', subtitle:'停損停利、部位控制的基本原則', icon:'🛡️', time:'15 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'打造你的看盤檢查清單', subtitle:'總複習：把知識變成行動', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh9 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'K線基礎', subtitle:'紅K、綠K、影線代表什麼', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'均線系統(MA)', subtitle:'MA5/10/20/30與多空排列', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'量價關係', subtitle:'成交量如何驗證價格走勢', icon:'', time:'18 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'趨勢與型態判讀', subtitle:'支撐、壓力、突破與拉回', icon:'', time:'20 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'常見技術指標', subtitle:'KD、MACD、RSI快速入門', icon:'', time:'20 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'實戰讀圖演練', subtitle:'用一張真實K線圖走一次分析流程', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'常見誤區與心理陷阱', subtitle:'技術分析不是萬能，別掉進這些坑', icon:'', time:'18 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'風險管理與紀律', subtitle:'停損停利、部位控制的基本原則', icon:'', time:'15 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'打造你的看盤檢查清單', subtitle:'總複習：把知識變成行動', icon:'', time:'15 分鐘', level:'總複習', content: renderCh9 }
 ];
 
 let currentChapter = 0;
@@ -341,7 +341,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -355,13 +355,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>股票技術分析入門課程<br>看懂K線、均線與量價關係</h1>
   <p class="desc">這是一套從零開始學看盤的入門課程。我們會用K線圖上真正會出現的元素——蠟燭圖、均線、成交量——一步步拆解,教你怎麼「讀圖」而不是「看熱鬧」。課程最後會用一張真實走勢圖帶你完整演練一次分析流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合完全沒有看盤經驗的新手</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">10 個章節</div>
+    <div class="meta-item">適合完全沒有看盤經驗的新手</div>
   </div>
 </div>
 
@@ -381,35 +381,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🕯️ 圖表基礎（第1-3章）</div>
+        <div class="step-title">圖表基礎（第1-3章）</div>
         <div class="step-desc">從K線的紅綠意義開始,認識均線系統(MA)如何反映趨勢,再學會用成交量驗證價格走勢的真假。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🧭 判讀與工具（第4-5章）</div>
+        <div class="step-title">判讀與工具（第4-5章）</div>
         <div class="step-desc">學習支撐壓力、突破拉回等趨勢判讀邏輯,並認識KD、MACD、RSI等常見技術指標的基本用法。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🔍 實戰演練（第6章）</div>
+        <div class="step-title">實戰演練（第6章）</div>
         <div class="step-desc">用一張真實的K線圖,從頭到尾走一次完整的技術分析流程,把前面學的知識點串起來。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🧠 心理與風險（第7-8章）</div>
+        <div class="step-title">心理與風險（第7-8章）</div>
         <div class="step-desc">認識技術分析常見的誤區與心理偏誤,並學習停損停利、部位控制等風險管理原則。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">📝 總複習與行動（第9章）</div>
+        <div class="step-title">總複習與行動（第9章）</div>
         <div class="step-desc">整合所學,打造屬於自己的看盤檢查清單,把知識轉換成具體、可執行的下一步。</div>
       </div>
     </div>
@@ -421,16 +421,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1-3章的圖表基礎,是後面判讀與指標運用的根基。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關,幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊對照：可以搭配自己常看的K線圖,一邊學一邊實際找出對應的元素。</li>
-        <li><span class="check-icon">✅</span>不要急著下單：技術分析是輔助工具,不是保證獲利的水晶球。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節,可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1-3章的圖表基礎,是後面判讀與指標運用的根基。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關,幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊對照：可以搭配自己常看的K線圖,一邊學一邊實際找出對應的元素。</li>
+        <li><span class="check-icon"></span>不要急著下單：技術分析是輔助工具,不是保證獲利的水晶球。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節,可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程僅提供一般性的技術分析知識教育,不構成對任何個股或商品的投資建議,也不保證任何報酬。技術分析有其局限性,實際操作前請自行判斷並審慎評估風險,必要時可諮詢合格的理財顧問。</p>
   </div>
 </div>
@@ -448,12 +448,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕯️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>K線基礎<br>紅K、綠K、影線代表什麼</h1>
   <p class="desc">K線(蠟燭圖)是技術分析最基本的語言。這一章帶你搞懂一根K棒裡藏了哪些資訊,以及台股與美股顏色代表意義的差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -461,28 +461,28 @@ return `
   <div class="section-title">一根K棒包含四個價格</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔓</div>
+      
       <div class="card-title">開盤價</div>
       <div class="card-body">當根時間週期(例如當日)一開始成交的價格。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔒</div>
+      
       <div class="card-title">收盤價</div>
       <div class="card-body">當根時間週期結束時最後成交的價格,對趨勢判斷最重要。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⬆️</div>
+      
       <div class="card-title">最高價</div>
       <div class="card-body">當根時間週期內成交過的最高價格。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⬇️</div>
+      
       <div class="card-title">最低價</div>
       <div class="card-body">當根時間週期內成交過的最低價格。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>K棒的「實體」是開盤價與收盤價之間的區間,「上下影線」則是最高價、最低價與實體之間的延伸,代表當時價格曾經衝到哪裡、又被打回來。</p>
   </div>
 </div>
@@ -551,13 +551,13 @@ return `
   <table>
     <thead><tr><th>市場</th><th>上漲(收盤>開盤)</th><th>下跌(收盤<開盤)</th></tr></thead>
     <tbody>
-      <tr><td>台股慣例</td><td>🔴 紅色</td><td>🟢 綠色</td></tr>
-      <tr><td>美股/多數國際軟體慣例</td><td>🟢 綠色</td><td>🔴 紅色</td></tr>
+      <tr><td>台股慣例</td><td>紅色</td><td>綠色</td></tr>
+      <tr><td>美股/多數國際軟體慣例</td><td>綠色</td><td>紅色</td></tr>
     </tbody>
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>看盤軟體的顏色設定是可以調整的,不是全世界統一標準。換一個軟體或換一個市場前,務必先確認紅綠色代表的方向,否則很容易看反。</p>
   </div>
 </div>
@@ -583,7 +583,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第一章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第一章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 在台股慣例中,紅K代表什麼意思?</div>
     <div class="quiz-options">
@@ -603,7 +603,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -619,12 +619,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📈 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>均線系統(MA)<br>MA5/10/20/30與多空排列</h1>
   <p class="desc">均線是把過去N天的收盤價平均起來畫成一條線,用來過濾雜訊、看出趨勢方向。這一章帶你認識常見均線週期,以及「多頭排列」與「空頭排列」的判斷方法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -648,18 +648,18 @@ return `
   <div class="section-title">多頭排列 vs 空頭排列</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🟢</div>
+      
       <div class="card-title">多頭排列</div>
       <div class="card-body">由上而下排序為 MA5 > MA10 > MA20 > MA30,且股價站在所有均線之上。代表短中長期買盤力道都強於賣壓,趨勢偏多。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔴</div>
+      
       <div class="card-title">空頭排列</div>
       <div class="card-body">由上而下排序為 MA30 > MA20 > MA10 > MA5,且股價落在所有均線之下。代表短中長期賣壓都強於買盤,趨勢偏空。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>「均線方向向下」不等於「已經是空頭排列」。均線方向只代表該均線本身的斜率,真正的多空排列要看多條均線「上下順序」是否符合標準排列,兩者要分開判斷,不要混為一談。</p>
   </div>
 </div>
@@ -741,13 +741,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用提醒</div>
+    <div class="box-title">使用提醒</div>
     <p>黃金交叉、死亡交叉屬於「落後指標」,是價格已經走了一段之後均線才反應出來,不代表最佳買賣點,通常需要搭配量能與其他條件一起判斷,才不會追高殺低。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第二章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第二章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 標準的多頭排列,均線由上而下應該怎麼排?</div>
     <div class="quiz-options">
@@ -767,7 +767,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -783,12 +783,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>量價關係<br>成交量如何驗證價格走勢</h1>
   <p class="desc">「價是果、量是因」,成交量常被視為判斷走勢真假的重要依據。這一章帶你認識常見的量價搭配組合,以及爆量、量縮各自代表什麼意義。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -865,18 +865,18 @@ return `
   <div class="section-title">爆量與均量:VOL5、VOL10怎麼看</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">💥</div>
+      
       <div class="card-title">爆量</div>
       <div class="card-body">當日成交量明顯高於近期均量(例如VOL5、VOL10),常出現在趨勢轉折點、重大消息公布,或主力進出貨的時間點,是值得特別留意的訊號。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📉</div>
+      
       <div class="card-title">量縮</div>
       <div class="card-body">當日量遠低於VOL5、VOL10,代表市場參與意願下降,常見於股價創高或創低後的整理階段,可能是換手沉澱,也可能是動能真的減弱。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用提醒</div>
+    <div class="box-title">使用提醒</div>
     <p>單看一天的量沒有太大意義,要跟自己近5日、近10日的均量做比較,才能判斷「這算不算異常」。同樣是100張成交量,對冷門股可能是爆量,對熱門股卻可能只是日常水準。</p>
   </div>
 </div>
@@ -884,17 +884,17 @@ return `
 <div class="section">
   <div class="section-title">量價背離:一個需要提高警覺的訊號</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 什麼是量價背離</div>
+    <div class="box-title">什麼是量價背離</div>
     <p>股價創新高,但成交量卻沒有跟著創新高,甚至持續萎縮,代表推升股價的買盤力道正在減弱,是趨勢可能反轉的警訊之一。反之,股價創新低但量能未同步放大,也可能代表賣壓接近尾聲。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>量價背離只是「提高警覺」的訊號,不代表股價一定馬上反轉。它更適合當作搭配其他條件的輔助判斷,而不是單獨拿來當作買賣點的唯一依據。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第三章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第三章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「量增價漲」通常代表什麼?</div>
     <div class="quiz-options">
@@ -914,7 +914,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -930,12 +930,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧭 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>趨勢與型態判讀<br>支撐、壓力、突破與拉回</h1>
   <p class="desc">這一章帶你認識技術分析最核心的概念:支撐與壓力,以及股價「突破」或「拉回」該怎麼解讀,建立看圖判斷趨勢的基本邏輯。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -943,18 +943,18 @@ return `
   <div class="section-title">支撐與壓力是什麼</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🧱</div>
+      
       <div class="card-title">支撐</div>
       <div class="card-body">股價下跌到某個價位附近,買盤明顯增加、跌勢受阻甚至反彈的區域。常來自過去的低點、均線,或大量成交發生過的價位。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚧</div>
+      
       <div class="card-title">壓力</div>
       <div class="card-body">股價上漲到某個價位附近,賣壓明顯增加、漲勢受阻甚至拉回的區域。常來自過去的高點、均線,或套牢籌碼集中的價位。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>支撐與壓力不是一條精準的線,而是一個「區間」。同一個價位跌破後可能反過來變成壓力,突破後也可能反過來變成支撐,這叫做「支撐壓力轉換」。</p>
   </div>
 </div>
@@ -1048,13 +1048,13 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>「一根長紅K突破」不代表趨勢已經反轉,任何單一訊號都建議搭配均線方向、量能變化一起確認,避免看到一根K棒就急著追進追出。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第四章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第四章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 什麼是「支撐壓力轉換」?</div>
     <div class="quiz-options">
@@ -1074,7 +1074,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1090,12 +1090,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧮 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>常見技術指標<br>KD、MACD、RSI快速入門</h1>
   <p class="desc">除了K線、均線、成交量,許多看盤軟體還會顯示一系列技術指標。這一章用最白話的方式,帶你認識三個最常見的指標在說什麼。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1178,13 +1178,13 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用提醒</div>
+    <div class="box-title">使用提醒</div>
     <p>技術指標本質上都是從價格與成交量「計算」出來的衍生數字,不會比原始的K線與量價關係包含更多資訊。它們的價值在於幫你用不同角度、更量化的方式確認同一件事,而不是取代對K線與量價的基本判讀。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第五章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第五章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. KD指標的數值通常介於哪個範圍?</div>
     <div class="quiz-options">
@@ -1204,7 +1204,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1220,12 +1220,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔍 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>實戰讀圖演練<br>用一張真實K線圖走一次分析流程</h1>
   <p class="desc">學了這麼多知識點,這一章帶你用一套固定的檢查順序,把K線、均線、量能一次串起來,實際「讀」一張圖。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1433,13 +1433,13 @@ return `
     <div class="chart-caption">示意圖:兩次拉回都不破前低且帶量回攻,趨勢健康延續(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 練習建議</div>
+    <div class="box-title">練習建議</div>
     <p>找一張你自己有興趣的個股K線圖,依照上面五步驟,自己動手寫一次分析筆記。反覆練習幾次之後,讀圖的速度和判斷力會明顯提升。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第六章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第六章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 讀圖五步驟中,第一步應該先看什麼?</div>
     <div class="quiz-options">
@@ -1459,7 +1459,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1476,12 +1476,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>常見誤區與心理陷阱<br>技術分析不是萬能,別掉進這些坑</h1>
   <p class="desc">技術分析是輔助工具,不是預測未來的水晶球。這一章整理新手最容易犯的幾個誤區與心理偏誤,幫助你更客觀地看圖。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1516,17 +1516,17 @@ return `
 <div class="section">
   <div class="section-title">技術分析的合理定位</div>
   <div class="box box-info">
-    <div class="box-title">💡 正確心態</div>
+    <div class="box-title">正確心態</div>
     <p>技術分析比較適合用來輔助「進出場時機」與「風險控管」的判斷,而不是用來預測「這檔股票未來一定會漲/會跌」。把它當成一種機率工具、而不是保證答案的公式,會讓你少走很多冤枉路。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 特別提醒</div>
+    <div class="box-title">特別提醒</div>
     <p>市場上任何宣稱「這套指標/型態100%準確、穩賺不賠」的說法都值得高度懷疑。技術分析有其局限性,沒有任何方法能保證獲利。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第七章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第七章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「回頭看歷史圖表覺得每個轉折點都很明顯」,這種現象屬於什麼心理偏誤?</div>
     <div class="quiz-options">
@@ -1546,7 +1546,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1562,12 +1562,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>風險管理與紀律<br>停損停利、部位控制的基本原則</h1>
   <p class="desc">再厲害的技術分析都會有判斷錯誤的時候。這一章帶你認識停損停利、部位控制等風險管理觀念,這往往比「準不準」更能決定長期成敗。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1575,18 +1575,18 @@ return `
   <div class="section-title">停損與停利的基本觀念</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">✂️</div>
+      
       <div class="card-title">停損</div>
       <div class="card-body">預先設定一個可承受的最大虧損程度(例如跌破某個支撐、或虧損達一定百分比),一旦觸及就出場,避免虧損無限擴大。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">停利</div>
       <div class="card-body">預先設定一個目標獲利程度或觀察訊號(例如觸及前波高點、或跌破上升趨勢的關鍵均線),達到後分批或全部獲利了結。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼要「先」設定,而不是走一步算一步</div>
+    <div class="box-title">為什麼要「先」設定,而不是走一步算一步</div>
     <p>在還沒有部位、情緒還冷靜的時候先設好停損停利點,才不會等到真正套牢或大賺的當下,被情緒牽著鼻子走,做出不理性的決定。</p>
   </div>
 </div>
@@ -1605,13 +1605,13 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤區</div>
+    <div class="box-title">常見誤區</div>
     <p>「凹單」——已經跌破停損點卻捨不得出場、告訴自己再等等看——是最常見也最傷本金的紀律破口。設定好的停損點,建議事先想清楚要嚴格執行,而不是等虧損擴大後才臨時決定。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第八章隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第八章隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼建議在建立部位「之前」就先設定好停損點?</div>
     <div class="quiz-options">
@@ -1631,7 +1631,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1647,29 +1647,29 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>打造你的看盤檢查清單<br>把知識變成行動</h1>
   <p class="desc">恭喜你完成整套課程!這一章帶你把前面所學整合成一份可隨時對照的看盤檢查清單,以及總複習測驗,確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">你的看盤檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我已確認今天的紅綠K顏色對應的市場慣例(避免看反方向)。</li>
-    <li><span class="check-icon">✅</span>我已檢查MA5/10/20/30目前是多頭排列、空頭排列還是糾結。</li>
-    <li><span class="check-icon">✅</span>我已標出近期的波段高點(壓力)與波段低點(支撐)。</li>
-    <li><span class="check-icon">✅</span>我已比對今天的成交量與VOL5、VOL10,判斷是否異常放大或萎縮。</li>
-    <li><span class="check-icon">✅</span>我已檢查是否出現量價背離的警訊。</li>
-    <li><span class="check-icon">✅</span>我已確認多項訊號是否互相印證,而非只看單一訊號下結論。</li>
-    <li><span class="check-icon">✅</span>我已預先想好這筆交易的停損點與停利點。</li>
-    <li><span class="check-icon">✅</span>我知道這檔標的占我整體資金的比例是否合理。</li>
+    <li><span class="check-icon"></span>我已確認今天的紅綠K顏色對應的市場慣例(避免看反方向)。</li>
+    <li><span class="check-icon"></span>我已檢查MA5/10/20/30目前是多頭排列、空頭排列還是糾結。</li>
+    <li><span class="check-icon"></span>我已標出近期的波段高點(壓力)與波段低點(支撐)。</li>
+    <li><span class="check-icon"></span>我已比對今天的成交量與VOL5、VOL10,判斷是否異常放大或萎縮。</li>
+    <li><span class="check-icon"></span>我已檢查是否出現量價背離的警訊。</li>
+    <li><span class="check-icon"></span>我已確認多項訊號是否互相印證,而非只看單一訊號下結論。</li>
+    <li><span class="check-icon"></span>我已預先想好這筆交易的停損點與停利點。</li>
+    <li><span class="check-icon"></span>我知道這檔標的占我整體資金的比例是否合理。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把以上檢查表存到手機備忘錄,每次看盤前逐項對照。不需要一次全部做到完美,可以先從「均線排列」與「量能比較」這兩項開始養成習慣。</p>
   </div>
 </div>
@@ -1677,7 +1677,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">股票技術分析入門課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">股票技術分析入門課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 一根K棒出現長長的上影線,最常被解讀為什麼?</div>
       <div class="quiz-options">
@@ -1715,17 +1715,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性技術分析知識教育之用,旨在協助建立看圖與判讀的基礎觀念,不構成對任何個股或商品的投資建議,亦不保證任何報酬。技術分析有其局限性,過去走勢不代表未來表現,所有投資均有虧損本金的可能。做出實際投資決策前,請自行審慎評估並留意風險,必要時可諮詢合格的理財顧問或金融機構。
+ 免責聲明：本課程內容僅為一般性技術分析知識教育之用,旨在協助建立看圖與判讀的基礎觀念,不構成對任何個股或商品的投資建議,亦不保證任何報酬。技術分析有其局限性,過去走勢不代表未來表現,所有投資均有虧損本金的可能。做出實際投資決策前,請自行審慎評估並留意風險,必要時可諮詢合格的理財顧問或金融機構。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

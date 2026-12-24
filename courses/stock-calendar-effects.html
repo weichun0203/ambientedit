@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📊 股市月曆效應解析課</div>
+    <div class="sidebar-logo">股市月曆效應解析課</div>
     <div class="sidebar-title">股市月曆效應完全解析<br>看懂統計現象，破解「送分題」迷思</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,15 +248,15 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'什麼是「月曆效應」', subtitle:'季節性效應的基本概念', icon:'📅', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'常見的月曆效應總覽', subtitle:'一月效應、聖誕老人行情、月初效應…', icon:'🗓️', time:'20 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'「近5年勝率85%」的陷阱', subtitle:'資料探勘、樣本太小、倖存者偏差', icon:'🕵️', time:'18 分鐘', level:'進階', content: renderCh3 },
-  { id:4, title:'成本才是真正的對手', subtitle:'手續費、稅費、滑價怎麼吃掉優勢', icon:'💸', time:'15 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'效應被發現後會怎樣', subtitle:'市場效率化與異常現象的消退', icon:'⚙️', time:'15 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'如果你想自己動手驗證', subtitle:'回測的基本心法（不是報明牌）', icon:'🧪', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'辨識「送分題」話術', subtitle:'常見誘導語言與詐騙紅旗', icon:'🚨', time:'15 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'建立你的檢核清單', subtitle:'總複習：把觀念變成判斷力', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh8 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'什麼是「月曆效應」', subtitle:'季節性效應的基本概念', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'常見的月曆效應總覽', subtitle:'一月效應、聖誕老人行情、月初效應…', icon:'', time:'20 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'「近5年勝率85%」的陷阱', subtitle:'資料探勘、樣本太小、倖存者偏差', icon:'', time:'18 分鐘', level:'進階', content: renderCh3 },
+  { id:4, title:'成本才是真正的對手', subtitle:'手續費、稅費、滑價怎麼吃掉優勢', icon:'', time:'15 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'效應被發現後會怎樣', subtitle:'市場效率化與異常現象的消退', icon:'', time:'15 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'如果你想自己動手驗證', subtitle:'回測的基本心法（不是報明牌）', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'辨識「送分題」話術', subtitle:'常見誘導語言與詐騙紅旗', icon:'', time:'15 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'建立你的檢核清單', subtitle:'總複習：把觀念變成判斷力', icon:'', time:'15 分鐘', level:'總複習', content: renderCh8 }
 ];
 
 let currentChapter = 0;
@@ -332,7 +332,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -346,13 +346,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>股市月曆效應完全解析<br>看懂統計現象，破解「送分題」迷思</h1>
   <p class="desc">網路上常有人說「近5年每個月都有高勝率的送分交易法」。這套課程不會給你一份「照抄就贏」的清單，而是帶你搞懂「月曆效應／季節性效應」到底是什麼、學術上怎麼看待它、以及為什麼「過去表現」離「保證獲利」還有很大一段距離。學完之後，你會有能力自己拆解、驗證任何一種「送分題」說法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>9 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合對股市季節性說法好奇、但想先搞懂原理再行動的人</div>
+    <div class="meta-item">總學習時間：約 2 小時</div>
+    <div class="meta-item">9 個章節</div>
+    <div class="meta-item">適合對股市季節性說法好奇、但想先搞懂原理再行動的人</div>
   </div>
 </div>
 
@@ -372,35 +372,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">📅 基本概念（第1-2章）</div>
+        <div class="step-title">基本概念（第1-2章）</div>
         <div class="step-desc">什麼是月曆效應／季節性效應，市場上最常被提到的幾種現象分別是什麼、從哪裡來的。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🕵️ 統計陷阱（第3-5章）</div>
+        <div class="step-title">統計陷阱（第3-5章）</div>
         <div class="step-desc">「近5年勝率85%」這種話術背後的樣本數問題、交易成本如何吃掉優勢，以及效應被公開後為什麼容易失效。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🧪 自己動手驗證（第6章）</div>
+        <div class="step-title">自己動手驗證（第6章）</div>
         <div class="step-desc">如果你想自己檢驗一個說法是否合理，該用什麼樣的心法與流程，而不是直接相信別人的結論。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🚨 風險辨識（第7章）</div>
+        <div class="step-title">風險辨識（第7章）</div>
         <div class="step-desc">認識「送分題」「穩賺不賠」等話術常見的包裝方式，學會辨識詐騙與過度誇大的招生手法。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">📝 總複習與行動（第8章）</div>
+        <div class="step-title">總複習與行動（第8章）</div>
         <div class="step-desc">建立一份屬於你自己的「看到高勝率說法時」檢核清單，把批判性思考變成可執行的習慣。</div>
       </div>
     </div>
@@ -412,16 +412,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：先建立「什麼是月曆效應」的正確認識，再看陷阱與辨識方法會更清楚。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>抱持懷疑：任何聲稱「勝率85%」「送分題」「穩賺」的說法，都值得用本課程的方法拆解看看。</li>
-        <li><span class="check-icon">✅</span>不要急著下單：本課程是統計與思辨教育，不是操作建議。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：先建立「什麼是月曆效應」的正確認識，再看陷阱與辨識方法會更清楚。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>抱持懷疑：任何聲稱「勝率85%」「送分題」「穩賺」的說法，都值得用本課程的方法拆解看看。</li>
+        <li><span class="check-icon"></span>不要急著下單：本課程是統計與思辨教育，不是操作建議。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程僅提供一般性的統計與金融教育內容，說明「月曆效應」這類學術上曾被討論的現象，<b>不構成任何個股、ETF或交易策略的投資建議，也不保證任何報酬或勝率</b>。過去出現過的統計現象不代表未來會重複發生，實際交易前請諮詢合格的理財顧問並自行審慎評估風險。</p>
   </div>
 </div>
@@ -439,12 +439,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📅 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>什麼是「月曆效應」<br>季節性效應的基本概念</h1>
   <p class="desc">「近5年每個月都有高勝率的送分題」這句話，其實是在講一種叫做「月曆效應」（calendar effect）或「季節性效應」（seasonality）的現象。這一章先搞懂它的定義，以及為什麼它會讓效率市場理論的支持者皺眉頭。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -454,7 +454,7 @@ return `
     <div class="card-body">「月曆效應」指的是：股價報酬率在特定的時間點（例如某個月份、某週、某天、月初月底）<b>統計上</b>呈現出與其他時間不同的規律性傾向。例如有研究觀察到某些市場在特定月份的平均報酬率，長期統計下來略高或略低於其他月份。</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 關鍵字是「統計上」</div>
+    <div class="box-title">關鍵字是「統計上」</div>
     <p>「統計上觀察到傾向」跟「每年、每次都會發生」是兩件完全不同的事。統計傾向是把很多年份的數字平均、計算出來的結果，不代表今年、明年一定會照著劇本走。</p>
   </div>
 </div>
@@ -463,18 +463,18 @@ return `
   <div class="section-title">效率市場假說 vs 月曆效應</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">⚖️</div>
+      
       <div class="card-title">效率市場假說</div>
       <div class="card-body">主張股價已經充分反映所有可得的資訊，任何「已知的規律」理論上都會被市場參與者發現並套利，直到這個規律因為大家搶著利用而消失。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📆</div>
+      
       <div class="card-title">月曆效應／異常現象</div>
       <div class="card-body">學術文獻中被歸類為「市場異常現象」（market anomaly）：曾經在某些歷史資料中被觀察到，但強度不穩定、會隨時間減弱，也可能只是統計上的巧合或資料探勘的產物。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 兩者其實不衝突</div>
+    <div class="box-title">兩者其實不衝突</div>
     <p>即使月曆效應真的存在過，也不代表市場「不效率」，更不代表它會一直穩定重複。事實上，正是因為市場會逐漸「消化」已知的規律，這類效應才會隨時間變弱甚至消失（第五章會詳細說明）。</p>
   </div>
 </div>
@@ -482,14 +482,14 @@ return `
 <div class="section">
   <div class="section-title">為什麼這類說法特別吸引人</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>「送分題」暗示不需要判斷、不需要學習，降低了心理門檻。</li>
-    <li><span class="check-icon">✅</span>「近5年」聽起來很「有數據佐證」，給人一種科學、可驗證的錯覺。</li>
-    <li><span class="check-icon">✅</span>「高勝率」比「高報酬」更容易讓人產生「穩贏」的聯想，卻忽略了單次虧損可能吃掉多次獲利。</li>
+    <li><span class="check-icon"></span>「送分題」暗示不需要判斷、不需要學習，降低了心理門檻。</li>
+    <li><span class="check-icon"></span>「近5年」聽起來很「有數據佐證」，給人一種科學、可驗證的錯覺。</li>
+    <li><span class="check-icon"></span>「高勝率」比「高報酬」更容易讓人產生「穩贏」的聯想，卻忽略了單次虧損可能吃掉多次獲利。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第一章測驗</span><span class="quiz-title">什麼是月曆效應</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">什麼是月曆效應</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「月曆效應」比較準確的說法是？</div>
     <div class="quiz-options">
@@ -509,7 +509,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -525,12 +525,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗓️ 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>常見的月曆效應總覽<br>認識這些名詞，才能判斷話術真假</h1>
   <p class="desc">網路上流傳的「送分題」，很多其實是把幾個學術界曾經討論過的現象換個包裝重新販售。這一章介紹幾個最常被提到的名稱，讓你聽到時能認出來，而不是照單全收。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -550,7 +550,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 請注意</div>
+    <div class="box-title">請注意</div>
     <p>以上僅為<b>常見說法與可能的解釋角度</b>整理，並非本課程對任何市場的實測數據，也<b>沒有標示具體勝率或報酬率</b>。這些現象在不同市場、不同年代、不同研究方法下，結論並不一致，強度也有爭議，有些甚至在近年的研究中已經觀察不到明顯效果。</p>
   </div>
 </div>
@@ -559,17 +559,17 @@ return `
   <div class="section-title">為什麼本課程不列出「具體勝率數字」</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📉</div>
+      
       <div class="card-title">市場、標的不同，結果差很大</div>
       <div class="card-body">同一個效應，在美股、台股、不同產業類股，甚至不同指數，計算出來的「勝率」都可能完全不同，任何一組數字都只適用於特定條件。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🧮</div>
+      
       <div class="card-title">計算方式一改，結論就變</div>
       <div class="card-body">「勝率」怎麼定義（漲多少算贏？扣不扣成本？用收盤價還是均價？）稍微一改，數字就可能從「85%」變成「55%」。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">沒有查證來源的數字不能用</div>
       <div class="card-body">網路上常見的「近5年勝率XX%」若查不到明確的資料來源、計算方法與樣本範圍，就應該視為未經驗證的行銷話術，而不是可信的統計結論。</div>
     </div>
@@ -577,7 +577,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第二章測驗</span><span class="quiz-title">常見的月曆效應</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">常見的月曆效應</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「Sell in May」（五月效應）大致上是在說什麼？</div>
     <div class="quiz-options">
@@ -597,7 +597,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -613,12 +613,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕵️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>「近5年勝率85%」的陷阱<br>樣本太小、資料探勘、倖存者偏差</h1>
   <p class="desc">這一章拆解「近5年」這個時間範圍本身的統計問題。聽起來像是很紮實的數據佐證，但仔細一想，樣本數其實少得驚人。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -628,7 +628,7 @@ return `
 → 如果看的是「每年這個月漲不漲」
 → 5年 = 只有 5 次觀察值</div>
   <div class="box box-danger">
-    <div class="box-title">🚨 5筆資料能代表什麼</div>
+    <div class="box-title">5筆資料能代表什麼</div>
     <p>如果一個月份在過去5年中有4年上漲，話術上就可能被包裝成「勝率80%」。但用統計的角度來看，<b>丟一枚公平的硬幣連續5次，出現4次正面的機率也不算低</b>——樣本數只有5，很難排除「純屬巧合」的可能性。要能有意義地談「勝率」，通常需要遠多於個位數的獨立樣本，而且還要考慮這些年份彼此之間是否真的獨立。</p>
   </div>
 </div>
@@ -639,7 +639,7 @@ return `
     <div class="card-body">如果你把「12個月份 × 各種進出場規則 × 各種持有天數」全部排列組合去測試，光靠機率，一定會有某幾個組合「剛好」在過去5年表現特別亮眼。問題是：<b>這種「事後挑出來最好看的組合」，不代表它背後有真正穩定的邏輯</b>，很可能只是在大量嘗試中剛好中獎的巧合。</div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 如何判斷是不是資料探勘的產物</div>
+    <div class="box-title">如何判斷是不是資料探勘的產物</div>
     <ul>
       <li>對方是否只公布「表現最好」的月份／規則，卻不提其他失敗的組合？</li>
       <li>這個規則背後有沒有合理的經濟或行為邏輯，還是純粹「湊出來」的數字？</li>
@@ -652,12 +652,12 @@ return `
   <div class="section-title">倖存者偏差：你看到的，是還活著的</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🏆</div>
+      
       <div class="card-title">被展示的「成功案例」</div>
       <div class="card-body">課程廣告、社群貼文喜歡展示「用這招賺到錢」的學員截圖，但這些通常是眾多學員中表現最好的少數幾位。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🙈</div>
+      
       <div class="card-title">被沉默的「失敗案例」</div>
       <div class="card-body">虧損、停用、退課的人通常不會被拿出來宣傳，也很少主動公開分享，導致你看到的樣本天生就偏向「成功的那一小群」。</div>
     </div>
@@ -665,7 +665,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第三章測驗</span><span class="quiz-title">統計陷阱拆解</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">統計陷阱拆解</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「近5年」這個時間範圍在統計上最大的問題是？</div>
     <div class="quiz-options">
@@ -685,7 +685,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -701,12 +701,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💸 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>成本才是真正的對手<br>手續費、稅費、滑價怎麼吃掉「送分題」優勢</h1>
   <p class="desc">就算某個月曆效應真的存在一點微小的統計優勢，只要把交易成本算進去，這個優勢往往就被吃光了。這一章帶你認識常被忽略的交易成本。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -732,7 +732,7 @@ return `
 扣掉：手續費＋稅費＋滑價 合計約 0.3%~0.6%
 → 淨優勢可能所剩無幾，甚至轉負</div>
   <div class="box box-info">
-    <div class="box-title">💡 這只是示意，不是實際數據</div>
+    <div class="box-title">這只是示意，不是實際數據</div>
     <p>上面的百分比只是用來說明「成本會侵蝕優勢」這個概念，並不是任何真實市場或策略的實測結果。實際的成本結構因券商、市場、交易頻率而異，若要評估一個策略是否可行，必須把你自己實際會付出的成本完整算進去。</p>
   </div>
 </div>
@@ -740,14 +740,14 @@ return `
 <div class="section">
   <div class="section-title">越頻繁交易，成本吃掉優勢的速度越快</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>「每個月都進出一次」聽起來規律又安心，但一年12次交易的成本會不斷累加。</li>
-    <li><span class="check-icon">✅</span>統計上的「平均優勢」通常很小，遠小於一般人想像的「送分題」等級。</li>
-    <li><span class="check-icon">✅</span>任何策略在評估「值不值得做」之前，都應該先把稅費、手續費、滑價完整納入計算。</li>
+    <li><span class="check-icon"></span>「每個月都進出一次」聽起來規律又安心，但一年12次交易的成本會不斷累加。</li>
+    <li><span class="check-icon"></span>統計上的「平均優勢」通常很小，遠小於一般人想像的「送分題」等級。</li>
+    <li><span class="check-icon"></span>任何策略在評估「值不值得做」之前，都應該先把稅費、手續費、滑價完整納入計算。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第四章測驗</span><span class="quiz-title">交易成本</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">交易成本</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 下列何者不屬於一般所說的「交易成本」？</div>
     <div class="quiz-options">
@@ -767,7 +767,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -783,12 +783,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚙️ 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>效應被發現後會怎樣<br>市場效率化與異常現象的消退</h1>
   <p class="desc">就算某個月曆效應在過去某段時間確實存在過，一旦它變得眾所皆知，通常會發生什麼事？這一章談談「規律被套利掉」這個現象。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -825,7 +825,7 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 這是效率市場運作的方式之一</div>
+    <div class="box-title">這是效率市場運作的方式之一</div>
     <p>這種「規律出現→被利用→消失」的過程，正好呼應第一章提到的效率市場概念：市場會逐漸把「已知」的資訊消化掉，讓純粹靠公開規律賺錢變得越來越困難。</p>
   </div>
 </div>
@@ -833,13 +833,13 @@ return `
 <div class="section">
   <div class="section-title">這對「近5年送分題」代表什麼</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 過去有效 ≠ 未來有效</div>
+    <div class="box-title">過去有效 ≠ 未來有效</div>
     <p>即使某個月曆效應在過去5年、10年的某些統計方式下確實出現過，只要這個說法已經被廣泛傳播、被拿來招生賣課，它就更可能已經進入「被套利消化」的階段——這正是「歷史績效不代表未來表現」這句常見警語背後的真正原因，而不只是一句免責聲明的樣板文字。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第五章測驗</span><span class="quiz-title">效應消退</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">效應消退</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼「規律被公開」之後往往會逐漸減弱？</div>
     <div class="quiz-options">
@@ -859,7 +859,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -875,12 +875,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧪 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>如果你想自己動手驗證<br>回測的基本心法（不是報明牌）</h1>
   <p class="desc">與其相信別人講的「勝率85%」，不如學會自己檢驗一個說法是否站得住腳。這一章談的是思考流程與心法，<b>不是任何工具、平台或標的的推薦</b>。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -928,13 +928,13 @@ return `
 <div class="section">
   <div class="section-title">檢驗別人說法時可以問的問題</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>樣本涵蓋幾年？涵蓋哪些市場狀況（多頭、空頭、盤整）？</li>
-    <li><span class="check-icon">✅</span>「勝率」的定義是什麼？有沒有扣掉成本？</li>
-    <li><span class="check-icon">✅</span>是否有公開失敗或效果不佳的組合，還是只挑「贏」的那組來講？</li>
-    <li><span class="check-icon">✅</span>這個規則背後有沒有合理的邏輯，而不只是「湊出來剛好準」？</li>
+    <li><span class="check-icon"></span>樣本涵蓋幾年？涵蓋哪些市場狀況（多頭、空頭、盤整）？</li>
+    <li><span class="check-icon"></span>「勝率」的定義是什麼？有沒有扣掉成本？</li>
+    <li><span class="check-icon"></span>是否有公開失敗或效果不佳的組合，還是只挑「贏」的那組來講？</li>
+    <li><span class="check-icon"></span>這個規則背後有沒有合理的邏輯，而不只是「湊出來剛好準」？</li>
   </ul>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>本章談的是「批判性思考與驗證心法」，目的是幫助你判斷一個說法是否合理，<b>並非教學實際下單、也不構成投資建議</b>。任何交易決策都涉及虧損本金的風險，請務必自行審慎評估或諮詢合格的理財顧問。</p>
   </div>
 </div>
@@ -952,12 +952,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚨 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>辨識「送分題」話術<br>常見誘導語言與詐騙紅旗</h1>
   <p class="desc">「送分題」「穩賺不賠」「近5年沒失手過」這類語言，經常出現在招生課程、投顧群組、社群廣告中。這一章整理常見的紅旗，幫助你保護自己的荷包。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -965,32 +965,32 @@ return `
   <div class="section-title">常見的紅旗話術</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">💯</div>
+      
       <div class="card-title">「保證」「穩賺」「零風險」</div>
       <div class="card-body">任何合法的投資都無法保證獲利，只要出現這類字眼，就應該視為高度警訊。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">無來源的高勝率數字</div>
       <div class="card-body">「勝率85%」「近5年沒失手」若查不到明確的計算方式與資料來源，就是未經驗證的行銷語言。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏳</div>
+      
       <div class="card-title">製造急迫感</div>
       <div class="card-body">「限時優惠」「名額有限」「今晚截止」等話術，目的是讓你來不及冷靜查證就先付費。</div>
     </div>
     <div class="card">
-      <div class="card-icon">👥</div>
+      
       <div class="card-title">老師帶單、群組跟單</div>
       <div class="card-body">要求加入群組、跟著「老師」訊號進出，往往缺乏透明的績效紀錄與風險揭露。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏆</div>
+      
       <div class="card-title">只展示成功案例</div>
       <div class="card-body">呼應第三章提到的倖存者偏差：只秀出賺錢的學員截圖，卻不提虧損或退出的人。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔁</div>
+      
       <div class="card-title">要求先繳費才能看到「完整規則」</div>
       <div class="card-body">正常的教育內容通常願意先講清楚原理與限制；一味要求先付費才揭露細節，值得多一分警覺。</div>
     </div>
@@ -1000,19 +1000,19 @@ return `
 <div class="section">
   <div class="section-title">遇到這類邀約時，可以怎麼做</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>先問清楚：勝率怎麼算？有沒有扣成本？資料來源是什麼？</li>
-    <li><span class="check-icon">✅</span>給自己至少24小時冷靜期，不要當下被急迫感推著付費。</li>
-    <li><span class="check-icon">✅</span>查證招生方或平台是否有相關主管機關的合法登記與紀錄。</li>
-    <li><span class="check-icon">✅</span>與信任的家人、朋友或理財顧問討論後再決定。</li>
+    <li><span class="check-icon"></span>先問清楚：勝率怎麼算？有沒有扣成本？資料來源是什麼？</li>
+    <li><span class="check-icon"></span>給自己至少24小時冷靜期，不要當下被急迫感推著付費。</li>
+    <li><span class="check-icon"></span>查證招生方或平台是否有相關主管機關的合法登記與紀錄。</li>
+    <li><span class="check-icon"></span>與信任的家人、朋友或理財顧問討論後再決定。</li>
   </ul>
   <div class="box box-danger">
-    <div class="box-title">🚨 記住這個原則</div>
+    <div class="box-title">記住這個原則</div>
     <p>沒有任何合法的投資或交易方法可以保證「送分」。凡是強調「穩贏」「零風險」「保證高勝率」的邀約，都應該優先假設它是誇大或詐騙，直到你能拿到充分、透明、可驗證的資訊為止。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第七章測驗</span><span class="quiz-title">辨識送分題話術</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">辨識送分題話術</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 看到「限時優惠、名額有限、今晚截止」這類話術時，最合理的反應是？</div>
     <div class="quiz-options">
@@ -1032,7 +1032,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1048,12 +1048,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>建立你的檢核清單<br>總複習：把觀念變成判斷力</h1>
   <p class="desc">恭喜你完成整套課程！這一章把前面所學整合成一份「遇到高勝率說法時」的檢核清單，並附上總複習測驗，確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1077,15 +1077,15 @@ return `
 <div class="section">
   <div class="section-title">給自己的行動檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我理解「月曆效應」是統計上觀察到的傾向，不是保證會重複發生的規律。</li>
-    <li><span class="check-icon">✅</span>我知道評估任何「高勝率」說法時，要先確認樣本數與計算方式。</li>
-    <li><span class="check-icon">✅</span>我會把手續費、稅費、滑價等交易成本納入判斷，而不是只看毛勝率。</li>
-    <li><span class="check-icon">✅</span>我理解規律一旦被廣泛公開，效果可能已經減弱或消失。</li>
-    <li><span class="check-icon">✅</span>我能辨識「保證」「穩賺」「限時搶購」等常見的招生話術紅旗。</li>
-    <li><span class="check-icon">✅</span>做任何實際交易決策前，我會審慎評估自身風險承受度，必要時諮詢合格的理財顧問。</li>
+    <li><span class="check-icon"></span>我理解「月曆效應」是統計上觀察到的傾向，不是保證會重複發生的規律。</li>
+    <li><span class="check-icon"></span>我知道評估任何「高勝率」說法時，要先確認樣本數與計算方式。</li>
+    <li><span class="check-icon"></span>我會把手續費、稅費、滑價等交易成本納入判斷，而不是只看毛勝率。</li>
+    <li><span class="check-icon"></span>我理解規律一旦被廣泛公開，效果可能已經減弱或消失。</li>
+    <li><span class="check-icon"></span>我能辨識「保證」「穩賺」「限時搶購」等常見的招生話術紅旗。</li>
+    <li><span class="check-icon"></span>做任何實際交易決策前，我會審慎評估自身風險承受度，必要時諮詢合格的理財顧問。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把以上檢核表存到手機備忘錄。下次再看到「近X年送分題」「高勝率交易法」這類貼文或廣告時，先照著清單問一輪，再決定要不要進一步了解或付費。</p>
   </div>
 </div>
@@ -1093,7 +1093,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">股市月曆效應總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">股市月曆效應總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「月曆效應」最準確的定義是？</div>
       <div class="quiz-options">
@@ -1131,17 +1131,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性統計與金融教育之用，旨在協助理解「月曆效應／季節性效應」等市場現象與相關統計思辨方法，<b>不構成對任何個股、ETF、指數或交易策略的投資建議，也不保證任何報酬或勝率</b>。過去出現過的統計現象或歷史績效，不代表未來會重複發生，所有投資與交易均有虧損本金的可能。做出實際投資或交易決策前，請依自身財務狀況、風險承受能力審慎評估，並可諮詢合格的理財顧問或金融機構。
+ 免責聲明：本課程內容僅為一般性統計與金融教育之用，旨在協助理解「月曆效應／季節性效應」等市場現象與相關統計思辨方法，<b>不構成對任何個股、ETF、指數或交易策略的投資建議，也不保證任何報酬或勝率</b>。過去出現過的統計現象或歷史績效，不代表未來會重複發生，所有投資與交易均有虧損本金的可能。做出實際投資或交易決策前，請依自身財務狀況、風險承受能力審慎評估，並可諮詢合格的理財顧問或金融機構。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

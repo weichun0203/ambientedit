@@ -371,7 +371,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface2
 
 <nav id="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-logo">🧩 網頁排版入門課</div>
+    <div class="sidebar-logo">網頁排版入門課</div>
     <div class="sidebar-title">網頁排版入門課程<br>排版邏輯與「為什麼這樣做」</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -400,17 +400,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface2
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'排版的本質：控制視線', subtitle:'視覺層級與 8 個底層原則', icon:'🎯', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'視線動線', subtitle:'F 型、Z 型、中軸線、黃金三角', icon:'👀', time:'15 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'十種常見版面結構', subtitle:'什麼內容用什麼版面', icon:'🧱', time:'20 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'網格、留白與間距', subtitle:'12 欄、8pt、最大寬度', icon:'📐', time:'18 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'文字排版', subtitle:'字級、行高、行寬的舒適區間', icon:'🔤', time:'18 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'色彩與對比', subtitle:'60-30-10 與 WCAG 對比度', icon:'🎨', time:'15 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'行銷頁面的區塊順序', subtitle:'依說服邏輯排列 9 個區塊', icon:'🧭', time:'18 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'導覽與響應式設計', subtitle:'Mobile First、拇指熱區', icon:'📱', time:'18 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'Flexbox 與 Grid 實作', subtitle:'排版需求對應 CSS 工具', icon:'🛠️', time:'20 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'品質、錯誤與總複習', subtitle:'壞設計生成器、檢查清單', icon:'✅', time:'20 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'排版的本質：控制視線', subtitle:'視覺層級與 8 個底層原則', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'視線動線', subtitle:'F 型、Z 型、中軸線、黃金三角', icon:'', time:'15 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'十種常見版面結構', subtitle:'什麼內容用什麼版面', icon:'', time:'20 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'網格、留白與間距', subtitle:'12 欄、8pt、最大寬度', icon:'', time:'18 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'文字排版', subtitle:'字級、行高、行寬的舒適區間', icon:'', time:'18 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'色彩與對比', subtitle:'60-30-10 與 WCAG 對比度', icon:'', time:'15 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'行銷頁面的區塊順序', subtitle:'依說服邏輯排列 9 個區塊', icon:'', time:'18 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'導覽與響應式設計', subtitle:'Mobile First、拇指熱區', icon:'', time:'18 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'Flexbox 與 Grid 實作', subtitle:'排版需求對應 CSS 工具', icon:'', time:'20 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'品質、錯誤與總複習', subtitle:'壞設計生成器、檢查清單', icon:'', time:'20 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -486,7 +486,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -501,16 +501,16 @@ function heroHTML(badge,h1,desc,time,level){
   <h1>${h1}</h1>
   <p class="desc">${desc}</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>${time}</div>
-    <div class="meta-item"><span class="meta-icon">📊</span>難度：${level}</div>
+    <div class="meta-item">${time}</div>
+    <div class="meta-item">難度：${level}</div>
   </div>
 </div>`;
 }
 function quizHTML(title,qs){
   return `<div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">${title}</span></div>`
+  <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">${title}</span></div>`
   + qs.map((x,i)=>`<div class="quiz-q"><div class="quiz-q-text">Q${i+1}. ${x.q}</div><div class="quiz-options">${x.o.map((t,j)=>`<button class="quiz-opt" data-correct="${j===x.a?1:0}">${t}</button>`).join('')}</div></div>`).join('')
-  + `<div class="quiz-result"></div><button class="btn-quiz">🔄 重新測驗</button></div>`;
+  + `<div class="quiz-result"></div><button class="btn-quiz">重新測驗</button></div>`;
 }
 function navHTML(p,pt,n,nt){
   return `<div class="chapter-nav">
@@ -526,7 +526,7 @@ const R = (x,y,w,h,c) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"
 // ============================================================
 function renderCh0(){
 return `
-${heroHTML('🗺️ 課程總覽','網頁排版入門課<br>看得懂的排版邏輯與「為什麼這樣做」','這不是一份規則清單，而是一套「排版思考方式」。每一條建議都附上原因，並搭配可以動手拖拉、點擊的圖解，讓你親眼看到「改了什麼、為什麼變好」。','總學習時間：約 2 小時 ・ 11 個章節','入門～進階')}
+${heroHTML('課程總覽','網頁排版入門課<br>看得懂的排版邏輯與「為什麼這樣做」','這不是一份規則清單，而是一套「排版思考方式」。每一條建議都附上原因，並搭配可以動手拖拉、點擊的圖解，讓你親眼看到「改了什麼、為什麼變好」。','總學習時間：約 2 小時 ・ 11 個章節','入門～進階')}
 
 <div class="section">
   <div class="section-title">你將學到什麼</div>
@@ -543,8 +543,8 @@ ${heroHTML('🗺️ 課程總覽','網頁排版入門課<br>看得懂的排版�
   <div class="demo">
     <div class="demo-title">同一份內容，兩種排版（點下方切換）</div>
     <div class="chips">
-      <button class="chip on" id="ov-b" onclick="ovSet(0)">❌ 沒有排版</button>
-      <button class="chip" id="ov-g" onclick="ovSet(1)">✅ 有排版</button>
+      <button class="chip on" id="ov-b" onclick="ovSet(0)">沒有排版</button>
+      <button class="chip" id="ov-g" onclick="ovSet(1)">有排版</button>
     </div>
     <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div>
       <div class="mock" id="ovMock">
@@ -565,19 +565,19 @@ ${heroHTML('🗺️ 課程總覽','網頁排版入門課<br>看得懂的排版�
   <div class="section-title">完整學習路線圖</div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-content">
-      <div class="step-title">🎯 底層邏輯（第1-2章）</div>
+      <div class="step-title">底層邏輯（第1-2章）</div>
       <div class="step-desc">排版的本質是「控制視線」。學會 8 個設計原則，以及使用者的眼睛是怎麼在頁面上移動的（F型、Z型、置中軸線）。</div></div></div>
     <div class="step"><div class="step-num">2</div><div class="step-content">
-      <div class="step-title">🧱 結構與尺度（第3-4章）</div>
+      <div class="step-title">結構與尺度（第3-4章）</div>
       <div class="step-desc">10 種版面結構怎麼選？12 欄網格、8pt 間距、容器寬度，為什麼大家都這樣用？</div></div></div>
     <div class="step"><div class="step-num">3</div><div class="step-content">
-      <div class="step-title">🔤 文字與色彩（第5-6章）</div>
+      <div class="step-title">文字與色彩（第5-6章）</div>
       <div class="step-desc">字級、行高、行寬的舒適區間；60-30-10 配色法則與對比度檢查。</div></div></div>
     <div class="step"><div class="step-num">4</div><div class="step-content">
-      <div class="step-title">🧭 頁面與裝置（第7-8章）</div>
+      <div class="step-title">頁面與裝置（第7-8章）</div>
       <div class="step-desc">行銷頁面的「說服順序」，以及導覽列、響應式、手機拇指熱區的設計邏輯。</div></div></div>
     <div class="step"><div class="step-num">5</div><div class="step-content">
-      <div class="step-title">🛠️ 實作與檢查（第9-10章）</div>
+      <div class="step-title">實作與檢查（第9-10章）</div>
       <div class="step-desc">Flexbox 與 Grid 怎麼對應排版需求，最後用「壞設計生成器」學會避開常見錯誤，並完成總複習。</div></div></div>
   </div>
 </div>
@@ -585,13 +585,13 @@ ${heroHTML('🗺️ 課程總覽','網頁排版入門課<br>看得懂的排版�
 <div class="section">
   <div class="section-title">如何使用本課程</div>
   <div class="card"><div class="card-body"><ul class="checklist">
-    <li><span class="check-icon">✅</span>圖解都可以操作：拖拉滑桿、點按鈕、切換分頁，邊玩邊看變化。</li>
-    <li><span class="check-icon">✅</span>每個建議都回答「為什麼」：請特別留意每章的「為什麼這樣做」方塊。</li>
-    <li><span class="check-icon">✅</span>按順序學習：前兩章的原則會在後面每一章反覆出現。</li>
-    <li><span class="check-icon">✅</span>做完章節測驗：60 分以上算過關。</li>
-    <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節。</li>
+    <li><span class="check-icon"></span>圖解都可以操作：拖拉滑桿、點按鈕、切換分頁，邊玩邊看變化。</li>
+    <li><span class="check-icon"></span>每個建議都回答「為什麼」：請特別留意每章的「為什麼這樣做」方塊。</li>
+    <li><span class="check-icon"></span>按順序學習：前兩章的原則會在後面每一章反覆出現。</li>
+    <li><span class="check-icon"></span>做完章節測驗：60 分以上算過關。</li>
+    <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節。</li>
   </ul></div></div>
-  <div class="box box-info"><div class="box-title">💡 小提醒</div>
+  <div class="box box-info"><div class="box-title">小提醒</div>
     <p>排版沒有唯一正解。本課程的數字（如行寬、間距）是「被大量驗證過的起點」，實際使用時請以你的內容與使用者測試結果為準。</p></div>
 </div>
 
@@ -612,16 +612,16 @@ function ovSet(on){
 function renderCh1(){
 setTimeout(()=>levUpdate(),0);
 return `
-${heroHTML('🎯 第 1 章','排版的本質：控制視線','使用者不會「閱讀」網頁，而是「掃視」。排版的工作，是用最低的認知成本，把視線帶到你想讓他看的地方。','約 15 分鐘','基礎')}
+${heroHTML('第 1 章','排版的本質：控制視線','使用者不會「閱讀」網頁，而是「掃視」。排版的工作，是用最低的認知成本，把視線帶到你想讓他看的地方。','約 15 分鐘','基礎')}
 
 <div class="section">
   <div class="section-title">先釐清：使用者到底怎麼看網頁？</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">⚡</div><div class="card-title">掃視，不是閱讀</div><div class="card-body">多數人進入頁面的前幾秒是在判斷「這頁跟我有關嗎」，不是逐字讀完。</div></div>
-    <div class="card"><div class="card-icon">🧠</div><div class="card-title">注意力有限</div><div class="card-body">畫面上同時存在的重點越多，每一個得到的注意力就越少。</div></div>
-    <div class="card"><div class="card-icon">🚪</div><div class="card-title">離開成本為零</div><div class="card-body">看不懂、找不到，關掉分頁只要 0.5 秒。所以版面必須「一眼就懂」。</div></div>
+    <div class="card"><div class="card-title">掃視，不是閱讀</div><div class="card-body">多數人進入頁面的前幾秒是在判斷「這頁跟我有關嗎」，不是逐字讀完。</div></div>
+    <div class="card"><div class="card-title">注意力有限</div><div class="card-body">畫面上同時存在的重點越多，每一個得到的注意力就越少。</div></div>
+    <div class="card"><div class="card-title">離開成本為零</div><div class="card-body">看不懂、找不到，關掉分頁只要 0.5 秒。所以版面必須「一眼就懂」。</div></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>既然使用者是用「掃」的，排版就要讓「掃」的路徑本身就能讀懂：標題能獨立讀懂、重點一眼就跳出來、相關內容靠在一起。這就是所有排版規則的起點。</p></div>
 </div>
 
@@ -772,7 +772,7 @@ function pathSVG(k){
 function renderCh2(){
 setTimeout(()=>showPath('f'),0);
 return `
-${heroHTML('👀 第 2 章','視線動線：F 型、Z 型與置中軸線','排版好不好，要看視線有沒有被「順順地帶著走」。認識幾種已被研究驗證的視線路徑，你就知道重要資訊該放哪裡。','約 15 分鐘','基礎')}
+${heroHTML('第 2 章','視線動線：F 型、Z 型與置中軸線','排版好不好，要看視線有沒有被「順順地帶著走」。認識幾種已被研究驗證的視線路徑，你就知道重要資訊該放哪裡。','約 15 分鐘','基礎')}
 
 <div class="section">
   <div class="section-title">實驗室：切換四種視線動線</div>
@@ -798,9 +798,9 @@ ${heroHTML('👀 第 2 章','視線動線：F 型、Z 型與置中軸線','排�
     <tr><td>中軸線</td><td>手機、行銷長頁</td><td>單欄只能往下</td><td>每區塊一重點＋一動作</td></tr>
     <tr><td>黃金三角</td><td>Hero 區</td><td>三點互相呼應，視線不外逃</td><td>標題＋主視覺＋按鈕</td></tr>
   </table></div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>你無法強迫使用者怎麼看，但可以「順著他本來就想看的方式」放資訊。動線不是規則，而是使用者習慣的路——順著走成本低，逆著走就會流失。</p></div>
-  <div class="box box-warning"><div class="box-title">⚠️ 注意</div>
+  <div class="box box-warning"><div class="box-title">注意</div>
     <p>F 型、Z 型是「常見傾向」而非絕對。圖片、影片、強烈對比色都會把視線拉走，所以請用實際使用者測試或熱點圖工具驗證。</p></div>
 </div>
 
@@ -848,7 +848,7 @@ function renderCh3(){
 
 setTimeout(()=>{ galRender(); galPick(0); },0);
 return `
-${heroHTML('🧱 第 3 章','十種常見版面結構','每種版面都在解決一個特定問題。先認識「它是為了什麼而存在」，你就知道什麼時候該用、什麼時候不該用。','約 20 分鐘','基礎')}
+${heroHTML('第 3 章','十種常見版面結構','每種版面都在解決一個特定問題。先認識「它是為了什麼而存在」，你就知道什麼時候該用、什麼時候不該用。','約 20 分鐘','基礎')}
 
 <div class="section">
   <div class="section-title">版面圖鑑（點選任一種查看原因）</div>
@@ -874,11 +874,11 @@ ${heroHTML('🧱 第 3 章','十種常見版面結構','每種版面都在解決
 <div class="section">
   <div class="section-title">內容載入方式：分頁、無限捲動、載入更多</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📑</div><div class="card-title">分頁</div><div class="card-body">適合要找特定項目、需回到原位的情境（電商、搜尋）。使用者有「位置感」，頁尾也看得到。</div></div>
-    <div class="card"><div class="card-icon">♾️</div><div class="card-title">無限捲動</div><div class="card-body">適合純瀏覽（社群、圖庫）。缺點：Footer 碰不到、難以定位、回上一頁容易回到頂端。</div></div>
-    <div class="card"><div class="card-icon">➕</div><div class="card-title">載入更多按鈕</div><div class="card-body">折衷：使用者保有控制權，Footer 仍可到達，效能也比較好控制。</div></div>
+    <div class="card"><div class="card-title">分頁</div><div class="card-body">適合要找特定項目、需回到原位的情境（電商、搜尋）。使用者有「位置感」，頁尾也看得到。</div></div>
+    <div class="card"><div class="card-title">無限捲動</div><div class="card-body">適合純瀏覽（社群、圖庫）。缺點：Footer 碰不到、難以定位、回上一頁容易回到頂端。</div></div>
+    <div class="card"><div class="card-title">載入更多按鈕</div><div class="card-body">折衷：使用者保有控制權，Footer 仍可到達，效能也比較好控制。</div></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>選版面不是選「好看」，而是選「內容的形狀」。先看你有什麼內容（文字？圖？資料？）、使用者要做什麼（讀？比較？操作？），版面自然就浮現了。</p></div>
 </div>
 
@@ -907,7 +907,7 @@ const G12 = {sets:{'12':[12],'6 + 6':[6,6],'8 + 4':[8,4],'4 + 4 + 4':[4,4,4],'3 
 function renderCh4(){
 setTimeout(()=>{ g12Render(); spRender(); scrRender(); },0);
 return `
-${heroHTML('📐 第 4 章','網格、留白與間距系統','網格讓元素「有地方可去」，間距讓元素「有關係可說」。這一章解釋為什麼大家都用 12 欄、8 的倍數、以及固定最大寬度。','約 18 分鐘','進階')}
+${heroHTML('第 4 章','網格、留白與間距系統','網格讓元素「有地方可去」，間距讓元素「有關係可說」。這一章解釋為什麼大家都用 12 欄、8 的倍數、以及固定最大寬度。','約 18 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">實驗室 ①：12 欄網格</div>
@@ -919,7 +919,7 @@ ${heroHTML('📐 第 4 章','網格、留白與間距系統','網格讓元素「
     <div class="g12" id="g12Area"></div>
     <div class="demo-out" id="g12Code"></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼是 12 欄？</div>
+  <div class="box box-success"><div class="box-title">為什麼是 12 欄？</div>
     <p>12 可以被 2、3、4、6 整除，所以能自由切成 2 等分、3 等分、4 等分、6 等分，也能做 8＋4、9＋3 這類主次比例。8 欄或 10 欄就沒有這麼多組合。</p></div>
 </div>
 
@@ -945,7 +945,7 @@ ${heroHTML('📐 第 4 章','網格、留白與間距系統','網格讓元素「
     <div id="scrArea"></div>
     <div class="demo-note" id="scrNote"></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>螢幕再寬，人眼的舒適範圍不會變。內容拉得太寬，視線來回的距離變長、資訊變鬆散。所以通常把內容限制在約 1100–1280px 的容器內，背景則可以延伸到邊。</p></div>
 </div>
 
@@ -980,10 +980,10 @@ function spRender(v){
    +g('② 服務流程','<div class="sp-in"><span>線上預約諮詢</span><span>到府丈量評估</span></div>')
    +g('③ 常見問題','<div class="sp-in"><span>補助怎麼申請？</span><span>多久可以完成？</span></div>')+'</div>';
   const vd=$('spVerdict');
-  if(v<=16){vd.className='verdict bad';vd.textContent='❌ 區塊間距 ≤ 組內間距，三個區塊黏成一團';}
-  else if(v<32){vd.className='verdict mid';vd.textContent='⚠️ 勉強分得出，但還不夠明確';}
-  else if(v<=88){vd.className='verdict good';vd.textContent='✅ 區塊清楚、閱讀有節奏';}
-  else{vd.className='verdict mid';vd.textContent='⚠️ 太鬆散，內容之間失去關聯';}
+  if(v<=16){vd.className='verdict bad';vd.textContent='區塊間距 ≤ 組內間距，三個區塊黏成一團';}
+  else if(v<32){vd.className='verdict mid';vd.textContent='勉強分得出，但還不夠明確';}
+  else if(v<=88){vd.className='verdict good';vd.textContent='區塊清楚、閱讀有節奏';}
+  else{vd.className='verdict mid';vd.textContent='太鬆散，內容之間失去關聯';}
 }
 function scrRender(w){
   const a=$('scrArea'); if(!a) return;
@@ -1002,7 +1002,7 @@ const TY_TEXT='好的排版，不是把東西排整齊而已，而是讓人「�
 function renderCh5(){
 setTimeout(()=>{ tyRender(); tsRender(1.25); },0);
 return `
-${heroHTML('🔤 第 5 章','文字排版 Typography','網頁上 90% 以上的內容是文字。字級、行高、行寬三個數字，決定了讀者是「輕鬆讀完」還是「看兩行就放棄」。','約 18 分鐘','進階')}
+${heroHTML('第 5 章','文字排版 Typography','網頁上 90% 以上的內容是文字。字級、行高、行寬三個數字，決定了讀者是「輕鬆讀完」還是「看兩行就放棄」。','約 18 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">實驗室 ①：閱讀舒適度調整器</div>
@@ -1053,7 +1053,7 @@ ${heroHTML('🔤 第 5 章','文字排版 Typography','網頁上 90% 以上的�
       ${R(30,14,140,6,'b')}${R(41,28,118,6,'b')}${R(34,42,132,6,'b')}${R(48,56,104,6,'b')}${R(37,70,126,6,'b')}${R(55,84,90,6,'b')}</svg>
       <div class="cap"><b>置中</b>：每行起點都不同，換行時要重新找位置</div></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>閱讀時眼睛不是平滑掃過，而是「跳視」。每次換行，眼睛要精準跳回下一行的起點。起點越一致、行距越夠、行寬越短，跳視的失誤就越少，讀起來就越輕鬆。置中適合標題與短句，不適合段落。</p></div>
 </div>
 
@@ -1097,7 +1097,7 @@ const CT = {cur:'indigo',bad:false};
 function renderCh6(){
 setTimeout(()=>{ palRender(); ctRender(); },0);
 return `
-${heroHTML('🎨 第 6 章','色彩與對比','顏色不是用來「好看」，而是用來「傳達主次」。你只需要記住一個比例、一個數字：60-30-10，以及 4.5:1。','約 15 分鐘','進階')}
+${heroHTML('第 6 章','色彩與對比','顏色不是用來「好看」，而是用來「傳達主次」。你只需要記住一個比例、一個數字：60-30-10，以及 4.5:1。','約 15 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">實驗室 ①：60-30-10 配色法則</div>
@@ -1105,7 +1105,7 @@ ${heroHTML('🎨 第 6 章','色彩與對比','顏色不是用來「好看」，
     <div class="demo-title">選一組色票，再試試「全部都用強調色」會發生什麼事</div>
     <div class="chips" id="palChips">
       ${Object.keys(PALS).map(k=>`<button class="chip${k==='indigo'?' on':''}" onclick="palPick('${k}',this)">${PALS[k].n}</button>`).join('')}
-      <button class="chip warn" id="palBad" onclick="CT.bad=!CT.bad;this.classList.toggle('on',CT.bad);palRender()">💥 全部都用強調色</button>
+      <button class="chip warn" id="palBad" onclick="CT.bad=!CT.bad;this.classList.toggle('on',CT.bad);palRender()">全部都用強調色</button>
     </div>
     <div class="pal" id="palBar"></div>
     <div class="cmock" id="palMock"></div>
@@ -1116,7 +1116,7 @@ ${heroHTML('🎨 第 6 章','色彩與對比','顏色不是用來「好看」，
     <div class="card"><div class="card-title">30％ 輔色（結構）</div><div class="card-body">導覽列、卡片、區塊底色。建立品牌個性與層次。</div></div>
     <div class="card"><div class="card-title">10％ 強調色（行動）</div><div class="card-body">只給最重要的行動，所以才醒目。全站用同一種顏色代表「可以點」。</div></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>對比靠「稀少」才成立。強調色一旦大面積使用，就失去提示的功能。另外，全站固定一個顏色代表「按鈕」，使用者學會一次，之後不用思考就知道哪裡可以點。</p></div>
 </div>
 
@@ -1125,10 +1125,10 @@ ${heroHTML('🎨 第 6 章','色彩與對比','顏色不是用來「好看」，
   <div class="demo">
     <div class="demo-title">自選文字色與背景色，立即計算對比度</div>
     <div class="chips">
-      <button class="chip" onclick="ctSet('#1E293B','#FFFFFF')">✅ 深灰 / 白</button>
-      <button class="chip" onclick="ctSet('#FFFFFF','#4F46E5')">✅ 白 / 靛藍</button>
-      <button class="chip" onclick="ctSet('#94A3B8','#FFFFFF')">⚠️ 灰 / 白</button>
-      <button class="chip" onclick="ctSet('#FDE68A','#FFFFFF')">❌ 淺黃 / 白</button>
+      <button class="chip" onclick="ctSet('#1E293B','#FFFFFF')">深灰 / 白</button>
+      <button class="chip" onclick="ctSet('#FFFFFF','#4F46E5')">白 / 靛藍</button>
+      <button class="chip" onclick="ctSet('#94A3B8','#FFFFFF')">灰 / 白</button>
+      <button class="chip" onclick="ctSet('#FDE68A','#FFFFFF')">淺黃 / 白</button>
     </div>
     <div class="seg-row"><span class="lab">文字色</span><input type="color" id="ctFg" value="#94A3B8" oninput="ctRender()"><span class="lab" style="margin-left:14px">背景色</span><input type="color" id="ctBg" value="#FFFFFF" oninput="ctRender()"></div>
     <div class="ct-sample" id="ctSample"><div style="font-size:24px;font-weight:800;margin-bottom:4px">大標題 Large Text 24px</div><div style="font-size:16px">這是一般內文 16px：排版的目的是讓人不費力地讀完。</div></div>
@@ -1171,7 +1171,7 @@ function palRender(){
   } else {
     el.innerHTML='<div class="cn" style="background:'+p.c+';color:#1e293b"><span>LOGO</span><span>產品　方案　關於</span></div>'
      +'<div class="cb" style="background:'+p.c+';color:#1e293b"><div class="ch" style="background:'+p.c+';color:#1e293b;border:2px solid #1e293b"><h4>一句清楚的價值主張</h4><p>簡短說明你能幫使用者解決什麼問題。</p><span class="cbtn" style="background:'+p.c+';color:#1e293b;border:2px solid #1e293b">立即開始</span><span class="cbtn" style="background:'+p.c+';color:#1e293b;border:2px solid #1e293b">了解更多</span></div></div>';
-    $('palNote').textContent='❌ 到處都是強調色，眼睛找不到「該點哪裡」，按鈕也完全沒有突出。';
+    $('palNote').textContent='到處都是強調色，眼睛找不到「該點哪裡」，按鈕也完全沒有突出。';
   }
 }
 function lumOf(h){
@@ -1206,7 +1206,7 @@ const LP = [
 function renderCh7(){
 setTimeout(()=>{ lpRender(); lpPick(0); },0);
 return `
-${heroHTML('🧭 第 7 章','行銷頁面的區塊順序','頁面區塊的順序不是隨便排的，而是依照「說服邏輯」：每個區塊回答訪客心中的一個問題，回答完才進到下一個。','約 18 分鐘','進階')}
+${heroHTML('第 7 章','行銷頁面的區塊順序','頁面區塊的順序不是隨便排的，而是依照「說服邏輯」：每個區塊回答訪客心中的一個問題，回答完才進到下一個。','約 18 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">互動圖解：一頁 Landing Page 的 9 個區塊</div>
@@ -1236,9 +1236,9 @@ ${heroHTML('🧭 第 7 章','行銷頁面的區塊順序','頁面區塊的順序
     </svg>
     <div class="demo-note">頁面由上到下的長度。每個人在不同位置被說服，所以每個「決定點」都要有出口。</div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣做</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣做</div>
     <p>使用者決定購買的時間點各不相同。你不能預設他一定會看完全頁，所以在首屏、證據之後、頁尾各放一次同樣的主要行動，確保「想行動時，按鈕就在手邊」。</p></div>
-  <div class="box box-warning"><div class="box-title">⚠️ 常見順序錯誤</div>
+  <div class="box box-warning"><div class="box-title">常見順序錯誤</div>
     <ul><li>價格放在價值之前：使用者還沒覺得值得，就先看到「貴」。</li><li>功能規格放在痛點之前：使用者還沒覺得有問題，就被灌了一堆細節。</li><li>一頁放多個不同的主要 CTA：互相搶戲，沒有人知道該點哪個。</li></ul></div>
 </div>
 
@@ -1266,7 +1266,7 @@ function lpPick(i){
 function renderCh8(){
 setTimeout(()=>rwUpdate(),0);
 return `
-${heroHTML('📱 第 8 章','導覽與響應式設計','同一份內容，要在 320px 的手機與 1440px 的桌面都好用。答案不是「縮小」，而是「重新排列」。','約 18 分鐘','進階')}
+${heroHTML('第 8 章','導覽與響應式設計','同一份內容，要在 320px 的手機與 1440px 的桌面都好用。答案不是「縮小」，而是「重新排列」。','約 18 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">實驗室 ①：拖動螢幕寬度，看版面重排</div>
@@ -1283,7 +1283,7 @@ ${heroHTML('📱 第 8 章','導覽與響應式設計','同一份內容，要在
       </div>
     </div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼要 Mobile First（手機優先）</div>
+  <div class="box box-success"><div class="box-title">為什麼要 Mobile First（手機優先）</div>
     <p>① 多數流量來自手機；② 小螢幕逼你先決定「什麼最重要」；③ 從簡單往複雜擴展，比從複雜往下刪減更不易出錯。</p></div>
 </div>
 
@@ -1313,14 +1313,14 @@ ${heroHTML('📱 第 8 章','導覽與響應式設計','同一份內容，要在
 <div class="section">
   <div class="section-title">導覽與響應式的原則</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🔝</div><div class="card-title">頂部導覽 5–7 項</div><div class="card-body">接近短期記憶的上限；最右側放主要 CTA。項目太多就分組或收進二級選單。</div></div>
+    <div class="card"><div class="card-title">頂部導覽 5–7 項</div><div class="card-body">接近短期記憶的上限；最右側放主要 CTA。項目太多就分組或收進二級選單。</div></div>
     <div class="card"><div class="card-icon">☰</div><div class="card-title">漢堡選單只給手機</div><div class="card-body">桌面若把重要連結藏起來，點擊率會明顯下降。能攤開就攤開。</div></div>
-    <div class="card"><div class="card-icon">📌</div><div class="card-title">黏性導覽要薄</div><div class="card-body">長頁面有用，但高度要小，否則吃掉可視空間。</div></div>
-    <div class="card"><div class="card-icon">🍞</div><div class="card-title">麵包屑</div><div class="card-body">層級深的網站，讓使用者知道位置，也方便返回上一層。</div></div>
-    <div class="card"><div class="card-icon">🧾</div><div class="card-title">Footer</div><div class="card-body">放次要連結、聯絡方式、法律資訊。使用者「找不到時最後會來看」。</div></div>
-    <div class="card"><div class="card-icon">🏠</div><div class="card-title">Logo 點擊回首頁</div><div class="card-body">這是已建立的使用慣例，不要改。</div></div>
+    <div class="card"><div class="card-title">黏性導覽要薄</div><div class="card-body">長頁面有用，但高度要小，否則吃掉可視空間。</div></div>
+    <div class="card"><div class="card-title">麵包屑</div><div class="card-body">層級深的網站，讓使用者知道位置，也方便返回上一層。</div></div>
+    <div class="card"><div class="card-title">Footer</div><div class="card-body">放次要連結、聯絡方式、法律資訊。使用者「找不到時最後會來看」。</div></div>
+    <div class="card"><div class="card-title">Logo 點擊回首頁</div><div class="card-body">這是已建立的使用慣例，不要改。</div></div>
   </div>
-  <div class="box box-warning"><div class="box-title">⚠️ 響應式的三條提醒</div>
+  <div class="box box-warning"><div class="box-title">響應式的三條提醒</div>
     <ul><li>斷點依「內容在哪裡撐破」決定，不要只套用裝置尺寸。</li><li>手機版是「重排」而不是「刪減」：不要把重要內容藏起來。</li><li>圖片使用 <code>srcset</code> 與 <code>loading="lazy"</code>，手機不該下載桌面大圖。</li></ul></div>
 </div>
 
@@ -1344,7 +1344,7 @@ function rwUpdate(){
   $('rwHero').style.gridTemplateColumns=desk?'1fr 1fr':'1fr';
   const cols=vw<520?1:vw<900?2:3;
   $('rwCards').style.gridTemplateColumns='repeat('+cols+',1fr)';
-  const bp=vw<520?'📱 手機':vw<768?'📱 大手機':vw<1024?'📟 平板':'🖥️ 桌面';
+  const bp=vw<520?'手機':vw<768?'大手機':vw<1024?'平板':'桌面';
   $('rwBp').innerHTML=bp+'　｜　導覽：'+(desk?'攤開':'漢堡選單')+'　｜　Hero：'+(desk?'左右兩欄':'上下堆疊')+'　｜　卡片：'+cols+' 欄';
   wrap.style.height=(f.offsetHeight*sc+20)+'px';
 }
@@ -1359,15 +1359,15 @@ const COLS = ['#6366F1','#06B6D4','#F59E0B','#10B981','#EC4899','#8B5CF6'];
 function renderCh9(){
 setTimeout(()=>{ fxRender(); gdRender(); },0);
 return `
-${heroHTML('🛠️ 第 9 章','Flexbox 與 Grid 實作','前面的排版想法，最後都要落到 CSS。這一章不教語法細節，而是告訴你「哪種排版需求，該用哪個工具」，並讓你親手調一調。','約 20 分鐘','進階')}
+${heroHTML('第 9 章','Flexbox 與 Grid 實作','前面的排版想法，最後都要落到 CSS。這一章不教語法細節，而是告訴你「哪種排版需求，該用哪個工具」，並讓你親手調一調。','約 20 分鐘','進階')}
 
 <div class="section">
   <div class="section-title">先搞懂：一維 vs 二維</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">➡️</div><div class="card-title">Flexbox：一維排列</div><div class="card-body">一次處理「一列」或「一行」。適合導覽列、按鈕群、卡片內部、讓元素對齊或平均分配空間。</div></div>
+    <div class="card"><div class="card-title">Flexbox：一維排列</div><div class="card-body">一次處理「一列」或「一行」。適合導覽列、按鈕群、卡片內部、讓元素對齊或平均分配空間。</div></div>
     <div class="card"><div class="card-icon">▦</div><div class="card-title">Grid：二維排列</div><div class="card-body">同時處理「行與列」。適合整體頁面框架、卡片網格、需要精準對齊的版面。</div></div>
   </div>
-  <div class="box box-success"><div class="box-title">💡 為什麼這樣分工</div>
+  <div class="box box-success"><div class="box-title">為什麼這樣分工</div>
     <p>用工具的「方向性」對應內容的「結構」：內容沿一個方向流動就用 Flex；需要同時控制行與列的對齊，就用 Grid。兩者常常搭配：Grid 排大框架，Flex 排框架內部的小元件。</p></div>
 </div>
 
@@ -1466,7 +1466,7 @@ const BADS=[['bad-small','文字太小'],['bad-contrast','對比太低'],['bad-e
 function renderCh10(){
 setTimeout(()=>badUpdate(),0);
 return `
-${heroHTML('✅ 第 10 章','品質、常見錯誤與總複習','好排版不只是好看，還要「好用、好讀、好載入」。最後用「壞設計生成器」親手製造錯誤，你會比背十條規則記得更牢。','約 20 分鐘','總複習')}
+${heroHTML('第 10 章','品質、常見錯誤與總複習','好排版不只是好看，還要「好用、好讀、好載入」。最後用「壞設計生成器」親手製造錯誤，你會比背十條規則記得更牢。','約 20 分鐘','總複習')}
 
 <div class="section">
   <div class="section-title">實驗室：壞設計生成器</div>
@@ -1502,32 +1502,32 @@ ${heroHTML('✅ 第 10 章','品質、常見錯誤與總複習','好排版不只
    ['為創意犧牲慣例','把導覽藏起來、連結看起來不像連結。→ 先守住慣例，再談創新。'],
    ['只在桌面測試','手機版才發現破版。→ Mobile First，並用真機測試。'],
    ['圖片只是裝飾','與內容沒有關聯。→ 圖片要幫助理解，否則寧可不放。']
-  ].map(x=>`<div class="accordion"><div class="acc-header" onclick="accToggle(this)"><span>❌ ${x[0]}</span><span class="acc-arrow">▼</span></div><div class="acc-body"><p style="font-size:14px;color:var(--text-muted)">${x[1]}</p></div></div>`).join('')}
+  ].map(x=>`<div class="accordion"><div class="acc-header" onclick="accToggle(this)"><span>${x[0]}</span><span class="acc-arrow">▼</span></div><div class="acc-body"><p style="font-size:14px;color:var(--text-muted)">${x[1]}</p></div></div>`).join('')}
 </div>
 
 <div class="section">
   <div class="section-title">不能忽略的四個品質面向</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">♿</div><div class="card-title">無障礙</div><div class="card-body">語意化標籤（header、nav、main、h1–h6）、鍵盤可操作、清楚的 focus 樣式、圖片 alt。同時也有助於 SEO。</div></div>
-    <div class="card"><div class="card-icon">⚡</div><div class="card-title">效能</div><div class="card-body">版面跳動（CLS）會讓人點錯按鈕；載入慢直接流失。圖片、字型、第三方腳本都要節制。</div></div>
-    <div class="card"><div class="card-icon">🔁</div><div class="card-title">一致性</div><div class="card-body">建立設計系統（色彩、字級、間距、元件），避免每頁都臨時決定。</div></div>
-    <div class="card"><div class="card-icon">🧪</div><div class="card-title">用真實內容測試</div><div class="card-body">不要只用 Lorem Ipsum。內容長度一變，版面就可能壞掉。</div></div>
+    <div class="card"><div class="card-title">無障礙</div><div class="card-body">語意化標籤（header、nav、main、h1–h6）、鍵盤可操作、清楚的 focus 樣式、圖片 alt。同時也有助於 SEO。</div></div>
+    <div class="card"><div class="card-title">效能</div><div class="card-body">版面跳動（CLS）會讓人點錯按鈕；載入慢直接流失。圖片、字型、第三方腳本都要節制。</div></div>
+    <div class="card"><div class="card-title">一致性</div><div class="card-body">建立設計系統（色彩、字級、間距、元件），避免每頁都臨時決定。</div></div>
+    <div class="card"><div class="card-title">用真實內容測試</div><div class="card-body">不要只用 Lorem Ipsum。內容長度一變，版面就可能壞掉。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">你的排版檢查清單</div>
   <div class="card"><div class="card-body"><ul class="checklist">
-    <li><span class="check-icon">✅</span>這個畫面的「主角」是誰？一眼看得出來嗎？</li>
-    <li><span class="check-icon">✅</span>相關內容靠近、不同組內容拉開了嗎？</li>
-    <li><span class="check-icon">✅</span>同類元素有共用對齊線嗎？</li>
-    <li><span class="check-icon">✅</span>內文 ≥ 16px、中文行高 1.6–1.8、行寬 25–40 字？</li>
-    <li><span class="check-icon">✅</span>文字對比度 ≥ 4.5:1？沒有只靠顏色傳達資訊？</li>
-    <li><span class="check-icon">✅</span>只有一種主要 CTA 樣式，且位置在視線終點？</li>
-    <li><span class="check-icon">✅</span>區塊順序符合訪客心中的問題順序？</li>
-    <li><span class="check-icon">✅</span>手機版是「重排」而不是「刪減」？觸控目標 ≥ 44px？</li>
-    <li><span class="check-icon">✅</span>圖片有保留空間（aspect-ratio），不會讓版面跳動？</li>
-    <li><span class="check-icon">✅</span>用真實內容、真實裝置測試過了嗎？</li>
+    <li><span class="check-icon"></span>這個畫面的「主角」是誰？一眼看得出來嗎？</li>
+    <li><span class="check-icon"></span>相關內容靠近、不同組內容拉開了嗎？</li>
+    <li><span class="check-icon"></span>同類元素有共用對齊線嗎？</li>
+    <li><span class="check-icon"></span>內文 ≥ 16px、中文行高 1.6–1.8、行寬 25–40 字？</li>
+    <li><span class="check-icon"></span>文字對比度 ≥ 4.5:1？沒有只靠顏色傳達資訊？</li>
+    <li><span class="check-icon"></span>只有一種主要 CTA 樣式，且位置在視線終點？</li>
+    <li><span class="check-icon"></span>區塊順序符合訪客心中的問題順序？</li>
+    <li><span class="check-icon"></span>手機版是「重排」而不是「刪減」？觸控目標 ≥ 44px？</li>
+    <li><span class="check-icon"></span>圖片有保留空間（aspect-ratio），不會讓版面跳動？</li>
+    <li><span class="check-icon"></span>用真實內容、真實裝置測試過了嗎？</li>
   </ul></div></div>
   <div class="formula">先決定誰是主角
 → 用層級、對齊、留白讓視線自然流向它
@@ -1544,7 +1544,7 @@ ${quizHTML('總複習',[
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }
@@ -1555,7 +1555,7 @@ function badReset(){
 }
 function badUpdate(){
   const n=document.querySelectorAll('#badChips .chip.warn.on').length, el=$('badNote'); if(!el) return;
-  const t=['✅ 乾淨的層級：標題 → 價格 → 唯一的主要按鈕。','已加入 1 個錯誤：已經開始有點不對勁。','已加入 2 個錯誤：使用者要多花力氣才找得到重點。','已加入 3 個錯誤：你會想直接關掉分頁。','已加入 4 個錯誤：幾乎無法使用。','已加入 5 個錯誤：這已經是「反面教材」了。','全部錯誤都用上了：恭喜，你完成了最糟的設計。'];
+  const t=['乾淨的層級：標題 → 價格 → 唯一的主要按鈕。','已加入 1 個錯誤：已經開始有點不對勁。','已加入 2 個錯誤：使用者要多花力氣才找得到重點。','已加入 3 個錯誤：你會想直接關掉分頁。','已加入 4 個錯誤：幾乎無法使用。','已加入 5 個錯誤：這已經是「反面教材」了。','全部錯誤都用上了：恭喜，你完成了最糟的設計。'];
   el.textContent=n+'/6　'+t[n];
 }
 

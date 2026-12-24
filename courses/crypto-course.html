@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🪙 加密貨幣課</div>
+    <div class="sidebar-logo">加密貨幣課</div>
     <div class="sidebar-title">加密貨幣 Know-how<br>區塊鏈・保管・DeFi・風控・安全</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'區塊鏈與比特幣基礎', subtitle:'帳本、共識機制、減半', icon:'⛓️', time:'20 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'主要資產類別', subtitle:'BTC、ETH、公鏈、穩定幣、迷因幣', icon:'🪙', time:'20 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'錢包與資產保管', subtitle:'私鑰、助記詞、冷熱錢包', icon:'🔐', time:'22 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'交易所與交易實務', subtitle:'CEX、DEX、出入金、手續費', icon:'🏦', time:'20 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'DeFi 與鏈上生態', subtitle:'AMM、無常損失、借貸、質押', icon:'🧬', time:'25 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'估值與分析方法', subtitle:'代幣經濟學、鏈上數據、週期', icon:'🔭', time:'22 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'衍生品與槓桿', subtitle:'永續合約、資金費率、強平', icon:'⚡', time:'20 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'資金與風險管理', subtitle:'配置、定期定額、再平衡', icon:'🛡️', time:'18 分鐘', level:'實戰', content: renderCh8 },
-  { id:9, title:'資安與詐騙防範', subtitle:'釣魚、授權攻擊、殺豬盤', icon:'🚨', time:'20 分鐘', level:'實戰', content: renderCh9 },
-  { id:10, title:'法規、稅務與總複習', subtitle:'台灣監管現況與檢查表', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'區塊鏈與比特幣基礎', subtitle:'帳本、共識機制、減半', icon:'', time:'20 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'主要資產類別', subtitle:'BTC、ETH、公鏈、穩定幣、迷因幣', icon:'', time:'20 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'錢包與資產保管', subtitle:'私鑰、助記詞、冷熱錢包', icon:'', time:'22 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'交易所與交易實務', subtitle:'CEX、DEX、出入金、手續費', icon:'', time:'20 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'DeFi 與鏈上生態', subtitle:'AMM、無常損失、借貸、質押', icon:'', time:'25 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'估值與分析方法', subtitle:'代幣經濟學、鏈上數據、週期', icon:'', time:'22 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'衍生品與槓桿', subtitle:'永續合約、資金費率、強平', icon:'', time:'20 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'資金與風險管理', subtitle:'配置、定期定額、再平衡', icon:'', time:'18 分鐘', level:'實戰', content: renderCh8 },
+  { id:9, title:'資安與詐騙防範', subtitle:'釣魚、授權攻擊、殺豬盤', icon:'', time:'20 分鐘', level:'實戰', content: renderCh9 },
+  { id:10, title:'法規、稅務與總複習', subtitle:'台灣監管現況與檢查表', icon:'', time:'15 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,12 +350,12 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>加密貨幣 Domain Know-how<br>先學會保管與防詐，再談投資報酬</h1>
   <p class="desc">這套課程整理參與加密貨幣市場需要的領域知識：區塊鏈與比特幣的運作原理、主要資產類別與穩定幣、錢包與私鑰保管、交易所與鏈上操作、DeFi 生態、估值分析方法、永續合約與槓桿風險，以及資金管理、資安防詐與台灣監管現況。目標是讓你能看懂這個市場、保護好自己的資產，而不是追逐下一個百倍幣。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>適合想系統化了解加密貨幣的投資人</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">適合想系統化了解加密貨幣的投資人</div>
   </div>
 </div>
 <div class="section">
@@ -370,23 +370,23 @@ return `
 <div class="section">
   <div class="section-title">完整學習路線圖</div>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">⛓️ 基礎原理（第1-2章）</div><div class="step-desc">區塊鏈如何記帳、共識機制、比特幣減半，以及以太坊、公鏈、穩定幣等主要資產類別。</div></div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">🔐 保管與交易（第3-4章）</div><div class="step-desc">私鑰與助記詞、冷熱錢包、託管風險，以及中心化與去中心化交易所的操作實務。</div></div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">🧬 生態與分析（第5-6章）</div><div class="step-desc">DeFi 的運作與風險、代幣經濟學、鏈上數據與市場週期。</div></div></div>
-  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">⚡ 槓桿與風控（第7-8章）</div><div class="step-desc">永續合約、資金費率、強制平倉機制，以及資產配置與風險管理。</div></div></div>
-  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">🚨 安全與合規（第9-10章）</div><div class="step-desc">常見詐騙與資安攻擊、台灣法規與稅務現況，最後整合成一份檢查表。</div></div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">基礎原理（第1-2章）</div><div class="step-desc">區塊鏈如何記帳、共識機制、比特幣減半，以及以太坊、公鏈、穩定幣等主要資產類別。</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">保管與交易（第3-4章）</div><div class="step-desc">私鑰與助記詞、冷熱錢包、託管風險，以及中心化與去中心化交易所的操作實務。</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">生態與分析（第5-6章）</div><div class="step-desc">DeFi 的運作與風險、代幣經濟學、鏈上數據與市場週期。</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">槓桿與風控（第7-8章）</div><div class="step-desc">永續合約、資金費率、強制平倉機制，以及資產配置與風險管理。</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">安全與合規（第9-10章）</div><div class="step-desc">常見詐騙與資安攻擊、台灣法規與稅務現況，最後整合成一份檢查表。</div></div></div>
 </div>
 <div class="section-title">如何使用本課程</div>
 <div class="card"><div class="card-body"><ul class="checklist">
-  <li><span class="check-icon">✅</span>第3章（錢包與保管）和第9章（資安與詐騙）是最重要的兩章：在加密貨幣市場，資產被盜或被騙通常無法追回。</li>
-  <li><span class="check-icon">✅</span>學完第3章後，可以用極小金額實際操作一次「從交易所提幣到自己的錢包」，熟悉流程與風險。</li>
-  <li><span class="check-icon">✅</span>任何要你輸入助記詞、私鑰的網站或人，都是詐騙。這條規則請先記住。</li>
-  <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-  <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+  <li><span class="check-icon"></span>第3章（錢包與保管）和第9章（資安與詐騙）是最重要的兩章：在加密貨幣市場，資產被盜或被騙通常無法追回。</li>
+  <li><span class="check-icon"></span>學完第3章後，可以用極小金額實際操作一次「從交易所提幣到自己的錢包」，熟悉流程與風險。</li>
+  <li><span class="check-icon"></span>任何要你輸入助記詞、私鑰的網站或人，都是詐騙。這條規則請先記住。</li>
+  <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+  <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
 </ul>
 </div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 開始前的提醒</div>
+  <div class="box-title">開始前的提醒</div>
   <p>本課程為個人學習用的知識整理，不構成任何投資建議，也不推薦任何幣種或平台。加密資產價格波動極大，可能在短時間內大幅下跌甚至歸零；交易所倒閉、駭客攻擊與詐騙都可能造成無法追回的損失。課程中的市場資訊依 2026 年中以前的資料整理，法規與市場變化很快，請以主管機關與官方最新資訊為準。</p>
 </div>
 
@@ -404,24 +404,24 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⛓️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>區塊鏈與比特幣基礎<br>一本所有人共同維護、無法竄改的帳本</h1>
   <p class="desc">比特幣在 2009 年誕生，第一次讓陌生人之間不需要銀行等中介，就能可靠地轉移數位價值。它背後的技術就是區塊鏈。這一章用最少的技術細節，說明區塊鏈怎麼運作、為什麼難以竄改，以及比特幣的供給規則。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">區塊鏈的四個核心概念</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📒</div><div class="card-title">分散式帳本</div><div class="card-body">交易紀錄不是存在單一銀行的伺服器，而是由全世界許多節點各自保存一份相同的帳本。</div></div>
-  <div class="card"><div class="card-icon">🔗</div><div class="card-title">區塊與鏈</div><div class="card-body">交易被打包成「區塊」，每個區塊都包含前一個區塊的雜湊值，像鏈條一樣串起來。</div></div>
-  <div class="card"><div class="card-icon">#️⃣</div><div class="card-title">雜湊（Hash）</div><div class="card-body">把任意資料轉成固定長度的指紋。資料改一個字，指紋就完全不同，所以竄改舊區塊會被立刻發現。</div></div>
-  <div class="card"><div class="card-icon">🗳️</div><div class="card-title">共識機制</div><div class="card-body">決定「誰有權寫下一個區塊」的規則，讓互不信任的節點對帳本內容達成一致。</div></div>
+  <div class="card"><div class="card-title">分散式帳本</div><div class="card-body">交易紀錄不是存在單一銀行的伺服器，而是由全世界許多節點各自保存一份相同的帳本。</div></div>
+  <div class="card"><div class="card-title">區塊與鏈</div><div class="card-body">交易被打包成「區塊」，每個區塊都包含前一個區塊的雜湊值，像鏈條一樣串起來。</div></div>
+  <div class="card"><div class="card-title">雜湊（Hash）</div><div class="card-body">把任意資料轉成固定長度的指紋。資料改一個字，指紋就完全不同，所以竄改舊區塊會被立刻發現。</div></div>
+  <div class="card"><div class="card-title">共識機制</div><div class="card-body">決定「誰有權寫下一個區塊」的規則，讓互不信任的節點對帳本內容達成一致。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 一句話理解</div>
+  <div class="box-title">一句話理解</div>
   <p>傳統金融是「相信銀行的帳本」；區塊鏈是「相信數學與大多數參與者的共識」。這帶來不需要中介的好處，也意味著出錯時沒有客服可以幫你撤銷交易。</p>
 </div>
 
@@ -449,7 +449,7 @@ return `
 2024 年 4 月減半後，每區塊獎勵為 3.125 BTC；下一次減半預計約在 2028 年</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">比特幣的發行速度寫在程式規則中，不能由任何單一機構隨意增發。這種「可預測、有上限」的供給，是支持者把它比喻為「數位黃金」的主要原因。不過，價格仍由需求決定，固定供給不等於價格一定上漲。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 不可逆的交易</div>
+  <div class="box-title">不可逆的交易</div>
   <p>區塊鏈上的轉帳一旦被確認，幾乎無法撤銷。轉錯地址、轉錯網路、被騙轉出，通常都追不回來。這是學習加密貨幣最先要建立的觀念。</p>
 </div>
 
@@ -460,7 +460,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⛓️ 第一章測驗</span><span class="quiz-title">區塊鏈基礎</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">區塊鏈基礎</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼區塊鏈上的舊紀錄很難被竄改？</div>
     <div class="quiz-options">
@@ -480,7 +480,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(0)">← 課程總覽</button>
@@ -495,12 +495,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🪙 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>主要資產類別<br>不是所有「幣」都是同一種東西</h1>
   <p class="desc">加密市場有上萬種代幣，但大多數可以歸入幾種類型。分清楚資產類別，才能理解它們的價值來源與風險差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
@@ -525,7 +525,7 @@ return `
   <div class="section-title">以太坊與智能合約</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">以太坊讓開發者在區塊鏈上部署「智能合約」：自動執行的程式。這讓去中心化交易所、借貸、穩定幣、NFT 等應用成為可能。使用以太坊網路需要支付 Gas 費（以 ETH 計價），網路越擁擠，費用越高。</p>
 <div class="box box-info">
-  <div class="box-title">💡 公鏈的比較角度</div>
+  <div class="box-title">公鏈的比較角度</div>
   <p>評估一條公鏈可以看：去中心化程度（驗證者數量與分布）、安全歷史（是否曾當機或被攻擊）、生態規模（開發者、應用、鏈上資金）、手續費與速度。</p>
 </div>
 
@@ -533,12 +533,12 @@ return `
 <div class="section">
   <div class="section-title">穩定幣：加密世界的「現金」</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">法幣抵押型</div><div class="card-body">由發行公司持有美元、短期美債等準備金。風險在於準備金是否充足、透明，以及發行商與銀行的風險。</div></div>
-  <div class="card"><div class="card-icon">🔒</div><div class="card-title">加密資產超額抵押型</div><div class="card-body">以超過發行價值的加密資產作為抵押，透過智能合約維持掛鉤。抵押品暴跌時可能觸發大量清算。</div></div>
-  <div class="card"><div class="card-icon">🧮</div><div class="card-title">演算法型</div><div class="card-body">主要靠演算法與套利機制維持價格，沒有足額抵押。2022 年 UST 崩盤後，這類設計被視為高風險。</div></div>
+  <div class="card"><div class="card-title">法幣抵押型</div><div class="card-body">由發行公司持有美元、短期美債等準備金。風險在於準備金是否充足、透明，以及發行商與銀行的風險。</div></div>
+  <div class="card"><div class="card-title">加密資產超額抵押型</div><div class="card-body">以超過發行價值的加密資產作為抵押，透過智能合約維持掛鉤。抵押品暴跌時可能觸發大量清算。</div></div>
+  <div class="card"><div class="card-title">演算法型</div><div class="card-body">主要靠演算法與套利機制維持價格，沒有足額抵押。2022 年 UST 崩盤後，這類設計被視為高風險。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 穩定幣不等於零風險</div>
+  <div class="box-title">穩定幣不等於零風險</div>
   <p>穩定幣「穩定」的是價格目標，不是保證。2022 年 UST 在數天內脫鉤崩盤，連帶引發市場連鎖崩跌；法幣抵押型穩定幣也曾在銀行危機時短暫脫鉤。持有穩定幣時，要了解它的抵押方式與發行商。</p>
 </div>
 
@@ -546,16 +546,16 @@ return `
 <div class="section">
   <div class="section-title">判斷「這是哪一種幣」的五個問題</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>這個代幣的用途是什麼？不持有它，還能使用這個協議嗎？</li>
-  <li><span class="check-icon">✅</span>價值來源是使用需求、協議收入，還是純粹的社群熱度？</li>
-  <li><span class="check-icon">✅</span>代幣分配：團隊與早期投資人占多少？何時解鎖？</li>
-  <li><span class="check-icon">✅</span>項目是否已上線運作、有真實使用者，還是只有白皮書與路線圖？</li>
-  <li><span class="check-icon">✅</span>流動性如何？能在主流交易所以合理價差買賣嗎？</li>
+  <li><span class="check-icon"></span>這個代幣的用途是什麼？不持有它，還能使用這個協議嗎？</li>
+  <li><span class="check-icon"></span>價值來源是使用需求、協議收入，還是純粹的社群熱度？</li>
+  <li><span class="check-icon"></span>代幣分配：團隊與早期投資人占多少？何時解鎖？</li>
+  <li><span class="check-icon"></span>項目是否已上線運作、有真實使用者，還是只有白皮書與路線圖？</li>
+  <li><span class="check-icon"></span>流動性如何？能在主流交易所以合理價差買賣嗎？</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🪙 第二章測驗</span><span class="quiz-title">資產類別</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">資產類別</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 2022 年 UST 崩盤事件，主要反映哪一類穩定幣的風險？</div>
     <div class="quiz-options">
@@ -575,7 +575,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(1)">← 第一章</button>
@@ -590,12 +590,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔐 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>錢包與資產保管<br>誰掌握私鑰，誰就擁有資產</h1>
   <p class="desc">加密資產其實一直都在區塊鏈上，錢包保存的是「控制這些資產的鑰匙」。私鑰與助記詞一旦外洩或遺失，資產就可能永遠失去。這是整套課程最重要的一章之一。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -611,7 +611,7 @@ return `
 </table>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 最重要的一條規則</div>
+  <div class="box-title">最重要的一條規則</div>
   <p>任何人、任何網站、任何「客服」、任何「官方」要你提供助記詞或私鑰，100% 是詐騙。正規錢包與交易所永遠不會向你索取助記詞。</p>
 </div>
 
@@ -628,7 +628,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ FTX 的教訓</div>
+  <div class="box-title">FTX 的教訓</div>
   <p>2022 年大型交易所 FTX 倒閉，客戶資產被挪用，大量用戶無法提領。加密圈常說「Not your keys, not your coins」（不是你的私鑰，就不是你的幣）。長期大額持有時，應考慮自託管或分散保管。</p>
 </div>
 
@@ -636,46 +636,46 @@ return `
 <div class="section">
   <div class="section-title">錢包類型</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🔥</div><div class="card-title">熱錢包</div><div class="card-body">連網的手機 App、瀏覽器擴充錢包。方便日常使用與 DeFi 操作，但較容易受到惡意軟體、釣魚攻擊。</div></div>
-  <div class="card"><div class="card-icon">🧊</div><div class="card-title">冷錢包（硬體錢包）</div><div class="card-body">私鑰保存在離線裝置中，交易需在裝置上實體確認。安全性較高，適合長期大額保管。</div></div>
-  <div class="card"><div class="card-icon">👥</div><div class="card-title">多簽錢包</div><div class="card-body">需要多把私鑰中的幾把共同簽署才能轉帳（例如 3 把中的 2 把），適合大額或團隊資產。</div></div>
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">交易所帳戶</div><div class="card-body">嚴格來說不是錢包，而是交易所欠你的資產。適合交易用途，不適合長期大額存放。</div></div>
+  <div class="card"><div class="card-title">熱錢包</div><div class="card-body">連網的手機 App、瀏覽器擴充錢包。方便日常使用與 DeFi 操作，但較容易受到惡意軟體、釣魚攻擊。</div></div>
+  <div class="card"><div class="card-title">冷錢包（硬體錢包）</div><div class="card-body">私鑰保存在離線裝置中，交易需在裝置上實體確認。安全性較高，適合長期大額保管。</div></div>
+  <div class="card"><div class="card-title">多簽錢包</div><div class="card-body">需要多把私鑰中的幾把共同簽署才能轉帳（例如 3 把中的 2 把），適合大額或團隊資產。</div></div>
+  <div class="card"><div class="card-title">交易所帳戶</div><div class="card-body">嚴格來說不是錢包，而是交易所欠你的資產。適合交易用途，不適合長期大額存放。</div></div>
 </div>
 
 </div>
 <div class="section">
   <div class="section-title">助記詞保管守則</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>抄寫在紙上或刻在金屬板上，存放在安全、防火防水的地方，可考慮分處備份。</li>
-  <li><span class="check-icon">✅</span>不要拍照、不要截圖、不要存在雲端硬碟、記事本 App、Email 或通訊軟體。</li>
-  <li><span class="check-icon">✅</span>只從官方網站或官方授權通路購買硬體錢包，拆封前檢查是否被動過手腳。</li>
-  <li><span class="check-icon">✅</span>新裝置建立錢包時，助記詞應由裝置自己產生，而不是使用別人預先提供的助記詞。</li>
-  <li><span class="check-icon">✅</span>規劃繼承：讓信任的家人知道資產存在與取得方式，但不要讓助記詞輕易被取得。</li>
+  <li><span class="check-icon"></span>抄寫在紙上或刻在金屬板上，存放在安全、防火防水的地方，可考慮分處備份。</li>
+  <li><span class="check-icon"></span>不要拍照、不要截圖、不要存在雲端硬碟、記事本 App、Email 或通訊軟體。</li>
+  <li><span class="check-icon"></span>只從官方網站或官方授權通路購買硬體錢包，拆封前檢查是否被動過手腳。</li>
+  <li><span class="check-icon"></span>新裝置建立錢包時，助記詞應由裝置自己產生，而不是使用別人預先提供的助記詞。</li>
+  <li><span class="check-icon"></span>規劃繼承：讓信任的家人知道資產存在與取得方式，但不要讓助記詞輕易被取得。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">轉帳的實務細節</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🌐 選對網路</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>選對網路</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">同一種幣（例如 USDT）可能存在於多條區塊鏈上。提幣時選擇的網路必須與收款地址支援的網路一致，否則資產可能遺失或需要高額費用救回。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧪 先小額測試</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>先小額測試</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">第一次轉帳到新地址時，先轉一筆小金額確認到帳，再轉剩下的金額。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🔍 核對完整地址</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>核對完整地址</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">不要只看開頭和結尾幾碼（見第九章「地址投毒」）。最好從可信來源複製並逐段核對。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🏷️ Memo／Tag</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>Memo／Tag</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">部分幣種轉入交易所時需要填寫 Memo 或 Tag，漏填可能導致資產無法自動入帳。</p></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔐 第三章測驗</span><span class="quiz-title">錢包與保管</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">錢包與保管</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 自稱交易所客服的人要求你提供助記詞以「協助解凍帳戶」，應該怎麼做？</div>
     <div class="quiz-options">
@@ -695,7 +695,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(2)">← 第二章</button>
@@ -710,12 +710,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏦 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>交易所與交易實務<br>從法幣入金到鏈上操作</h1>
   <p class="desc">大多數人進入加密市場的第一步是交易所。這一章比較中心化交易所與去中心化交易所的差異，並整理出入金、下單、手續費與挑選平台的實務重點。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -738,11 +738,11 @@ return `
 <div class="section">
   <div class="section-title">交易成本</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">💱</div><div class="card-title">交易手續費</div><div class="card-body">CEX 常分為掛單（Maker）與吃單（Taker）費率，掛單提供流動性通常較便宜。</div></div>
-  <div class="card"><div class="card-icon">📤</div><div class="card-title">提幣費</div><div class="card-body">提領到外部錢包時，依幣種與網路收取。不同網路費用差異很大。</div></div>
-  <div class="card"><div class="card-icon">⛽</div><div class="card-title">Gas 費</div><div class="card-body">在鏈上操作（DEX 交易、DeFi）時支付給網路驗證者的費用，網路擁擠時會飆高。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">滑價</div><div class="card-body">成交價與預期價格的差距。流動性低的代幣或大額交易滑價明顯，DEX 可設定滑價容忍度。</div></div>
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">出入金與匯差</div><div class="card-body">法幣入金、出金的手續費，以及買賣穩定幣時的價差。</div></div>
+  <div class="card"><div class="card-title">交易手續費</div><div class="card-body">CEX 常分為掛單（Maker）與吃單（Taker）費率，掛單提供流動性通常較便宜。</div></div>
+  <div class="card"><div class="card-title">提幣費</div><div class="card-body">提領到外部錢包時，依幣種與網路收取。不同網路費用差異很大。</div></div>
+  <div class="card"><div class="card-title">Gas 費</div><div class="card-body">在鏈上操作（DEX 交易、DeFi）時支付給網路驗證者的費用，網路擁擠時會飆高。</div></div>
+  <div class="card"><div class="card-title">滑價</div><div class="card-body">成交價與預期價格的差距。流動性低的代幣或大額交易滑價明顯，DEX 可設定滑價容忍度。</div></div>
+  <div class="card"><div class="card-title">出入金與匯差</div><div class="card-body">法幣入金、出金的手續費，以及買賣穩定幣時的價差。</div></div>
 </div>
 
 </div>
@@ -750,7 +750,7 @@ return `
   <div class="section-title">台灣使用者的實務</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">在台灣，提供虛擬資產服務的業者須依洗錢防制規定向主管機關完成登記，才能合法對台灣用戶提供服務。選擇平台時，可查詢金管會公布的已完成登記業者名單，未登記的境外業者在台招攬可能違法，出問題時也較難求償。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 出入金常見問題</div>
+  <div class="box-title">出入金常見問題</div>
   <p>部分銀行對加密貨幣相關入金較謹慎；經由個人對個人（P2P／OTC）交易購買，可能收到詐騙或洗錢的贓款，導致自己的銀行帳戶被列為警示帳戶。盡量使用合法平台的官方出入金管道。</p>
 </div>
 
@@ -758,33 +758,33 @@ return `
 <div class="section">
   <div class="section-title">挑選交易所的檢查清單</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>是否在主管機關完成登記或取得當地執照？</li>
-  <li><span class="check-icon">✅</span>是否定期公布儲備證明（Proof of Reserves），客戶資產與公司資產是否分離？</li>
-  <li><span class="check-icon">✅</span>安全紀錄：是否曾被駭、如何處理用戶損失？</li>
-  <li><span class="check-icon">✅</span>流動性與幣種：主要交易對成交量是否足夠？</li>
-  <li><span class="check-icon">✅</span>帳戶安全功能：雙重驗證（2FA）、提幣白名單、防釣魚碼、登入通知。</li>
-  <li><span class="check-icon">✅</span>不要把所有資產集中在單一平台，只放交易需要的部分。</li>
+  <li><span class="check-icon"></span>是否在主管機關完成登記或取得當地執照？</li>
+  <li><span class="check-icon"></span>是否定期公布儲備證明（Proof of Reserves），客戶資產與公司資產是否分離？</li>
+  <li><span class="check-icon"></span>安全紀錄：是否曾被駭、如何處理用戶損失？</li>
+  <li><span class="check-icon"></span>流動性與幣種：主要交易對成交量是否足夠？</li>
+  <li><span class="check-icon"></span>帳戶安全功能：雙重驗證（2FA）、提幣白名單、防釣魚碼、登入通知。</li>
+  <li><span class="check-icon"></span>不要把所有資產集中在單一平台，只放交易需要的部分。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">DEX 操作要點</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🔎 確認代幣合約地址</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>確認代幣合約地址</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">任何人都能發行同名代幣。在 DEX 交易前，從官方網站或可信資料站確認代幣的合約地址，不要只看名稱與圖示。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>⚙️ 滑價設定</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>滑價設定</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">滑價容忍度設太高，可能被「三明治攻擊」等交易機器人吃掉價差；設太低則可能交易失敗。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧾 交易前看清簽署內容</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>交易前看清簽署內容</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">錢包跳出的每一個簽署請求都要看懂再確認，尤其是「授權（Approve）」類型（見第九章）。</p></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏦 第四章測驗</span><span class="quiz-title">交易所實務</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">交易所實務</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 在 DEX 交易某個代幣前，最重要的確認步驟是？</div>
     <div class="quiz-options">
@@ -804,7 +804,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(3)">← 第三章</button>
@@ -819,12 +819,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧬 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>DeFi 與鏈上生態<br>沒有銀行的金融服務，也沒有銀行的保護</h1>
   <p class="desc">去中心化金融（DeFi）用智能合約提供交易、借貸、收益等金融服務，任何人只要有錢包就能使用。它帶來創新，也帶來智能合約漏洞、清算與詐騙等獨特風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -839,7 +839,7 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
 <div class="formula">無常損失 = 2√r ÷ (1 + r) − 1（r 為兩資產相對價格變動倍數）
 價格變 2 倍 → 約 −5.7%｜變 4 倍 → 約 −20%</div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 什麼是無常損失</div>
+  <div class="box-title">什麼是無常損失</div>
   <p>提供流動性後，若兩種資產的相對價格大幅變動，你取回的資產價值會低於「單純持有不動」的價值。這段差距就是無常損失。只有在手續費收入大於無常損失時，提供流動性才划算；價格回到原點時損失才會消失，因此稱為「無常」。</p>
 </div>
 
@@ -847,11 +847,11 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
 <div class="section">
   <div class="section-title">DeFi 主要應用</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">借貸協議</div><div class="card-body">存入資產賺利息，或以加密資產抵押借款。抵押品價值跌破門檻時會被自動清算。</div></div>
-  <div class="card"><div class="card-icon">🥩</div><div class="card-title">質押（Staking）</div><div class="card-body">在 PoS 鏈上質押代幣參與驗證，獲得獎勵。有解除質押等待期與罰沒風險。</div></div>
-  <div class="card"><div class="card-icon">💧</div><div class="card-title">流動性質押</div><div class="card-body">質押後取得可交易的憑證代幣，保有流動性，但多了一層合約與脫鉤風險。</div></div>
-  <div class="card"><div class="card-icon">🌉</div><div class="card-title">跨鏈橋</div><div class="card-body">把資產從一條鏈轉移到另一條鏈。跨鏈橋是歷史上被駭金額最大的類別之一。</div></div>
-  <div class="card"><div class="card-icon">🖼️</div><div class="card-title">NFT</div><div class="card-body">不可替代代幣，用於數位收藏、遊戲道具、會員憑證等，流動性與價格波動風險極高。</div></div>
+  <div class="card"><div class="card-title">借貸協議</div><div class="card-body">存入資產賺利息，或以加密資產抵押借款。抵押品價值跌破門檻時會被自動清算。</div></div>
+  <div class="card"><div class="card-title">質押（Staking）</div><div class="card-body">在 PoS 鏈上質押代幣參與驗證，獲得獎勵。有解除質押等待期與罰沒風險。</div></div>
+  <div class="card"><div class="card-title">流動性質押</div><div class="card-body">質押後取得可交易的憑證代幣，保有流動性，但多了一層合約與脫鉤風險。</div></div>
+  <div class="card"><div class="card-title">跨鏈橋</div><div class="card-body">把資產從一條鏈轉移到另一條鏈。跨鏈橋是歷史上被駭金額最大的類別之一。</div></div>
+  <div class="card"><div class="card-title">NFT</div><div class="card-body">不可替代代幣，用於數位收藏、遊戲道具、會員憑證等，流動性與價格波動風險極高。</div></div>
 </div>
 
 </div>
@@ -864,7 +864,7 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
   <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">龐氏結構</div><div class="step-desc">用新進資金支付舊用戶的收益，一旦資金流入停止就崩盤。</div></div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 看到高年化先問來源</div>
+  <div class="box-title">看到高年化先問來源</div>
   <p>如果你說不清楚高收益是從哪裡來，那你很可能就是收益的來源。年化收益越高，越要懷疑背後的風險：合約漏洞、代幣通膨、治理攻擊、團隊捲款。</p>
 </div>
 
@@ -872,17 +872,17 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
 <div class="section">
   <div class="section-title">DeFi 風險清單</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>智能合約漏洞：是否經過審計？審計不代表沒有風險。</li>
-  <li><span class="check-icon">✅</span>預言機風險：價格資料被操縱，可能導致錯誤清算。</li>
-  <li><span class="check-icon">✅</span>管理員權限：團隊是否能升級合約、凍結或轉移資金？</li>
-  <li><span class="check-icon">✅</span>清算風險：抵押率是否保留足夠緩衝？</li>
-  <li><span class="check-icon">✅</span>穩定幣與憑證代幣脫鉤風險。</li>
-  <li><span class="check-icon">✅</span>監管風險：部分服務在不同司法管轄區可能受到限制。</li>
+  <li><span class="check-icon"></span>智能合約漏洞：是否經過審計？審計不代表沒有風險。</li>
+  <li><span class="check-icon"></span>預言機風險：價格資料被操縱，可能導致錯誤清算。</li>
+  <li><span class="check-icon"></span>管理員權限：團隊是否能升級合約、凍結或轉移資金？</li>
+  <li><span class="check-icon"></span>清算風險：抵押率是否保留足夠緩衝？</li>
+  <li><span class="check-icon"></span>穩定幣與憑證代幣脫鉤風險。</li>
+  <li><span class="check-icon"></span>監管風險：部分服務在不同司法管轄區可能受到限制。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧬 第五章測驗</span><span class="quiz-title">DeFi</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">DeFi</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 提供流動性後，兩種資產相對價格大幅變動造成的價值落差，稱為什麼？</div>
     <div class="quiz-options">
@@ -902,7 +902,7 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(4)">← 第四章</button>
@@ -917,12 +917,12 @@ x、y 為池中兩種資產數量，k 在交易前後維持不變（扣除手續
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔭 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>估值與分析方法<br>沒有財報的資產，要怎麼分析</h1>
   <p class="desc">多數加密資產沒有傳統意義的現金流，估值更加困難。這一章整理常用的分析框架：代幣經濟學、市值與完全稀釋估值、鏈上數據、宏觀環境與市場週期。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -951,13 +951,13 @@ return `
 <div class="section">
   <div class="section-title">鏈上數據</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">👥</div><div class="card-title">活躍地址與交易數</div><div class="card-body">反映網路使用程度，但可能被機器人與刷量扭曲。</div></div>
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">交易所流入流出</div><div class="card-body">大量幣流入交易所可能代表賣壓；流出到個人錢包可能代表長期持有意願。</div></div>
-  <div class="card"><div class="card-icon">💰</div><div class="card-title">協議收入與 TVL</div><div class="card-body">DeFi 協議的手續費收入與鎖倉總值（TVL），衡量實際使用規模。</div></div>
-  <div class="card"><div class="card-icon">🐋</div><div class="card-title">大戶持幣分布</div><div class="card-body">觀察前幾大地址持有比例與變化，持幣過度集中代表操控風險。</div></div>
+  <div class="card"><div class="card-title">活躍地址與交易數</div><div class="card-body">反映網路使用程度，但可能被機器人與刷量扭曲。</div></div>
+  <div class="card"><div class="card-title">交易所流入流出</div><div class="card-body">大量幣流入交易所可能代表賣壓；流出到個人錢包可能代表長期持有意願。</div></div>
+  <div class="card"><div class="card-title">協議收入與 TVL</div><div class="card-body">DeFi 協議的手續費收入與鎖倉總值（TVL），衡量實際使用規模。</div></div>
+  <div class="card"><div class="card-title">大戶持幣分布</div><div class="card-body">觀察前幾大地址持有比例與變化，持幣過度集中代表操控風險。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 鏈上數據的限制</div>
+  <div class="box-title">鏈上數據的限制</div>
   <p>同一個人可以有很多地址，交易所錢包也會混合大量用戶資產。鏈上數據適合觀察趨勢與異常，不宜單獨作為買賣依據。</p>
 </div>
 
@@ -965,19 +965,19 @@ return `
 <div class="section">
   <div class="section-title">宏觀環境與資金流</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🏛️ 利率與美元流動性</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>利率與美元流動性</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">加密資產常被視為高風險資產，在寬鬆貨幣環境下較受資金青睞，升息、美元走強時常承壓。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📈 現貨 ETF</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>現貨 ETF</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">美國在 2024 年核准比特幣與以太幣現貨 ETF，讓傳統資金能透過證券帳戶參與，ETF 資金流入流出成為觀察指標之一。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>⚖️ 監管事件</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>監管事件</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">主要國家的監管政策、執法行動，可能在短期內大幅影響市場。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🔁 與美股的相關性</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>與美股的相關性</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">比特幣與科技股在某些時期呈現較高相關性，並非總是「避險資產」。</p></div>
 </div>
 
@@ -986,13 +986,13 @@ return `
   <div class="section-title">市場週期</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">比特幣歷史上常被描述為約四年一次的週期，與減半時間大致對應：減半前後逐步上漲、進入狂熱高峰、之後深度回檔（歷史上從高點回撤超過 70% 的情況多次出現）、再長期盤整。但週期只有少數幾次樣本，市場結構也在改變（ETF、機構參與），不能當作必然規律。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 敘事驅動的市場</div>
+  <div class="box-title">敘事驅動的市場</div>
   <p>加密市場的資金常追逐「敘事」：DeFi、NFT、Layer 2、AI 代幣、迷因幣等輪流成為焦點。敘事能帶動短期漲幅，但多數熱門項目在敘事退潮後大幅下跌。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔭 第六章測驗</span><span class="quiz-title">估值分析</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">估值分析</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 某代幣流通量只占總供給 10%，流通市值 1 億美元，其 FDV 約為多少？</div>
     <div class="quiz-options">
@@ -1012,7 +1012,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(5)">← 第五章</button>
@@ -1027,23 +1027,23 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚡ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>衍生品與槓桿<br>24 小時不休市的高槓桿戰場</h1>
   <p class="desc">加密市場的衍生品交易量往往大於現貨，其中最主要的是永續合約。高槓桿、全年無休、劇烈波動三者疊加，讓強制平倉成為加密市場最常見的虧損來源之一。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">永續合約（Perpetual Futures）</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">♾️</div><div class="card-title">沒有到期日</div><div class="card-body">和傳統期貨不同，永續合約不需要轉倉，可以一直持有。</div></div>
-  <div class="card"><div class="card-icon">💸</div><div class="card-title">資金費率</div><div class="card-body">為了讓合約價格貼近現貨，多空雙方定期互付資金費（許多平台每 8 小時結算一次）。合約價格高於現貨時，多方付給空方；反之空方付給多方。</div></div>
-  <div class="card"><div class="card-icon">🎚️</div><div class="card-title">可選槓桿</div><div class="card-body">平台常提供數倍到數十倍甚至更高的槓桿，槓桿越高，強平價格越接近進場價。</div></div>
+  <div class="card"><div class="card-title">沒有到期日</div><div class="card-body">和傳統期貨不同，永續合約不需要轉倉，可以一直持有。</div></div>
+  <div class="card"><div class="card-title">資金費率</div><div class="card-body">為了讓合約價格貼近現貨，多空雙方定期互付資金費（許多平台每 8 小時結算一次）。合約價格高於現貨時，多方付給空方；反之空方付給多方。</div></div>
+  <div class="card"><div class="card-title">可選槓桿</div><div class="card-body">平台常提供數倍到數十倍甚至更高的槓桿，槓桿越高，強平價格越接近進場價。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 資金費率的意義</div>
+  <div class="box-title">資金費率的意義</div>
   <p>資金費率長期大幅為正，代表市場做多擁擠、多方願意付費持有部位，常被視為情緒過熱的指標；大幅為負則代表空方擁擠。持有部位期間，資金費也是一筆持續的成本或收入。</p>
 </div>
 
@@ -1065,7 +1065,7 @@ return `
 </table>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 連環爆倉</div>
+  <div class="box-title">連環爆倉</div>
   <p>價格急跌時，大量多單被強平、被迫市價賣出，進一步推低價格，觸發更多強平，形成瀑布式下跌（反之亦然）。這類行情常在幾分鐘內完成，而且可能發生在你睡覺的時候。</p>
 </div>
 
@@ -1086,16 +1086,16 @@ return `
 <div class="section">
   <div class="section-title">衍生品使用原則</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>新手不建議使用槓桿；若使用，以低槓桿、小部位開始。</li>
-  <li><span class="check-icon">✅</span>用「停損價」而非「強平價」控制風險，停損應遠在強平價之前觸發。</li>
-  <li><span class="check-icon">✅</span>依停損距離計算部位：可承受虧損 ÷ 停損幅度 = 部位名目金額（概念同期貨課程第七章）。</li>
-  <li><span class="check-icon">✅</span>注意資金費率成本與極端行情時的插針、滑價與平台延遲。</li>
-  <li><span class="check-icon">✅</span>只在受監管或信譽良好的平台交易，了解平台的保險基金與自動減倉機制。</li>
+  <li><span class="check-icon"></span>新手不建議使用槓桿；若使用，以低槓桿、小部位開始。</li>
+  <li><span class="check-icon"></span>用「停損價」而非「強平價」控制風險，停損應遠在強平價之前觸發。</li>
+  <li><span class="check-icon"></span>依停損距離計算部位：可承受虧損 ÷ 停損幅度 = 部位名目金額（概念同期貨課程第七章）。</li>
+  <li><span class="check-icon"></span>注意資金費率成本與極端行情時的插針、滑價與平台延遲。</li>
+  <li><span class="check-icon"></span>只在受監管或信譽良好的平台交易，了解平台的保險基金與自動減倉機制。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚡ 第七章測驗</span><span class="quiz-title">衍生品與槓桿</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">衍生品與槓桿</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 使用 20 倍槓桿做多，粗估價格反向下跌約多少就可能被強制平倉？</div>
     <div class="quiz-options">
@@ -1115,7 +1115,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(6)">← 第六章</button>
@@ -1130,24 +1130,24 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>資金與風險管理<br>能活過熊市的人，才看得到下一次牛市</h1>
   <p class="desc">加密資產歷史上曾多次從高點下跌 70-80% 以上，許多小型代幣甚至直接歸零。在這樣的市場，資金管理比選幣更重要。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">配置原則</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🥧</div><div class="card-title">控制占總資產比例</div><div class="card-body">只投入「即使大幅虧損也不影響生活」的資金。對多數人而言，加密資產適合作為整體資產中的小比例衛星部位。</div></div>
-  <div class="card"><div class="card-icon">🧱</div><div class="card-title">核心與衛星</div><div class="card-body">若參與，可以把較大比例放在流動性高、歷史較長的資產，小比例才分配給高風險的小型代幣。</div></div>
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">保留現金與緊急預備金</div><div class="card-body">不要動用生活費、緊急預備金或借款投資加密資產。</div></div>
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">分散保管</div><div class="card-body">交易所只放交易所需資金，其餘分散保管，避免單一平台風險。</div></div>
+  <div class="card"><div class="card-title">控制占總資產比例</div><div class="card-body">只投入「即使大幅虧損也不影響生活」的資金。對多數人而言，加密資產適合作為整體資產中的小比例衛星部位。</div></div>
+  <div class="card"><div class="card-title">核心與衛星</div><div class="card-body">若參與，可以把較大比例放在流動性高、歷史較長的資產，小比例才分配給高風險的小型代幣。</div></div>
+  <div class="card"><div class="card-title">保留現金與緊急預備金</div><div class="card-body">不要動用生活費、緊急預備金或借款投資加密資產。</div></div>
+  <div class="card"><div class="card-title">分散保管</div><div class="card-body">交易所只放交易所需資金，其餘分散保管，避免單一平台風險。</div></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 回撤的數學</div>
+  <div class="box-title">回撤的數學</div>
   <p>下跌 80% 後，需要上漲 400% 才能回本。加密市場的大幅回撤並不罕見，配置比例應該以「承受得起這樣的回撤」為前提來決定。</p>
 </div>
 
@@ -1173,36 +1173,36 @@ return `
 <div class="section">
   <div class="section-title">交易者的風控規則</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>單筆交易風險不超過總資金 1-2%，並在進場前設定停損。</li>
-  <li><span class="check-icon">✅</span>不追高熱門代幣，尤其是剛上市、流通量低、短期暴漲的項目。</li>
-  <li><span class="check-icon">✅</span>設定單週或單月最大虧損上限，觸及即停止交易。</li>
-  <li><span class="check-icon">✅</span>保留交易紀錄，方便檢討與報稅。</li>
-  <li><span class="check-icon">✅</span>提前規劃獲利了結：例如每漲一倍取回部分本金。</li>
+  <li><span class="check-icon"></span>單筆交易風險不超過總資金 1-2%，並在進場前設定停損。</li>
+  <li><span class="check-icon"></span>不追高熱門代幣，尤其是剛上市、流通量低、短期暴漲的項目。</li>
+  <li><span class="check-icon"></span>設定單週或單月最大虧損上限，觸及即停止交易。</li>
+  <li><span class="check-icon"></span>保留交易紀錄，方便檢討與報稅。</li>
+  <li><span class="check-icon"></span>提前規劃獲利了結：例如每漲一倍取回部分本金。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">心理陷阱</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>😱 FOMO</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>FOMO</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">看到別人大賺而追高，常常買在敘事的尾聲。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💎 盲目長抱（Diamond Hands）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>盲目長抱（Diamond Hands）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">把「不賣」當成信仰，忽略項目基本面已經惡化，抱著小型代幣歸零。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📢 同溫層效應</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>同溫層效應</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">社群媒體與群組充滿看多聲音，容易高估上漲機率、低估風險。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🎰 以小博大</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>以小博大</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">把資金分散在大量小代幣，期待其中一個百倍，結果大多數歸零。</p></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第八章測驗</span><span class="quiz-title">資金管理</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">資金管理</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一項資產下跌 80% 後，需要上漲多少才能回本？</div>
     <div class="quiz-options">
@@ -1222,7 +1222,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
@@ -1237,38 +1237,38 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚨 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>資安與詐騙防範<br>在加密世界，你就是自己的銀行與保全</h1>
   <p class="desc">加密資產被盜或被騙後通常無法追回，詐騙手法也不斷翻新。這一章整理最常見的攻擊與詐騙類型，以及具體的防護措施。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">常見的技術型攻擊</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🎣 釣魚網站</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>釣魚網站</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">仿冒交易所或錢包網站，騙你輸入帳密或助記詞。常透過搜尋廣告、假客服、Email、簡訊散播。對策：用書籤進入官方網站，不點不明連結。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>✍️ 惡意授權（Approve）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>惡意授權（Approve）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">錢包簽署「授權」後，對方合約可以轉走你授權的代幣。很多盜幣事件起因於在假網站點了「領取空投」並簽署授權。對策：看懂每一次簽署內容，定期使用授權管理工具撤銷不用的授權。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>☠️ 地址投毒</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>地址投毒</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">攻擊者用與你常用地址開頭結尾相同的假地址，對你發送小額或零額交易，污染你的交易紀錄，等你下次從紀錄複製錯誤地址。對策：從可信來源複製地址並核對完整內容。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🎁 假空投與惡意代幣</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>假空投與惡意代幣</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">錢包突然收到不明代幣，引導你去網站「兌換」，實際上是要騙授權或助記詞。對策：不理會不明代幣與連結。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📱 SIM 卡挾持</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>SIM 卡挾持</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">詐騙者冒用你的身分申請補發 SIM 卡，攔截簡訊驗證碼登入你的帳戶。對策：使用驗證器 App 或實體安全金鑰，而非只用簡訊驗證。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🦠 惡意軟體</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>惡意軟體</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">剪貼簿竄改程式會把你複製的地址換成攻擊者地址。對策：保持裝置更新，不安裝來路不明的軟體或破解版程式。</p></div>
 </div>
 
@@ -1276,14 +1276,14 @@ return `
 <div class="section">
   <div class="section-title">常見的社交詐騙</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🐷</div><div class="card-title">殺豬盤</div><div class="card-body">透過交友軟體或社群建立感情或信任，再引導投資「穩賺」的平台。平台帳面一直賺錢，想出金時要求繳稅金、保證金，最後全部被騙。</div></div>
-  <div class="card"><div class="card-icon">🎭</div><div class="card-title">冒充名人或官方</div><div class="card-body">假冒知名人士、交易所官方帳號，宣稱「轉 1 個幣回饋 2 個幣」或贈品活動。</div></div>
-  <div class="card"><div class="card-icon">🧑‍🏫</div><div class="card-title">投資群組與帶單老師</div><div class="card-body">承諾高報酬、要求下載特定 App 或轉幣到指定地址。</div></div>
-  <div class="card"><div class="card-icon">🪤</div><div class="card-title">拉地毯（Rug Pull）</div><div class="card-body">項目方發行代幣、炒熱後撤走流動性或拋售持幣，代幣價格瞬間歸零。</div></div>
-  <div class="card"><div class="card-icon">🛟</div><div class="card-title">假冒找回資產服務</div><div class="card-body">受害者被騙後，又遇到「可以幫你追回」的第二次詐騙，要求先付費用。</div></div>
+  <div class="card"><div class="card-title">殺豬盤</div><div class="card-body">透過交友軟體或社群建立感情或信任，再引導投資「穩賺」的平台。平台帳面一直賺錢，想出金時要求繳稅金、保證金，最後全部被騙。</div></div>
+  <div class="card"><div class="card-title">冒充名人或官方</div><div class="card-body">假冒知名人士、交易所官方帳號，宣稱「轉 1 個幣回饋 2 個幣」或贈品活動。</div></div>
+  <div class="card"><div class="card-title">投資群組與帶單老師</div><div class="card-body">承諾高報酬、要求下載特定 App 或轉幣到指定地址。</div></div>
+  <div class="card"><div class="card-title">拉地毯（Rug Pull）</div><div class="card-body">項目方發行代幣、炒熱後撤走流動性或拋售持幣，代幣價格瞬間歸零。</div></div>
+  <div class="card"><div class="card-title">假冒找回資產服務</div><div class="card-body">受害者被騙後，又遇到「可以幫你追回」的第二次詐騙，要求先付費用。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 判斷詐騙的四個訊號</div>
+  <div class="box-title">判斷詐騙的四個訊號</div>
   <p>保證獲利或極高報酬、要求轉幣到個人地址或陌生平台、要求提供助記詞或私鑰、製造急迫感（限時、名額有限）。出現任何一項，就應停止並查證。在台灣可撥打 165 反詐騙諮詢專線。</p>
 </div>
 
@@ -1291,18 +1291,18 @@ return `
 <div class="section">
   <div class="section-title">個人資安清單</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>交易所與 Email 使用獨立、強度高的密碼，搭配密碼管理器。</li>
-  <li><span class="check-icon">✅</span>開啟驗證器 App 或實體安全金鑰作為雙重驗證，不只依賴簡訊。</li>
-  <li><span class="check-icon">✅</span>開啟提幣白名單、防釣魚碼與登入通知。</li>
-  <li><span class="check-icon">✅</span>日常使用的熱錢包只放小額，大額資產放冷錢包或多簽錢包。</li>
-  <li><span class="check-icon">✅</span>用書籤進入官方網站，不點搜尋廣告與私訊連結。</li>
-  <li><span class="check-icon">✅</span>不在公共 Wi-Fi 或他人電腦上操作錢包與交易所。</li>
-  <li><span class="check-icon">✅</span>定期檢查並撤銷不需要的代幣授權。</li>
+  <li><span class="check-icon"></span>交易所與 Email 使用獨立、強度高的密碼，搭配密碼管理器。</li>
+  <li><span class="check-icon"></span>開啟驗證器 App 或實體安全金鑰作為雙重驗證，不只依賴簡訊。</li>
+  <li><span class="check-icon"></span>開啟提幣白名單、防釣魚碼與登入通知。</li>
+  <li><span class="check-icon"></span>日常使用的熱錢包只放小額，大額資產放冷錢包或多簽錢包。</li>
+  <li><span class="check-icon"></span>用書籤進入官方網站，不點搜尋廣告與私訊連結。</li>
+  <li><span class="check-icon"></span>不在公共 Wi-Fi 或他人電腦上操作錢包與交易所。</li>
+  <li><span class="check-icon"></span>定期檢查並撤銷不需要的代幣授權。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚨 第九章測驗</span><span class="quiz-title">資安與詐騙</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">資安與詐騙</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 錢包裡出現不明代幣，附上「點此兌換」的網址，應該怎麼做？</div>
     <div class="quiz-options">
@@ -1322,7 +1322,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
@@ -1337,24 +1337,24 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>法規、稅務與總複習<br>合規是長期參與的基本功</h1>
   <p class="desc">加密資產的監管在全球快速演變。這一章簡要整理台灣的監管方向與稅務觀念，並提供一份完整的參與前檢查表。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">台灣監管現況（概要）</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏛️</div><div class="card-title">主管機關</div><div class="card-body">金管會為虛擬資產服務業的洗錢防制主管機關，並持續推動相關專法，監管方向包括業者登記、客戶資產保護、資訊揭露等。</div></div>
-  <div class="card"><div class="card-icon">📝</div><div class="card-title">業者登記制</div><div class="card-body">提供虛擬資產服務的業者須完成洗錢防制登記。依修正後的洗錢防制法，未完成登記而在台提供服務可能有刑事責任。</div></div>
-  <div class="card"><div class="card-icon">🪪</div><div class="card-title">KYC 與旅行規則</div><div class="card-body">合法平台會要求實名驗證，並在一定條件下傳遞轉帳雙方資訊，以符合洗錢防制要求。</div></div>
-  <div class="card"><div class="card-icon">⚠️</div><div class="card-title">高風險提醒</div><div class="card-body">主管機關多次提醒虛擬資產價格波動大、不受存款保險保障，投資人應自行評估風險。</div></div>
+  <div class="card"><div class="card-title">主管機關</div><div class="card-body">金管會為虛擬資產服務業的洗錢防制主管機關，並持續推動相關專法，監管方向包括業者登記、客戶資產保護、資訊揭露等。</div></div>
+  <div class="card"><div class="card-title">業者登記制</div><div class="card-body">提供虛擬資產服務的業者須完成洗錢防制登記。依修正後的洗錢防制法，未完成登記而在台提供服務可能有刑事責任。</div></div>
+  <div class="card"><div class="card-title">KYC 與旅行規則</div><div class="card-body">合法平台會要求實名驗證，並在一定條件下傳遞轉帳雙方資訊，以符合洗錢防制要求。</div></div>
+  <div class="card"><div class="card-title">高風險提醒</div><div class="card-body">主管機關多次提醒虛擬資產價格波動大、不受存款保險保障，投資人應自行評估風險。</div></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 以最新公告為準</div>
+  <div class="box-title">以最新公告為準</div>
   <p>虛擬資產相關法規正在快速發展，專法立法進度、登記業者名單與規範內容可能隨時更新。上述內容依 2026 年中以前的資訊整理，參與前請查閱金管會最新公告。</p>
 </div>
 
@@ -1363,30 +1363,30 @@ return `
   <div class="section-title">稅務觀念</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">目前台灣對加密資產沒有專門的稅法，但這不代表獲利一定免稅。個人買賣加密資產的獲利，可能依現行所得稅法規定被視為所得課稅；境外交易所的所得也可能涉及海外所得相關規定。實際適用方式請諮詢會計師或向國稅局確認。</p>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>保留每一筆買賣、轉帳、出入金的紀錄與截圖，包括日期、數量、價格與手續費。</li>
-  <li><span class="check-icon">✅</span>保存交易所匯出的對帳單，平台倒閉後可能無法再取得。</li>
-  <li><span class="check-icon">✅</span>金額較大或有境外收入時，及早諮詢專業稅務人士。</li>
+  <li><span class="check-icon"></span>保留每一筆買賣、轉帳、出入金的紀錄與截圖，包括日期、數量、價格與手續費。</li>
+  <li><span class="check-icon"></span>保存交易所匯出的對帳單，平台倒閉後可能無法再取得。</li>
+  <li><span class="check-icon"></span>金額較大或有境外收入時，及早諮詢專業稅務人士。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">參與加密市場前的檢查表</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>我投入的是「即使大幅虧損也不影響生活」的資金，並已設定占總資產的上限。</li>
-  <li><span class="check-icon">✅</span>我知道自己買的資產屬於哪一類、價值來源與主要風險是什麼。</li>
-  <li><span class="check-icon">✅</span>我使用已完成登記的平台，並開啟雙重驗證、提幣白名單等安全功能。</li>
-  <li><span class="check-icon">✅</span>我懂得助記詞的意義，並以離線方式妥善保管；從不向任何人提供。</li>
-  <li><span class="check-icon">✅</span>轉帳時確認網路、完整地址與 Memo，並先小額測試。</li>
-  <li><span class="check-icon">✅</span>若使用 DeFi，我清楚收益來源，並會定期撤銷不需要的授權。</li>
-  <li><span class="check-icon">✅</span>若使用槓桿，我以低槓桿、小部位操作，停損遠在強平價之前。</li>
-  <li><span class="check-icon">✅</span>我保留完整交易紀錄，了解可能的稅務義務。</li>
+  <li><span class="check-icon"></span>我投入的是「即使大幅虧損也不影響生活」的資金，並已設定占總資產的上限。</li>
+  <li><span class="check-icon"></span>我知道自己買的資產屬於哪一類、價值來源與主要風險是什麼。</li>
+  <li><span class="check-icon"></span>我使用已完成登記的平台，並開啟雙重驗證、提幣白名單等安全功能。</li>
+  <li><span class="check-icon"></span>我懂得助記詞的意義，並以離線方式妥善保管；從不向任何人提供。</li>
+  <li><span class="check-icon"></span>轉帳時確認網路、完整地址與 Memo，並先小額測試。</li>
+  <li><span class="check-icon"></span>若使用 DeFi，我清楚收益來源，並會定期撤銷不需要的授權。</li>
+  <li><span class="check-icon"></span>若使用槓桿，我以低槓桿、小部位操作，停損遠在強平價之前。</li>
+  <li><span class="check-icon"></span>我保留完整交易紀錄，了解可能的稅務義務。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">全課程總複習</div>
 <div class="quiz-card" style="margin-top:0;">
-  <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">加密貨幣總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">加密貨幣總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「Not your keys, not your coins」這句話主要提醒什麼？</div>
     <div class="quiz-options">
@@ -1433,16 +1433,16 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 </div>
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容為個人學習用的加密資產知識整理，不構成對任何虛擬資產、代幣、平台或金融商品的投資建議，亦不保證任何報酬。加密資產價格波動劇烈，可能大幅下跌或歸零，且不受存款保險保障；交易所倒閉、駭客攻擊、智能合約漏洞與詐騙可能造成無法追回的損失。文中提及的資產與平台僅為說明用途，不代表推薦。市場、法規與稅務資訊依 2026 年中以前的資料整理，可能已有變動，請以金管會、財政部等主管機關最新公告為準，必要時諮詢專業人士。
+ 免責聲明：本課程內容為個人學習用的加密資產知識整理，不構成對任何虛擬資產、代幣、平台或金融商品的投資建議，亦不保證任何報酬。加密資產價格波動劇烈，可能大幅下跌或歸零，且不受存款保險保障；交易所倒閉、駭客攻擊、智能合約漏洞與詐騙可能造成無法追回的損失。文中提及的資產與平台僅為說明用途，不代表推薦。市場、法規與稅務資訊依 2026 年中以前的資料整理，可能已有變動，請以金管會、財政部等主管機關最新公告為準，必要時諮詢專業人士。
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

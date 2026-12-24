@@ -176,7 +176,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
 </div>
 
 <div id="nav">
-  <div class="nav-logo">⚙️ GAS × LINE@</div>
+  <div class="nav-logo">GAS × LINE@</div>
   <div class="nav-tabs" id="nav-tabs">
     <button class="ntab on" onclick="showHome()">總覽</button>
   </div>
@@ -186,7 +186,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
 <div id="home-page">
 <div class="hero">
   <div>
-    <div class="hero-badge">🔧 Google Apps Script × LINE Messaging API</div>
+    <div class="hero-badge">Google Apps Script × LINE Messaging API</div>
     <h1>十大功能系統<br><span class="grad">完全實作手冊</span></h1>
     <p class="hero-sub">從 Webhook 設定到 GAS 程式碼，每個系統都有完整架構圖、逐步教學和可直接使用的程式碼。</p>
     <div class="stat-row">
@@ -211,7 +211,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
 // ============================================================
 const systems = [
 {
-  id:1, icon:'🗓️', color:'#818CF8', bg:'rgba(79,70,229,.15)',
+  id:1, icon:'', color:'#818CF8', bg:'rgba(79,70,229,.15)',
   name:'自動預約管理系統',
   short:'LINE訊息預約 → Sheet記錄 → 自動確認+提醒',
   tags:['t-blue','t-cyan','t-green'],tagNames:['預約管理','自動回覆','定時提醒'],
@@ -250,14 +250,14 @@ function doPost(e) {
     <span class="k">const</span> [_, date, time, service] = match;
     saveBooking(userId, date, time, service);
     replyMessage(replyToken,
-      <span class="s">\`✅ 預約成功！\n📅 日期：\${date}\n⏰ 時間：\${time}\n💇 服務：\${service}\n\n如需取消請回覆「取消預約」\`</span>
+      <span class="s">\`預約成功！\n日期：\${date}\n時間：\${time}\n服務：\${service}\n\n如需取消請回覆「取消預約」\`</span>
     );
   } <span class="k">else if</span> (text === <span class="s">'取消預約'</span>) {
     cancelLatestBooking(userId);
     replyMessage(replyToken, <span class="s">'已取消您最近一筆預約。'</span>);
   } <span class="k">else</span> {
     replyMessage(replyToken,
-      <span class="s">'📋 預約格式：\\n預約 月/日 時間 服務項目\\n例：預約 12/25 14:00 剪髮'</span>
+      <span class="s">'預約格式：\\n預約 月/日 時間 服務項目\\n例：預約 12/25 14:00 剪髮'</span>
     );
   }
 }
@@ -277,7 +277,7 @@ function doPost(e) {
   rows.forEach(row => {
     <span class="k">if</span> (row[<span class="n">2</span>] === tomorrow && row[<span class="n">5</span>] === <span class="s">'已確認'</span>) {
       pushMessage(row[<span class="n">1</span>], <span class="c">// userId</span>
-        <span class="s">\`⏰ 明日預約提醒\n📅 \${row[2]} \${row[3]}\n💇 \${row[4]}\n請準時到場，謝謝！\`</span>
+        <span class="s">\`明日預約提醒\n\${row[2]} \${row[3]}\n\${row[4]}\n請準時到場，謝謝！\`</span>
       );
     }
   });
@@ -301,7 +301,7 @@ function doPost(e) {
   tips:['LINE@ 免費方案每月 500 則 Push 訊息，超過需升級', '可加入 Flex Message 做出漂亮的預約確認卡片', '建議加「查詢預約」指令讓用戶自助查看']
 },
 {
-  id:2, icon:'🤖', color:'#06B6D4', bg:'rgba(6,182,212,.15)',
+  id:2, icon:'', color:'#06B6D4', bg:'rgba(6,182,212,.15)',
   name:'FAQ 智能客服機器人',
   short:'關鍵字比對 → 自動回覆 → 轉人工',
   tags:['t-cyan','t-blue'],tagNames:['客服自動化','關鍵字比對'],
@@ -337,10 +337,10 @@ function doPost(e) {
   } <span class="k">else</span> {
     <span class="c">// 推送給管理員</span>
     pushMessage(ADMIN_USER_ID,
-      <span class="s">\`🔔 客服待處理\\n用戶：\${userId}\\n問題：\${text}\`</span>
+      <span class="s">\`客服待處理\\n用戶：\${userId}\\n問題：\${text}\`</span>
     );
     replyMessage(event.replyToken,
-      <span class="s">'感謝您的提問！客服人員將於10分鐘內回覆您 🙏'</span>
+      <span class="s">'感謝您的提問！客服人員將於10分鐘內回覆您'</span>
     );
   }
 }
@@ -384,7 +384,7 @@ function doPost(e) {
   tips:['FAQ Sheet 不限筆數，GAS Cache 讓每次查詢只需毫秒', '可設計「0 人工客服」的快捷指令', '建議在 Sheet 記錄每個問題的觸發次數，找出最常見問題優化答案']
 },
 {
-  id:3, icon:'📦', color:'#10B981', bg:'rgba(16,185,129,.15)',
+  id:3, icon:'', color:'#10B981', bg:'rgba(16,185,129,.15)',
   name:'訂單狀態查詢系統',
   short:'用戶輸入訂單號 → GAS查Sheet → 回覆狀態',
   tags:['t-green','t-blue'],tagNames:['訂單管理','即時查詢'],
@@ -423,13 +423,13 @@ function doPost(e) {
 
 <span class="f">function</span> <span class="n">formatOrderStatus</span>(order) {
   <span class="k">const</span> <span class="v">statusMap</span> = {
-    <span class="s">'待付款'</span>: <span class="s">'💳 等待付款中'</span>,
-    <span class="s">'備貨中'</span>: <span class="s">'📦 備貨中'</span>,
-    <span class="s">'配送中'</span>: <span class="s">'🚚 配送中'</span>,
-    <span class="s">'已送達'</span>: <span class="s">'✅ 已送達'</span>,
-    <span class="s">'退款中'</span>: <span class="s">'🔄 退款處理中'</span>
+    <span class="s">'待付款'</span>: <span class="s">'等待付款中'</span>,
+    <span class="s">'備貨中'</span>: <span class="s">'備貨中'</span>,
+    <span class="s">'配送中'</span>: <span class="s">'配送中'</span>,
+    <span class="s">'已送達'</span>: <span class="s">'已送達'</span>,
+    <span class="s">'退款中'</span>: <span class="s">'退款處理中'</span>
   };
-  <span class="k">return</span> <span class="s">\`📋 訂單查詢結果
+  <span class="k">return</span> <span class="s">\`訂單查詢結果
 ─────────────
 訂單：\${order.id}
 狀態：\${statusMap[order.status] || order.status}
@@ -452,13 +452,13 @@ function doPost(e) {
   <span class="k">const</span> [orderId,userId,,,,status] = data;
 
   pushMessage(userId,
-    <span class="s">\`🔔 訂單狀態更新\n訂單 \${orderId} 狀態已更新為：\${status}\n輸入訂單號可查看完整資訊\`</span>
+    <span class="s">\`訂單狀態更新\n訂單 \${orderId} 狀態已更新為：\${status}\n輸入訂單號可查看完整資訊\`</span>
   );
 }`,
   tips:['onEdit 觸發器需手動在GAS設定，不是 Webhook', '可加入 Flex Message 做出進度條樣式的狀態卡片', '訂單號建議用正則驗證，防止注入攻擊']
 },
 {
-  id:4, icon:'📢', color:'#F59E0B', bg:'rgba(245,158,11,.15)',
+  id:4, icon:'', color:'#F59E0B', bg:'rgba(245,158,11,.15)',
   name:'定時群發推播系統',
   short:'排程內容 → Sheet → 每日自動推全體',
   tags:['t-yellow','t-blue'],tagNames:['定時推播','行銷自動化'],
@@ -520,7 +520,7 @@ function doPost(e) {
   tips:['免費方案 Broadcast 每月500則，超過按則計費', 'GAS 觸發器最短可設每分鐘執行（但建議每小時即可）', '可在 Sheet 加入 A/B 測試欄位，比較不同訊息開信率']
 },
 {
-  id:5, icon:'📊', color:'#818CF8', bg:'rgba(79,70,229,.15)',
+  id:5, icon:'', color:'#818CF8', bg:'rgba(79,70,229,.15)',
   name:'表單填寫即時通知系統',
   short:'Google表單提交 → GAS解析 → LINE即時通知',
   tags:['t-blue','t-green'],tagNames:['表單整合','即時通知'],
@@ -540,7 +540,7 @@ function doPost(e) {
   <span class="k">const</span> <span class="v">data</span> = e.namedValues;
 
   <span class="c">// 格式化通知訊息</span>
-  <span class="k">let</span> <span class="v">msg</span> = <span class="s">\`📩 新表單提交 \${new Date().toLocaleString('zh-TW')}\\n${'─'.repeat(20)}\\n\`</span>;
+  <span class="k">let</span> <span class="v">msg</span> = <span class="s">\`新表單提交 \${new Date().toLocaleString('zh-TW')}\\n${'─'.repeat(20)}\\n\`</span>;
 
   Object.entries(data).forEach(([key, val]) => {
     msg += <span class="s">\`▸ \${key}：\${val[0]}\\n\`</span>;
@@ -562,7 +562,7 @@ function doPost(e) {
   tips:['onFormSubmit 是最穩定的觸發方式，不耗費 Webhook 配額', '可加入 Google Sheets 的 APPROVED/REJECTED 欄位，審核後自動回通知申請者', '搭配 GAS sendEmail 可同時發 LINE + Email 雙通知']
 },
 {
-  id:6, icon:'💎', color:'#EC4899', bg:'rgba(236,72,153,.15)',
+  id:6, icon:'', color:'#EC4899', bg:'rgba(236,72,153,.15)',
   name:'會員點數獎勵系統',
   short:'消費記點 → 查點 → 兌換 → Sheet記錄',
   tags:['t-pink','t-cyan','t-green'],tagNames:['會員管理','點數系統','忠誠計畫'],
@@ -586,10 +586,10 @@ function doPost(e) {
   <span class="k">if</span> (text === <span class="s">'我的點數'</span>) {
     <span class="k">const</span> <span class="v">member</span> = getMember(userId);
     <span class="k">if</span> (!member) {
-      replyMessage(event.replyToken, <span class="s">'您尚未加入會員，回覆「加入會員」開始使用 🎁'</span>);
+      replyMessage(event.replyToken, <span class="s">'您尚未加入會員，回覆「加入會員」開始使用'</span>);
       <span class="k">return</span>;
     }
-    <span class="k">const</span> <span class="v">levelEmoji</span> = {<span class="s">'一般'</span>:<span class="s">'⚪'</span>,<span class="s">'銀卡'</span>:<span class="s">'🥈'</span>,<span class="s">'金卡'</span>:<span class="s">'🥇'</span>,<span class="s">'白金'</span>:<span class="s">'💎'</span>};
+    <span class="k">const</span> <span class="v">levelEmoji</span> = {<span class="s">'一般'</span>:<span class="s">''</span>,<span class="s">'銀卡'</span>:<span class="s">''</span>,<span class="s">'金卡'</span>:<span class="s">''</span>,<span class="s">'白金'</span>:<span class="s">''</span>};
     replyMessage(event.replyToken,
       <span class="s">\`\${levelEmoji[member.level]} \${member.name} 的會員資訊
 ─────────────
@@ -603,7 +603,7 @@ function doPost(e) {
 
   } <span class="k">else if</span> (text === <span class="s">'兌換'</span>) {
     <span class="k">const</span> <span class="v">options</span> = getRedeemOptions();
-    <span class="k">const</span> <span class="v">msg</span> = <span class="s">'🎁 點數兌換選項：\\n'</span> +
+    <span class="k">const</span> <span class="v">msg</span> = <span class="s">'點數兌換選項：\\n'</span> +
       options.map((o,i) => <span class="s">\`\${i+1}. \${o.name}（\${o.points}點）\`</span>).join(<span class="s">'\\n'</span>) +
       <span class="s">'\\n\\n回覆「兌換 數字」進行兌換\\n例：兌換 1'</span>;
     replyMessage(event.replyToken, msg);
@@ -622,12 +622,12 @@ function doPost(e) {
   member.totalPoints += pts;
   updateMember(member);
   checkLevelUpgrade(member);
-  pushMessage(userId, <span class="s">\`🎉 消費 NT$\${amount} 獲得 \${pts} 點！\\n目前可用點數：\${member.points} 點\`</span>);
+  pushMessage(userId, <span class="s">\`消費 NT$\${amount} 獲得 \${pts} 點！\\n目前可用點數：\${member.points} 點\`</span>);
 }`,
   tips:['Rich Menu 設定需在 LINE Developers Console 上傳圖片並設定 Action', '可加入「推薦朋友」加點功能，做口碑行銷', '點數到期提醒用定時觸發器，每月1日掃描即將過期點數']
 },
 {
-  id:7, icon:'⏱️', color:'#10B981', bg:'rgba(16,185,129,.15)',
+  id:7, icon:'', color:'#10B981', bg:'rgba(16,185,129,.15)',
   name:'員工打卡出勤系統',
   short:'LINE打卡 → GPS定位 → Sheet記錄 → 月報',
   tags:['t-green','t-blue','t-yellow'],tagNames:['出勤管理','GPS定位','自動報表'],
@@ -656,13 +656,13 @@ function doPost(e) {
 
     <span class="k">if</span> (dist > <span class="n">200</span>) {
       replyMessage(event.replyToken,
-        <span class="s">\`⚠️ 打卡失敗\\n您距離公司 \${Math.round(dist)} 公尺\\n請在公司範圍內（200公尺）打卡\`</span>);
+        <span class="s">\`打卡失敗\\n您距離公司 \${Math.round(dist)} 公尺\\n請在公司範圍內（200公尺）打卡\`</span>);
       <span class="k">return</span>;
     }
 
     <span class="k">const</span> <span class="v">result</span> = recordAttendance(userId, latitude, longitude);
     replyMessage(event.replyToken,
-      <span class="s">\`✅ \${result.type}打卡成功\\n⏰ \${result.time}\\n\${result.type==='下班'?'今日工時：'+result.hours+'小時':''}\`</span>
+      <span class="s">\`\${result.type}打卡成功\\n\${result.time}\\n\${result.type==='下班'?'今日工時：'+result.hours+'小時':''}\`</span>
     );
   }
 }
@@ -684,7 +684,7 @@ function doPost(e) {
 // CREATIVE SYSTEMS
 // ============================================================
 {
-  id:8, icon:'🧠', color:'#F59E0B', bg:'rgba(245,158,11,.15)',
+  id:8, icon:'', color:'#F59E0B', bg:'rgba(245,158,11,.15)',
   name:'AI個人化知識訂閱機器人',
   short:'用戶選主題標籤 → AI每日生成 → 付費推播',
   tags:['t-yellow','t-pink','t-blue'],tagNames:['AI生成','訂閱制','付費內容'],
@@ -710,7 +710,7 @@ function doPost(e) {
   members.forEach(member => {
     <span class="k">const</span> <span class="v">content</span> = generateContent(member.tags);
     pushMessage(member.userId,
-      <span class="s">\`☀️ 今日知識卡片\\n標籤：\${member.tags.join(' ')}\\n─────────────\\n\${content}\\n─────────────\\n💡 喜歡請分享給朋友！\`</span>
+      <span class="s">\`今日知識卡片\\n標籤：\${member.tags.join(' ')}\\n─────────────\\n\${content}\\n─────────────\\n喜歡請分享給朋友！\`</span>
     );
   });
 }
@@ -719,9 +719,9 @@ function doPost(e) {
   <span class="k">const</span> <span class="v">tagStr</span> = tags.join(<span class="s">'、'</span>);
   <span class="k">const</span> <span class="v">prompt</span> = <span class="s">\`你是知識卡片編輯。針對以下主題生成今日知識：【\${tagStr}】
 格式：
-📌 核心概念：（1-2句）
-🔍 真實案例：（1句，含數字）
-✅ 今日行動：（1個具體建議）
+核心概念：（1-2句）
+真實案例：（1句，含數字）
+今日行動：（1個具體建議）
 總字數100字以內，繁體中文，不用markdown。\`</span>;
 
   <span class="k">const</span> <span class="v">res</span> = UrlFetchApp.fetch(
@@ -750,7 +750,7 @@ function doPost(e) {
   } <span class="k">else if</span> (text === <span class="s">'我的訂閱'</span>) {
     <span class="k">const</span> <span class="v">sub</span> = getSubscription(event.source.userId);
     replyMessage(event.replyToken,
-      sub ? <span class="s">\`📚 您的訂閱主題：\${sub.tags.join(' ')}\n到期：\${sub.expiry}\`</span>
+      sub ? <span class="s">\`您的訂閱主題：\${sub.tags.join(' ')}\n到期：\${sub.expiry}\`</span>
           : <span class="s">'您尚未訂閱，回覆「訂閱」開始使用'</span>
     );
   }
@@ -766,7 +766,7 @@ function doPost(e) {
   }
 },
 {
-  id:9, icon:'⚡', color:'#EF4444', bg:'rgba(239,68,68,.15)',
+  id:9, icon:'', color:'#EF4444', bg:'rgba(239,68,68,.15)',
   name:'限時秒殺競價機器人',
   short:'商家開場→倒數推播→用戶出價→自動結標',
   tags:['t-red','t-yellow','t-cyan'],tagNames:['電商競價','限時活動','自動結標'],
@@ -811,12 +811,12 @@ function doPost(e) {
 
   <span class="c">// 回覆出價者</span>
   replyMessage(event.replyToken,
-    <span class="s">\`✅ 出價成功！您的出價：NT$\${amount}\n截止時間：\${active.endTime}\`</span>
+    <span class="s">\`出價成功！您的出價：NT$\${amount}\n截止時間：\${active.endTime}\`</span>
   );
 
   <span class="c">// 廣播給所有粉絲（製造緊張感）</span>
   broadcastToAll(
-    <span class="s">\`🔥 競標更新！\n商品：\${active.name}\n目前最高：NT$\${amount}\n截止：\${active.endTime}\n\n👆 回覆「出價 金額」搶標！\`</span>
+    <span class="s">\`競標更新！\n商品：\${active.name}\n目前最高：NT$\${amount}\n截止：\${active.endTime}\n\n回覆「出價 金額」搶標！\`</span>
   );
 }
 
@@ -828,11 +828,11 @@ function doPost(e) {
     <span class="k">if</span> (winner) {
       <span class="c">// 通知得標者</span>
       pushMessage(winner.userId,
-        <span class="s">\`🎉 恭喜！您以 NT$\${winner.amount} 得標！\n商品：\${auction.name}\n請於24小時內完成付款：\${PAYMENT_URL}?id=\${auction.id}\`</span>
+        <span class="s">\`恭喜！您以 NT$\${winner.amount} 得標！\n商品：\${auction.name}\n請於24小時內完成付款：\${PAYMENT_URL}?id=\${auction.id}\`</span>
       );
       <span class="c">// 廣播結果</span>
       broadcastToAll(
-        <span class="s">\`🏆 競標結束！\n商品：\${auction.name}\n得標金額：NT$\${winner.amount}\n感謝所有參與者！\`</span>
+        <span class="s">\`競標結束！\n商品：\${auction.name}\n得標金額：NT$\${winner.amount}\n感謝所有參與者！\`</span>
       );
     }
     updateAuctionStatus(auction.id, <span class="s">'已結標'</span>);
@@ -849,7 +849,7 @@ function doPost(e) {
   }
 },
 {
-  id:10, icon:'🐾', color:'#10B981', bg:'rgba(16,185,129,.15)',
+  id:10, icon:'', color:'#10B981', bg:'rgba(16,185,129,.15)',
   name:'寵物健康管家機器人',
   short:'記錄健康 → 自動提醒 → AI分析 → 月報',
   tags:['t-green','t-yellow','t-pink'],tagNames:['寵物市場','訂閱SaaS','AI分析'],
@@ -899,13 +899,13 @@ function doPost(e) {
   <span class="c">// 嘔吐異常提醒</span>
   <span class="k">if</span> (matched.type === <span class="s">'嘔吐'</span>) {
     replyMessage(event.replyToken,
-      <span class="s">\`已記錄 \${pet.name} 嘔吐事件 😟\n如頻繁發生建議就醫。\n輸入「月報」可查看近期健康趨勢。\`</span>
+      <span class="s">\`已記錄 \${pet.name} 嘔吐事件 \n如頻繁發生建議就醫。\n輸入「月報」可查看近期健康趨勢。\`</span>
     );
     <span class="k">return</span>;
   }
 
   replyMessage(event.replyToken,
-    <span class="s">\`✅ 已記錄 \${pet.name} - \${matched.type}：\${value}\n📅 \${new Date().toLocaleString('zh-TW')}\`</span>
+    <span class="s">\`已記錄 \${pet.name} - \${matched.type}：\${value}\n\${new Date().toLocaleString('zh-TW')}\`</span>
   );
 }
 
@@ -921,7 +921,7 @@ function doPost(e) {
 
   <span class="k">const</span> <span class="v">report</span> = callOpenAI(prompt);
   replyMessage(replyToken,
-    <span class="s">\`🐾 \${records[0].petName} 的月度健康報告\\n─────────────\\n\${report}\\n─────────────\\n完整數據請升級進階方案查看PDF報告\`</span>
+    <span class="s">\`\${records[0].petName} 的月度健康報告\\n─────────────\\n\${report}\\n─────────────\\n完整數據請升級進階方案查看PDF報告\`</span>
   );
 }`,
   tips:['台灣寵物市場規模超過 500 億，飼主付費意願高', '可加入「照片記錄」功能，接收寵物照片自動分類存入 Google Drive', '獸醫診所合作模式：診所向你購買授權，提供給客戶使用'],
@@ -945,7 +945,7 @@ function renderIndex() {
     <div class="idx-card ${s.creative?'creative':''}" onclick="showSystem(${s.id})">
       <div class="idx-icon" style="background:${s.bg}">${s.icon}</div>
       <div>
-        <div class="idx-n">系統 ${String(s.id).padStart(2,'0')} ${s.creative?'<span class="creative-tag">💡 創意變現</span>':''}</div>
+        <div class="idx-n">系統 ${String(s.id).padStart(2,'0')} ${s.creative?'<span class="creative-tag">創意變現</span>':''}</div>
         <div class="idx-t">${s.name}</div>
         <div class="idx-d">${s.short}</div>
       </div>
@@ -971,7 +971,7 @@ function showSystem(id) {
       <div class="sys-hero">
         <div class="sys-hero-bg">${s.icon}</div>
         <div class="sys-badge" style="background:${s.bg};color:${s.color}">
-          系統 ${String(s.id).padStart(2,'0')} ${s.creative?'｜💡 創意變現':''}
+          系統 ${String(s.id).padStart(2,'0')} ${s.creative?'｜創意變現':''}
         </div>
         <div class="sys-h1">${s.name}</div>
         <div class="sys-sub">${s.desc}</div>
@@ -1026,7 +1026,7 @@ function showSystem(id) {
       <div class="sec">
         <div class="sec-title">關鍵提醒</div>
         <div class="box box-tip">
-          <div class="box-title">💡 實作注意事項</div>
+          <div class="box-title">實作注意事項</div>
           <ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
         </div>
       </div>
@@ -1036,7 +1036,7 @@ function showSystem(id) {
       <div class="sec">
         <div class="sec-title">商業模式分析</div>
         <div class="profit-card">
-          <div class="profit-title">💰 獲利潛力評估</div>
+          <div class="profit-title">獲利潛力評估</div>
           <div class="profit-grid">
             <div class="profit-item"><div class="profit-num" style="font-size:14px">${s.profit.model}</div><div class="profit-label">商業模式</div></div>
             <div class="profit-item"><div class="profit-num" style="font-size:13px">${s.profit.price}</div><div class="profit-label">定價策略</div></div>
@@ -1044,11 +1044,11 @@ function showSystem(id) {
             <div class="profit-item"><div class="profit-num" style="font-size:13px">${s.profit.revenue}</div><div class="profit-label">收入潛力</div></div>
           </div>
           <div class="box box-warn" style="margin-top:16px;">
-            <div class="box-title">🎯 目標客群</div>
+            <div class="box-title">目標客群</div>
             <p>${s.profit.target}</p>
           </div>
           <div class="box box-ok" style="margin-top:8px;">
-            <div class="box-title">🔒 競爭護城河</div>
+            <div class="box-title">競爭護城河</div>
             <p>${s.profit.moat}</p>
           </div>
         </div>

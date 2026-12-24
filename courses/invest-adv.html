@@ -222,7 +222,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🌲 投資高級課程</div>
+    <div class="sidebar-logo">投資高級課程</div>
     <div class="sidebar-title">投資高級課程<br>從分析師思維到組合管理思維</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -251,17 +251,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'從分析師思維到組合管理思維', icon:'🗺️', time:'6 分鐘', level:'高級', content: renderCh0 },
-  { id:1, title:'技術分析高階', subtitle:'動能指標RSI/MACD/KD、多時間框架分析', icon:'📡', time:'24 分鐘', level:'高級', content: renderCh1 },
-  { id:2, title:'現代投資組合理論', subtitle:'效率前緣、相關係數、Beta與Alpha', icon:'🎯', time:'20 分鐘', level:'高級', content: renderCh2 },
-  { id:3, title:'進階總體經濟', subtitle:'殖利率曲線、信用利差、跨資產連動', icon:'📊', time:'18 分鐘', level:'高級', content: renderCh3 },
-  { id:4, title:'另類投資概觀', subtitle:'REITs深度、商品、私募股權與避險基金', icon:'🗝️', time:'16 分鐘', level:'高級', content: renderCh4 },
-  { id:5, title:'衍生品作為避險工具', subtitle:'保護性賣權、備兌買權', icon:'🛡️', time:'18 分鐘', level:'高級', content: renderCh5 },
-  { id:6, title:'進階估值', subtitle:'多階段DCF、分部估值法SOTP', icon:'🧮', time:'18 分鐘', level:'高級', content: renderCh6 },
-  { id:7, title:'技術面與基本面整合策略', subtitle:'建立屬於你的選股／擇時框架', icon:'🔗', time:'16 分鐘', level:'高級', content: renderCh7 },
-  { id:8, title:'多帳戶稅務規劃', subtitle:'資產配置的稅務效率', icon:'🗂️', time:'16 分鐘', level:'高級', content: renderCh8 },
-  { id:9, title:'心理韌性進階', subtitle:'投資論點寫作、Pre-mortem、破產風險', icon:'🧗', time:'16 分鐘', level:'高級', content: renderCh9 },
-  { id:10, title:'建構跨資產投資組合', subtitle:'案例演練與總複習', icon:'🏛️', time:'20 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'從分析師思維到組合管理思維', icon:'', time:'6 分鐘', level:'高級', content: renderCh0 },
+  { id:1, title:'技術分析高階', subtitle:'動能指標RSI/MACD/KD、多時間框架分析', icon:'', time:'24 分鐘', level:'高級', content: renderCh1 },
+  { id:2, title:'現代投資組合理論', subtitle:'效率前緣、相關係數、Beta與Alpha', icon:'', time:'20 分鐘', level:'高級', content: renderCh2 },
+  { id:3, title:'進階總體經濟', subtitle:'殖利率曲線、信用利差、跨資產連動', icon:'', time:'18 分鐘', level:'高級', content: renderCh3 },
+  { id:4, title:'另類投資概觀', subtitle:'REITs深度、商品、私募股權與避險基金', icon:'', time:'16 分鐘', level:'高級', content: renderCh4 },
+  { id:5, title:'衍生品作為避險工具', subtitle:'保護性賣權、備兌買權', icon:'', time:'18 分鐘', level:'高級', content: renderCh5 },
+  { id:6, title:'進階估值', subtitle:'多階段DCF、分部估值法SOTP', icon:'', time:'18 分鐘', level:'高級', content: renderCh6 },
+  { id:7, title:'技術面與基本面整合策略', subtitle:'建立屬於你的選股／擇時框架', icon:'', time:'16 分鐘', level:'高級', content: renderCh7 },
+  { id:8, title:'多帳戶稅務規劃', subtitle:'資產配置的稅務效率', icon:'', time:'16 分鐘', level:'高級', content: renderCh8 },
+  { id:9, title:'心理韌性進階', subtitle:'投資論點寫作、Pre-mortem、破產風險', icon:'', time:'16 分鐘', level:'高級', content: renderCh9 },
+  { id:10, title:'建構跨資產投資組合', subtitle:'案例演練與總複習', icon:'', time:'20 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -337,7 +337,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -351,17 +351,17 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>投資高級課程<br>從分析師思維到組合管理思維</h1>
   <p class="desc">中級課程教你分析「單一標的」貴不貴、體質好不好；高級課程要帶你轉換視角，學習如何管理「一整個投資組合」——包含資產之間的相關性、如何謹慎地用衍生品避險、如何理解更複雜的總經訊號，並第一次接觸另類投資與稅務結構規劃。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已完成中級課程、能自行分析財報與估值者</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合已完成中級課程、能自行分析財報與估值者</div>
   </div>
 </div>
 
-<div class="prereq">📌 <div><b>建議先修：</b>本課程假設你已完成「投資中級課程」，熟悉財報三大報表與關鍵指標、PE/PB/DCF等估值方法、總經與景氣循環、護城河分析，以及均線、量價關係、頭肩頂雙頂雙底等技術面基礎。若尚未熟悉，建議先完成中級課程。</div></div>
+<div class="prereq"><div><b>建議先修：</b>本課程假設你已完成「投資中級課程」，熟悉財報三大報表與關鍵指標、PE/PB/DCF等估值方法、總經與景氣循環、護城河分析，以及均線、量價關係、頭肩頂雙頂雙底等技術面基礎。若尚未熟悉，建議先完成中級課程。</div></div>
 
 <div class="section">
   <div class="section-title">你將學到什麼</div>
@@ -379,42 +379,42 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">📡 技術面深化（第1章）</div>
+        <div class="step-title">技術面深化（第1章）</div>
         <div class="step-desc">學習RSI、MACD、KD等動能指標的判讀方式，以及如何用多時間框架分析確認趨勢的一致性。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🎯 組合管理理論（第2-3章）</div>
+        <div class="step-title">組合管理理論（第2-3章）</div>
         <div class="step-desc">認識現代投資組合理論的核心概念：效率前緣、相關係數、Beta與Alpha，並學習判讀殖利率曲線、信用利差等進階總經訊號。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🗝️ 另類工具與避險（第4-5章）</div>
+        <div class="step-title">另類工具與避險（第4-5章）</div>
         <div class="step-desc">認識REITs、商品、私募股權等另類投資的概觀，並第一次學習用衍生品做「避險」而非投機的具體做法。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🧮 進階分析與整合（第6-7章）</div>
+        <div class="step-title">進階分析與整合（第6-7章）</div>
         <div class="step-desc">學習多階段DCF、分部估值法等進階估值技巧，並練習把技術面與基本面整合成一套屬於自己的分析框架。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🗂️ 稅務與心理系統（第8-9章）</div>
+        <div class="step-title">稅務與心理系統（第8-9章）</div>
         <div class="step-desc">學習跨帳戶的稅務效率規劃，並認識投資論點寫作、Pre-mortem等進階心理韌性工具。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">6</div>
       <div class="step-content">
-        <div class="step-title">🏛️ 整合與行動（第10章）</div>
+        <div class="step-title">整合與行動（第10章）</div>
         <div class="step-desc">透過案例演練，建構一個包含股票、債券、另類資產與避險部位的跨資產投資組合。</div>
       </div>
     </div>
@@ -422,7 +422,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 開始前的提醒</div>
+  <div class="box-title">開始前的提醒</div>
   <p>本課程屬於一般性理財教育內容，不構成對任何個別商品或標的的投資建議，也不保證任何報酬。衍生性金融商品即使用於避險，仍涉及成本與操作複雜度；另類投資往往流動性較低、資訊揭露較不透明，請務必充分理解相關風險後再考慮是否使用，並審慎評估自身財務狀況與专業能力。</p>
 </div>
 
@@ -439,17 +439,17 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📡 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>技術分析高階<br>動能指標RSI/MACD/KD、多時間框架分析</h1>
   <p class="desc">中級課程學會了均線、量價與型態學，這一章進入更精細的動能指標判讀，並學習用多時間框架分析降低單一時間週期訊號的雜訊干擾。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>24 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">24 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="box box-warning" style="margin-bottom:24px;">
-  <div class="box-title">⚠️ 提醒</div>
+  <div class="box-title">提醒</div>
   <p>動能指標一樣是「輔助工具」，不是精準預測未來的水晶球。指標之間常會出現互相矛盾的訊號，過度依賴單一指標容易落入確認偏誤，建議搭配基本面與多個指標交叉驗證。</p>
 </div>
 
@@ -478,7 +478,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 超買不等於馬上要跌</div>
+    <div class="box-title">超買不等於馬上要跌</div>
     <p>強勢股在多頭趨勢中，RSI可能長時間停留在超買區間，若只因「超買」就做空或賣出，可能錯過後續更大的漲幅。RSI更適合搭配趨勢方向一起判讀，而非單獨作為進出場訊號。</p>
   </div>
 </div>
@@ -507,12 +507,12 @@ return `
   <p style="color:var(--text-muted);font-size:12.5px;">（示意圖：橘色為DIF線，藍色為訊號線，柱狀圖代表兩者差距（柱體），紅柱代表偏多、綠柱代表偏空。此為說明概念用的示意數據，非真實個股數據。）</p>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">組成與交叉訊號</div>
       <div class="card-body">MACD由快線（DIF）、慢線（訊號線）與柱狀圖組成。DIF由下往上穿越訊號線，常被視為偏多訊號；由上往下穿越則被視為偏空訊號，概念上與均線黃金/死亡交叉類似，但反應速度不同。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔀</div>
+      
       <div class="card-title">背離（Divergence）</div>
       <div class="card-body">當股價創新高，但MACD指標卻未能同步創新高（甚至走低），稱為「頂背離」，可能暗示上漲動能減弱；反之股價創新低但指標未同步破底，稱為「底背離」，可能暗示下跌動能減弱。背離是進階技術分析中較受重視的訊號之一，但同樣可能出現失敗案例。</div>
     </div>
@@ -529,7 +529,7 @@ return `
 <div class="section">
   <div class="section-title">多時間框架分析（Multiple Timeframe Analysis）</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心概念</div>
+    <div class="box-title">核心概念</div>
     <p>同一檔標的，在日線、週線、月線上呈現的趨勢可能不一致（例如日線短期回檔，但週線仍是多頭趨勢）。多時間框架分析建議：先看較長天期（如週線、月線）確認主要趨勢方向，再用較短天期（如日線）尋找進出場時機，避免被短期雜訊誤導了對主要趨勢的判斷。</p>
   </div>
   <div class="table-wrap">
@@ -545,7 +545,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📡 第一章測驗</span><span class="quiz-title">技術分析高階檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">技術分析高階檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. MACD指標中的「背離」現象指的是什麼？</div>
     <div class="quiz-options">
@@ -565,7 +565,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -581,19 +581,19 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>現代投資組合理論<br>效率前緣、相關係數、Beta與Alpha</h1>
   <p class="desc">這一章開始把視角從「單一標的」轉移到「整個投資組合」。現代投資組合理論（MPT）是理解機構投資人如何思考配置的重要基礎架構。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">相關係數：分散風險的數學基礎</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心概念</div>
+    <div class="box-title">核心概念</div>
     <p>相關係數介於-1到+1之間，衡量兩個資產報酬變動的連動程度。+1代表完全同向變動，-1代表完全反向變動，0代表沒有線性關係。把相關係數較低（甚至負相關）的資產組合在一起，即使個別資產風險不變，整個投資組合的波動度也能顯著降低，這就是分散風險的數學原理。</p>
   </div>
   <div class="table-wrap">
@@ -624,7 +624,7 @@ return `
   </div>
   <p style="color:var(--text-muted);font-size:12.5px;">（示意圖：曲線代表效率前緣，位於曲線上的組合（如B、C）在相同風險下能取得最高預期報酬；位於曲線右下方的組合A則屬於「無效率」配置，可以在不增加風險的情況下找到報酬更高的組合。此為理論概念示意，非真實市場數據。）</p>
   <div class="box box-info">
-    <div class="box-title">💡 白話理解</div>
+    <div class="box-title">白話理解</div>
     <p>效率前緣是「在每一個風險水準下，能取得最高預期報酬的所有投資組合連成的曲線」。曲線上的點稱為「效率投資組合」；曲線右下方的點則代表「同樣風險卻拿到較低報酬」，理論上應該被淘汰或調整。實務上，效率前緣的計算高度依賴對未來報酬、風險與相關係數的預估，這些預估本身充滿不確定性，因此效率前緣更適合作為理解配置邏輯的思考框架，而非直接套用計算結果去精準配置。</p>
   </div>
 </div>
@@ -633,24 +633,24 @@ return `
   <div class="section-title">Beta 與 Alpha</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📐</div>
+      
       <div class="card-title">Beta（貝他值）</div>
       <div class="card-body">衡量一檔標的相對於大盤的波動敏感度。Beta等於1，代表與大盤同步波動；大於1代表波動幅度通常比大盤更劇烈（漲跌都放大）；小於1代表相對大盤波動較平緩。Beta是衡量「系統性風險」的常用指標。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⭐</div>
+      
       <div class="card-title">Alpha（阿爾法值）</div>
       <div class="card-body">衡量一項投資或策略在調整了市場風險（Beta）之後，相對於大盤額外創造（或損失）的超額報酬。正Alpha代表在承擔相同市場風險的前提下，績效優於大盤；負Alpha則代表落後大盤。長期創造穩定正Alpha相當困難，也是專業經理人被評估績效的核心指標之一（詳見專業級課程）。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>Beta與Alpha都是根據「過去」的歷史數據計算出來的統計量，不保證未來會維持相同特性，且計算結果會因採用的時間區間、比較基準指數不同而有差異，使用時應理解其為統計估計值而非絕對真理。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第二章測驗</span><span class="quiz-title">現代投資組合理論檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">現代投資組合理論檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 把相關係數較低的資產組合在一起，主要效果是什麼？</div>
     <div class="quiz-options">
@@ -670,7 +670,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -686,12 +686,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>進階總體經濟<br>殖利率曲線、信用利差、跨資產連動</h1>
   <p class="desc">中級課程介紹了升降息與景氣循環的基本概念，這一章帶你認識機構投資人常用來判讀市場情緒與景氣預期的進階總經工具。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
@@ -710,11 +710,11 @@ return `
   </div>
   <p style="color:var(--text-muted);font-size:12.5px;">（示意圖：綠線為正常向上傾斜的殖利率曲線，長天期利率高於短天期；紅色虛線為倒掛曲線，短天期利率反而高於長天期。此為概念示意，非真實市場數據。）</p>
   <div class="box box-info">
-    <div class="box-title">💡 什麼是殖利率曲線</div>
+    <div class="box-title">什麼是殖利率曲線</div>
     <p>殖利率曲線呈現同一發行者（通常是公債）不同到期年限的利率水準。正常情況下，天期越長利率越高（因承擔更長時間的不確定性），曲線呈向上傾斜；當短天期利率高於長天期利率時，稱為「殖利率曲線倒掛」。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 殖利率曲線倒掛的意義</div>
+    <div class="box-title">殖利率曲線倒掛的意義</div>
     <p>歷史上殖利率曲線倒掛，經常被視為市場對未來經濟成長放緩甚至衰退的預期訊號，因為市場預期央行未來可能降息以應對經濟走弱。但倒掛出現到實際衰退發生之間，時間長短並不固定，也並非每次倒掛都準確預測衰退，不宜將其視為精準的擇時工具。</p>
   </div>
 </div>
@@ -722,7 +722,7 @@ return `
 <div class="section">
   <div class="section-title">信用利差（Credit Spread）</div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>信用利差指的是公司債（尤其是高收益債）殖利率，相對於同天期公債殖利率的差距。利差擴大，代表市場要求更高的風險補償，通常反映市場對經濟前景或企業違約風險轉趨保守；利差縮小，則反映市場信心相對樂觀。</p>
   </div>
   <div class="table-wrap">
@@ -739,13 +739,13 @@ return `
 <div class="section">
   <div class="section-title">跨資產連動：留意「相關性在危機時會改變」</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 重要提醒</div>
+    <div class="box-title">重要提醒</div>
     <p>第二章介紹的相關係數通常是根據「平常時期」的歷史數據計算，但在市場極端危機（如金融海嘯）時，許多原本低相關的資產，可能會出現「同步重挫」的現象（投資人不分好壞資產、全面拋售以換取現金），這種現象稱為「相關性趨於1」。這說明分散配置雖然重要，但不能完全消除極端系統性風險，這也是後面章節壓力測試（專業級課程）想解決的問題。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📊 第三章測驗</span><span class="quiz-title">進階總經觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">進階總經觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「殖利率曲線倒掛」指的是什麼現象？</div>
     <div class="quiz-options">
@@ -765,7 +765,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -781,12 +781,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗝️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>另類投資概觀<br>REITs深度、商品、私募股權與避險基金</h1>
   <p class="desc">傳統投資組合以股票與債券為主，這一章帶你認識幾種常見的「另類投資」，了解它們的特性、用途與門檻，作為未來進一步研究的起點。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
@@ -801,12 +801,12 @@ return `
   <div class="section-title">商品（Commodities）</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🥇</div>
+      
       <div class="card-title">貴金屬（如黃金）</div>
       <div class="card-body">常被視為對抗通膨與極端市場動盪的避險工具之一，長期而言不產生利息或股利，報酬主要來自價格變動。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🛢️</div>
+      
       <div class="card-title">能源與原物料</div>
       <div class="card-body">受供需、地緣政治、景氣循環影響大，價格波動通常劇烈，可作為對抗特定通膨來源（如油價上漲）的配置工具，但長期報酬的不確定性也較高。</div>
     </div>
@@ -825,18 +825,18 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 對一般投資人的意義</div>
+    <div class="box-title">對一般投資人的意義</div>
     <p>私募股權與避險基金傳統上門檻較高，多數個人投資人未必能直接參與，但了解其運作邏輯，有助於理解機構投資人的行為模式，並認識到「市場上還有很多與傳統股債配置邏輯不同的參與者」，這對判讀市場整體動態也有幫助。</p>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 另類投資的共同風險提醒</div>
+  <div class="box-title">另類投資的共同風險提醒</div>
   <p>另類投資普遍具有流動性較低、資訊透明度較傳統股票債券低、費用結構較複雜等特性，深入參與前應充分了解商品條款、鎖定期、贖回限制等細節，並評估是否超出自己能承受的複雜度與風險範圍。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🗝️ 第四章測驗</span><span class="quiz-title">另類投資概觀檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">另類投資概觀檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於REITs，下列敘述何者正確？</div>
     <div class="quiz-options">
@@ -856,7 +856,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -872,17 +872,17 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>衍生品作為避險工具<br>保護性賣權、備兌買權</h1>
   <p class="desc">這是本課程第一次正式碰觸衍生性金融商品，但角度是「避險」而非「投機」。在學習之前，請先確認你已經具備第六章估值能力，才有資格判斷「什麼時候該避險」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="box box-danger" style="margin-bottom:24px;">
-  <div class="box-title">🚨 開始前務必了解</div>
+  <div class="box-title">開始前務必了解</div>
   <p>選擇權即使用於避險，仍涉及權利金成本、到期日限制與策略複雜度。本章僅為建立基礎認識，非鼓勵操作；若無充分了解相關法規與交易平台規則，不建議貿然參與。多數以長期資產累積為目標的投資人，其實不需要使用衍生品，仍可透過本課程前面章節的資產配置方式達到風險管理目的。</p>
 </div>
 
@@ -908,7 +908,7 @@ return `
     <div class="card-body">做法是：持有股票的同時，賣出該股票的買權（Call Option），收取權利金。如果股價在到期前沒有超過履約價，你可以保留股票並賺取權利金收入；如果股價大漲超過履約價，你可能被要求以履約價賣出股票，因此會放棄超過履約價之後的漲幅。這個策略常用於「認為股價短期上漲空間有限」的持股上，用來增加額外收益，但會犧牲潛在的大幅上漲空間。</div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>備兌買權雖然常被包裝成「穩健收租」策略，但仍會使你在股價大漲時錯失超額報酬，且如果股價大跌，你仍需承擔股票下跌的虧損（只有權利金收入可以部分抵銷），並非完全無風險的策略。</p>
   </div>
 </div>
@@ -926,13 +926,13 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 給高級投資人的建議</div>
+    <div class="box-title">給高級投資人的建議</div>
     <p>如果你考慮使用衍生品，建議先問自己：「這筆交易是為了保護我已經持有的部位，還是單純想賭一個方向？」若是後者，建議回到第七章的技術面／基本面整合框架，重新評估是否有更合適、風險更清楚的做法。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第五章測驗</span><span class="quiz-title">衍生品避險應用檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">衍生品避險應用檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「保護性賣權」策略的主要目的是？</div>
     <div class="quiz-options">
@@ -952,7 +952,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -968,19 +968,19 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧮 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>進階估值<br>多階段DCF、分部估值法（SOTP）</h1>
   <p class="desc">中級課程介紹了DCF的基本概念，這一章帶你認識更貼近實務操作的進階估值技巧。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">多階段DCF模型</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼需要多階段</div>
+    <div class="box-title">為什麼需要多階段</div>
     <p>單一固定成長率的DCF假設過於簡化，實務上公司的成長率通常會隨時間變化：早期可能高速成長，之後逐漸放緩並趨於穩定（終值成長率，通常接近長期經濟成長率或通膨率）。多階段DCF把預測期間拆成幾個階段，分別給予不同的成長率假設，讓估值更貼近實際情況。</p>
   </div>
   <div class="table-wrap">
@@ -994,7 +994,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 敏感度分析的重要性</div>
+    <div class="box-title">敏感度分析的重要性</div>
     <p>多階段DCF涉及更多假設參數（各階段成長率、折現率、終值成長率），任一參數的小幅調整都可能大幅改變最終估值結果。實務上應該進行「敏感度分析」：用不同的假設組合，計算出一個合理的估值區間，而非只呈現單一精確數字，避免對估值產生過度的精準錯覺。</p>
   </div>
 </div>
@@ -1017,13 +1017,13 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用時機</div>
+    <div class="box-title">使用時機</div>
     <p>SOTP特別適合用在多角化經營的集團企業，或是公司內部有明顯性質差異的業務組合時。若公司業務單一、性質一致，直接使用第二、六章介紹的相對估值或DCF方法通常已經足夠，不需要另外拆分計算。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧮 第六章測驗</span><span class="quiz-title">進階估值觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">進階估值觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 多階段DCF模型相較於單一固定成長率DCF的主要優勢是？</div>
     <div class="quiz-options">
@@ -1043,7 +1043,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1059,12 +1059,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔗 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>技術面與基本面整合策略<br>建立屬於你的選股／擇時框架</h1>
   <p class="desc">你已經分別學過完整的基本面分析與技術面分析，這一章教你如何把兩者整合成一套一致的決策流程，而不是各自獨立、互相矛盾地使用。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
@@ -1072,18 +1072,18 @@ return `
   <div class="section-title">為什麼要整合，而不是二選一</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📑</div>
+      
       <div class="card-title">基本面回答「買什麼」</div>
       <div class="card-body">財報、估值、護城河分析幫助你篩選出「體質良好、價格合理」的標的池，這是決定「要不要碰這家公司」的核心依據。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">技術面回答「何時買」</div>
       <div class="card-body">均線、量價、指標與型態學，幫助你在已篩選出的標的池中，尋找相對合理的進場或加碼時機，減少追高的機率。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 常見的整合邏輯</div>
+    <div class="box-title">常見的整合邏輯</div>
     <p>「基本面篩選、技術面擇時」是最常見的整合方式：先用基本面排除體質不佳或明顯高估的標的，只在通過基本面篩選的標的池中，才進一步用技術面尋找進出場時機，而不是對任何標的都單純看技術線型進出。</p>
   </div>
 </div>
@@ -1130,12 +1130,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 提醒</div>
+  <div class="box-title">提醒</div>
   <p>基本面與技術面訊號並非總是一致，例如體質優良、估值合理的公司，股價可能長期處於下降趨勢或整理階段。遇到這種情況，需要依你自己的投資風格（價值型、動能型或混合型）事先設定好處理原則，而不是臨時在兩種訊號矛盾時陷入猶豫不決。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔗 第七章測驗</span><span class="quiz-title">技術面基本面整合檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">技術面基本面整合檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「基本面篩選、技術面擇時」的整合邏輯是？</div>
     <div class="quiz-options">
@@ -1155,7 +1155,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1171,19 +1171,19 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗂️ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>多帳戶稅務規劃<br>資產配置的稅務效率</h1>
   <p class="desc">中級課程比較了不同投資管道的成本與稅負，這一章進一步討論：當你同時擁有多個帳戶（如一般證券戶、海外券商、退休相關帳戶）時，該如何配置不同資產以提升整體稅務效率。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">資產配置的「稅務效率」概念</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心概念</div>
+    <div class="box-title">核心概念</div>
     <p>不同類型的資產（如高股息股票、債券、成長型股票）在不同帳戶類型下，可能面臨不同的稅負待遇。「資產配置的稅務效率」指的是：在你整體投資組合維持相同資產配置比例的前提下，透過調整「哪一種資產放在哪一個帳戶」，來降低整體需要繳納的稅負，而不是改變你原本設定的股債比例。</p>
   </div>
   <div class="table-wrap">
@@ -1206,12 +1206,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 重要提醒</div>
+  <div class="box-title">重要提醒</div>
   <p>稅務規則因居住地、身分別（如是否為稅務居民）、帳戶類型（一般帳戶、退休相關優惠帳戶等）而有很大差異，且經常修法調整。本章僅提供「資產配置稅務效率」的概念性思考框架，不構成具體稅務建議，實際規劃務必以最新法規及專業會計師／稅務顧問意見為準。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🗂️ 第八章測驗</span><span class="quiz-title">多帳戶稅務規劃檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">多帳戶稅務規劃檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「資產配置的稅務效率」概念指的是？</div>
     <div class="quiz-options">
@@ -1231,7 +1231,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1247,19 +1247,19 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧗 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>心理韌性進階<br>投資論點寫作、Pre-mortem、破產風險</h1>
   <p class="desc">中級課程認識了更多行為偏誤，這一章教你幾個專業投資人常用來對抗自己偏誤的具體工具：把想法寫下來、預先設想失敗、以及理解「破產風險」的概念。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>高級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">高級</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">投資論點寫作（Investment Thesis）</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心概念</div>
+    <div class="box-title">核心概念</div>
     <p>在做出重大投資決策前，用文字完整寫下「我為什麼要買這個」，包含：基本面理由、估值判斷、預期的催化劑（什麼事件會讓市場重新認識這家公司的價值）、風險因素，以及「如果發生什麼情況，我會認為當初的論點是錯的」。這個書寫過程本身會強迫你把模糊的直覺轉化成具體、可檢驗的邏輯，也讓未來回顧時有明確的對照依據。</p>
   </div>
   <div class="table-wrap">
@@ -1286,17 +1286,17 @@ return `
 <div class="section">
   <div class="section-title">破產風險（Risk of Ruin）的概念</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 為什麼要理解這個概念</div>
+    <div class="box-title">為什麼要理解這個概念</div>
     <p>「破產風險」指的是：即使每一筆交易或投資的「預期值」是正的，若單筆部位過度集中或使用過高槓桿，仍有可能因為連續幾次不利結果，導致本金大幅減損甚至無法翻身，被迫出局、失去繼續參與市場的能力。這說明「部位大小控管」與「不過度集中」的重要性，遠比追求單筆交易的高勝率更關鍵——你不需要每次都判斷正確，但需要確保任何一次判斷錯誤，都不會讓你出局。</p>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實務原則</div>
+    <div class="box-title">實務原則</div>
     <p>即使你對某個投資機會非常有信心，也建議設定單一標的或單一主題占整體投資組合的上限比例（例如不超過10-15%），並確保緊急預備金與核心配置部位不受單一決策失誤影響，這是控制破產風險最直接的做法。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧗 第九章測驗</span><span class="quiz-title">心理韌性進階檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">心理韌性進階檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 撰寫「投資論點」中的「失效條件」，主要目的是什麼？</div>
     <div class="quiz-options">
@@ -1316,7 +1316,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1332,12 +1332,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏛️ 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>建構跨資產投資組合<br>案例演練與總複習</h1>
   <p class="desc">恭喜你完成整套高級課程！這一章透過一個簡化案例，帶你把技術面、組合理論、另類投資、避險工具與稅務規劃整合起來，並用總複習測驗確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1392,22 +1392,22 @@ return `
 <div class="section">
   <div class="section-title">高級投資人行動檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我能判讀RSI、MACD、KD等動能指標，並理解其侷限性。</li>
-    <li><span class="check-icon">✅</span>我理解相關係數、效率前緣、Beta與Alpha的基本概念，並能應用在配置思考上。</li>
-    <li><span class="check-icon">✅</span>我能判讀殖利率曲線與信用利差等進階總經訊號。</li>
-    <li><span class="check-icon">✅</span>我認識REITs、商品、私募股權、避險基金等另類投資的基本特性。</li>
-    <li><span class="check-icon">✅</span>若考慮使用衍生品，我清楚避險與投機用途的本質差異，並理解相關成本。</li>
-    <li><span class="check-icon">✅</span>我能運用多階段DCF或SOTP評估較複雜的公司估值。</li>
-    <li><span class="check-icon">✅</span>我已建立技術面與基本面的整合決策流程，而非各自獨立使用。</li>
-    <li><span class="check-icon">✅</span>我已開始考慮多帳戶的稅務效率配置。</li>
-    <li><span class="check-icon">✅</span>我會為重大投資決策撰寫投資論點，並設定明確的失效條件。</li>
+    <li><span class="check-icon"></span>我能判讀RSI、MACD、KD等動能指標，並理解其侷限性。</li>
+    <li><span class="check-icon"></span>我理解相關係數、效率前緣、Beta與Alpha的基本概念，並能應用在配置思考上。</li>
+    <li><span class="check-icon"></span>我能判讀殖利率曲線與信用利差等進階總經訊號。</li>
+    <li><span class="check-icon"></span>我認識REITs、商品、私募股權、避險基金等另類投資的基本特性。</li>
+    <li><span class="check-icon"></span>若考慮使用衍生品，我清楚避險與投機用途的本質差異，並理解相關成本。</li>
+    <li><span class="check-icon"></span>我能運用多階段DCF或SOTP評估較複雜的公司估值。</li>
+    <li><span class="check-icon"></span>我已建立技術面與基本面的整合決策流程，而非各自獨立使用。</li>
+    <li><span class="check-icon"></span>我已開始考慮多帳戶的稅務效率配置。</li>
+    <li><span class="check-icon"></span>我會為重大投資決策撰寫投資論點，並設定明確的失效條件。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">投資高級課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">投資高級課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 關於RSI指標的「超買」現象，下列敘述何者正確？</div>
       <div class="quiz-options">
@@ -1445,17 +1445,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性理財教育之用，旨在強化技術面、投資組合理論、進階總經、另類投資、衍生品避險應用、進階估值與稅務規劃等分析能力，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬。衍生性金融商品即使用於避險仍涉及成本與操作風險，另類投資普遍具有流動性較低、資訊透明度較低等特性，請務必充分理解相關機制與風險後再考慮是否使用。過去績效不代表未來表現，稅務與法規規定可能隨時異動，實際規劃請以主管機關最新公告及專業顧問（如會計師、律師、財務顧問）意見為準。
+ 免責聲明：本課程內容僅為一般性理財教育之用，旨在強化技術面、投資組合理論、進階總經、另類投資、衍生品避險應用、進階估值與稅務規劃等分析能力，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬。衍生性金融商品即使用於避險仍涉及成本與操作風險，另類投資普遍具有流動性較低、資訊透明度較低等特性，請務必充分理解相關機制與風險後再考慮是否使用。過去績效不代表未來表現，稅務與法規規定可能隨時異動，實際規劃請以主管機關最新公告及專業顧問（如會計師、律師、財務顧問）意見為準。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

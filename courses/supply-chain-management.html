@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🔗 供應鏈管理課</div>
+    <div class="sidebar-logo">供應鏈管理課</div>
     <div class="sidebar-title">供應鏈管理 Know-how<br>預測・庫存・採購・物流・韌性</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'供應鏈管理是什麼', subtitle:'三流、SCOR 模型、推式與拉式', icon:'🔗', time:'18 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'需求預測與 S&OP', subtitle:'預測方法、誤差衡量、產銷協調', icon:'📈', time:'22 分鐘', level:'核心', content: renderCh2 },
-  { id:3, title:'存貨管理', subtitle:'EOQ、安全庫存、再訂購點、ABC', icon:'📦', time:'25 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'長鞭效應與協同', subtitle:'需求放大的成因與 VMI、CPFR', icon:'🌊', time:'18 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'採購與供應商管理', subtitle:'TCO、Kraljic 矩陣、供應商評鑑', icon:'🤝', time:'22 分鐘', level:'實務', content: renderCh5 },
-  { id:6, title:'生產規劃與精實', subtitle:'MPS、MRP、JIT、限制理論', icon:'🏭', time:'22 分鐘', level:'實務', content: renderCh6 },
-  { id:7, title:'物流、倉儲與配送', subtitle:'運輸模式、Incoterms、網路設計', icon:'🚚', time:'22 分鐘', level:'實務', content: renderCh7 },
-  { id:8, title:'績效指標與財務連結', subtitle:'OTIF、完美訂單、現金轉換週期', icon:'📊', time:'20 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'風險、韌性與永續', subtitle:'斷鏈、多元布局、碳管理', icon:'🛡️', time:'22 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'數位化與總複習', subtitle:'ERP、APS、WMS 與 AI 應用', icon:'💻', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'供應鏈管理是什麼', subtitle:'三流、SCOR 模型、推式與拉式', icon:'', time:'18 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'需求預測與 S&OP', subtitle:'預測方法、誤差衡量、產銷協調', icon:'', time:'22 分鐘', level:'核心', content: renderCh2 },
+  { id:3, title:'存貨管理', subtitle:'EOQ、安全庫存、再訂購點、ABC', icon:'', time:'25 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'長鞭效應與協同', subtitle:'需求放大的成因與 VMI、CPFR', icon:'', time:'18 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'採購與供應商管理', subtitle:'TCO、Kraljic 矩陣、供應商評鑑', icon:'', time:'22 分鐘', level:'實務', content: renderCh5 },
+  { id:6, title:'生產規劃與精實', subtitle:'MPS、MRP、JIT、限制理論', icon:'', time:'22 分鐘', level:'實務', content: renderCh6 },
+  { id:7, title:'物流、倉儲與配送', subtitle:'運輸模式、Incoterms、網路設計', icon:'', time:'22 分鐘', level:'實務', content: renderCh7 },
+  { id:8, title:'績效指標與財務連結', subtitle:'OTIF、完美訂單、現金轉換週期', icon:'', time:'20 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'風險、韌性與永續', subtitle:'斷鏈、多元布局、碳管理', icon:'', time:'22 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'數位化與總複習', subtitle:'ERP、APS、WMS 與 AI 應用', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,12 +350,12 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>供應鏈管理 Domain Know-how<br>讓對的東西，在對的時間、以對的成本到對的地方</h1>
   <p class="desc">這套課程整理供應鏈管理的核心領域知識：從需求預測、產銷協調（S&OP），到存貨、採購、生產、物流配送，再到績效指標、財務連結、風險韌性與數位化工具。每章都有可直接套用的公式與實務框架，幫你建立「看懂一條供應鏈、找出問題、提出改善」的能力。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>適合想系統化理解供應鏈的工作者、管理者與轉職者</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">適合想系統化理解供應鏈的工作者、管理者與轉職者</div>
   </div>
 </div>
 <div class="section">
@@ -370,23 +370,23 @@ return `
 <div class="section">
   <div class="section-title">完整學習路線圖</div>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">🔗 全局觀（第1章）</div><div class="step-desc">供應鏈的三流、SCOR 模型六大流程，以及推式、拉式與解耦點的概念。</div></div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">📈 計畫端（第2-4章）</div><div class="step-desc">需求預測與 S&OP、存貨政策與安全庫存計算、長鞭效應與上下游協同。</div></div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">🤝 執行端（第5-7章）</div><div class="step-desc">採購與供應商管理、生產規劃與精實、物流倉儲與配送網路。</div></div></div>
-  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">📊 管理端（第8-9章）</div><div class="step-desc">用 KPI 與現金轉換週期衡量供應鏈，並建立風險韌性與永續管理。</div></div></div>
-  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">💻 數位化（第10章）</div><div class="step-desc">ERP、APS、WMS、TMS 等系統的角色，數據與 AI 的應用，以及總複習。</div></div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">全局觀（第1章）</div><div class="step-desc">供應鏈的三流、SCOR 模型六大流程，以及推式、拉式與解耦點的概念。</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">計畫端（第2-4章）</div><div class="step-desc">需求預測與 S&OP、存貨政策與安全庫存計算、長鞭效應與上下游協同。</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">執行端（第5-7章）</div><div class="step-desc">採購與供應商管理、生產規劃與精實、物流倉儲與配送網路。</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">管理端（第8-9章）</div><div class="step-desc">用 KPI 與現金轉換週期衡量供應鏈，並建立風險韌性與永續管理。</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">數位化（第10章）</div><div class="step-desc">ERP、APS、WMS、TMS 等系統的角色，數據與 AI 的應用，以及總複習。</div></div></div>
 </div>
 <div class="section-title">如何使用本課程</div>
 <div class="card"><div class="card-body"><ul class="checklist">
-  <li><span class="check-icon">✅</span>第3章（存貨管理）是公式最多、最常用的一章，建議拿紙筆把範例自己算一次。</li>
-  <li><span class="check-icon">✅</span>每學完一章，試著把觀念套用到你熟悉的產品或公司：它的供應鏈長什麼樣子？問題可能出在哪裡？</li>
-  <li><span class="check-icon">✅</span>第8章的指標可以當作檢查清單，回頭評估你工作中的供應鏈表現。</li>
-  <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-  <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+  <li><span class="check-icon"></span>第3章（存貨管理）是公式最多、最常用的一章，建議拿紙筆把範例自己算一次。</li>
+  <li><span class="check-icon"></span>每學完一章，試著把觀念套用到你熟悉的產品或公司：它的供應鏈長什麼樣子？問題可能出在哪裡？</li>
+  <li><span class="check-icon"></span>第8章的指標可以當作檢查清單，回頭評估你工作中的供應鏈表現。</li>
+  <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+  <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
 </ul>
 </div></div>
 <div class="box box-info">
-  <div class="box-title">💡 關於本課程</div>
+  <div class="box-title">關於本課程</div>
   <p>課程內容為通用的供應鏈管理知識整理，數字範例皆為說明用的假設值。不同產業（電子製造、零售、食品、醫療器材等）在實務上會有差異，套用時請依產品特性、法規與公司規模調整。</p>
 </div>
 
@@ -404,23 +404,23 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔗 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>供應鏈管理是什麼<br>從原料到顧客手上，再回到原點</h1>
   <p class="desc">供應鏈是讓產品或服務從原料走到最終顧客手上的一連串企業與活動。供應鏈管理（SCM）則是協調這些活動，在服務水準、成本與資金之間找到最佳平衡。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">供應鏈的三流</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📦</div><div class="card-title">物流</div><div class="card-body">實體貨品的移動與儲存：原料進廠、半成品、成品出貨、退貨回收。</div></div>
-  <div class="card"><div class="card-icon">💬</div><div class="card-title">資訊流</div><div class="card-body">訂單、預測、庫存、出貨狀態等資訊的傳遞。資訊流越快越準，物流就越不需要用庫存來緩衝。</div></div>
-  <div class="card"><div class="card-icon">💰</div><div class="card-title">金流</div><div class="card-body">付款、收款、信用條件。供應鏈決策最終都會反映在現金與獲利上。</div></div>
+  <div class="card"><div class="card-title">物流</div><div class="card-body">實體貨品的移動與儲存：原料進廠、半成品、成品出貨、退貨回收。</div></div>
+  <div class="card"><div class="card-title">資訊流</div><div class="card-body">訂單、預測、庫存、出貨狀態等資訊的傳遞。資訊流越快越準，物流就越不需要用庫存來緩衝。</div></div>
+  <div class="card"><div class="card-title">金流</div><div class="card-body">付款、收款、信用條件。供應鏈決策最終都會反映在現金與獲利上。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 一句話理解</div>
+  <div class="box-title">一句話理解</div>
   <p>好的供應鏈管理，就是「用資訊取代庫存」：當上下游能即時、準確地分享資訊，就不需要在每個環節囤積大量庫存來應付不確定性。</p>
 </div>
 
@@ -456,7 +456,7 @@ return `
 </table>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 解耦點（Decoupling Point）</div>
+  <div class="box-title">解耦點（Decoupling Point）</div>
   <p>推式與拉式交界的位置，也就是「庫存停放、等待顧客訂單」的地方。常見策略有：備貨生產（MTS）、接單組裝（ATO）、接單生產（MTO）、接單設計（ETO）。解耦點越往下游，交期越短但庫存越多；越往上游則相反。</p>
 </div>
 
@@ -467,7 +467,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔗 第一章測驗</span><span class="quiz-title">供應鏈基本觀念</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">供應鏈基本觀念</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「用資訊取代庫存」這句話主要強調哪一流的重要性？</div>
     <div class="quiz-options">
@@ -487,7 +487,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(0)">← 課程總覽</button>
@@ -502,47 +502,47 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📈 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>需求預測與 S&OP<br>預測一定會錯，重點是錯多少、怎麼管理</h1>
   <p class="desc">幾乎所有供應鏈決策都始於需求預測：要買多少料、排多少產能、備多少庫存。這一章介紹常用的預測方法、如何衡量預測誤差，以及把預測轉化為跨部門共識的 S&OP 流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">預測的三個基本定律</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>預測幾乎一定不準，所以要同時預測「誤差有多大」。</li>
-  <li><span class="check-icon">✅</span>彙總預測比細項預測準：全公司總量比單一 SKU 準，月預測比日預測準。</li>
-  <li><span class="check-icon">✅</span>預測期間越遠越不準，所以縮短前置時間，本身就是降低預測風險的方法。</li>
+  <li><span class="check-icon"></span>預測幾乎一定不準，所以要同時預測「誤差有多大」。</li>
+  <li><span class="check-icon"></span>彙總預測比細項預測準：全公司總量比單一 SKU 準，月預測比日預測準。</li>
+  <li><span class="check-icon"></span>預測期間越遠越不準，所以縮短前置時間，本身就是降低預測風險的方法。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">常見預測方法</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📊 移動平均（Moving Average）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>移動平均（Moving Average）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">取最近 N 期的平均作為下一期預測。簡單易懂，適合需求平穩的產品；N 越大越平滑，但反應越慢。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📉 指數平滑（Exponential Smoothing）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>指數平滑（Exponential Smoothing）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">新預測 = α × 本期實際 + (1 − α) × 本期預測。α 介於 0 與 1，越大越重視近期資料。進階版本可處理趨勢（Holt）與季節性（Holt-Winters）。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📅 季節性與趨勢分解</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>季節性與趨勢分解</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">把歷史需求拆成「趨勢、季節、促銷與隨機」等成分，分別預測再組合。零售、食品、節慶商品特別重要。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🔗 因果模型（迴歸）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>因果模型（迴歸）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">以價格、促銷、天氣、經濟指標等因素解釋需求。適合影響因素明確且有資料的情境。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧑‍💼 判斷式預測</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>判斷式預測</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">業務、行銷、市場專家的判斷，適合新產品或沒有歷史資料的情況。容易有樂觀偏差，需與統計預測對照。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🤖 機器學習</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>機器學習</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">能處理大量變數與非線性關係，近年應用快速增加；但仍需要乾淨的資料與人為檢查，並非萬能。</p></div>
 </div>
 <div class="formula">指數平滑：F(t+1) = α × A(t) + (1 − α) × F(t)
@@ -563,7 +563,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 偏差比誤差更危險</div>
+  <div class="box-title">偏差比誤差更危險</div>
   <p>隨機誤差可以用安全庫存吸收；但系統性偏差（例如業務每次都高估 20%）會讓庫存持續累積或持續缺貨。追蹤 Bias 並找出原因，往往是改善預測最快的方法。</p>
 </div>
 
@@ -578,13 +578,13 @@ return `
   <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">高階決策會議</div><div class="step-desc">由高階主管拍板，形成全公司唯一的一套計畫（One Number），並與財務預算連結。</div></div></div>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ S&OP 的價值</div>
+  <div class="box-title">S&OP 的價值</div>
   <p>S&OP 不是預測會議，而是「決策會議」：讓業務、生產、採購、財務用同一套數字做事，避免各部門各自囤貨、各自追單。成熟的形式常被稱為整合式業務規劃（IBP）。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📈 第二章測驗</span><span class="quiz-title">預測與 S&OP</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">預測與 S&OP</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 指數平滑法，本期實際 200、本期預測 180、α = 0.5，下期預測是多少？</div>
     <div class="quiz-options">
@@ -604,7 +604,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(1)">← 第一章</button>
@@ -619,26 +619,26 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📦 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>存貨管理<br>庫存是保險，也是被凍結的現金</h1>
   <p class="desc">庫存可以吸收需求與供給的不確定性，但也占用資金、倉儲空間，並有過期、跌價的風險。這一章介紹存貨的類型、經濟訂購量、安全庫存、再訂購點與 ABC 分類，讓你能用數字決定「買多少、什麼時候買」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">為什麼會有庫存</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🔄</div><div class="card-title">週期庫存</div><div class="card-body">為了批量採購或生產帶來的規模經濟，一次買進比當期需求更多。</div></div>
-  <div class="card"><div class="card-icon">🛟</div><div class="card-title">安全庫存</div><div class="card-body">為了應付需求或交期的不確定性而多備的緩衝。</div></div>
-  <div class="card"><div class="card-icon">🚢</div><div class="card-title">在途庫存</div><div class="card-body">運輸途中的貨品，前置時間越長，在途庫存越多。</div></div>
-  <div class="card"><div class="card-icon">📅</div><div class="card-title">預期庫存</div><div class="card-body">為了旺季、促銷或預期漲價而提前建立的庫存。</div></div>
-  <div class="card"><div class="card-icon">⚙️</div><div class="card-title">在製品（WIP）</div><div class="card-body">生產流程中尚未完成的半成品。</div></div>
-  <div class="card"><div class="card-icon">🗑️</div><div class="card-title">呆滯庫存</div><div class="card-body">長期沒有動用的庫存，是最需要管理的部分。</div></div>
+  <div class="card"><div class="card-title">週期庫存</div><div class="card-body">為了批量採購或生產帶來的規模經濟，一次買進比當期需求更多。</div></div>
+  <div class="card"><div class="card-title">安全庫存</div><div class="card-body">為了應付需求或交期的不確定性而多備的緩衝。</div></div>
+  <div class="card"><div class="card-title">在途庫存</div><div class="card-body">運輸途中的貨品，前置時間越長，在途庫存越多。</div></div>
+  <div class="card"><div class="card-title">預期庫存</div><div class="card-body">為了旺季、促銷或預期漲價而提前建立的庫存。</div></div>
+  <div class="card"><div class="card-title">在製品（WIP）</div><div class="card-body">生產流程中尚未完成的半成品。</div></div>
+  <div class="card"><div class="card-title">呆滯庫存</div><div class="card-body">長期沒有動用的庫存，是最需要管理的部分。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 庫存的持有成本</div>
+  <div class="box-title">庫存的持有成本</div>
   <p>持有成本包含資金成本、倉儲、保險、損耗、過時跌價等，常見每年約為庫存價值的 15-30% 甚至更高（依產業而異）。看到倉庫滿滿的貨，要想到那是被凍結的現金。</p>
 </div>
 
@@ -649,7 +649,7 @@ return `
 D = 年需求量｜S = 每次訂購成本｜H = 每單位每年持有成本</div>
 <div class="card"><div class="card-body">範例：年需求 D = 12,000 個、每次訂購成本 S = 500 元、每個每年持有成本 H = 20 元。<br>EOQ = √(2 × 12,000 × 500 ÷ 20) = √600,000 ≈ 775 個。<br>每年約訂購 12,000 ÷ 775 ≈ 15.5 次。</div></div>
 <div class="box box-info">
-  <div class="box-title">💡 EOQ 的限制</div>
+  <div class="box-title">EOQ 的限制</div>
   <p>EOQ 假設需求穩定、價格固定、交期確定，現實中很少完全成立。但它提供了重要的直覺：訂購成本與持有成本互相拉扯，最佳批量落在兩者平衡處；而且 EOQ 對參數不太敏感，小幅估錯影響不大。</p>
 </div>
 
@@ -672,7 +672,7 @@ D = 年需求量｜S = 每次訂購成本｜H = 每單位每年持有成本</div
 </div>
 <div class="card"><div class="card-body">範例：平均日需求 50 個、日需求標準差 20 個、前置時間 9 天、目標 95%。<br>SS = 1.65 × 20 × √9 = 1.65 × 20 × 3 = 99 個。<br>ROP = 50 × 9 + 99 = 549 個。庫存降到 549 個時就下單補貨。</div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 服務水準的代價</div>
+  <div class="box-title">服務水準的代價</div>
   <p>從 95% 提高到 99%，Z 從 1.65 增加到 2.33，安全庫存增加約 41%。最後幾個百分點的服務水準非常昂貴，應依產品重要性分級設定，而不是全部追求 99%。如果交期本身也不穩定，安全庫存還需要納入交期變異。</p>
 </div>
 
@@ -700,7 +700,7 @@ D = 年需求量｜S = 每次訂購成本｜H = 每單位每年持有成本</div
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📦 第三章測驗</span><span class="quiz-title">存貨計算</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">存貨計算</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 平均日需求 40、日需求標準差 10、前置時間 4 天、Z = 1.65，安全庫存約為多少？</div>
     <div class="quiz-options">
@@ -720,7 +720,7 @@ D = 年需求量｜S = 每次訂購成本｜H = 每單位每年持有成本</div
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(2)">← 第二章</button>
@@ -735,12 +735,12 @@ D = 年需求量｜S = 每次訂購成本｜H = 每單位每年持有成本</div
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌊 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>長鞭效應與協同<br>末端一點小波動，上游變成大海嘯</h1>
   <p class="desc">長鞭效應（Bullwhip Effect）是指需求波動沿著供應鏈往上游傳遞時被逐級放大的現象。零售端需求只增加一點，到了上游原料供應商可能變成數倍的訂單暴增，隨後又暴跌。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -787,19 +787,19 @@ return `
 <div class="section">
   <div class="section-title">上下游協同機制</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏪</div><div class="card-title">VMI（供應商管理庫存）</div><div class="card-body">由供應商依據客戶的庫存與銷售資料決定補貨時機與數量，客戶不再下單。降低長鞭效應，但需要高度資訊分享與信任。</div></div>
-  <div class="card"><div class="card-icon">🤝</div><div class="card-title">CPFR（協同規劃、預測與補貨）</div><div class="card-body">買賣雙方共同制定銷售預測與補貨計畫，定期檢討差異並處理例外狀況。</div></div>
-  <div class="card"><div class="card-icon">📦</div><div class="card-title">寄售庫存（Consignment）</div><div class="card-body">供應商的貨放在客戶端，客戶用了才算購買。客戶降低資金壓力，供應商則承擔庫存風險。</div></div>
-  <div class="card"><div class="card-icon">🔁</div><div class="card-title">連續補貨（CRP）</div><div class="card-body">依實際消耗自動、頻繁地少量補貨，取代大批量訂單。</div></div>
+  <div class="card"><div class="card-title">VMI（供應商管理庫存）</div><div class="card-body">由供應商依據客戶的庫存與銷售資料決定補貨時機與數量，客戶不再下單。降低長鞭效應，但需要高度資訊分享與信任。</div></div>
+  <div class="card"><div class="card-title">CPFR（協同規劃、預測與補貨）</div><div class="card-body">買賣雙方共同制定銷售預測與補貨計畫，定期檢討差異並處理例外狀況。</div></div>
+  <div class="card"><div class="card-title">寄售庫存（Consignment）</div><div class="card-body">供應商的貨放在客戶端，客戶用了才算購買。客戶降低資金壓力，供應商則承擔庫存風險。</div></div>
+  <div class="card"><div class="card-title">連續補貨（CRP）</div><div class="card-body">依實際消耗自動、頻繁地少量補貨，取代大批量訂單。</div></div>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 協同的前提</div>
+  <div class="box-title">協同的前提</div>
   <p>協同機制最大的障礙通常不是技術，而是信任、利益分配與資料品質。導入前要談清楚：誰承擔庫存風險、資料如何保密、績效指標怎麼定義。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌊 第四章測驗</span><span class="quiz-title">長鞭效應</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">長鞭效應</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 預期缺貨時，下游刻意下超量訂單爭取配額，屬於長鞭效應的哪一種成因？</div>
     <div class="quiz-options">
@@ -819,7 +819,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(3)">← 第三章</button>
@@ -834,12 +834,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🤝 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>採購與供應商管理<br>不是買最便宜，而是買總成本最低</h1>
   <p class="desc">採購通常占製造業營收很大比例，是影響成本、品質與交期的關鍵環節。這一章介紹總持有成本思維、採購品項分類（Kraljic 矩陣）、供應商評選與評鑑，以及供應來源策略。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實務</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實務</div>
   </div>
 </div>
 <div class="section">
@@ -847,7 +847,7 @@ return `
 <div class="formula">TCO = 採購價格 + 取得成本（運費、關稅、驗收）+ 使用成本（良率、停機、維護）
       + 持有成本（庫存、資金）+ 處置成本（報廢、回收）</div>
 <div class="box box-info">
-  <div class="box-title">💡 實例思維</div>
+  <div class="box-title">實例思維</div>
   <p>A 供應商單價便宜 3%，但交期不穩、良率差 2%，導致產線停線與重工；B 供應商單價較高但品質穩定。用 TCO 計算後，B 往往更便宜。採購的績效不應只看「降價幅度」。</p>
 </div>
 
@@ -867,7 +867,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 別忽略瓶頸型品項</div>
+  <div class="box-title">別忽略瓶頸型品項</div>
   <p>瓶頸型品項金額小、容易被忽視，卻可能因為一顆缺料讓整條產線停擺。許多斷鏈事件的元兇，正是這些便宜但無法替代的零件。</p>
 </div>
 
@@ -892,15 +892,15 @@ return `
 <div class="section">
   <div class="section-title">供應來源策略</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">1️⃣</div><div class="card-title">單一來源（Sole/Single）</div><div class="card-body">只向一家供應商採購。量大、關係深、議價集中，但斷供風險高。</div></div>
-  <div class="card"><div class="card-icon">2️⃣</div><div class="card-title">雙來源或多來源</div><div class="card-body">分散給兩家以上供應商，提高韌性與比價空間，但規模經濟與管理成本受影響。</div></div>
-  <div class="card"><div class="card-icon">🏠</div><div class="card-title">自製或外購（Make or Buy）</div><div class="card-body">依核心能力、成本、產能、智財與風險決定，是重要的策略決策。</div></div>
-  <div class="card"><div class="card-icon">📑</div><div class="card-title">合約形式</div><div class="card-body">長約、框架合約、指數連動價格（隨原物料價格調整）等，用來平衡價格與供應穩定。</div></div>
+  <div class="card"><div class="card-title">單一來源（Sole/Single）</div><div class="card-body">只向一家供應商採購。量大、關係深、議價集中，但斷供風險高。</div></div>
+  <div class="card"><div class="card-title">雙來源或多來源</div><div class="card-body">分散給兩家以上供應商，提高韌性與比價空間，但規模經濟與管理成本受影響。</div></div>
+  <div class="card"><div class="card-title">自製或外購（Make or Buy）</div><div class="card-body">依核心能力、成本、產能、智財與風險決定，是重要的策略決策。</div></div>
+  <div class="card"><div class="card-title">合約形式</div><div class="card-body">長約、框架合約、指數連動價格（隨原物料價格調整）等，用來平衡價格與供應穩定。</div></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🤝 第五章測驗</span><span class="quiz-title">採購與供應商</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">採購與供應商</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 在 Kraljic 矩陣中，「獲利影響低、供應風險高」的品項屬於哪一類？</div>
     <div class="quiz-options">
@@ -920,7 +920,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(4)">← 第四章</button>
@@ -935,12 +935,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏭 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>生產規劃與精實<br>從計畫層級到現場流動</h1>
   <p class="desc">生產規劃把需求計畫轉成「什麼時候生產什麼、需要什麼物料」。這一章介紹規劃層級、MPS 與 MRP 的運作，以及精實生產與限制理論兩大改善思維。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實務</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實務</div>
   </div>
 </div>
 <div class="section">
@@ -959,7 +959,7 @@ return `
 下單時間 = 需求時間 − 前置時間（時間倒推）</div>
 <div class="card"><div class="card-body">範例：一台產品需要 2 個零件 X。第 5 週要生產 100 台 → 毛需求 200 個。現有庫存 50、預計到貨 30、安全庫存 20 → 淨需求 = 200 − 50 − 30 + 20 = 140 個。零件 X 前置時間 2 週 → 第 3 週就要下單。</div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ MRP 的關鍵：資料準確</div>
+  <div class="box-title">MRP 的關鍵：資料準確</div>
   <p>MRP 的計算完全依賴 BOM、庫存、前置時間與 MPS 的正確性。BOM 版本錯誤、庫存帳實不符、前置時間設定過時，都會讓系統算出錯誤的建議，這也是許多企業 ERP 失靈的主因。</p>
 </div>
 
@@ -1001,13 +1001,13 @@ OEE（設備綜合效率）= 稼動率 × 性能效率 × 良率
   <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">重新尋找限制</div><div class="step-desc">瓶頸移轉後，回到第一步持續改善。</div></div></div>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 關鍵洞察</div>
+  <div class="box-title">關鍵洞察</div>
   <p>在非瓶頸工作站省下一小時沒有價值；在瓶頸工作站損失一小時，就是整個工廠損失一小時。改善資源應該優先投入瓶頸。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏭 第六章測驗</span><span class="quiz-title">生產規劃</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">生產規劃</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 毛需求 300、現有庫存 80、預計到貨 40、安全庫存 20，淨需求是多少？</div>
     <div class="quiz-options">
@@ -1027,7 +1027,7 @@ OEE（設備綜合效率）= 稼動率 × 性能效率 × 良率
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(5)">← 第五章</button>
@@ -1042,12 +1042,12 @@ OEE（設備綜合效率）= 稼動率 × 性能效率 × 良率
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚚 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>物流、倉儲與配送<br>把東西準時、完整、低成本地送到</h1>
   <p class="desc">物流連結供應鏈的每一個節點。運輸方式、倉儲作業、配送網路與貿易條件的選擇，直接影響交期、成本與顧客體驗。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實務</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實務</div>
   </div>
 </div>
 <div class="section">
@@ -1083,7 +1083,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見誤解</div>
+  <div class="box-title">常見誤解</div>
   <p>CIF 雖然由賣方付運費與保險，但貨物在出口港裝船後風險就移轉給買方。也就是說，運送途中出事，是買方去向保險公司求償。費用由誰付和風險由誰承擔，是兩回事。</p>
 </div>
 
@@ -1098,7 +1098,7 @@ return `
   <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">包裝與出貨（Packing & Shipping）</div><div class="step-desc">包裝、貼標、裝載、交給承運人。</div></div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 越庫作業（Cross-docking）</div>
+  <div class="box-title">越庫作業（Cross-docking）</div>
   <p>貨物進倉後不入庫儲存，直接依目的地分貨後出貨，大幅降低庫存與作業時間。適合需求穩定、資訊同步良好的零售與物流中心。</p>
 </div>
 
@@ -1106,19 +1106,19 @@ return `
 <div class="section">
   <div class="section-title">配送網路設計</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏢</div><div class="card-title">集中式</div><div class="card-body">少數大型物流中心，庫存集中、安全庫存較低（風險彙總效果），但距離顧客遠、運費與交期增加。</div></div>
-  <div class="card"><div class="card-icon">🏬</div><div class="card-title">分散式</div><div class="card-body">多個區域倉，離顧客近、交期短，但總庫存與設施成本較高。</div></div>
-  <div class="card"><div class="card-icon">🛵</div><div class="card-title">最後一哩</div><div class="card-body">電商時代成本最高、最影響顧客體驗的環節，常見方案有超商取貨、智慧櫃、區域微倉。</div></div>
-  <div class="card"><div class="card-icon">↩️</div><div class="card-title">逆物流</div><div class="card-body">退貨、維修、回收與再利用，在電商與循環經濟下越來越重要。</div></div>
+  <div class="card"><div class="card-title">集中式</div><div class="card-body">少數大型物流中心，庫存集中、安全庫存較低（風險彙總效果），但距離顧客遠、運費與交期增加。</div></div>
+  <div class="card"><div class="card-title">分散式</div><div class="card-body">多個區域倉，離顧客近、交期短，但總庫存與設施成本較高。</div></div>
+  <div class="card"><div class="card-title">最後一哩</div><div class="card-body">電商時代成本最高、最影響顧客體驗的環節，常見方案有超商取貨、智慧櫃、區域微倉。</div></div>
+  <div class="card"><div class="card-icon">↩</div><div class="card-title">逆物流</div><div class="card-body">退貨、維修、回收與再利用，在電商與循環經濟下越來越重要。</div></div>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 風險彙總（平方根定律）</div>
+  <div class="box-title">風險彙總（平方根定律）</div>
   <p>在一定假設下，把 n 個倉庫的庫存集中到 1 個倉庫，總安全庫存約可降為原本的 1 ÷ √n。例如 4 個倉合併為 1 個，安全庫存約可減少一半。這是庫存集中化的理論基礎，但要和運費、交期一起權衡。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚚 第七章測驗</span><span class="quiz-title">物流與配送</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">物流與配送</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 以 CIF 條件交易，貨物在海上運送途中受損，風險通常由誰承擔？</div>
     <div class="quiz-options">
@@ -1138,7 +1138,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(6)">← 第六章</button>
@@ -1153,12 +1153,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>績效指標與財務連結<br>用數字說服老闆，也用數字找問題</h1>
   <p class="desc">供應鏈的價值最終要反映在顧客服務、成本與現金上。這一章介紹最常用的供應鏈 KPI、完美訂單率與現金轉換週期，讓你能把營運改善翻譯成財務語言。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -1178,7 +1178,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 指標之間會互相拉扯</div>
+  <div class="box-title">指標之間會互相拉扯</div>
   <p>追求高服務水準會增加庫存，壓低庫存又可能降低服務水準；只看運費會傾向大批量慢船，卻拉長交期、增加庫存。應建立平衡的指標組合，並讓各部門看同一組數字。</p>
 </div>
 
@@ -1196,11 +1196,11 @@ return `
 例：DIO 60 + DSO 45 − DPO 50 = 55 天</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">CCC 代表從付錢給供應商到從顧客收回現金所需的天數。天數越短，營運所需的資金越少。降低 DIO（減少庫存）、縮短 DSO（加快收款）、延長 DPO（與供應商協商付款條件）都能改善 CCC。</p>
 <div class="box box-info">
-  <div class="box-title">💡 把改善翻譯成金額</div>
+  <div class="box-title">把改善翻譯成金額</div>
   <p>若年銷貨成本 3.65 億，DIO 減少 10 天，約可釋放 3.65 億 ÷ 365 × 10 = 1,000 萬元的現金。用這種方式呈現供應鏈改善，比只講「庫存降低」更有說服力。</p>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 不要只壓供應商</div>
+  <div class="box-title">不要只壓供應商</div>
   <p>一味延長付款天數（DPO）雖然改善自己的現金流，但可能把財務壓力轉嫁給供應商，增加供應商倒閉或斷供的風險。供應鏈金融（如應收帳款融資）是兼顧雙方的做法之一。</p>
 </div>
 
@@ -1211,7 +1211,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📊 第八章測驗</span><span class="quiz-title">KPI 與財務</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">KPI 與財務</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. DIO 50 天、DSO 40 天、DPO 30 天，現金轉換週期是多少天？</div>
     <div class="quiz-options">
@@ -1231,7 +1231,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
@@ -1246,23 +1246,23 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>風險、韌性與永續<br>效率之外，供應鏈還要扛得住</h1>
   <p class="desc">過去供應鏈追求精實與低成本，但疫情、塞港、地緣政治、天災與關稅變化讓許多企業體會到：最便宜的供應鏈，未必是最可靠的。這一章介紹風險辨識、韌性策略與永續（ESG）管理。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">供應鏈風險類型</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🌪️</div><div class="card-title">自然與意外</div><div class="card-body">地震、颱風、火災、乾旱、疫情等，可能使單一工廠或港口停擺。</div></div>
-  <div class="card"><div class="card-icon">🌐</div><div class="card-title">地緣政治與政策</div><div class="card-body">關稅、出口管制、制裁、貿易協定變動，影響供應來源與成本。</div></div>
-  <div class="card"><div class="card-icon">🏭</div><div class="card-title">供應商風險</div><div class="card-body">財務危機、品質問題、產能不足、單一來源依賴。</div></div>
-  <div class="card"><div class="card-icon">🚢</div><div class="card-title">物流風險</div><div class="card-body">塞港、運力短缺、運價暴漲、航道中斷。</div></div>
-  <div class="card"><div class="card-icon">💻</div><div class="card-title">資訊與資安</div><div class="card-body">勒索軟體、系統當機、資料外洩，可能讓訂單與生產全面停擺。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">需求風險</div><div class="card-body">需求急升或急降、產品快速過時，造成缺貨或庫存積壓。</div></div>
+  <div class="card"><div class="card-title">自然與意外</div><div class="card-body">地震、颱風、火災、乾旱、疫情等，可能使單一工廠或港口停擺。</div></div>
+  <div class="card"><div class="card-title">地緣政治與政策</div><div class="card-body">關稅、出口管制、制裁、貿易協定變動，影響供應來源與成本。</div></div>
+  <div class="card"><div class="card-title">供應商風險</div><div class="card-body">財務危機、品質問題、產能不足、單一來源依賴。</div></div>
+  <div class="card"><div class="card-title">物流風險</div><div class="card-body">塞港、運力短缺、運價暴漲、航道中斷。</div></div>
+  <div class="card"><div class="card-title">資訊與資安</div><div class="card-body">勒索軟體、系統當機、資料外洩，可能讓訂單與生產全面停擺。</div></div>
+  <div class="card"><div class="card-title">需求風險</div><div class="card-body">需求急升或急降、產品快速過時，造成缺貨或庫存積壓。</div></div>
 </div>
 
 </div>
@@ -1275,7 +1275,7 @@ return `
 
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 看見第二層、第三層供應商</div>
+  <div class="box-title">看見第二層、第三層供應商</div>
   <p>很多風險藏在你看不到的地方：你的供應商可能都向同一家二階供應商買關鍵原料，表面上的多來源其實是單點失效。供應鏈地圖（Supply Chain Mapping）往下追到 Tier-2、Tier-3，是韌性管理的基礎。</p>
 </div>
 <div class="section">
@@ -1294,7 +1294,7 @@ return `
 </table>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 從 Just-in-Time 到 Just-in-Case</div>
+  <div class="box-title">從 Just-in-Time 到 Just-in-Case</div>
   <p>韌性不代表放棄效率，而是針對「高衝擊、難替代」的節點有選擇性地投資。用 Kraljic 矩陣與 TTS／TTR 找出關鍵節點，把韌性資源集中在那裡。</p>
 </div>
 
@@ -1302,29 +1302,29 @@ return `
 <div class="section">
   <div class="section-title">永續與碳管理</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🌱 範疇一、二、三排放</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>範疇一、二、三排放</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">範疇一是自身直接排放，範疇二是購買電力等能源的間接排放，範疇三是供應鏈上下游的其他間接排放。多數企業的碳排大部分落在範疇三，因此供應鏈是減碳的主戰場。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🇪🇺 國際法規與客戶要求</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>國際法規與客戶要求</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">歐盟碳邊境調整機制（CBAM）、供應鏈盡職調查相關法規，以及國際品牌的減碳目標，讓出口企業需要提供產品碳足跡等資料。各國制度仍在變動，需持續追蹤。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>♻️ 循環經濟</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>循環經濟</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">產品設計可回收、再利用、再製造，搭配逆物流建立資源循環。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>👷 社會責任</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>社會責任</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">勞動條件、人權、衝突礦產等議題，供應商稽核與行為準則越來越常見。</p></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 實務起點</div>
+  <div class="box-title">實務起點</div>
   <p>先盤點主要供應商的能源使用與排放資料、要求關鍵供應商提供碳數據、把 ESG 納入供應商評鑑構面，再逐步建立產品碳足跡計算能力。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第九章測驗</span><span class="quiz-title">風險與韌性</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">風險與韌性</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 某關鍵零件斷供後，公司庫存可撐 2 週（TTS），供應商恢復需要 6 週（TTR），應如何判斷？</div>
     <div class="quiz-options">
@@ -1344,7 +1344,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
@@ -1359,12 +1359,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💻 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>數位化與總複習<br>讓系統承擔計算，讓人專注在決策</h1>
   <p class="desc">恭喜走到最後一章！供應鏈的計畫與執行涉及大量資料與計算，數位系統是現代供應鏈的骨幹。這一章介紹主要系統的角色、數據與 AI 的應用，並整合全課程內容。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 <div class="section">
@@ -1384,7 +1384,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 系統不能取代流程與資料</div>
+  <div class="box-title">系統不能取代流程與資料</div>
   <p>導入系統前，先確認流程清楚、主資料（料號、BOM、前置時間、供應商資料）正確。用髒資料跑先進系統，只會更快得到錯誤的答案。</p>
 </div>
 
@@ -1392,30 +1392,30 @@ return `
 <div class="section">
   <div class="section-title">數據與 AI 的應用</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📈</div><div class="card-title">需求預測</div><div class="card-body">結合銷售、促銷、天氣、市場訊號，用機器學習提升預測準確率。</div></div>
-  <div class="card"><div class="card-icon">📦</div><div class="card-title">庫存最佳化</div><div class="card-body">多層級庫存最佳化（MEIO），在整個網路中配置安全庫存。</div></div>
-  <div class="card"><div class="card-icon">🧪</div><div class="card-title">數位孿生</div><div class="card-body">建立供應鏈的虛擬模型，模擬斷鏈、需求變化或新設廠的影響。</div></div>
-  <div class="card"><div class="card-icon">🤖</div><div class="card-title">自動化與生成式 AI</div><div class="card-body">自動處理訂單異常、彙整供應商資訊、草擬採購文件與分析報告，但關鍵決策仍需人為判斷。</div></div>
+  <div class="card"><div class="card-title">需求預測</div><div class="card-body">結合銷售、促銷、天氣、市場訊號，用機器學習提升預測準確率。</div></div>
+  <div class="card"><div class="card-title">庫存最佳化</div><div class="card-body">多層級庫存最佳化（MEIO），在整個網路中配置安全庫存。</div></div>
+  <div class="card"><div class="card-title">數位孿生</div><div class="card-body">建立供應鏈的虛擬模型，模擬斷鏈、需求變化或新設廠的影響。</div></div>
+  <div class="card"><div class="card-title">自動化與生成式 AI</div><div class="card-body">自動處理訂單異常、彙整供應商資訊、草擬採購文件與分析報告，但關鍵決策仍需人為判斷。</div></div>
 </div>
 
 </div>
 <div class="section">
   <div class="section-title">供應鏈診斷檢查表</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>產品類型與供應鏈策略是否匹配（效率型 vs 回應型）？解耦點放對位置嗎？</li>
-  <li><span class="check-icon">✅</span>預測是否有系統性偏差？是否有運作中的 S&OP 流程與單一計畫數字？</li>
-  <li><span class="check-icon">✅</span>庫存是否依 ABC／XYZ 分級，安全庫存是否有計算依據？呆滯庫存有多少？</li>
-  <li><span class="check-icon">✅</span>是否有長鞭效應跡象？與上下游分享哪些資料？</li>
-  <li><span class="check-icon">✅</span>關鍵與瓶頸物料是否有替代來源或緩衝？是否看得到二階供應商？</li>
-  <li><span class="check-icon">✅</span>OTIF、完美訂單率、CCC 目前是多少？趨勢如何？</li>
-  <li><span class="check-icon">✅</span>主資料是否正確？系統建議是否被信任與採用？</li>
+  <li><span class="check-icon"></span>產品類型與供應鏈策略是否匹配（效率型 vs 回應型）？解耦點放對位置嗎？</li>
+  <li><span class="check-icon"></span>預測是否有系統性偏差？是否有運作中的 S&OP 流程與單一計畫數字？</li>
+  <li><span class="check-icon"></span>庫存是否依 ABC／XYZ 分級，安全庫存是否有計算依據？呆滯庫存有多少？</li>
+  <li><span class="check-icon"></span>是否有長鞭效應跡象？與上下游分享哪些資料？</li>
+  <li><span class="check-icon"></span>關鍵與瓶頸物料是否有替代來源或緩衝？是否看得到二階供應商？</li>
+  <li><span class="check-icon"></span>OTIF、完美訂單率、CCC 目前是多少？趨勢如何？</li>
+  <li><span class="check-icon"></span>主資料是否正確？系統建議是否被信任與採用？</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">全課程總複習</div>
 <div class="quiz-card" style="margin-top:0;">
-  <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">供應鏈管理總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">供應鏈管理總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 年需求 8,000 個、每次訂購成本 400 元、每個每年持有成本 16 元，EOQ 約為多少？</div>
     <div class="quiz-options">
@@ -1462,16 +1462,16 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 </div>
 <div class="disclaimer">
-  ℹ️ 說明：本課程為個人學習用的供應鏈管理知識整理，公式與數字範例皆為說明用途，實際應用需依產業特性、資料品質與公司情況調整。Incoterms® 為國際商會（ICC）之註冊商標，實際交易請以合約與最新版本條款為準；ESG、碳排放與貿易相關法規可能持續變動，請以主管機關最新公告為準。
+ 說明：本課程為個人學習用的供應鏈管理知識整理，公式與數字範例皆為說明用途，實際應用需依產業特性、資料品質與公司情況調整。Incoterms® 為國際商會（ICC）之註冊商標，實際交易請以合約與最新版本條款為準；ESG、碳排放與貿易相關法規可能持續變動，請以主管機關最新公告為準。
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

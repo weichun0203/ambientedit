@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎲 台指選擇權課</div>
+    <div class="sidebar-logo">台指選擇權課</div>
     <div class="sidebar-title">台指選擇權 Know-how<br>權利金・Greeks・策略・風控</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'選擇權是什麼', subtitle:'買權、賣權與四種基本部位', icon:'🔑', time:'18 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'台指選擇權規格', subtitle:'月選、週選、結算與交易成本', icon:'📋', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'權利金與到期損益', subtitle:'內含價值、時間價值、損益平衡點', icon:'🧾', time:'22 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'Greeks 與隱含波動率', subtitle:'Delta、Gamma、Theta、Vega', icon:'📐', time:'25 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'買方策略', subtitle:'以小博大的真實勝率', icon:'🎯', time:'18 分鐘', level:'實戰', content: renderCh5 },
-  { id:6, title:'賣方策略與保證金', subtitle:'收租的代價：有限獲利、巨大風險', icon:'🏦', time:'22 分鐘', level:'實戰', content: renderCh6 },
-  { id:7, title:'價差與組合策略', subtitle:'垂直價差、跨式、勒式、鐵兀鷹', icon:'🧩', time:'25 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'籌碼與波動率應用', subtitle:'未平倉、P/C 比、IV 高低判斷', icon:'🔭', time:'20 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'風險控管與心理陷阱', subtitle:'黑天鵝、樂透心態、週選誘惑', icon:'🧠', time:'18 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'交易計畫與總複習', subtitle:'策略選擇地圖與檢查表', icon:'📝', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'選擇權是什麼', subtitle:'買權、賣權與四種基本部位', icon:'', time:'18 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'台指選擇權規格', subtitle:'月選、週選、結算與交易成本', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'權利金與到期損益', subtitle:'內含價值、時間價值、損益平衡點', icon:'', time:'22 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'Greeks 與隱含波動率', subtitle:'Delta、Gamma、Theta、Vega', icon:'', time:'25 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'買方策略', subtitle:'以小博大的真實勝率', icon:'', time:'18 分鐘', level:'實戰', content: renderCh5 },
+  { id:6, title:'賣方策略與保證金', subtitle:'收租的代價：有限獲利、巨大風險', icon:'', time:'22 分鐘', level:'實戰', content: renderCh6 },
+  { id:7, title:'價差與組合策略', subtitle:'垂直價差、跨式、勒式、鐵兀鷹', icon:'', time:'25 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'籌碼與波動率應用', subtitle:'未平倉、P/C 比、IV 高低判斷', icon:'', time:'20 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'風險控管與心理陷阱', subtitle:'黑天鵝、樂透心態、週選誘惑', icon:'', time:'18 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'交易計畫與總複習', subtitle:'策略選擇地圖與檢查表', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,12 +350,12 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>台指選擇權 Domain Know-how<br>搞懂權利金的組成，才知道自己在買賣什麼</h1>
   <p class="desc">這套課程整理交易台指選擇權（TXO）需要的領域知識：買權與賣權的權利義務、台灣選擇權規格與結算、權利金如何由內含價值與時間價值組成、Greeks 與隱含波動率，以及買方、賣方、價差組合等策略的真實風險報酬。最後幫你建立依「方向 × 波動率」選策略的思考地圖與風控規則。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>適合已了解期貨基本概念、想學選擇權的交易者</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">適合已了解期貨基本概念、想學選擇權的交易者</div>
   </div>
 </div>
 <div class="section">
@@ -370,23 +370,23 @@ return `
 <div class="section">
   <div class="section-title">完整學習路線圖</div>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">🔑 基本觀念與規格（第1-2章）</div><div class="step-desc">買權、賣權、買方、賣方的權利義務，以及台指選擇權的契約規格、到期與結算方式。</div></div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">🧾 定價核心（第3-4章）</div><div class="step-desc">權利金的組成、到期損益計算，以及 Delta、Gamma、Theta、Vega 與隱含波動率如何影響價格。</div></div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">🎯 單一部位策略（第5-6章）</div><div class="step-desc">買方與賣方各自的優勢、劣勢與適用情境，賣方保證金與風險指標的運作。</div></div></div>
-  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">🧩 組合與應用（第7-8章）</div><div class="step-desc">垂直價差、跨式、勒式、鐵兀鷹等組合策略，並學會解讀未平倉籌碼與波動率。</div></div></div>
-  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">🧠 風控與系統（第9-10章）</div><div class="step-desc">賣方黑天鵝、買方樂透心態等陷阱，最後整合成一份策略選擇地圖與交易計畫。</div></div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">基本觀念與規格（第1-2章）</div><div class="step-desc">買權、賣權、買方、賣方的權利義務，以及台指選擇權的契約規格、到期與結算方式。</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">定價核心（第3-4章）</div><div class="step-desc">權利金的組成、到期損益計算，以及 Delta、Gamma、Theta、Vega 與隱含波動率如何影響價格。</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">單一部位策略（第5-6章）</div><div class="step-desc">買方與賣方各自的優勢、劣勢與適用情境，賣方保證金與風險指標的運作。</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">組合與應用（第7-8章）</div><div class="step-desc">垂直價差、跨式、勒式、鐵兀鷹等組合策略，並學會解讀未平倉籌碼與波動率。</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">風控與系統（第9-10章）</div><div class="step-desc">賣方黑天鵝、買方樂透心態等陷阱，最後整合成一份策略選擇地圖與交易計畫。</div></div></div>
 </div>
 <div class="section-title">如何使用本課程</div>
 <div class="card"><div class="card-body"><ul class="checklist">
-  <li><span class="check-icon">✅</span>第3章（權利金與損益）和第4章（Greeks）是理解所有策略的基礎，建議務必讀懂再往後。</li>
-  <li><span class="check-icon">✅</span>每學一種策略，自己在紙上畫出到期損益圖，並算出最大獲利、最大虧損與損益平衡點。</li>
-  <li><span class="check-icon">✅</span>先用 1 口或模擬交易觀察權利金每天怎麼變化，特別是時間價值的流失速度。</li>
-  <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-  <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+  <li><span class="check-icon"></span>第3章（權利金與損益）和第4章（Greeks）是理解所有策略的基礎，建議務必讀懂再往後。</li>
+  <li><span class="check-icon"></span>每學一種策略，自己在紙上畫出到期損益圖，並算出最大獲利、最大虧損與損益平衡點。</li>
+  <li><span class="check-icon"></span>先用 1 口或模擬交易觀察權利金每天怎麼變化，特別是時間價值的流失速度。</li>
+  <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+  <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
 </ul>
 </div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 開始前的提醒</div>
+  <div class="box-title">開始前的提醒</div>
   <p>本課程為個人學習用的選擇權知識整理，不構成任何交易建議。選擇權買方可能損失全部權利金，賣方的潛在虧損可能遠超過收取的權利金與保證金。文中的指數、履約價、權利金皆為說明用的假設數字，實際契約規格、保證金與稅費會由臺灣期貨交易所與期貨商調整，請以最新公告為準。</p>
 </div>
 
@@ -404,22 +404,22 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔑 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>選擇權是什麼<br>買的是「權利」，賣的是「義務」</h1>
   <p class="desc">選擇權是一種契約：買方支付權利金，取得在到期時以約定價格（履約價）買進或賣出標的的權利；賣方收取權利金，承擔對應的義務。理解這層不對稱，是學習所有策略的起點。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">兩種選擇權</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📈</div><div class="card-title">買權（Call）</div><div class="card-body">在到期時以履約價「買進」標的的權利。標的價格上漲超過履約價越多，買權越有價值。看漲時買進買權。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">賣權（Put）</div><div class="card-body">在到期時以履約價「賣出」標的的權利。標的價格下跌低於履約價越多，賣權越有價值。看跌時買進賣權。</div></div>
+  <div class="card"><div class="card-title">買權（Call）</div><div class="card-body">在到期時以履約價「買進」標的的權利。標的價格上漲超過履約價越多，買權越有價值。看漲時買進買權。</div></div>
+  <div class="card"><div class="card-title">賣權（Put）</div><div class="card-body">在到期時以履約價「賣出」標的的權利。標的價格下跌低於履約價越多，賣權越有價值。看跌時買進賣權。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 生活化比喻</div>
+  <div class="box-title">生活化比喻</div>
   <p>買權像是「預購訂金」：付一筆小錢鎖定未來用某個價格買房的權利，房價大漲就行使權利，房價下跌就放棄，最多損失訂金。賣權像是「保險」：付保費換取資產跌價時的理賠。</p>
 </div>
 
@@ -438,7 +438,7 @@ return `
 </table>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 重點結論</div>
+  <div class="box-title">重點結論</div>
   <p>買方：虧損有限、獲利可能很大，但需要行情「夠快、夠大」才會賺。賣方：獲利有限、虧損可能很大，但只要行情「不要大幅不利」就能賺。沒有哪一方比較好，只是風險報酬的形狀不同。</p>
 </div>
 
@@ -459,7 +459,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔑 第一章測驗</span><span class="quiz-title">選擇權基本觀念</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">選擇權基本觀念</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 看好台股會大漲，但想把最大虧損限制在固定金額，較符合的部位是？</div>
     <div class="quiz-options">
@@ -479,7 +479,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(0)">← 課程總覽</button>
@@ -494,12 +494,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>台指選擇權規格<br>先搞清楚遊戲規則</h1>
   <p class="desc">台灣最活躍的選擇權是以臺灣加權股價指數為標的的臺指選擇權（TXO）。這一章整理它的契約規格、到期與結算方式、交易時間與成本。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
@@ -519,7 +519,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 規格會調整</div>
+  <div class="box-title">規格會調整</div>
   <p>期交所會依市場需求調整履約價序列、週選擇權的到期日安排與交易時段。下單前請確認你交易的是哪一個到期序列，週選和月選的權利金與時間價值差很多。</p>
 </div>
 
@@ -542,9 +542,9 @@ return `
 <div class="section">
   <div class="section-title">到期與結算</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🏁</div><div class="card-title">最後結算價</div><div class="card-body">與台指期相同，以到期日現貨收盤前 30 分鐘（13:00–13:30）的加權指數簡單算術平均價計算。</div></div>
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">自動履約</div><div class="card-body">到期時價內的選擇權會自動以現金結算價內金額；價外的選擇權則價值歸零。</div></div>
-  <div class="card"><div class="card-icon">⏳</div><div class="card-title">提前平倉</div><div class="card-body">雖然是歐式選擇權不能提前履約，但可以隨時在市場上買賣平倉，實務上大多數交易者都是平倉而非等到期。</div></div>
+  <div class="card"><div class="card-title">最後結算價</div><div class="card-body">與台指期相同，以到期日現貨收盤前 30 分鐘（13:00–13:30）的加權指數簡單算術平均價計算。</div></div>
+  <div class="card"><div class="card-title">自動履約</div><div class="card-body">到期時價內的選擇權會自動以現金結算價內金額；價外的選擇權則價值歸零。</div></div>
+  <div class="card"><div class="card-title">提前平倉</div><div class="card-body">雖然是歐式選擇權不能提前履約，但可以隨時在市場上買賣平倉，實務上大多數交易者都是平倉而非等到期。</div></div>
 </div>
 
 </div>
@@ -556,7 +556,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📋 第二章測驗</span><span class="quiz-title">規格與價內外</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">規格與價內外</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 臺指選擇權權利金 1 點價值多少元？</div>
     <div class="quiz-options">
@@ -576,7 +576,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(1)">← 第一章</button>
@@ -591,12 +591,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧾 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>權利金與到期損益<br>選擇權的價格由什麼組成</h1>
   <p class="desc">權利金可以拆成「內含價值」與「時間價值」兩部分。懂得拆解權利金，就能算出損益平衡點、最大獲利與最大虧損，這是評估任何選擇權交易的第一步。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -615,7 +615,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 關鍵觀察</div>
+  <div class="box-title">關鍵觀察</div>
   <p>價平選擇權的時間價值最大；價外選擇權的權利金全部都是時間價值，如果到期前指數沒有越過履約價，會全部歸零。</p>
 </div>
 
@@ -636,7 +636,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 猜對方向不等於賺錢</div>
+  <div class="box-title">猜對方向不等於賺錢</div>
   <p>上面的例子中，指數從 20,000 漲到 20,250，你看漲是對的，但到期仍然虧錢。買方必須漲得「超過損益平衡點」才會賺，這是選擇權買方最常見的挫折來源。</p>
 </div>
 
@@ -647,7 +647,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧾 第三章測驗</span><span class="quiz-title">權利金與損益</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">權利金與損益</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 指數 20,000 點時，20,000 買權權利金 150 點，其時間價值是多少？</div>
     <div class="quiz-options">
@@ -667,7 +667,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(2)">← 第二章</button>
@@ -682,12 +682,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📐 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>Greeks 與隱含波動率<br>權利金為什麼會這樣動</h1>
   <p class="desc">Greeks（希臘字母）是衡量選擇權價格對各種因素敏感度的指標。你不需要會推導公式，但要知道每個 Greek 在告訴你什麼，以及它們如何決定一個部位的風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -724,7 +724,7 @@ return `
 </table>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 一句話記憶</div>
+  <div class="box-title">一句話記憶</div>
   <p>買方：付時間成本（負 Theta），換取行情大動與波動率上升的好處（正 Gamma、正 Vega）。賣方：賺時間價值（正 Theta），但承擔行情大動與波動率飆升的風險（負 Gamma、負 Vega）。</p>
 </div>
 
@@ -733,7 +733,7 @@ return `
   <div class="section-title">時間價值流失的曲線</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">時間價值不是均勻流失，而是越接近到期流失越快。距到期一個月的選擇權，最初幾週流失較慢，最後一週會急速下降，到期當天價外選擇權的時間價值會歸零。</p>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 週選擇權的特性</div>
+  <div class="box-title">週選擇權的特性</div>
   <p>週選擇權剩餘天數短、權利金便宜、Gamma 大、Theta 流失快。買方可能在一兩天內翻好幾倍，也可能迅速歸零；賣方看似每週穩定收租，卻要承受行情急動時的巨大 Gamma 風險。</p>
 </div>
 
@@ -742,14 +742,14 @@ return `
   <div class="section-title">隱含波動率（IV）</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">隱含波動率是從市場權利金「反推」出來的預期波動程度，反映市場對未來波動的預期與恐慌程度。臺指選擇權波動率指數（臺指 VIX）就是以此編製的指標。</p>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🔥</div><div class="card-title">IV 偏高時</div><div class="card-body">權利金偏貴，常出現在大跌、恐慌或重大事件前。對賣方較有利（收比較多權利金），但也代表市場預期會大動。</div></div>
-  <div class="card"><div class="card-icon">❄️</div><div class="card-title">IV 偏低時</div><div class="card-body">權利金偏便宜，常出現在穩定緩漲的盤勢。對買方較有利，但行情若持續平淡，時間價值仍會流失。</div></div>
-  <div class="card"><div class="card-icon">💥</div><div class="card-title">IV Crush（波動率崩跌）</div><div class="card-body">重大事件（如選舉、央行決議）結束後，不確定性消失，IV 常快速下降，即使方向猜對，買方權利金也可能不漲反跌。</div></div>
+  <div class="card"><div class="card-title">IV 偏高時</div><div class="card-body">權利金偏貴，常出現在大跌、恐慌或重大事件前。對賣方較有利（收比較多權利金），但也代表市場預期會大動。</div></div>
+  <div class="card"><div class="card-title">IV 偏低時</div><div class="card-body">權利金偏便宜，常出現在穩定緩漲的盤勢。對買方較有利，但行情若持續平淡，時間價值仍會流失。</div></div>
+  <div class="card"><div class="card-title">IV Crush（波動率崩跌）</div><div class="card-body">重大事件（如選舉、央行決議）結束後，不確定性消失，IV 常快速下降，即使方向猜對，買方權利金也可能不漲反跌。</div></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📐 第四章測驗</span><span class="quiz-title">Greeks 與波動率</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">Greeks 與波動率</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. Delta 0.4 的買權，指數上漲 100 點時，權利金大約變動多少？</div>
     <div class="quiz-options">
@@ -769,7 +769,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(3)">← 第三章</button>
@@ -784,20 +784,20 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>買方策略<br>以小博大，但要知道真實的勝率</h1>
   <p class="desc">買方最大虧損就是權利金，看起來風險可控、報酬無限，是很多新手的起點。但買方要同時對抗方向、幅度與時間，理解它的真實特性，才能正確使用。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">買方適合的情境</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🚀</div><div class="card-title">預期短期大行情</div><div class="card-body">看好或看壞有明確催化劑，而且預期幅度夠大、速度夠快，能超過損益平衡點。</div></div>
-  <div class="card"><div class="card-icon">☂️</div><div class="card-title">為股票部位買保險</div><div class="card-body">持有股票又擔心大跌，買進價外賣權作為保護（保護性賣權），損失上限就是權利金。</div></div>
-  <div class="card"><div class="card-icon">❄️</div><div class="card-title">IV 偏低時</div><div class="card-body">權利金便宜，若之後波動放大，除了方向獲利，還能享受 IV 上升的好處。</div></div>
+  <div class="card"><div class="card-title">預期短期大行情</div><div class="card-body">看好或看壞有明確催化劑，而且預期幅度夠大、速度夠快，能超過損益平衡點。</div></div>
+  <div class="card"><div class="card-title">為股票部位買保險</div><div class="card-body">持有股票又擔心大跌，買進價外賣權作為保護（保護性賣權），損失上限就是權利金。</div></div>
+  <div class="card"><div class="card-title">IV 偏低時</div><div class="card-body">權利金便宜，若之後波動放大，除了方向獲利，還能享受 IV 上升的好處。</div></div>
 </div>
 
 </div>
@@ -809,7 +809,7 @@ return `
   <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">時間</div><div class="step-desc">必須在時間價值流失完之前發生。行情晚了兩天來，可能已經來不及。</div></div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 深價外的迷思</div>
+  <div class="box-title">深價外的迷思</div>
   <p>深價外選擇權只要幾點、幾百元，看起來像便宜的樂透，偶爾也真的會翻數十倍。但它到期歸零的機率非常高，長期反覆購買的累計虧損往往很可觀。低價不等於低風險，而是低機率。</p>
 </div>
 
@@ -817,11 +817,11 @@ return `
 <div class="section">
   <div class="section-title">買方的實務技巧</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>選擇 Delta 約 0.3～0.5 的價平附近履約價，比深價外有更合理的成功機率。</li>
-  <li><span class="check-icon">✅</span>預留足夠的時間：預期行情一週內發生，可考慮買距到期兩週以上的合約，降低時間價值快速流失的影響。</li>
-  <li><span class="check-icon">✅</span>設定停損：例如權利金虧損 50% 出場，不要總是抱到歸零。</li>
-  <li><span class="check-icon">✅</span>設定停利：選擇權權利金波動劇烈，達到目標可分批獲利了結，避免獲利迅速回吐。</li>
-  <li><span class="check-icon">✅</span>控制總投入：把買方權利金視為「可以全部損失的錢」，單筆不超過總資金的 1-2%。</li>
+  <li><span class="check-icon"></span>選擇 Delta 約 0.3～0.5 的價平附近履約價，比深價外有更合理的成功機率。</li>
+  <li><span class="check-icon"></span>預留足夠的時間：預期行情一週內發生，可考慮買距到期兩週以上的合約，降低時間價值快速流失的影響。</li>
+  <li><span class="check-icon"></span>設定停損：例如權利金虧損 50% 出場，不要總是抱到歸零。</li>
+  <li><span class="check-icon"></span>設定停利：選擇權權利金波動劇烈，達到目標可分批獲利了結，避免獲利迅速回吐。</li>
+  <li><span class="check-icon"></span>控制總投入：把買方權利金視為「可以全部損失的錢」，單筆不超過總資金的 1-2%。</li>
 </ul>
 
 </div>
@@ -833,7 +833,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第五章測驗</span><span class="quiz-title">買方策略</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">買方策略</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 選擇權買方要獲利，需要同時克服哪三個因素？</div>
     <div class="quiz-options">
@@ -853,7 +853,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(4)">← 第四章</button>
@@ -868,23 +868,23 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏦 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>賣方策略與保證金<br>收租的人，也要準備好面對房子失火</h1>
   <p class="desc">賣方收取權利金，賺的是時間價值與「行情沒有大動」的機率。統計上賣方勝率常高於買方，但一次大行情就可能吞掉長期累積的獲利。這一章說明賣方的邏輯、保證金計算與風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">賣方的獲利邏輯</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">⏳</div><div class="card-title">賺時間價值</div><div class="card-body">每過一天，選擇權時間價值流失，賣方就賺一點（正 Theta）。</div></div>
-  <div class="card"><div class="card-icon">🎲</div><div class="card-title">賺機率</div><div class="card-body">賣出價外選擇權，只要到期時指數沒有越過履約價，權利金全部入袋。</div></div>
-  <div class="card"><div class="card-icon">🔥</div><div class="card-title">賺波動率回落</div><div class="card-body">IV 偏高時賣出，若之後波動降低，權利金下跌，賣方獲利。</div></div>
+  <div class="card"><div class="card-title">賺時間價值</div><div class="card-body">每過一天，選擇權時間價值流失，賣方就賺一點（正 Theta）。</div></div>
+  <div class="card"><div class="card-title">賺機率</div><div class="card-body">賣出價外選擇權，只要到期時指數沒有越過履約價，權利金全部入袋。</div></div>
+  <div class="card"><div class="card-title">賺波動率回落</div><div class="card-body">IV 偏高時賣出，若之後波動降低，權利金下跌，賣方獲利。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 賣方的本質風險</div>
+  <div class="box-title">賣方的本質風險</div>
   <p>賣出買權的虧損理論上無限；賣出賣權的虧損也可能非常大。賣方常見的績效曲線是「長時間小賺、偶爾一次大虧」，而那一次大虧往往發生在最意想不到的跳空或崩盤。</p>
 </div>
 
@@ -904,7 +904,7 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 賣方的保證金陷阱</div>
+  <div class="box-title">賣方的保證金陷阱</div>
   <p>行情急動時，賣方同時面臨三重打擊：部位虧損擴大、權利金暴漲讓保證金需求增加、IV 上升讓權利金更貴。帳戶資金若只剛好夠保證金，很容易在最混亂的時刻被砍倉。</p>
 </div>
 
@@ -912,15 +912,15 @@ return `
 <div class="section">
   <div class="section-title">常見的賣方應用</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📦 掩護性買權（Covered Call）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>掩護性買權（Covered Call）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">持有現貨或期貨多單，同時賣出價外買權收取權利金。適合預期「溫和上漲或盤整」，權利金可以增加收益、稍微降低成本；代價是若行情大漲，超過履約價的獲利會被封頂。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🛒 賣出賣權（願意低接）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>賣出賣權（願意低接）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">若本來就願意在較低價位持有多頭部位，可賣出價外賣權收權利金。行情沒跌就賺權利金；大跌時則會承受虧損，需嚴格控制口數。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧱 裸賣（Naked）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>裸賣（Naked）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">沒有任何避險部位的單純賣出。這是風險最高的做法，不建議新手使用；若要當賣方，建議從第七章的價差策略開始，先把最大虧損鎖住。</p></div>
 </div>
 
@@ -928,15 +928,15 @@ return `
 <div class="section">
   <div class="section-title">賣方的風控原則</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>帳戶資金遠高於保證金需求，保留應付保證金增加的緩衝。</li>
-  <li><span class="check-icon">✅</span>設定停損：例如權利金漲到賣出價的 2～3 倍時出場，而不是等到期。</li>
-  <li><span class="check-icon">✅</span>重大事件（選舉、央行、長假）前降低賣方口數或改用價差鎖住風險。</li>
-  <li><span class="check-icon">✅</span>避免在過低的權利金（深價外、剩一兩點）大量賣出，報酬極小但尾端風險仍在。</li>
+  <li><span class="check-icon"></span>帳戶資金遠高於保證金需求，保留應付保證金增加的緩衝。</li>
+  <li><span class="check-icon"></span>設定停損：例如權利金漲到賣出價的 2～3 倍時出場，而不是等到期。</li>
+  <li><span class="check-icon"></span>重大事件（選舉、央行、長假）前降低賣方口數或改用價差鎖住風險。</li>
+  <li><span class="check-icon"></span>避免在過低的權利金（深價外、剩一兩點）大量賣出，報酬極小但尾端風險仍在。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏦 第六章測驗</span><span class="quiz-title">賣方與保證金</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">賣方與保證金</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 選擇權賣方常見的績效特徵是？</div>
     <div class="quiz-options">
@@ -956,7 +956,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(5)">← 第五章</button>
@@ -971,12 +971,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧩 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>價差與組合策略<br>把風險的形狀，調成你要的樣子</h1>
   <p class="desc">選擇權最大的魅力在於「組合」：透過同時買賣不同履約價或類型的選擇權，可以把最大虧損鎖住、降低成本，或針對「波動大小」而非方向下注。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -994,7 +994,7 @@ return `
 </div>
 <div class="card"><div class="card-body">範例（指數 20,000）：買 20,000 買權（150 點）＋ 賣 20,200 買權（60 點），淨付 90 點。<br>• 最大虧損：90 點（4,500 元）<br>• 最大獲利：200 − 90 = 110 點（5,500 元），到期 20,200 以上<br>• 損益平衡點：20,000 + 90 = 20,090</div></div>
 <div class="box box-success">
-  <div class="box-title">✅ 價差的好處</div>
+  <div class="box-title">價差的好處</div>
   <p>用賣出的那一腳補貼買進成本，並降低 Theta 與 Vega 的影響；收取權利金的價差則把賣方的無限風險變成有限風險。代價是獲利被封頂。</p>
 </div>
 
@@ -1002,9 +1002,9 @@ return `
 <div class="section">
   <div class="section-title">跨式與勒式：押注「波動大小」</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">⚡</div><div class="card-title">買進跨式（Long Straddle）</div><div class="card-body">同時買進相同履約價（通常價平）的買權與賣權。預期大漲或大跌但不確定方向。最大虧損為兩個權利金總和，需要行情大動才會賺。</div></div>
-  <div class="card"><div class="card-icon">↔️</div><div class="card-title">買進勒式（Long Strangle）</div><div class="card-body">同時買進價外買權與價外賣權，成本比跨式低，但需要更大的行情。</div></div>
-  <div class="card"><div class="card-icon">🛌</div><div class="card-title">賣出跨式／勒式</div><div class="card-body">反向操作，預期盤整、波動下降。收取兩邊權利金，但兩個方向都可能無限或巨大虧損，屬於高風險策略。</div></div>
+  <div class="card"><div class="card-title">買進跨式（Long Straddle）</div><div class="card-body">同時買進相同履約價（通常價平）的買權與賣權。預期大漲或大跌但不確定方向。最大虧損為兩個權利金總和，需要行情大動才會賺。</div></div>
+  <div class="card"><div class="card-icon">↔</div><div class="card-title">買進勒式（Long Strangle）</div><div class="card-body">同時買進價外買權與價外賣權，成本比跨式低，但需要更大的行情。</div></div>
+  <div class="card"><div class="card-title">賣出跨式／勒式</div><div class="card-body">反向操作，預期盤整、波動下降。收取兩邊權利金，但兩個方向都可能無限或巨大虧損，屬於高風險策略。</div></div>
 </div>
 <div class="formula">買進跨式損益平衡點 = 履約價 ± (買權權利金 + 賣權權利金)</div>
 
@@ -1029,13 +1029,13 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 多腳策略的執行風險</div>
+  <div class="box-title">多腳策略的執行風險</div>
   <p>組合策略需要同時成交多個部位，分開下單可能出現「一腳成交、另一腳沒成交」的風險；每一腳都有手續費與稅，成本比單一部位高。許多期貨商提供組合單功能，下單前先確認。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧩 第七章測驗</span><span class="quiz-title">組合策略</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">組合策略</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 買 20,000 買權 150 點、賣 20,200 買權 60 點，此價差的最大獲利是多少點？</div>
     <div class="quiz-options">
@@ -1055,7 +1055,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(6)">← 第六章</button>
@@ -1070,23 +1070,23 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔭 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>籌碼與波動率應用<br>從選擇權市場讀出大資金的想法</h1>
   <p class="desc">期交所每天公布選擇權各履約價的未平倉量與三大法人部位，讓選擇權市場成為觀察市場情緒與支撐壓力的重要窗口。搭配隱含波動率，可以判斷現在適合當買方還是賣方。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">未平倉量（OI）的解讀</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🧱</div><div class="card-title">買權最大未平倉履約價</div><div class="card-body">大量賣出買權的價位，常被市場視為短期「壓力區」，因為賣方不希望指數漲過該價位。</div></div>
-  <div class="card"><div class="card-icon">🛟</div><div class="card-title">賣權最大未平倉履約價</div><div class="card-body">大量賣出賣權的價位，常被視為短期「支撐區」。</div></div>
-  <div class="card"><div class="card-icon">🧲</div><div class="card-title">結算日的吸引效應</div><div class="card-body">部分交易者觀察到，指數在結算前可能被吸往未平倉最集中的價位附近，但這不是必然規律。</div></div>
+  <div class="card"><div class="card-title">買權最大未平倉履約價</div><div class="card-body">大量賣出買權的價位，常被市場視為短期「壓力區」，因為賣方不希望指數漲過該價位。</div></div>
+  <div class="card"><div class="card-title">賣權最大未平倉履約價</div><div class="card-body">大量賣出賣權的價位，常被視為短期「支撐區」。</div></div>
+  <div class="card"><div class="card-title">結算日的吸引效應</div><div class="card-body">部分交易者觀察到，指數在結算前可能被吸往未平倉最集中的價位附近，但這不是必然規律。</div></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 支撐壓力會移動</div>
+  <div class="box-title">支撐壓力會移動</div>
   <p>未平倉最大履約價會隨行情轉移，大行情來時賣方會停損、轉倉，原本的「牆」可能瞬間被突破。它描述的是市場目前的布局，不是指數不能越過的價位。</p>
 </div>
 
@@ -1114,13 +1114,13 @@ return `
   <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">配合方向判斷</div><div class="step-desc">把波動率判斷與方向判斷結合，使用第七章的策略選擇地圖挑出對應策略。</div></div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 實務提醒</div>
+  <div class="box-title">實務提醒</div>
   <p>籌碼與波動率都是「背景資訊」，適合用來決定策略類型與部位大小，而不是單一的進出場訊號。建立固定的盤後觀察表，追蹤連續多日的變化，比盯著單日數字更有意義。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔭 第八章測驗</span><span class="quiz-title">籌碼與波動率</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">籌碼與波動率</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 買權未平倉量最大的履約價，通常被市場視為什麼？</div>
     <div class="quiz-options">
@@ -1140,7 +1140,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
@@ -1155,19 +1155,19 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>風險控管與心理陷阱<br>選擇權會放大你的偏誤</h1>
   <p class="desc">選擇權的非線性特性讓人容易誤判風險：買方低估歸零機率，賣方低估尾端風險。這一章整理最常見的陷阱，以及對應的風控規則。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">賣方的黑天鵝</div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">台灣選擇權市場曾在 2018 年 2 月因國際股市急跌、台股夜盤與早盤劇烈波動，導致大量選擇權賣方在極短時間內鉅額虧損、被強制平倉，部分帳戶出現超額損失。這個事件常被用來提醒：賣方的長期穩定收益，可能在一天之內全數吐回，甚至倒賠。</p>
 <div class="box box-danger">
-  <div class="box-title">🚫 從事件學到的教訓</div>
+  <div class="box-title">從事件學到的教訓</div>
   <p>一、流動性在恐慌時會消失，深價外選擇權可能出現極不合理的成交價；二、被砍倉時是以市價平倉，成交價可能遠比你預期的差；三、只要一次沒有保護的大部位，就可能抹去多年累積。用價差或預留大量資金，是賣方生存的基本條件。</p>
 </div>
 
@@ -1175,23 +1175,23 @@ return `
 <div class="section">
   <div class="section-title">常見心理陷阱</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🎰 樂透心態（買方）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>樂透心態（買方）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">反覆買進便宜的深價外選擇權，期待一次翻數十倍。偶爾中獎會強化這個行為，但長期來看多數權利金都歸零。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧺 撿硬幣心態（賣方）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>撿硬幣心態（賣方）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">賣出只剩幾點的深價外選擇權，覺得「不可能到」。報酬很小但尾端風險仍在，等於在壓路機前撿硬幣。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧮 週選成癮</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>週選成癮</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">週選擇權每週都有到期、權利金便宜、漲跌劇烈，很容易變成頻繁交易甚至賭博。建議設定每週交易次數與金額上限。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🔁 虧損後加倍</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>虧損後加倍</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">賣方被軋時加倍賣出更遠的履約價來「攤平」，或買方虧損後改買更多更便宜的價外單。這兩種都是擴大風險的典型行為。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>🧠 只看勝率</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>只看勝率</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">賣方勝率高、買方勝率低，但勝率本身不代表賺錢，要同時看平均獲利與平均虧損（期望值）。</p></div>
 </div>
 
@@ -1199,12 +1199,12 @@ return `
 <div class="section">
   <div class="section-title">選擇權風控規則範本</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>買方：單筆權利金不超過總資金 1-2%，總買方權利金曝險設定上限。</li>
-  <li><span class="check-icon">✅</span>賣方：以最大可能虧損（價差寬度或壓力情境）計算口數，而不是以保證金計算。</li>
-  <li><span class="check-icon">✅</span>優先使用價差鎖住最大虧損，除非有充足資金與經驗，否則不裸賣。</li>
-  <li><span class="check-icon">✅</span>事件前檢查整體部位的 Delta、Gamma、Vega，確認大跳空時能承受。</li>
-  <li><span class="check-icon">✅</span>避免持有流動性差的深價外或遠月合約，出場時可能嚴重滑價。</li>
-  <li><span class="check-icon">✅</span>設定單日、單週虧損上限，觸及即停止交易並復盤。</li>
+  <li><span class="check-icon"></span>買方：單筆權利金不超過總資金 1-2%，總買方權利金曝險設定上限。</li>
+  <li><span class="check-icon"></span>賣方：以最大可能虧損（價差寬度或壓力情境）計算口數，而不是以保證金計算。</li>
+  <li><span class="check-icon"></span>優先使用價差鎖住最大虧損，除非有充足資金與經驗，否則不裸賣。</li>
+  <li><span class="check-icon"></span>事件前檢查整體部位的 Delta、Gamma、Vega，確認大跳空時能承受。</li>
+  <li><span class="check-icon"></span>避免持有流動性差的深價外或遠月合約，出場時可能嚴重滑價。</li>
+  <li><span class="check-icon"></span>設定單日、單週虧損上限，觸及即停止交易並復盤。</li>
 </ul>
 
 </div>
@@ -1216,7 +1216,7 @@ return `
 </div>
 <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">許多交易軟體提供模擬損益圖功能，可以輸入不同的指數與波動率情境。建立部位前先做壓力測試，確認最壞情境下帳戶不會被砍倉或出現超額損失。</p>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第九章測驗</span><span class="quiz-title">風險與心理</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">風險與心理</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 選擇權賣方計算口數時，較合理的依據是？</div>
     <div class="quiz-options">
@@ -1236,7 +1236,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
@@ -1251,12 +1251,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>交易計畫與總複習<br>用「方向 × 波動率」選對策略</h1>
   <p class="desc">恭喜走到最後一章！選擇權交易的決策可以拆成三步：判斷方向、判斷波動率、決定風險形狀。這一章把前面的內容整合成交易前檢查表與例行流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 <div class="section">
@@ -1289,14 +1289,14 @@ return `
 <div class="section">
   <div class="section-title">每日與每週例行流程</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>盤前：檢查夜盤、美股與臺指 VIX；確認持倉的 Greeks 與今日重要事件。</li>
-  <li><span class="check-icon">✅</span>盤中：只執行計畫內交易；多腳策略使用組合單，避免單腳成交。</li>
-  <li><span class="check-icon">✅</span>盤後：記錄選擇權未平倉分布、P/C 比與法人部位變化；更新交易日誌。</li>
-  <li><span class="check-icon">✅</span>結算週：決定到期部位要平倉、轉倉或讓它結算，避免最後一天的流動性與 Gamma 風險。</li>
-  <li><span class="check-icon">✅</span>每 20-30 筆交易：依策略類型統計勝率、平均獲利虧損與期望值，淘汰表現差的策略。</li>
+  <li><span class="check-icon"></span>盤前：檢查夜盤、美股與臺指 VIX；確認持倉的 Greeks 與今日重要事件。</li>
+  <li><span class="check-icon"></span>盤中：只執行計畫內交易；多腳策略使用組合單，避免單腳成交。</li>
+  <li><span class="check-icon"></span>盤後：記錄選擇權未平倉分布、P/C 比與法人部位變化；更新交易日誌。</li>
+  <li><span class="check-icon"></span>結算週：決定到期部位要平倉、轉倉或讓它結算，避免最後一天的流動性與 Gamma 風險。</li>
+  <li><span class="check-icon"></span>每 20-30 筆交易：依策略類型統計勝率、平均獲利虧損與期望值，淘汰表現差的策略。</li>
 </ul>
 <div class="box box-info">
-  <div class="box-title">💡 建議行動</div>
+  <div class="box-title">建議行動</div>
   <p>先從「有限風險」的策略開始：買方或垂直價差，每筆 1 口，紀錄權利金每天的變化與 Greeks，體會時間價值與波動率的影響。熟悉後再考慮更複雜的組合，並始終避免在沒有保護的情況下大量賣出選擇權。</p>
 </div>
 
@@ -1304,7 +1304,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
 <div class="quiz-card" style="margin-top:0;">
-  <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">台指選擇權總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">台指選擇權總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 哪一種部位的最大虧損「理論上無限」？</div>
     <div class="quiz-options">
@@ -1351,16 +1351,16 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 </div>
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容為個人學習用的選擇權知識整理，不構成對任何選擇權、期貨或金融商品的交易建議，亦不保證任何報酬。選擇權買方可能損失全部權利金，賣方的虧損可能遠超過所收取的權利金與保證金。文中指數、履約價、權利金與 Greeks 數值均為說明用的假設值，過去的統計與事件不代表未來表現。契約規格、保證金（含 A 值、B 值）、稅費與交易時間可能隨時調整，請以臺灣期貨交易所、金管會及往來期貨商之最新公告為準。
+ 免責聲明：本課程內容為個人學習用的選擇權知識整理，不構成對任何選擇權、期貨或金融商品的交易建議，亦不保證任何報酬。選擇權買方可能損失全部權利金，賣方的虧損可能遠超過所收取的權利金與保證金。文中指數、履約價、權利金與 Greeks 數值均為說明用的假設值，過去的統計與事件不代表未來表現。契約規格、保證金（含 A 值、B 值）、稅費與交易時間可能隨時調整，請以臺灣期貨交易所、金管會及往來期貨商之最新公告為準。
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

@@ -215,7 +215,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🧭 通用範本</div>
+    <div class="sidebar-logo">通用範本</div>
     <div class="sidebar-title">行銷企劃書<br>撰寫指南</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>閱讀進度</span><span id="progress-pct">0%</span></div>
@@ -246,21 +246,21 @@ tr:hover td{background:rgba(255,255,255,.03);}
 // DATA
 // ============================================================
 const chapters = [
-  {id:0,title:'企劃書總覽',subtitle:'先看懂整體架構',icon:'🗺️',time:'5 分鐘',level:'必看',content:renderCh0},
-  {id:1,title:'執行摘要',subtitle:'一頁講清楚全局',icon:'📝',time:'10 分鐘',level:'必寫',content:renderCh1},
-  {id:2,title:'市場現況與情勢分析',subtitle:'PEST／SWOT／競品',icon:'🔍',time:'20 分鐘',level:'必寫',content:renderCh2},
-  {id:3,title:'目標客群（STP）',subtitle:'區隔·目標·定位',icon:'🎯',time:'20 分鐘',level:'必寫',content:renderCh3},
-  {id:4,title:'行銷目標與KPI',subtitle:'SMART 原則',icon:'📊',time:'15 分鐘',level:'必寫',content:renderCh4},
-  {id:5,title:'核心策略與訊息定位',subtitle:'定位聲明·核心訊息',icon:'💡',time:'20 分鐘',level:'必寫',content:renderCh5},
-  {id:6,title:'行銷組合（4P/7P）',subtitle:'產品·價格·通路·推廣',icon:'🧩',time:'15 分鐘',level:'依產業調整',content:renderCh6},
-  {id:7,title:'通路與媒體策略',subtitle:'自有·贏得·付費',icon:'📡',time:'20 分鐘',level:'必寫',content:renderCh7},
-  {id:8,title:'內容與創意規劃',subtitle:'素材清單＋行事曆',icon:'🎨',time:'20 分鐘',level:'必寫',content:renderCh8},
-  {id:9,title:'時程規劃',subtitle:'甘特圖與關鍵路徑',icon:'🗓️',time:'15 分鐘',level:'必寫',content:renderCh9},
-  {id:10,title:'預算規劃',subtitle:'分配表與應變預備金',icon:'💰',time:'15 分鐘',level:'必寫',content:renderCh10},
-  {id:11,title:'執行分工與角色',subtitle:'簡化版 RACI',icon:'👥',time:'10 分鐘',level:'依團隊規模',content:renderCh11},
-  {id:12,title:'風險評估與應變計畫',subtitle:'風險矩陣與應變SOP',icon:'⚠️',time:'15 分鐘',level:'必寫',content:renderCh12},
-  {id:13,title:'成效追蹤與檢討機制',subtitle:'追蹤·檢討·結案',icon:'📈',time:'15 分鐘',level:'必寫',content:renderCh13},
-  {id:14,title:'附錄與使用建議',subtitle:'檢核表＋換位思考',icon:'📎',time:'10 分鐘',level:'收尾',content:renderCh14}
+  {id:0,title:'企劃書總覽',subtitle:'先看懂整體架構',icon:'',time:'5 分鐘',level:'必看',content:renderCh0},
+  {id:1,title:'執行摘要',subtitle:'一頁講清楚全局',icon:'',time:'10 分鐘',level:'必寫',content:renderCh1},
+  {id:2,title:'市場現況與情勢分析',subtitle:'PEST／SWOT／競品',icon:'',time:'20 分鐘',level:'必寫',content:renderCh2},
+  {id:3,title:'目標客群（STP）',subtitle:'區隔·目標·定位',icon:'',time:'20 分鐘',level:'必寫',content:renderCh3},
+  {id:4,title:'行銷目標與KPI',subtitle:'SMART 原則',icon:'',time:'15 分鐘',level:'必寫',content:renderCh4},
+  {id:5,title:'核心策略與訊息定位',subtitle:'定位聲明·核心訊息',icon:'',time:'20 分鐘',level:'必寫',content:renderCh5},
+  {id:6,title:'行銷組合（4P/7P）',subtitle:'產品·價格·通路·推廣',icon:'',time:'15 分鐘',level:'依產業調整',content:renderCh6},
+  {id:7,title:'通路與媒體策略',subtitle:'自有·贏得·付費',icon:'',time:'20 分鐘',level:'必寫',content:renderCh7},
+  {id:8,title:'內容與創意規劃',subtitle:'素材清單＋行事曆',icon:'',time:'20 分鐘',level:'必寫',content:renderCh8},
+  {id:9,title:'時程規劃',subtitle:'甘特圖與關鍵路徑',icon:'',time:'15 分鐘',level:'必寫',content:renderCh9},
+  {id:10,title:'預算規劃',subtitle:'分配表與應變預備金',icon:'',time:'15 分鐘',level:'必寫',content:renderCh10},
+  {id:11,title:'執行分工與角色',subtitle:'簡化版 RACI',icon:'',time:'10 分鐘',level:'依團隊規模',content:renderCh11},
+  {id:12,title:'風險評估與應變計畫',subtitle:'風險矩陣與應變SOP',icon:'',time:'15 分鐘',level:'必寫',content:renderCh12},
+  {id:13,title:'成效追蹤與檢討機制',subtitle:'追蹤·檢討·結案',icon:'',time:'15 分鐘',level:'必寫',content:renderCh13},
+  {id:14,title:'附錄與使用建議',subtitle:'檢核表＋換位思考',icon:'',time:'10 分鐘',level:'收尾',content:renderCh14}
 ];
 
 let currentChapter = 0;
@@ -341,7 +341,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 掌握了本節的重點，可以繼續下一節！':'💪 建議再回顧一次上面的內容，重新挑戰！'}</div>`;
+    <div>${pass?'掌握了本節的重點，可以繼續下一節！':'建議再回顧一次上面的內容，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -355,13 +355,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 企劃書總覽</div>
+  <div class="chapter-badge">企劃書總覽</div>
   <h1>行銷企劃書完全指南<br>通用架構與撰寫要點</h1>
   <p class="desc">14 個核心章節 × 每節都附「撰寫內容」與「注意事項」× 互動小測驗，帶你系統性寫出一份禁得起主管、財務、法務三方檢驗的行銷企劃書。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總閱讀時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>14 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適用任何產業與規模</div>
+    <div class="meta-item">總閱讀時間：約 3.5 小時</div>
+    <div class="meta-item">14 個章節</div>
+    <div class="meta-item">適用任何產業與規模</div>
   </div>
 </div>
 
@@ -381,35 +381,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🧭 定調（第1–2節）</div>
+        <div class="step-title">定調（第1–2節）</div>
         <div class="step-desc">執行摘要先講結論，市場現況分析說明為什麼要做這件事、現在的機會與風險在哪。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🎯 對準目標（第3–5節）</div>
+        <div class="step-title">對準目標（第3–5節）</div>
         <div class="step-desc">釐清目標客群、設定可衡量的行銷目標，並定義獨特的核心策略與訊息。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🧩 展開戰術（第6–9節）</div>
+        <div class="step-title">展開戰術（第6–9節）</div>
         <div class="step-desc">行銷組合、通路媒體、內容素材、時程排程，把策略落地成具體可執行的行動。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">💼 資源與治理（第10–12節）</div>
+        <div class="step-title">資源與治理（第10–12節）</div>
         <div class="step-desc">預算怎麼分配、誰該負責什麼、萬一出狀況要怎麼應變，這是企劃能不能被核准的關鍵。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">📈 追蹤與收尾（第13–14節）</div>
+        <div class="step-title">追蹤與收尾（第13–14節）</div>
         <div class="step-desc">成效怎麼看、多久檢討一次、附錄該放什麼，讓企劃書畫下完整句點。</div>
       </div>
     </div>
@@ -421,15 +421,15 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>先確認這次企劃的主要目的（品牌認知／產品上市／名單開發／顧客回購），再決定哪幾節要加重篇幅。</li>
-        <li><span class="check-icon">✅</span>每節都做一次小測驗，測驗聚焦在最容易被忽略的注意事項，60分以上代表這節重點你已經抓到了。</li>
-        <li><span class="check-icon">✅</span>邊看邊套用：每節的表格與框架都可以直接複製到你自己的企劃書草稿裡。</li>
-        <li><span class="check-icon">✅</span>寫完全文後，回到第14節做「換位思考」檢查，那是企劃書被打回票前最後的防線。</li>
+        <li><span class="check-icon"></span>先確認這次企劃的主要目的（品牌認知／產品上市／名單開發／顧客回購），再決定哪幾節要加重篇幅。</li>
+        <li><span class="check-icon"></span>每節都做一次小測驗，測驗聚焦在最容易被忽略的注意事項，60分以上代表這節重點你已經抓到了。</li>
+        <li><span class="check-icon"></span>邊看邊套用：每節的表格與框架都可以直接複製到你自己的企劃書草稿裡。</li>
+        <li><span class="check-icon"></span>寫完全文後，回到第14節做「換位思考」檢查，那是企劃書被打回票前最後的防線。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給已經有經驗的讀者</div>
+    <div class="box-title">給已經有經驗的讀者</div>
     <p>如果你只是想確認自己有沒有漏掉關鍵細節，建議直接跳到第10節（預算）、第12節（風險）與第13節（追蹤），這三節是企劃書最常被打回票的地方。</p>
   </div>
 </div>
@@ -447,12 +447,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第一節</div>
+  <div class="chapter-badge">第一節</div>
   <h1>執行摘要<br>一頁講清楚全局</h1>
   <p class="desc">執行摘要是寫給「沒時間看全文的主管」看的，如果他只看這一段就會做決定，你要確保這段話撐得住。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -462,11 +462,11 @@ return `
     <div class="card-body">
       <p style="font-size:15px;color:var(--text);margin-bottom:12px;">用 <strong style="color:var(--secondary)">200–400 字</strong>濃縮整份企劃書的精華，涵蓋五個要點：</p>
       <ul class="checklist">
-        <li><span class="check-icon">1️⃣</span>為什麼要做這個行銷專案（背景／問題／機會）</li>
-        <li><span class="check-icon">2️⃣</span>這次要達成什麼目標（一句話講清楚，最好附數字）</li>
-        <li><span class="check-icon">3️⃣</span>用什麼策略達成（一到兩句話）</li>
-        <li><span class="check-icon">4️⃣</span>需要多少預算、多長時間</li>
-        <li><span class="check-icon">5️⃣</span>預期成果與投資報酬概念</li>
+        <li><span class="check-icon"></span>為什麼要做這個行銷專案（背景／問題／機會）</li>
+        <li><span class="check-icon"></span>這次要達成什麼目標（一句話講清楚，最好附數字）</li>
+        <li><span class="check-icon"></span>用什麼策略達成（一到兩句話）</li>
+        <li><span class="check-icon"></span>需要多少預算、多長時間</li>
+        <li><span class="check-icon"></span>預期成果與投資報酬概念</li>
       </ul>
     </div>
   </div>
@@ -475,20 +475,20 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 最容易被抓到的低級錯誤</div>
+    <div class="box-title">最容易被抓到的低級錯誤</div>
     <ul>
       <li>摘要中提到的數字（目標、預算、時程）必須與後面章節完全一致——很多企劃書是正文改了但摘要忘記同步更新。</li>
       <li>避免使用內部術語或代號，很多企劃書因為摘要看不懂而在第一輪就被打回票。</li>
     </ul>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 寫作順序建議</div>
+    <div class="box-title">寫作順序建議</div>
     <p>執行摘要建議<strong>最後寫</strong>，而不是最先寫，這樣才能真正反映全文的重點，而不是寫出你「原本以為」的重點。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第一節測驗</span><span class="quiz-title">執行摘要</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一節測驗</span><span class="quiz-title">執行摘要</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 執行摘要中的數字（目標、預算、時程），與正文最理想的關係是？</div>
     <div class="quiz-options">
@@ -508,7 +508,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -524,33 +524,33 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔍 第二節</div>
+  <div class="chapter-badge">第二節</div>
   <h1>市場現況與情勢分析<br>先看清楚戰場再談策略</h1>
   <p class="desc">這一節的目的不是寫一份獨立的市場報告，而是為後面的策略章節找到「為什麼要這樣做」的依據。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">撰寫內容</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🌐</div><div class="card-title">總體環境（PEST）</div><div class="card-body">政治、經濟、社會、科技（可加法規、環境）對此專案的影響。</div></div>
-    <div class="card"><div class="card-icon">🏟️</div><div class="card-title">產業與競爭分析</div><div class="card-body">市場規模、成長趨勢、主要競爭者的定位與行銷手法。</div></div>
-    <div class="card"><div class="card-icon">⚖️</div><div class="card-title">SWOT 分析</div><div class="card-body">優勢、劣勢、機會、威脅，誠實面對自己的弱點。</div></div>
-    <div class="card"><div class="card-icon">📂</div><div class="card-title">自身現況檢視</div><div class="card-body">過去行銷成效回顧、現有資源盤點（人力、預算、素材、既有客群）。</div></div>
+    <div class="card"><div class="card-title">總體環境（PEST）</div><div class="card-body">政治、經濟、社會、科技（可加法規、環境）對此專案的影響。</div></div>
+    <div class="card"><div class="card-title">產業與競爭分析</div><div class="card-body">市場規模、成長趨勢、主要競爭者的定位與行銷手法。</div></div>
+    <div class="card"><div class="card-title">SWOT 分析</div><div class="card-body">優勢、劣勢、機會、威脅，誠實面對自己的弱點。</div></div>
+    <div class="card"><div class="card-title">自身現況檢視</div><div class="card-body">過去行銷成效回顧、現有資源盤點（人力、預算、素材、既有客群）。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-danger">
-    <div class="box-title">❌ SWOT 最常見的錯誤</div>
+    <div class="box-title">SWOT 最常見的錯誤</div>
     <p>把「劣勢寫得像優勢」（例如把「產品貴」寫成「高單價高品質」），失去分析意義。建議誠實面對弱點，才能在策略章節真正對症下藥。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 容易被忽略的細節</div>
+    <div class="box-title">容易被忽略的細節</div>
     <ul>
       <li>競爭者分析不要只列「同業」，也要考慮「替代方案」與「消費者不作為的選項」。</li>
       <li>市場數據務必標明資料來源與年份，引用過時或無來源的報告，容易在提案時第一個被質疑。</li>
@@ -561,7 +561,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔍 第二節測驗</span><span class="quiz-title">情勢分析</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二節測驗</span><span class="quiz-title">情勢分析</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. SWOT 分析中最常見的錯誤是什麼？</div>
     <div class="quiz-options">
@@ -581,7 +581,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -597,12 +597,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第三節</div>
+  <div class="chapter-badge">第三節</div>
   <h1>目標客群<br>區隔・目標・定位（STP）</h1>
   <p class="desc">後面所有的通路與訊息策略，都建立在這一節的假設之上。如果客群輪廓錯了，後面做得再漂亮也是白工。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -627,7 +627,7 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 客群輪廓不能憑印象拍腦袋</div>
+    <div class="box-title">客群輪廓不能憑印象拍腦袋</div>
     <ul>
       <li>最好附上依據（既有客戶數據、問卷、訪談、第三方報告），否則後面的通路與訊息策略會建立在錯誤假設上。</li>
       <li>避免把「所有人」都當目標客群，明確排除「非目標客群」跟定義目標客群一樣重要。</li>
@@ -636,13 +636,13 @@ return `
     </ul>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🔒 敏感族群提醒</div>
+    <div class="box-title">敏感族群提醒</div>
     <p>若涉及未成年族群或其他敏感族群作為目標客群，需特別留意相關廣告規範與倫理界線，並在企劃中說明因應方式。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第三節測驗</span><span class="quiz-title">目標客群</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三節測驗</span><span class="quiz-title">目標客群</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 顧客輪廓（Persona）最好依據什麼撰寫？</div>
     <div class="quiz-options">
@@ -662,7 +662,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -678,12 +678,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第四節</div>
+  <div class="chapter-badge">第四節</div>
   <h1>行銷目標與 KPI<br>用 SMART 原則說清楚成功長怎樣</h1>
   <p class="desc">目標若不夠聚焦，資源分配就沒有依據；目標若沒有基準值，沒有人能判斷這個數字合不合理。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -712,7 +712,7 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 目標設定的常見陷阱</div>
+    <div class="box-title">目標設定的常見陷阱</div>
     <ul>
       <li>一份企劃書若同時列出五、六個「同樣重要」的KPI，通常代表目標不夠聚焦，建議明確排序主要與次要指標。</li>
       <li>目標數字要有「基準值」對照，沒有基準值的目標無法判斷是否合理或有挑戰性。</li>
@@ -724,7 +724,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📊 第四節測驗</span><span class="quiz-title">目標與KPI</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四節測驗</span><span class="quiz-title">目標與KPI</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「虛榮指標」最常見的例子是什麼？</div>
     <div class="quiz-options">
@@ -744,7 +744,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -760,12 +760,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💡 第五節</div>
+  <div class="chapter-badge">第五節</div>
   <h1>核心策略與訊息定位<br>你憑什麼讓消費者選你</h1>
   <p class="desc">定位聲明如果套用在任何競爭者身上都成立，代表你的差異化不夠明確。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -789,11 +789,11 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 核心訊息避免塞太多賣點</div>
+    <div class="box-title">核心訊息避免塞太多賣點</div>
     <p>常見錯誤是想把所有優點都講一遍，結果消費者一個都記不住。建議一次溝通聚焦一個核心利益。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚫 宣稱與法規風險</div>
+    <div class="box-title">宣稱與法規風險</div>
     <ul>
       <li>訊息若涉及功效、比較性宣稱（如「最」、「第一」、「保證」），務必確認有實際數據或第三方驗證支持，避免觸犯公平交易或廣告不實相關規範。</li>
       <li>涉及比較競爭對手的文案，需留意是否符合當地公平競爭與比較廣告相關法規，避免對特定品牌做出無法佐證的負面陳述。</li>
@@ -803,7 +803,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💡 第五節測驗</span><span class="quiz-title">策略與定位</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五節測驗</span><span class="quiz-title">策略與定位</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 如何檢查一句定位聲明的差異化夠不夠明確？</div>
     <div class="quiz-options">
@@ -823,7 +823,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -839,25 +839,25 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧩 第六節</div>
+  <div class="chapter-badge">第六節</div>
   <h1>行銷組合<br>4P／7P 或整合傳播規劃</h1>
   <p class="desc">最常見的問題是：一份企劃書只談 Promotion（推廣），完全沒提 Price 與 Place，結果推廣做得再好，消費者卻買不到或價格不合理。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🟡</span>依產業調整</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">依產業調整</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">撰寫內容</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📦</div><div class="card-title">Product 產品／服務</div><div class="card-body">本次主打的產品線、規格、包裝、服務內容是否有調整。</div></div>
-    <div class="card"><div class="card-icon">💵</div><div class="card-title">Price 價格</div><div class="card-body">定價策略、促銷折扣、付款方式，是否有價格敏感度評估。</div></div>
-    <div class="card"><div class="card-icon">🏪</div><div class="card-title">Place 通路</div><div class="card-body">銷售通路（實體／電商／經銷）、上架時程。</div></div>
-    <div class="card"><div class="card-icon">📣</div><div class="card-title">Promotion 推廣</div><div class="card-body">本企劃的核心，串聯到後面通路與內容章節。</div></div>
+    <div class="card"><div class="card-title">Product 產品／服務</div><div class="card-body">本次主打的產品線、規格、包裝、服務內容是否有調整。</div></div>
+    <div class="card"><div class="card-title">Price 價格</div><div class="card-body">定價策略、促銷折扣、付款方式，是否有價格敏感度評估。</div></div>
+    <div class="card"><div class="card-title">Place 通路</div><div class="card-body">銷售通路（實體／電商／經銷）、上架時程。</div></div>
+    <div class="card"><div class="card-title">Promotion 推廣</div><div class="card-body">本企劃的核心，串聯到後面通路與內容章節。</div></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 服務業可再加 3P</div>
+    <div class="box-title">服務業可再加 3P</div>
     <p>People 人員、Process 流程、Physical Evidence 有形展示。</p>
   </div>
 </div>
@@ -865,7 +865,7 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見疏漏</div>
+    <div class="box-title">常見疏漏</div>
     <ul>
       <li>若牽涉促銷折扣，務必確認是否符合公司毛利底線與相關促銷法規（如需標示原價、折扣期限等）。</li>
       <li>通路異動（如新增電商平台）常有前置作業時間（上架審核、串接金流物流），企劃時程要預留緩衝，不能假設「說要上架就能立刻上架」。</li>
@@ -875,7 +875,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧩 第六節測驗</span><span class="quiz-title">行銷組合</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六節測驗</span><span class="quiz-title">行銷組合</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 行銷企劃書最常見的結構性疏漏是什麼？</div>
     <div class="quiz-options">
@@ -895,7 +895,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -911,12 +911,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📡 第七節</div>
+  <div class="chapter-badge">第七節</div>
   <h1>通路與媒體策略<br>自有・贏得・付費</h1>
   <p class="desc">通路選擇要回到「目標客群在哪裡」，而不是「公司習慣用哪個通路」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -937,24 +937,24 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 平台審核與規範</div>
+    <div class="box-title">平台審核與規範</div>
     <ul>
       <li>付費廣告要留意平台審核政策（如醫療、金融、保健食品類廣告在各大平台有嚴格審核規則與所需證明文件），送審時間常被低估，需提早準備素材與文件。</li>
       <li>與KOL/KOC合作務必留意「業配標示」相關規範（需明確揭露為業配／廣告合作），避免造成消費者誤認為自然口碑而產生法規風險。</li>
     </ul>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🔒 跨國操作提醒</div>
+    <div class="box-title">跨國操作提醒</div>
     <p>若跨國或跨地區操作，需留意各地區對數據隱私（如個資保護規範）與廣告投放的法規差異，尤其是蒐集使用者資料進行受眾投放時。</p>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 內容不是複製貼上</div>
+    <div class="box-title">內容不是複製貼上</div>
     <p>不同通路的內容不應該只是「同一份素材複製貼上」，需依平台特性（版位尺寸、用戶使用情境、演算法邏輯）調整格式與呈現方式。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📡 第七節測驗</span><span class="quiz-title">通路與媒體</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七節測驗</span><span class="quiz-title">通路與媒體</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 通路選擇最根本的判斷依據是什麼？</div>
     <div class="quiz-options">
@@ -974,7 +974,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -990,12 +990,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎨 第八節</div>
+  <div class="chapter-badge">第八節</div>
   <h1>內容與創意規劃<br>素材清單＋內容行事曆</h1>
   <p class="desc">很多專案失敗於執行順序顛倒——廣告先上線，Landing Page 卻還沒做好。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -1020,7 +1020,7 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 依賴關係與製作時間</div>
+    <div class="box-title">依賴關係與製作時間</div>
     <ul>
       <li>內容行事曆要標明「前後依賴關係」，例如「廣告投放前，Landing Page 必須先上線且完成轉換追蹤碼設置」。</li>
       <li>素材製作時間常被低估：社群圖文約1–2個工作天、影片製作約2–4週、白皮書／電子書約2–4週，排程時務必反推製作前置期。</li>
@@ -1028,7 +1028,7 @@ return `
     </ul>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🔒 授權與肖像權</div>
+    <div class="box-title">授權與肖像權</div>
     <ul>
       <li>素材若使用外部圖庫、音樂、字體，務必確認授權範圍（是否可商用、是否可用於廣告投放、使用期限），避免版權爭議。</li>
       <li>內容若涉及真人素材（照片、影片），需事先取得當事人書面同意與肖像授權，尤其若素材會用於付費廣告的長期投放。</li>
@@ -1037,7 +1037,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎨 第八節測驗</span><span class="quiz-title">內容與創意</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八節測驗</span><span class="quiz-title">內容與創意</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 內容行事曆最重要卻最常被忽略的元素是什麼？</div>
     <div class="quiz-options">
@@ -1057,7 +1057,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1073,12 +1073,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗓️ 第九節</div>
+  <div class="chapter-badge">第九節</div>
   <h1>時程規劃<br>甘特圖與關鍵路徑</h1>
   <p class="desc">跨部門審核時間往往比想像中耗時，這是時程規劃最常被忽略的一塊。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -1094,21 +1094,21 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 找出關鍵路徑</div>
+    <div class="box-title">找出關鍵路徑</div>
     <p>務必抓出「關鍵路徑」（Critical Path）：哪些任務一旦delay，會直接拖延上線日，這些任務要優先管理與追蹤。</p>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 別忘了跨部門審核時間</div>
+    <div class="box-title">別忘了跨部門審核時間</div>
     <p>時程規劃常忽略「跨部門審核時間」（法務審稿、財務核銷、主管簽核），這些流程往往比想像中耗時，建議明確列入時程而非視為「順便就會完成」的背景工作。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🎯 固定死線的排程原則</div>
+    <div class="box-title">固定死線的排程原則</div>
     <p>若專案涉及節慶檔期或特定日期（週年慶、雙11、產品發表會），要以「不可變動的死線」往前推算所有工作，中間務必預留緩衝天數因應意外狀況（如平台審核延遲、印刷延誤等）。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🗓️ 第九節測驗</span><span class="quiz-title">時程規劃</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九節測驗</span><span class="quiz-title">時程規劃</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 時程規劃中最常被低估、卻常常拖累整體進度的環節是？</div>
     <div class="quiz-options">
@@ -1128,7 +1128,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1144,12 +1144,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💰 第十節</div>
+  <div class="chapter-badge">第十節</div>
   <h1>預算規劃<br>分配表與應變預備金</h1>
   <p class="desc">預算表沒有留應變預備金，是行銷專案執行到一半最常見的窘境。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -1173,15 +1173,15 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 一次性費用 vs 持續性費用</div>
+    <div class="box-title">一次性費用 vs 持續性費用</div>
     <p>要區分「一次性製作成本」與「持續性投放成本」，很多企劃書把兩者混在一起，導致後續追加預算時無法判斷是製作超支還是投放超支。</p>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 送審建議</div>
+    <div class="box-title">送審建議</div>
     <p>若企劃書要送交財務或主管審核，建議附上「預期投資報酬概念」，即使無法精算完整ROI，也應說明預算與預期效益的合理對應關係，避免只有支出沒有效益推估。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🔒 常見遺漏</div>
+    <div class="box-title">常見遺漏</div>
     <ul>
       <li>廣告投放預算需留意「首次投放學習期」，初期成效可能不如中後期穩定，企劃書應提前說明，避免決策者看到前期數據就急於砍預算。</li>
       <li>與外部廠商合作時，務必確認報價是否含稅、是否含修改次數限制、付款條件（簽約金、驗收款比例），並保留合約審閱時間。</li>
@@ -1190,7 +1190,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💰 第十節測驗</span><span class="quiz-title">預算規劃</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十節測驗</span><span class="quiz-title">預算規劃</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 預算表建議保留多少比例的應變預備金？</div>
     <div class="quiz-options">
@@ -1210,7 +1210,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1226,22 +1226,22 @@ return `
 function renderCh11(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">👥 第十一節</div>
+  <div class="chapter-badge">第十一節</div>
   <h1>執行分工與角色<br>簡化版 RACI</h1>
   <p class="desc">每項任務只能有「一個」最終決策者，這一節看似簡單，卻是執行順暢與否的關鍵。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🟡</span>依團隊規模調整</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">依團隊規模調整</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">撰寫內容</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🛠️</div><div class="card-title">R 負責執行</div><div class="card-body">實際動手完成任務的人。</div></div>
-    <div class="card"><div class="card-icon">✅</div><div class="card-title">A 最終決策</div><div class="card-body">對結果負責、有拍板權限的人，每項任務只能有一位。</div></div>
-    <div class="card"><div class="card-icon">💬</div><div class="card-title">C 需諮詢</div><div class="card-body">執行前需要徵詢意見的角色。</div></div>
-    <div class="card"><div class="card-icon">📩</div><div class="card-title">I 需告知</div><div class="card-body">完成後需要同步的角色。</div></div>
+    <div class="card"><div class="card-title">R 負責執行</div><div class="card-body">實際動手完成任務的人。</div></div>
+    <div class="card"><div class="card-title">A 最終決策</div><div class="card-body">對結果負責、有拍板權限的人，每項任務只能有一位。</div></div>
+    <div class="card"><div class="card-title">C 需諮詢</div><div class="card-body">執行前需要徵詢意見的角色。</div></div>
+    <div class="card"><div class="card-title">I 需告知</div><div class="card-body">完成後需要同步的角色。</div></div>
   </div>
   <div class="card">
     <div class="card-body">條列專案關鍵任務並標示 RACI 角色，標明跨部門溝通窗口（設計、業務、客服、法務、財務），若有外部協力廠商，列出合作範圍與聯繫窗口。</div>
@@ -1251,21 +1251,21 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 決策權要單一化</div>
+    <div class="box-title">決策權要單一化</div>
     <p>每項任務只能有「一個」最終決策者（A），若同一件事有兩個人都能拍板，執行時容易出現互相等待或互踢皮球的狀況。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">📞 別忘了客服團隊</div>
+    <div class="box-title">別忘了客服團隊</div>
     <p>客服與第一線人員常被行銷企劃遺漏，但活動上線後第一個接觸消費者疑問與抱怨的往往是他們，建議企劃執行前務必同步活動內容、常見問題與應對話術給客服團隊。</p>
   </div>
   <div class="box box-info">
-    <div class="box-title">🌏 跨時區提醒</div>
+    <div class="box-title">跨時區提醒</div>
     <p>若涉及跨國團隊或跨時區合作，需在時程規劃中明確標示時差對溝通與審核效率的影響。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">👥 第十一節測驗</span><span class="quiz-title">執行分工</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十一節測驗</span><span class="quiz-title">執行分工</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼每項任務只能有一個「A（最終決策者）」？</div>
     <div class="quiz-options">
@@ -1285,7 +1285,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1301,23 +1301,23 @@ return `
 function renderCh12(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第十二節</div>
+  <div class="chapter-badge">第十二節</div>
   <h1>風險評估與應變計畫<br>風險矩陣與應變SOP</h1>
   <p class="desc">風險評估不是「寫給自己安心用」，而是要真的先想好：如果發生，第一步該做什麼、誰有權限拍板。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">撰寫內容</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🗓️</div><div class="card-title">時程風險</div><div class="card-body">素材delay、平台審核delay、外部合作方違約。</div></div>
-    <div class="card"><div class="card-icon">📉</div><div class="card-title">市場風險</div><div class="card-body">競品同期推出類似活動或更大促銷、市場氛圍突變。</div></div>
-    <div class="card"><div class="card-icon">🎯</div><div class="card-title">成效風險</div><div class="card-body">廣告成效不如預期、轉換率過低。</div></div>
-    <div class="card"><div class="card-icon">💬</div><div class="card-title">輿情風險</div><div class="card-body">文案／視覺引發爭議、KOL合作方個人爭議。</div></div>
-    <div class="card"><div class="card-icon">⚖️</div><div class="card-title">法規風險</div><div class="card-body">廣告內容涉及誇大不實、個資蒐集不合規。</div></div>
+    <div class="card"><div class="card-title">時程風險</div><div class="card-body">素材delay、平台審核delay、外部合作方違約。</div></div>
+    <div class="card"><div class="card-title">市場風險</div><div class="card-body">競品同期推出類似活動或更大促銷、市場氛圍突變。</div></div>
+    <div class="card"><div class="card-title">成效風險</div><div class="card-body">廣告成效不如預期、轉換率過低。</div></div>
+    <div class="card"><div class="card-title">輿情風險</div><div class="card-body">文案／視覺引發爭議、KOL合作方個人爭議。</div></div>
+    <div class="card"><div class="card-title">法規風險</div><div class="card-body">廣告內容涉及誇大不實、個資蒐集不合規。</div></div>
   </div>
   <p style="font-size:13px;color:var(--text-muted);">建議列出至少3–5項可能風險，並針對每項說明應變方式。</p>
 </div>
@@ -1325,11 +1325,11 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 應變計畫要有明確觸發條件</div>
+    <div class="box-title">應變計畫要有明確觸發條件</div>
     <p>建議明確寫出應變的觸發條件，例如：「若上線72小時內負面留言占比超過某比例，即啟動危機處理流程」，而不是只寫「視情況調整」。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🔒 輿情與法規風險的授權歸屬</div>
+    <div class="box-title">輿情與法規風險的授權歸屬</div>
     <ul>
       <li>輿情風險的應變計畫應包含「暫停廣告投放」「下架爭議素材」「對外聲明」的權限歸屬與流程，避免事發當下才臨時決定誰能拍板。</li>
       <li>涉及個資蒐集（如活動報名表單、會員資料）務必於企劃階段就確認蒐集、使用、保存方式是否符合當地個資法規，並考慮是否需要法務或資安部門提前審閱。</li>
@@ -1339,7 +1339,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚠️ 第十二節測驗</span><span class="quiz-title">風險與應變</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十二節測驗</span><span class="quiz-title">風險與應變</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一份好的應變計畫，應該明確寫出什麼？</div>
     <div class="quiz-options">
@@ -1359,7 +1359,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1375,12 +1375,12 @@ return `
 function renderCh13(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📈 第十三節</div>
+  <div class="chapter-badge">第十三節</div>
   <h1>成效追蹤與檢討機制<br>追蹤・檢討・結案</h1>
   <p class="desc">追蹤機制要在「上線前」就設定好，活動已經上線才發現轉換無法歸因，是最讓人扼腕的失誤。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔴</span>必寫</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">必寫</div>
   </div>
 </div>
 
@@ -1389,10 +1389,10 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">🔧</span>追蹤工具與方式（GA4、廣告後台、CRM、自建儀表板）</li>
-        <li><span class="check-icon">📅</span>檢視頻率：每日監控指標／每週彙整報告／期中檢討／期末結案報告</li>
-        <li><span class="check-icon">🔁</span>期中檢討機制：達標／落後時分別的調整動作（加碼投放、更換素材、調整受眾等）</li>
-        <li><span class="check-icon">📋</span>結案報告架構：目標達成率、各通路成效比較、投入產出分析、下一步建議</li>
+        <li><span class="check-icon"></span>追蹤工具與方式（GA4、廣告後台、CRM、自建儀表板）</li>
+        <li><span class="check-icon"></span>檢視頻率：每日監控指標／每週彙整報告／期中檢討／期末結案報告</li>
+        <li><span class="check-icon"></span>期中檢討機制：達標／落後時分別的調整動作（加碼投放、更換素材、調整受眾等）</li>
+        <li><span class="check-icon"></span>結案報告架構：目標達成率、各通路成效比較、投入產出分析、下一步建議</li>
       </ul>
     </div>
   </div>
@@ -1401,21 +1401,21 @@ return `
 <div class="section">
   <div class="section-title">注意事項</div>
   <div class="box box-danger">
-    <div class="box-title">❌ 追蹤要在上線前設好</div>
+    <div class="box-title">追蹤要在上線前設好</div>
     <p>常見失誤是活動已經上線才發現轉換無法歸因，導致成效數據不完整或無法追溯。建議統一UTM命名規則並事先列出對照表，避免不同人員各自命名造成後續數據拆分混亂。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 期中檢討要有決策點</div>
+    <div class="box-title">期中檢討要有決策點</div>
     <p>務必設定「明確的決策點」（如第7天若CPA超過目標值20%，即討論是否調整受眾或素材），避免只是被動觀察數據卻沒有觸發任何行動。</p>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 結案報告要誠實</div>
+    <div class="box-title">結案報告要誠實</div>
     <p>結案報告不只呈現「達成的部分」，也要誠實檢討「沒達到的部分與原因」，才能真正累積組織的行銷知識。同時留意數據解讀的因果謬誤，轉換提升不一定完全歸功於本次行銷活動，需考慮季節性、同期其他行銷動作等干擾因素。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📈 第十三節測驗</span><span class="quiz-title">成效追蹤</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十三節測驗</span><span class="quiz-title">成效追蹤</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 廣告轉換追蹤碼與UTM參數規則，應該在什麼時候設定好？</div>
     <div class="quiz-options">
@@ -1435,7 +1435,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1451,12 +1451,12 @@ return `
 function renderCh14(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📎 第十四節</div>
+  <div class="chapter-badge">第十四節</div>
   <h1>附錄與使用建議<br>收尾前的最後一道防線</h1>
   <p class="desc">多數企劃書被打回票，不是策略不好，而是漏了某個角色會問的問題。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🟢</span>收尾</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">收尾</div>
   </div>
 </div>
 
@@ -1465,16 +1465,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>市場研究數據來源</li>
-        <li><span class="check-icon">✅</span>過去活動成效參考數據</li>
-        <li><span class="check-icon">✅</span>相關合約／報價單摘要</li>
-        <li><span class="check-icon">✅</span>品牌規範／視覺識別指南連結</li>
-        <li><span class="check-icon">✅</span>名詞縮寫對照表（CPA、CTR、ROAS等，方便非行銷背景的審核者閱讀）</li>
+        <li><span class="check-icon"></span>市場研究數據來源</li>
+        <li><span class="check-icon"></span>過去活動成效參考數據</li>
+        <li><span class="check-icon"></span>相關合約／報價單摘要</li>
+        <li><span class="check-icon"></span>品牌規範／視覺識別指南連結</li>
+        <li><span class="check-icon"></span>名詞縮寫對照表（CPA、CTR、ROAS等，方便非行銷背景的審核者閱讀）</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 附錄也有版權風險</div>
+    <div class="box-title">附錄也有版權風險</div>
     <p>附錄資料若引用外部報告或圖片，需確認引用是否符合著作權規範，內部流通企劃書若會外流給客戶或合作夥伴，更要留意。</p>
   </div>
 </div>
@@ -1482,25 +1482,25 @@ return `
 <div class="section">
   <div class="section-title">送出前的換位思考檢查</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>💰 如果我是財務，我會問什麼？</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>如果我是財務，我會問什麼？</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);">預算的一次性與持續性費用分清楚了嗎？有沒有應變預備金？投資報酬的合理性有沒有交代？</p>
     </div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>⚖️ 如果我是法務，我會問什麼？</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>如果我是法務，我會問什麼？</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);">文案宣稱有沒有實證？個資蒐集流程合規嗎？KOL合作有沒有業配標示？素材授權範圍夠嗎？</p>
     </div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🎧 如果我是第一線客服，我會問什麼？</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>如果我是第一線客服，我會問什麼？</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);">消費者最可能問什麼問題？我有應對話術嗎？活動細則我看得懂嗎？</p>
     </div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>📊 如果我是主管，我會問什麼？</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>如果我是主管，我會問什麼？</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);">目標與摘要的數字一致嗎？萬一沒達標，第一步該做什麼？誰是最終決策者？</p>
     </div>
@@ -1510,11 +1510,11 @@ return `
 <div class="section">
   <div class="section-title">使用小提醒</div>
   <div class="box box-info">
-    <div class="box-title">💡 依企劃目的調整篇幅</div>
+    <div class="box-title">依企劃目的調整篇幅</div>
     <p>先確認這次企劃屬於「品牌認知」「產品上市」「名單開發／轉換」「顧客回購」哪一種主要目的，再決定哪些章節要加重篇幅——例如純線上名單開發活動，通路策略與成效追蹤會是重點；品牌形象活動則情勢分析與訊息定位會是重點。</p>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 想直接產出具體版企劃書？</div>
+    <div class="box-title">想直接產出具體版企劃書？</div>
     <p>只要提供活動主題、目標、目標客群、時程與預算範圍，就可以依這份骨架直接產出「具體版」的行銷活動企劃，含週別內容行事曆與實際KPI目標。</p>
   </div>
 </div>

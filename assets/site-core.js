@@ -110,7 +110,7 @@
         '<label class="rm-chk" title="標記已完成"><input type="checkbox" data-check="c:' + escHtml(c.id) + '"><span></span></label>' +
         '<div class="rm-item-body">' +
         '  <div class="rm-item-top">' +
-        '    <span class="rm-pill course">🎓 課程 · ' + escHtml(c.lvl || '入門') + ' · ' + chLen + '章</span>' +
+        '    <span class="rm-pill course">課程 · ' + escHtml(c.lvl || '入門') + ' · ' + chLen + '章</span>' +
              (Number(c.price) === 0 ? '<span class="rm-pill free">免費公開課</span>' : '<span class="rm-pill trial">第 1 章免費試讀</span>') +
         '  </div>' +
         '  <a href="' + escHtml(href) + '" class="rm-item-title">' + escHtml(c.t) + '</a>' +

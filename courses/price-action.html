@@ -223,7 +223,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📈 價格行為學</div>
+    <div class="sidebar-logo">價格行為學</div>
     <div class="sidebar-title">價格行為學指南<br>市場結構、策略回測與可複製性評估</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>閱讀進度</span><span id="progress-pct">0%</span></div>
@@ -252,15 +252,15 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'總覽', subtitle:'什麼是價格行為學（Price Action）', icon:'🗺️', content: renderCh0 },
-  { id:1, title:'市場結構', subtitle:'Swing高低點、趨勢定義、結構轉折', icon:'🏗️', content: renderCh1 },
-  { id:2, title:'關鍵價格區域', subtitle:'支撐壓力、供需區、流動性掃蕩', icon:'🎯', content: renderCh2 },
-  { id:3, title:'價格行為訊號K線', subtitle:'Pin Bar、內外側K線、假突破反轉棒', icon:'🕯️', content: renderCh3 },
-  { id:4, title:'策略一：突破回測', subtitle:'Breakout & Retest（附示意回測）', icon:'🚀', content: renderCh4 },
-  { id:5, title:'策略二：趨勢拉回續勢', subtitle:'Trend Pullback（附示意回測）', icon:'🌊', content: renderCh5 },
-  { id:6, title:'策略三：區間假突破反轉', subtitle:'Range Fakeout Reversal（附示意回測）', icon:'🔁', content: renderCh6 },
-  { id:7, title:'策略比較與可複製性評估', subtitle:'什麼樣的模型才經得起考驗', icon:'🔬', content: renderCh7 },
-  { id:8, title:'建立你的驗證流程', subtitle:'總複習與檢查清單', icon:'📋', content: renderCh8 }
+  { id:0, title:'總覽', subtitle:'什麼是價格行為學（Price Action）', icon:'', content: renderCh0 },
+  { id:1, title:'市場結構', subtitle:'Swing高低點、趨勢定義、結構轉折', icon:'', content: renderCh1 },
+  { id:2, title:'關鍵價格區域', subtitle:'支撐壓力、供需區、流動性掃蕩', icon:'', content: renderCh2 },
+  { id:3, title:'價格行為訊號K線', subtitle:'Pin Bar、內外側K線、假突破反轉棒', icon:'', content: renderCh3 },
+  { id:4, title:'策略一：突破回測', subtitle:'Breakout & Retest（附示意回測）', icon:'', content: renderCh4 },
+  { id:5, title:'策略二：趨勢拉回續勢', subtitle:'Trend Pullback（附示意回測）', icon:'', content: renderCh5 },
+  { id:6, title:'策略三：區間假突破反轉', subtitle:'Range Fakeout Reversal（附示意回測）', icon:'', content: renderCh6 },
+  { id:7, title:'策略比較與可複製性評估', subtitle:'什麼樣的模型才經得起考驗', icon:'', content: renderCh7 },
+  { id:8, title:'建立你的驗證流程', subtitle:'總複習與檢查清單', icon:'', content: renderCh8 }
 ];
 
 let currentChapter = 0;
@@ -336,7 +336,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本節核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本節核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,17 +350,17 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 總覽</div>
+  <div class="chapter-badge">總覽</div>
   <h1>價格行為學指南<br>市場結構、策略回測與可複製性評估</h1>
   <p class="desc">價格行為學（Price Action）主張直接從價格本身的走勢與型態判讀市場，而不依賴RSI、MACD等衍生指標。這份指南除了介紹核心概念，也會用「示意化」的回測數據，帶你思考一個更關鍵的問題：什麼樣的策略模型，才真正具備可複製性？</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總閱讀時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>9 個章節</div>
+    <div class="meta-item">總閱讀時間：約 2.5 小時</div>
+    <div class="meta-item">9 個章節</div>
   </div>
 </div>
 
 <div class="box box-danger">
-  <div class="box-title">🚨 關於本指南中「回測數據」的重要聲明</div>
+  <div class="box-title">關於本指南中「回測數據」的重要聲明</div>
   <p>第4-6章呈現的勝率、盈虧比、期望值等數字，<b>是為了教學「如何解讀回測結果」而設計的示意性範例數據</b>，並非任何真實市場、真實標的、真實時間區間的實際回測結果，也不是我能存取市場數據或執行程式化回測所得出的驗證結論。這些數字不構成任何策略「有效」的證明，更不是投資建議。真正判斷一個策略是否可複製，需要你用真實歷史數據、在你選定的市場與時間框架上親自驗證——第七章會教你怎麼做這件事。</p>
 </div>
 
@@ -370,28 +370,28 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🏗️🎯 價格行為核心概念（第1-2章）</div>
+        <div class="step-title">價格行為核心概念（第1-2章）</div>
         <div class="step-desc">市場結構（趨勢如何被定義）與關鍵價格區域（供需區、支撐壓力、流動性），是價格行為分析的骨架。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🕯️ 價格行為訊號（第3章）</div>
+        <div class="step-title">價格行為訊號（第3章）</div>
         <div class="step-desc">Pin Bar、內外側K線等單根訊號K線，是價格行為交易者用來確認進場時機的工具。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🚀🌊🔁 三個策略示範（第4-6章）</div>
+        <div class="step-title">三個策略示範（第4-6章）</div>
         <div class="step-desc">用三種常見的價格行為策略架構，示範完整的策略邏輯與如何解讀（示意性的）回測統計數據。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🔬📋 可複製性評估（第7-8章）</div>
+        <div class="step-title">可複製性評估（第7-8章）</div>
         <div class="step-desc">這是本指南真正的核心：教你用什麼標準判斷一個策略是「真的有效」還是「只是看起來有效」。</div>
       </div>
     </div>
@@ -406,7 +406,7 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏗️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>市場結構<br>Swing高低點、趨勢定義、結構轉折</h1>
   <p class="desc">價格行為學不使用均線判斷趨勢，而是直接從「高點與低點如何排列」定義市場結構。這是所有價格行為分析的起點。</p>
 </div>
@@ -424,7 +424,7 @@ return `
     </svg>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 定義</div>
+    <div class="box-title">定義</div>
     <p>Swing High是指某根K線的高點，比左右兩側相鄰K線的高點都高（一個局部最高點）；Swing Low則是某根K線的低點，比左右兩側相鄰K線的低點都低（一個局部最低點）。這些點連起來，構成了觀察市場結構的基本骨架。</p>
   </div>
 </div>
@@ -455,24 +455,24 @@ return `
   <div class="section-title">結構轉折：BOS 與 CHoCH</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">➡️</div>
+      
       <div class="card-title">結構突破（Break of Structure, BOS）</div>
       <div class="card-body">在既有趨勢方向中，價格突破前一個Swing點（例如上升趨勢中突破前一個Swing High），確認原趨勢仍在延續，是「趨勢持續」的訊號。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔄</div>
+      
       <div class="card-title">趨勢轉變（Change of Character, CHoCH）</div>
       <div class="card-body">價格首次跌破一個原本應該持續墊高的Higher Low（或漲破一個原本應該持續走低的Lower High），代表原本的結構特徵被打破，是市場結構可能出現反轉的早期線索。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>CHoCH只是「結構特徵改變」的訊號，不代表趨勢100%已經反轉，仍需後續結構是否真的形成新方向的HH/HL或LH/LL來進一步確認，單一次CHoCH也可能只是趨勢中的正常回檔深度加大，而非真正反轉。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏗️ 第一章測驗</span><span class="quiz-title">市場結構檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">市場結構檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 價格行為學如何定義「上升趨勢」？</div>
     <div class="quiz-options">
@@ -492,7 +492,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -508,7 +508,7 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>關鍵價格區域<br>支撐壓力、供需區、流動性掃蕩</h1>
   <p class="desc">價格行為交易者通常不會在任意位置進場，而是等待價格回到「關鍵區域」再尋找訊號。這一章介紹幾種常見的關鍵區域定義方式。</p>
 </div>
@@ -516,7 +516,7 @@ return `
 <div class="section">
   <div class="section-title">從「價位」到「區域」：支撐壓力區</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼用「區域」而非單一價格</div>
+    <div class="box-title">為什麼用「區域」而非單一價格</div>
     <p>中級課程介紹的支撐壓力概念，在價格行為學中通常會進一步放寬成一個「區域（Zone）」而非單一精確價位，因為實際市場很少精準觸及同一個價格點才反應，用一個合理寬度的區域，能提高判斷的容錯度。</p>
   </div>
 </div>
@@ -542,7 +542,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>供需區概念背後假設「未成交委託單仍停留在該價位」，但這個假設難以被直接驗證（多數市場無法看到完整的委託簿細節），且區域經過越多次測試，其有效性通常會遞減（每次測試都可能消耗掉一部分該區域的委託量）。</p>
   </div>
 </div>
@@ -559,17 +559,17 @@ return `
     </svg>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>許多交易者習慣把停損單設在前波高低點稍外側的位置。「流動性掃蕩」指的是：價格短暫跌破（或突破）這些常見的停損聚集區，觸發大量停損單被執行（提供了流動性），隨後價格又迅速反轉回到原本的區間，形成一種類似「假跌破」的走勢。這個概念與第七章（技術分析型態學指南）介紹的假突破類似，只是價格行為學特別強調背後「掃蕩停損流動性」的市場參與者行為邏輯解讀。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>「流動性掃蕩」是一種事後較容易辨識、但事前難以準確預測的現象，過度依賴這個概念頻繁猜測「主力何時會掃損」，容易演變成缺乏紀律的過度交易，需要謹慎使用。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第二章測驗</span><span class="quiz-title">關鍵價格區域檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">關鍵價格區域檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「需求區」的形成方式是？</div>
     <div class="quiz-options">
@@ -589,7 +589,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -605,7 +605,7 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕯️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>價格行為訊號K線<br>Pin Bar、內外側K線、假突破反轉棒</h1>
   <p class="desc">在關鍵價格區域出現的特定K線形狀，是價格行為交易者用來確認進場時機的最後一道訊號。</p>
 </div>
@@ -623,7 +623,7 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 定義標準</div>
+    <div class="box-title">定義標準</div>
     <p>Pin Bar的影線長度通常要求達到整根K線範圍的2/3以上，且實體偏向K線的一端，代表當根K線內價格出現劇烈的單邊試探後又被打回，反映該方向力道遭到強力反制。與中級課程的槌子線／流星線概念相通，只是價格行為學特別強調需搭配「出現在關鍵區域」才具備較高的參考價值。</p>
   </div>
 </div>
@@ -660,12 +660,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 訊號K線的共同提醒</div>
+  <div class="box-title">訊號K線的共同提醒</div>
   <p>單獨的訊號K線本身效力有限，價格行為交易者通常要求訊號K線必須「出現在關鍵區域（第二章）附近」，且最好搭配當時的市場結構方向（第一章）一致，三者同時滿足時，訊號的參考價值才相對較高，而非看到任何一根Pin Bar就直接進場。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🕯️ 第三章測驗</span><span class="quiz-title">價格行為訊號K線檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">價格行為訊號K線檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「內側K線」的定義特徵是？</div>
     <div class="quiz-options">
@@ -685,7 +685,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -709,7 +709,7 @@ function equityCurveSVG(points, color){
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚀 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>策略一：突破回測（Breakout & Retest）<br>示意性回測數據解讀練習</h1>
   <p class="desc">這是最常見的價格行為策略架構之一：等待價格突破關鍵區域，再等待價格回測（Retest）該區域確認支撐／壓力角色互換後進場。</p>
 </div>
@@ -726,7 +726,7 @@ return `
 
 <div class="section">
   <div class="section-title">示意性回測統計（教學範例，非真實數據）</div>
-  <span class="sim-badge">⚠️ 以下為示意數據，用於教學如何解讀回測報表</span>
+  <span class="sim-badge">以下為示意數據，用於教學如何解讀回測報表</span>
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-num">42%</div><div class="stat-label">示意勝率</div></div>
     <div class="stat-card"><div class="stat-num">1:2.3</div><div class="stat-label">示意平均盈虧比</div></div>
@@ -738,7 +738,7 @@ return `
   </div>
   <p style="color:var(--text-muted);font-size:12.5px;">（示意權益曲線：即使勝率只有42%（低於50%），只要平均盈虧比夠高，長期期望值仍可能為正，整體資金曲線呈現波動中向上的走勢。此為教學示意，非真實策略回測結果。）</p>
   <div class="box box-info">
-    <div class="box-title">💡 解讀重點：勝率不等於好壞</div>
+    <div class="box-title">解讀重點：勝率不等於好壞</div>
     <p>這個示意案例刻意設計成「勝率不到五成，但長期期望值為正」，用來說明一個常見誤解：許多新手過度追求「高勝率」，卻忽略了「期望值」才是判斷策略優劣的核心指標。期望值計算方式：<br><br>
     <span style="color:var(--secondary);font-family:monospace;">期望值 = (勝率 × 平均獲利) － (敗率 × 平均虧損)</span></p>
   </div>
@@ -747,14 +747,14 @@ return `
 <div class="section">
   <div class="section-title">此策略常見的失敗模式</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>突破後直接追價進場（不等回測），容易買在短期過熱的位置。</li>
-    <li><span class="check-icon">✅</span>回測時跌破原區域過深（角色互換失敗），代表這其實是假突破，此策略架構通常會設定明確的失效條件應對。</li>
-    <li><span class="check-icon">✅</span>整理區間過窄或過寬，都可能影響策略的盈虧比是否合理。</li>
+    <li><span class="check-icon"></span>突破後直接追價進場（不等回測），容易買在短期過熱的位置。</li>
+    <li><span class="check-icon"></span>回測時跌破原區域過深（角色互換失敗），代表這其實是假突破，此策略架構通常會設定明確的失效條件應對。</li>
+    <li><span class="check-icon"></span>整理區間過窄或過寬，都可能影響策略的盈虧比是否合理。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚀 第四章測驗</span><span class="quiz-title">突破回測策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">突破回測策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「突破回測」策略中，為什麼不建議在突破當下直接追價進場？</div>
     <div class="quiz-options">
@@ -774,7 +774,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -790,7 +790,7 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌊 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>策略二：趨勢拉回續勢（Trend Pullback）<br>示意性回測數據解讀練習</h1>
   <p class="desc">這個策略架構的核心思想是「順勢而為」：在明確的趨勢中，等待價格回檔到關鍵支撐（或壓力）附近再順勢進場，而非在創新高低點時追價。</p>
 </div>
@@ -807,7 +807,7 @@ return `
 
 <div class="section">
   <div class="section-title">示意性回測統計（教學範例，非真實數據）</div>
-  <span class="sim-badge">⚠️ 以下為示意數據，用於教學如何解讀回測報表</span>
+  <span class="sim-badge">以下為示意數據，用於教學如何解讀回測報表</span>
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-num">58%</div><div class="stat-label">示意勝率</div></div>
     <div class="stat-card"><div class="stat-num">1:1.4</div><div class="stat-label">示意平均盈虧比</div></div>
@@ -819,7 +819,7 @@ return `
   </div>
   <p style="color:var(--text-muted);font-size:12.5px;">（示意權益曲線：此策略示意勝率較高、但單次盈虧比較低，權益曲線波動相對平滑，最大回撤幅度也相對較小，屬於「小賺多、大賠少」的策略特徵。此為教學示意，非真實策略回測結果。）</p>
   <div class="box box-info">
-    <div class="box-title">💡 與策略一的比較意義</div>
+    <div class="box-title">與策略一的比較意義</div>
     <p>策略一（突破回測）呈現「低勝率、高盈虧比」的特徵組合；策略二（趨勢拉回）呈現「高勝率、低盈虧比」的特徵組合。這說明不存在單一「最好」的勝率或盈虧比數字，不同策略架構本來就會產生不同的統計特徵組合，關鍵是「整體期望值是否為正」，以及這個統計特徵是否符合你能承受的交易心理（例如你能否接受策略二那種頻繁小賺、偶爾大賠的心理節奏）。</p>
   </div>
 </div>
@@ -827,14 +827,14 @@ return `
 <div class="section">
   <div class="section-title">此策略常見的失敗模式</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>誤判趨勢已經結束（實際上只是正常回檔），在下降趨勢初期就急於「逢低承接」。</li>
-    <li><span class="check-icon">✅</span>回檔幅度過深，可能代表這其實是第一章的CHoCH訊號，趨勢可能已經轉變，此時逆勢摸底風險較高。</li>
-    <li><span class="check-icon">✅</span>在趨勢極度強勁、幾乎沒有明顯回檔的行情中，此策略可能長期等不到進場機會。</li>
+    <li><span class="check-icon"></span>誤判趨勢已經結束（實際上只是正常回檔），在下降趨勢初期就急於「逢低承接」。</li>
+    <li><span class="check-icon"></span>回檔幅度過深，可能代表這其實是第一章的CHoCH訊號，趨勢可能已經轉變，此時逆勢摸底風險較高。</li>
+    <li><span class="check-icon"></span>在趨勢極度強勁、幾乎沒有明顯回檔的行情中，此策略可能長期等不到進場機會。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌊 第五章測驗</span><span class="quiz-title">趨勢拉回續勢策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">趨勢拉回續勢策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 比較策略一與策略二的示意統計特徵，可以得到什麼結論？</div>
     <div class="quiz-options">
@@ -854,7 +854,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -870,7 +870,7 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔁 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>策略三：區間假突破反轉（Range Fakeout Reversal）<br>示意性回測數據解讀練習</h1>
   <p class="desc">這個策略架構刻意「反向操作」：在明確的區間盤整中，利用假突破（第二章流動性掃蕩）進行逆向交易，而非追隨突破方向。</p>
 </div>
@@ -887,7 +887,7 @@ return `
 
 <div class="section">
   <div class="section-title">示意性回測統計（教學範例，非真實數據）</div>
-  <span class="sim-badge">⚠️ 以下為示意數據，用於教學如何解讀回測報表</span>
+  <span class="sim-badge">以下為示意數據，用於教學如何解讀回測報表</span>
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-num">51%</div><div class="stat-label">示意勝率</div></div>
     <div class="stat-card"><div class="stat-num">1:1.1</div><div class="stat-label">示意平均盈虧比</div></div>
@@ -899,7 +899,7 @@ return `
   </div>
   <p style="color:var(--text-muted);font-size:12.5px;">（示意權益曲線：這個策略的示意期望值幾乎接近於零（+0.02R），權益曲線呈現鋸齒狀、缺乏明確方向，最大回撤幅度也相對更大。此為教學示意，非真實策略回測結果，用來示範「看起來邏輯合理，但統計上不具備顯著優勢」的情況。）</p>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 這個示意案例想說明的重點</div>
+    <div class="box-title">這個示意案例想說明的重點</div>
     <p>並非每一個「邏輯上聽起來合理」的策略架構，實際統計驗證後都會具備正期望值。這個示意案例刻意設計成期望值趨近於零，用來提醒：策略的合理性與策略的統計有效性是兩回事，任何策略都必須經過第七章介紹的驗證流程，而不能只憑邏輯是否「說得通」就直接信任並實際交易。</p>
   </div>
 </div>
@@ -907,14 +907,14 @@ return `
 <div class="section">
   <div class="section-title">此策略常見的失敗模式</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>把「真突破」誤判為「假突破」，逆勢進場後遭遇趨勢真正啟動，虧損可能被放大。</li>
-    <li><span class="check-icon">✅</span>區間邊界定義不夠明確，導致「是否算突破」的判斷本身就存在大量主觀模糊空間。</li>
-    <li><span class="check-icon">✅</span>逆勢交易策略通常需要更嚴格的停損紀律，一旦判斷錯誤且未能及時停損，虧損可能明顯超過原先預期。</li>
+    <li><span class="check-icon"></span>把「真突破」誤判為「假突破」，逆勢進場後遭遇趨勢真正啟動，虧損可能被放大。</li>
+    <li><span class="check-icon"></span>區間邊界定義不夠明確，導致「是否算突破」的判斷本身就存在大量主觀模糊空間。</li>
+    <li><span class="check-icon"></span>逆勢交易策略通常需要更嚴格的停損紀律，一旦判斷錯誤且未能及時停損，虧損可能明顯超過原先預期。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔁 第六章測驗</span><span class="quiz-title">區間假突破反轉策略檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">區間假突破反轉策略檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 這個示意案例中「期望值趨近於零」，想傳達什麼重要觀念？</div>
     <div class="quiz-options">
@@ -934,7 +934,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -950,7 +950,7 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔬 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>策略比較與可複製性評估<br>什麼樣的模型才經得起考驗</h1>
   <p class="desc">這是本指南真正的核心章節。三個示意策略的統計數字只是教學工具，這一章教你一套真正用來判斷「一個策略模型是否可複製」的評估框架。</p>
 </div>
@@ -968,7 +968,7 @@ return `
   </table>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 再次強調</div>
+    <div class="box-title">再次強調</div>
     <p>以上仍是示意性教學數據。真實世界中，這三種策略架構在不同市場、不同時間區間的實際表現，需要你用真實歷史數據親自回測驗證，結果可能與本指南的示意數字完全不同，也可能隨市場環境改變而變化。</p>
   </div>
 </div>
@@ -1029,7 +1029,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔬 第七章測驗</span><span class="quiz-title">可複製性評估檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">可複製性評估檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 回測樣本數過少（如只有20-30筆交易）的主要問題是什麼？</div>
     <div class="quiz-options">
@@ -1049,7 +1049,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1065,7 +1065,7 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>建立你的驗證流程<br>總複習與檢查清單</h1>
   <p class="desc">最後一章把整份指南整合成一套你可以實際套用的策略驗證流程，並用總複習測驗確認觀念是否穩固。</p>
 </div>
@@ -1085,21 +1085,21 @@ return `
 <div class="section">
   <div class="section-title">策略驗證檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>策略規則是否明確到可以被不同的人依相同邏輯執行、得到相同的交易訊號？</li>
-    <li><span class="check-icon">✅</span>回測樣本數是否足夠（建議至少數百筆交易）？</li>
-    <li><span class="check-icon">✅</span>是否做過樣本外驗證，且訓練期與測試期表現是否一致？</li>
-    <li><span class="check-icon">✅</span>是否在不同市場或不同時間區間重複測試過穩健性？</li>
-    <li><span class="check-icon">✅</span>扣除真實交易成本（手續費、滑價、稅負）後，期望值是否仍為正？</li>
-    <li><span class="check-icon">✅</span>策略背後是否有合理的市場行為邏輯，而非純粹的數據巧合？</li>
-    <li><span class="check-icon">✅</span>最大回撤幅度是否在自己能承受的範圍內（心理與財務兩方面）？</li>
-    <li><span class="check-icon">✅</span>部位大小是否依風險控管原則設定，而非固定金額？</li>
+    <li><span class="check-icon"></span>策略規則是否明確到可以被不同的人依相同邏輯執行、得到相同的交易訊號？</li>
+    <li><span class="check-icon"></span>回測樣本數是否足夠（建議至少數百筆交易）？</li>
+    <li><span class="check-icon"></span>是否做過樣本外驗證，且訓練期與測試期表現是否一致？</li>
+    <li><span class="check-icon"></span>是否在不同市場或不同時間區間重複測試過穩健性？</li>
+    <li><span class="check-icon"></span>扣除真實交易成本（手續費、滑價、稅負）後，期望值是否仍為正？</li>
+    <li><span class="check-icon"></span>策略背後是否有合理的市場行為邏輯，而非純粹的數據巧合？</li>
+    <li><span class="check-icon"></span>最大回撤幅度是否在自己能承受的範圍內（心理與財務兩方面）？</li>
+    <li><span class="check-icon"></span>部位大小是否依風險控管原則設定，而非固定金額？</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全內容總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">價格行為學總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">價格行為學總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「Change of Character（CHoCH）」訊號代表什麼？</div>
       <div class="quiz-options">
@@ -1137,17 +1137,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本指南內容僅為一般性技術分析教育之用，介紹價格行為學的市場結構、關鍵價格區域、訊號K線等判讀概念，以及策略回測與可複製性評估的方法論框架。第4-6章呈現的勝率、盈虧比、期望值、最大回撤等數字為<b>教學用途的示意性範例數據</b>，並非任何真實市場、真實標的的實際回測結果，不構成對任何交易策略有效性的證明，亦不構成投資建議或保證任何報酬與勝率。所有技術分析型態與策略都可能失敗，過去的價格行為模式不保證未來會重複發生。實際投入資金交易前，請務必用真實歷史數據自行完整驗證策略，並審慎評估自身財務狀況與風險承受能力，技術交易亦建議搭配嚴謹的資金與風險管理。
+ 免責聲明：本指南內容僅為一般性技術分析教育之用，介紹價格行為學的市場結構、關鍵價格區域、訊號K線等判讀概念，以及策略回測與可複製性評估的方法論框架。第4-6章呈現的勝率、盈虧比、期望值、最大回撤等數字為<b>教學用途的示意性範例數據</b>，並非任何真實市場、真實標的的實際回測結果，不構成對任何交易策略有效性的證明，亦不構成投資建議或保證任何報酬與勝率。所有技術分析型態與策略都可能失敗，過去的價格行為模式不保證未來會重複發生。實際投入資金交易前，請務必用真實歷史數據自行完整驗證策略，並審慎評估自身財務狀況與風險承受能力，技術交易亦建議搭配嚴謹的資金與風險管理。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到總覽</button>
 </div>
 `;
 }

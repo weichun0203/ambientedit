@@ -559,8 +559,8 @@
     <div class="portal-wrap cw-footer-inner">
       <div>© 2026 常溫編集所 Ambient Edit Studio · 課程天地 Course World</div>
       <div class="cw-footer-links">
-        <a href="/">🏠 常溫首頁</a>
-        <a href="/finance-roadmap">🧭 理財學習地圖</a>
+        <a href="/">常溫首頁</a>
+        <a href="/finance-roadmap">理財學習地圖</a>
         <a href="/tools/">94 款免費工具箱</a>
         <a href="/articles/">144 篇常溫專欄</a>
         <a href="/knoted">KNOTED</a>
@@ -599,23 +599,23 @@
 
       var PATHS = [
         {
-          label: '💰 財商升級與人生財務決策',
+          label: '財商升級與人生財務決策',
           steps: ['etf-portfolio-mastery', 'behavioral-finance-course', 'home-buying-mortgage-course', 'taiwan-tax-wealth-course', 'fire-retirement-blueprint']
         },
         {
-          label: '📈 投資理財從零到實戰',
+          label: '投資理財從零到實戰',
           steps: ['invest-starter', 'personal-finance', 'stock-technical-analysis-course', 'invest-inter', 'tw-stock-swing-trading']
         },
         {
-          label: '💞 感情與親密關係必修',
+          label: '感情與親密關係必修',
           steps: ['dating-boundaries-green-flags', 'attachment-theory-love-course', 'nonviolent-communication-couples', 'marriage-money-life-partnership', 'personal-finance']
         },
         {
-          label: '🎬 自媒體影音與視覺創作',
+          label: '自媒體影音與視覺創作',
           steps: ['shorts_strategy', 'video-hook-design-course', 'photography-begin', 'video-editing-complete-guide', 'video-editing-sop']
         },
         {
-          label: '🧭 商業企劃與高效執行力',
+          label: '商業企劃與高效執行力',
           steps: ['execution-mastery', 'survey_course', 'marketing-4p-startup-course', 'marketing-plan-guide', 'project-management-course']
         }
       ];
@@ -738,11 +738,11 @@
           '      </div>' +
           '      <div class="hot-chips">' +
           '        <span class="muted" style="font-size:calc(12px*var(--fz))">快速篩選：</span>' +
-          '        <button type="button" class="hot-chip" data-quick-cat="免費課程">🎁 免費入門課</button>' +
-          '        <button type="button" class="hot-chip" data-q="K線">📈 K線讀圖</button>' +
-          '        <button type="button" class="hot-chip" data-q="短影音">🎬 短影音鉤子</button>' +
-          '        <button type="button" class="hot-chip" data-q="企劃">💡 行銷企劃</button>' +
-          '        <button type="button" class="hot-chip" data-q="執行力">🎯 專案執行力</button>' +
+          '        <button type="button" class="hot-chip" data-quick-cat="免費課程">免費入門課</button>' +
+          '        <button type="button" class="hot-chip" data-q="K線">K線讀圖</button>' +
+          '        <button type="button" class="hot-chip" data-q="短影音">短影音鉤子</button>' +
+          '        <button type="button" class="hot-chip" data-q="企劃">行銷企劃</button>' +
+          '        <button type="button" class="hot-chip" data-q="執行力">專案執行力</button>' +
           '      </div>' +
           '    </div>' +
                resumeHTML +
@@ -758,7 +758,7 @@
           '<section class="p-sec" id="paths">' +
           '  <div class="sec-head">' +
           '    <div><span class="eyebrow">Learning Roadmaps</span><h2>階段式學習路徑地圖</h2></div>' +
-          '    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="sec-link" href="/finance-roadmap">🧭 理財學習地圖 →</a><a class="sec-link" href="/psychology-roadmap">🧠 心理學學習地圖 →</a><a class="sec-link" href="/design-roadmap">🎨 設計學習地圖 →</a><a class="sec-link" href="/coding-roadmap">💻 程式學習地圖 →</a></div>' +
+          '    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="sec-link" href="/finance-roadmap">理財學習地圖 →</a><a class="sec-link" href="/psychology-roadmap">心理學學習地圖 →</a><a class="sec-link" href="/design-roadmap">設計學習地圖 →</a><a class="sec-link" href="/coding-roadmap">程式學習地圖 →</a></div>' +
           '  </div>' +
           '  <div class="roadmap-box">' +
           '    <div class="path-tabs" role="tablist">' +
@@ -789,7 +789,7 @@
                      return '<button type="button" class="lvl-chip" data-lvl="' + l + '" aria-pressed="' + (UI.lvl === l) + '">' + (l === '全部' ? '全部難度' : l) + '</button>';
                    }).join('') +
           '      </div>' +
-          '      <span>💡 點擊任一付費課程皆可免費試讀第 1 章</span>' +
+          '      <span>點擊任一付費課程皆可免費試讀第 1 章</span>' +
           '    </div>' +
           '  </div>' +
           '  <div class="course-grid">' + cardsHTML + '</div>' +
@@ -949,7 +949,7 @@
 
         var tabs = [
           ['ov', '營運總覽'],
-          ['studio', '✨ 新增／編輯課程（免寫程式）'],
+          ['studio', '新增／編輯課程（免寫程式）'],
           ['co', '課程與定價管理 (' + CW.COURSES.length + ')'],
           ['me', '學員個別完成率'],
           ['wl', '學員授權與白名單 (' + S.wl.length + ')'],
@@ -1011,7 +1011,7 @@
             (S.sitePrice !== CW.DEFAULT_SITE_PRICE ? '<span class="adm-custom-tag">已自訂 · 預設 ' + CW.nt(CW.DEFAULT_SITE_PRICE) + '</span>' : '<span class="muted" style="font-size:12px">（設定後全站彈窗與橫幅即時同步）</span>') +
             '  </div>' +
             '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-            '    <button type="button" class="cw-btn sm pri" id="adm-jump-studio">✨ ＋ 免寫程式新增課程</button>' +
+            '    <button type="button" class="cw-btn sm pri" id="adm-jump-studio">＋ 免寫程式新增課程</button>' +
             '    <input type="search" id="adm-course-q" class="cw-field" style="width:220px;padding:6px 12px" placeholder="搜尋課程名稱或分類…" value="' + UI.admCourseQ.replace(/"/g, '&quot;') + '" aria-label="搜尋後台課程">' +
             (customCount > 0 ? '<button type="button" class="cw-btn sm" id="adm-reset-prices">↺ 恢復全部預設價格 (' + customCount + ')</button>' : '') +
             '  </div>' +
@@ -1024,7 +1024,7 @@
                  return (
                    '<tr>' +
                    '  <td><b>' + c.t + '</b>' +
-                   (c.isCustom ? '<span class="adm-custom-tag" style="background:rgba(94,122,111,.15);color:var(--hi)">✨ 自建新課</span>' : '') +
+                   (c.isCustom ? '<span class="adm-custom-tag" style="background:rgba(94,122,111,.15);color:var(--hi)">自建新課</span>' : '') +
                    (isCustom ? '<span class="adm-custom-tag">已自訂 · ' + defLabel + '</span>' : '') + '</td>' +
                    '  <td style="white-space:nowrap">' + c.cat + ' · ' + c.lvl + '</td>' +
                    '  <td>' +
@@ -1040,7 +1040,7 @@
                    '  <td class="num">' + c.chCount + '</td>' +
                    '  <td style="white-space:nowrap;display:flex;gap:8px;align-items:center">' +
                    '    <a href="' + CW.courseHref(c) + '" style="color:var(--accent);font-weight:600">進入教室 ↗</a>' +
-                   (c.isCustom ? '<button type="button" class="cw-btn sm" data-edit-studio="' + c.id + '">✏️ 編輯講義</button>' : '') +
+                   (c.isCustom ? '<button type="button" class="cw-btn sm" data-edit-studio="' + c.id + '">編輯講義</button>' : '') +
                    '  </td>' +
                    '  <td><button type="button" class="cw-switch" role="switch" data-toggle-course="' + c.id + '" aria-checked="' + c.on + '" aria-label="切換上架"></button></td>' +
                    '</tr>'
@@ -1074,7 +1074,7 @@
             '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1">' +
             '    <input type="search" id="adm-mem-q" class="cw-field" style="max-width:280px;padding:7px 12px" placeholder="搜尋學員 Email 或課程名稱…" value="' + UI.admMemQ.replace(/"/g, '&quot;') + '" aria-label="搜尋學員或課程">' +
             '    <select id="adm-mem-course" class="cw-field" style="width:auto;min-width:220px;padding:7px 12px" aria-label="依單一課程篩選完成率">' +
-            '      <option value="all"' + (UI.admMemCourse === 'all' ? ' selected' : '') + '>📚 檢視所有課程（依學員展開各課完成率）</option>' +
+            '      <option value="all"' + (UI.admMemCourse === 'all' ? ' selected' : '') + '>檢視所有課程（依學員展開各課完成率）</option>' +
                    CW.COURSES.map(function (c) {
                      return '<option value="' + c.id + '"' + (UI.admMemCourse === c.id ? ' selected' : '') + '>單課篩選：' + c.t + '</option>';
                    }).join('') +
@@ -1142,9 +1142,9 @@
             '  <form id="wl-add-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%">' +
             '    <input class="cw-field" id="wl-email-input" type="email" style="flex:1 1 220px;max-width:300px" placeholder="輸入要開通授權的學員 Email" required>' +
             '    <select class="cw-field" id="wl-plan-select" style="width:auto;min-width:240px" aria-label="選擇授權方案">' +
-            '      <option value="site">🌟 全站年費會員（解鎖全部 ' + CW.COURSES.length + ' 堂課）</option>' +
+            '      <option value="site">全站年費會員（解鎖全部 ' + CW.COURSES.length + ' 堂課）</option>' +
                    CW.COURSES.filter(function (c) { return c.price > 0; }).map(function (c) {
-                     return '<option value="course:' + c.id + '">📘 單課開通：' + c.t + ' (' + CW.nt(c.price) + ')</option>';
+                     return '<option value="course:' + c.id + '">單課開通：' + c.t + ' (' + CW.nt(c.price) + ')</option>';
                    }).join('') +
             '    </select>' +
             '    <button type="submit" class="cw-btn pri">新增／追加授權</button>' +
@@ -1271,7 +1271,7 @@
           var applySitePrice = function () {
             var val = Math.max(0, Math.round(Number(sitePriceInput.value) || 0));
             CW.setSitePrice(val);
-            CW.toast('✅ 已將全站年費方案定價更新為 ' + CW.nt(val));
+            CW.toast('已將全站年費方案定價更新為 ' + CW.nt(val));
           };
           saveSitePriceBtn.onclick = applySitePrice;
           sitePriceInput.onkeydown = function (e) {
@@ -1304,7 +1304,7 @@
           if (!inp || !c) return;
           var val = Math.max(0, Math.round(Number(inp.value) || 0));
           CW.setCoursePrice(cid, val);
-          CW.toast(val === 0 ? '✅ 已將《' + c.t + '》設為免費課程' : '✅ 已將《' + c.t + '》定價更新為 ' + CW.nt(val));
+          CW.toast(val === 0 ? '已將《' + c.t + '》設為免費課程' : '已將《' + c.t + '》定價更新為 ' + CW.nt(val));
         }
 
         document.querySelectorAll('[data-save-price]').forEach(function (b) {
@@ -1324,7 +1324,7 @@
             var c = CW.getCourse(cid);
             if (c) {
               CW.setCoursePrice(cid, 0);
-              CW.toast('✅ 已將《' + c.t + '》設為免費課程');
+              CW.toast('已將《' + c.t + '》設為免費課程');
             }
           };
         });
@@ -1405,12 +1405,12 @@
             }
             if (planVal === 'site') {
               CW.upsertMember(v, 'site', []);
-              CW.toast('✅ 已授權 ' + v + ' 為全站年費會員');
+              CW.toast('已授權 ' + v + ' 為全站年費會員');
             } else if (planVal.indexOf('course:') === 0) {
               var cid = planVal.replace('course:', '');
               var co = CW.getCourse(cid);
               CW.upsertMember(v, 'single', [cid]);
-              CW.toast('✅ 已為 ' + v + ' 開通《' + (co ? co.t : cid) + '》');
+              CW.toast('已為 ' + v + ' 開通《' + (co ? co.t : cid) + '》');
             }
             renderAdmin();
           };
@@ -1439,7 +1439,7 @@
           saveUrlBtn.onclick = function () {
             S.checkoutUrl = checkoutUrlInput.value.trim();
             CW.saveState();
-            CW.toast('✅ 已儲存線上結帳網址');
+            CW.toast('已儲存線上結帳網址');
             renderAdmin();
           };
         }

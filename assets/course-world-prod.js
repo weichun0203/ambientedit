@@ -143,7 +143,7 @@
     if (!cleanId || cleanId === 'index' || cleanId === 'lesson' || BUILTIN_IDS[cleanId]) return null;
 
     var rawChs = Array.isArray(raw.chapters) && raw.chapters.length ? raw.chapters : [
-      { title: '第 1 章：課程核心觀念與試讀導覽', subtitle: '免費試讀章節', icon: '📖', time: '10 分鐘', body: '請於後台編輯本章節講義內容。', quiz: [] }
+      { title: '第 1 章：課程核心觀念與試讀導覽', subtitle: '免費試讀章節', icon: '', time: '10 分鐘', body: '請於後台編輯本章節講義內容。', quiz: [] }
     ];
 
     var chapters = rawChs.map(function (ch, idx) {
@@ -165,7 +165,7 @@
         id: idx,
         title: String((ch && ch.title) || ('第 ' + (idx + 1) + ' 章')).trim(),
         subtitle: String((ch && ch.subtitle) || '').trim(),
-        icon: String((ch && ch.icon) || (idx === 0 ? '🗺️' : '📘')).trim(),
+        icon: String((ch && ch.icon) || (idx === 0 ? '' : '')).trim(),
         time: String((ch && ch.time) || '10 分鐘').trim(),
         body: String((ch && ch.body) || '').trim(),
         blocks: Array.isArray(ch && ch.blocks) ? ch.blocks : [],
@@ -935,45 +935,45 @@
         '<a class="cw-brand" href="#home"><span class="cw-brand-dot"></span>課程天地</a>' +
         '<nav class="cw-nav" aria-label="課程天地導覽">' +
         '  <a href="#home"' + (hash === 'home' || !hash ? ' aria-current="page"' : '') + '>課程總覽</a>' +
-        '  <a href="/finance-roadmap">🧭 理財地圖</a>' +
-        '  <a href="/psychology-roadmap">🧠 心理地圖</a>' +
-        '  <a href="/design-roadmap">🎨 設計地圖</a>' +
-        '  <a href="/coding-roadmap">💻 程式地圖</a>' +
+        '  <a href="/finance-roadmap">理財地圖</a>' +
+        '  <a href="/psychology-roadmap">心理地圖</a>' +
+        '  <a href="/design-roadmap">設計地圖</a>' +
+        '  <a href="/coding-roadmap">程式地圖</a>' +
         '  <a href="#me"' + (hash === 'me' ? ' aria-current="page"' : '') + '>我的學習</a>' +
         (S.role === 'admin' ? '  <a href="#admin"' + (hash === 'admin' ? ' aria-current="page"' : '') + '>後台管理</a>' : '') +
         '</nav>';
     } else {
-      var rmHref = '/finance-roadmap', rmText = '🧭 理財地圖';
+      var rmHref = '/finance-roadmap', rmText = '理財地圖';
       if (currentCourse) {
         if (currentCourse.roadmap) {
           var rmNames = {
-            '/finance-roadmap': '🧭 理財地圖',
-            '/psychology-roadmap': '🧠 心理學地圖',
-            '/design-roadmap': '🎨 設計地圖',
-            '/coding-roadmap': '💻 程式地圖'
+            '/finance-roadmap': '理財地圖',
+            '/psychology-roadmap': '心理學地圖',
+            '/design-roadmap': '設計地圖',
+            '/coding-roadmap': '程式地圖'
           };
           if (rmNames[currentCourse.roadmap]) {
             rmHref = currentCourse.roadmap;
             rmText = rmNames[currentCourse.roadmap];
           }
         } else if (currentCourse.cat === '感情關係' || currentCourse.id === 'execution-mastery') {
-          rmHref = '/psychology-roadmap'; rmText = '🧠 心理學地圖';
+          rmHref = '/psychology-roadmap'; rmText = '心理學地圖';
         } else if (currentCourse.cat === '影音攝影' || currentCourse.cat === '行銷企劃') {
-          rmHref = '/design-roadmap'; rmText = '🎨 設計地圖';
+          rmHref = '/design-roadmap'; rmText = '設計地圖';
         } else if (currentCourse.cat === '技術開發' || currentCourse.id === 'project-management-course') {
-          rmHref = '/coding-roadmap'; rmText = '💻 程式地圖';
+          rmHref = '/coding-roadmap'; rmText = '程式地圖';
         }
       }
       navHTML =
         '<a class="cw-btn sm" href="/courses/" title="返回課程天地列表">← 課程天地</a>' +
         '<a class="cw-nav-sub" href="' + rmHref + '" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">' + rmText + '</a>' +
         '<a class="cw-nav-sub" href="/courses/#me" style="text-decoration:none;color:var(--mute);font-size:calc(13px*var(--fz));padding:4px 8px;">我的學習</a>' +
-        (S.role === 'admin' ? '<a href="/courses/' + (currentCourse && currentCourse.isCustom ? '?edit=' + encodeURIComponent(currentCourse.id) : '') + '#admin" style="text-decoration:none;color:var(--accent);font-weight:600;font-size:calc(13px*var(--fz));padding:4px 8px;">' + (currentCourse && currentCourse.isCustom ? '✏️ 編輯本課' : '後台') + '</a>' : '');
+        (S.role === 'admin' ? '<a href="/courses/' + (currentCourse && currentCourse.isCustom ? '?edit=' + encodeURIComponent(currentCourse.id) : '') + '#admin" style="text-decoration:none;color:var(--accent);font-weight:600;font-size:calc(13px*var(--fz));padding:4px 8px;">' + (currentCourse && currentCourse.isCustom ? '編輯本課' : '後台') + '</a>' : '');
     }
 
     var courseBadge = (!isPortalIndex && currentCourse) ? statusPillHTML(currentCourse) : '';
     var pairedToolHTML = (!isPortalIndex && currentCourse && currentCourse.tool && currentCourse.tool[0] && currentCourse.tool[0] !== '/finance-roadmap')
-      ? '<a class="cw-btn sm" href="' + currentCourse.tool[0] + '" title="開啟本課配對試算工具">🧮 ' + currentCourse.tool[1] + '</a>'
+      ? '<a class="cw-btn sm" href="' + currentCourse.tool[0] + '" title="開啟本課配對試算工具">' + currentCourse.tool[1] + '</a>'
       : '';
     var authHTML = S.role === 'guest'
       ? '<button type="button" class="cw-btn pri sm" id="cw-login-btn">會員登入</button>'
@@ -981,7 +981,7 @@
         (S.role === 'admin' ? '<span class="cw-pill own">總管理員</span>' : '') +
         '<b>' + S.email + '</b><button type="button" class="cw-btn sm" id="cw-logout-btn">登出</button></div>';
 
-    var homeBtnHTML = '<a class="cw-btn sm" href="/">🏠 常溫首頁</a>';
+    var homeBtnHTML = '<a class="cw-btn sm" href="/">常溫首頁</a>';
 
     inner.innerHTML =
       navHTML +
@@ -1074,7 +1074,7 @@
           var numEl = el.querySelector('.ch-num');
           if (!canReadChapter(currentCourse, idx, chArr) && numEl) {
             el.classList.remove('done');
-            numEl.innerHTML = '🔒';
+            numEl.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
             numEl.title = '需登入開通';
           }
         });
@@ -1086,7 +1086,7 @@
         var label = maxFree === 1 ? '免費試讀章節（總覽＋第 1 章）' : '第 1 章免費試讀';
         return (
           '<div class="cw-trial-banner">' +
-          '  <div>📖 <b>' + label + '</b> <span>· 開通後即可解鎖全部 ' + chArr.length + ' 章圖解講義與隨堂測驗</span></div>' +
+          '  <div><b>' + label + '</b> <span>· 開通後即可解鎖全部 ' + chArr.length + ' 章圖解講義與隨堂測驗</span></div>' +
           '  <button type="button" class="cw-btn pri sm" id="cw-trial-buy-btn">開通本課 · ' + nt(currentCourse.price) + '</button>' +
           '</div>'
         );
@@ -1100,7 +1100,7 @@
       var activeIdx = 0;
       window.goChapter = function (id) {
         activeIdx = id;
-        var chObj = chArr[id] || { title: '第 ' + (id + 1) + ' 章', icon: '📖' };
+        var chObj = chArr[id] || { title: '第 ' + (id + 1) + ' 章', icon: '' };
         var topTitle = document.getElementById('topbar-title');
         if (topTitle) topTitle.textContent = (chObj.icon ? chObj.icon + ' ' : '') + chObj.title;
 
@@ -1188,10 +1188,10 @@
             badge.textContent = '✓ 已解鎖';
           } else if (idx === 0) {
             badge.className = 'cw-gas-pill cw-pill free';
-            badge.textContent = '📖 第 1 章免費試讀';
+            badge.textContent = '第 1 章免費試讀';
           } else {
             badge.className = 'cw-gas-pill cw-pill paid';
-            badge.textContent = '🔒 付費會員解鎖';
+            badge.textContent = '付費會員解鎖';
           }
         });
       }
@@ -1212,7 +1212,7 @@
             if (sp) {
               sp.insertAdjacentHTML(
                 'afterbegin',
-                '<div class="cw-trial-banner"><div>📖 <b>第 1 套系統免費試讀</b> <span>· 開通後即可解鎖全部 10 套 GAS × LINE@ 完整程式碼</span></div>' +
+                '<div class="cw-trial-banner"><div><b>第 1 套系統免費試讀</b> <span>· 開通後即可解鎖全部 10 套 GAS × LINE@ 完整程式碼</span></div>' +
                 '<button type="button" class="cw-btn pri sm" id="cw-gas-trial-buy">開通本課 · ' + nt(currentCourse.price) + '</button></div>'
               );
               var gtb = document.getElementById('cw-gas-trial-buy');
@@ -1275,7 +1275,7 @@
           if (firstSec && !document.getElementById('cw-st-trial-banner')) {
             firstSec.insertAdjacentHTML(
               'afterbegin',
-              '<div class="cw-trial-banner" id="cw-st-trial-banner"><div>📖 <b>第 1 章免費試讀（IP 定位系統）</b> <span>· 開通後解鎖五大核心系列、萬用腳本公式與排播計畫</span></div>' +
+              '<div class="cw-trial-banner" id="cw-st-trial-banner"><div><b>第 1 章免費試讀（IP 定位系統）</b> <span>· 開通後解鎖五大核心系列、萬用腳本公式與排播計畫</span></div>' +
               '<button type="button" class="cw-btn pri sm" id="cw-st-trial-buy">開通本課 · ' + nt(currentCourse.price) + '</button></div>'
             );
             var stb = document.getElementById('cw-st-trial-buy');

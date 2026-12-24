@@ -254,7 +254,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎯 完全指南</div>
+    <div class="sidebar-logo">完全指南</div>
     <div class="sidebar-title">問卷調查<br>從小白到專家</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -288,57 +288,57 @@ tr:hover td{background:rgba(255,255,255,.03);}
 const chapters = [
   {
     id:0,title:'課程總覽',subtitle:'學習路線圖',
-    icon:'🗺️',time:'5 分鐘',level:'所有程度',
+    icon:'',time:'5 分鐘',level:'所有程度',
     content: renderCh0
   },
   {
     id:1,title:'問卷調查基礎',subtitle:'認識你的工具',
-    icon:'📋',time:'20 分鐘',level:'入門',
+    icon:'',time:'20 分鐘',level:'入門',
     content: renderCh1
   },
   {
     id:2,title:'研究設計與目標',subtitle:'先想清楚再動手',
-    icon:'🎯',time:'25 分鐘',level:'入門',
+    icon:'',time:'25 分鐘',level:'入門',
     content: renderCh2
   },
   {
     id:3,title:'題目類型全攻略',subtitle:'選對題型事半功倍',
-    icon:'🔧',time:'35 分鐘',level:'基礎',
+    icon:'',time:'35 分鐘',level:'基礎',
     content: renderCh3
   },
   {
     id:4,title:'問卷結構設計',subtitle:'讓受訪者願意填完',
-    icon:'🏗️',time:'30 分鐘',level:'基礎',
+    icon:'',time:'30 分鐘',level:'基礎',
     content: renderCh4
   },
   {
     id:5,title:'抽樣與樣本設計',subtitle:'誰來填、要幾份',
-    icon:'🎲',time:'30 分鐘',level:'進階',
+    icon:'',time:'30 分鐘',level:'進階',
     content: renderCh5
   },
   {
     id:6,title:'發放與回收策略',subtitle:'讓填答率衝破80%',
-    icon:'📡',time:'25 分鐘',level:'進階',
+    icon:'',time:'25 分鐘',level:'進階',
     content: renderCh6
   },
   {
     id:7,title:'數據清洗與分析',subtitle:'把雜訊變成洞察',
-    icon:'📊',time:'40 分鐘',level:'進階',
+    icon:'',time:'40 分鐘',level:'進階',
     content: renderCh7
   },
   {
     id:8,title:'報告撰寫與呈現',subtitle:'讓數據說話',
-    icon:'📝',time:'25 分鐘',level:'進階',
+    icon:'',time:'25 分鐘',level:'進階',
     content: renderCh8
   },
   {
     id:9,title:'常見錯誤與優化',subtitle:'避開99%的坑',
-    icon:'⚠️',time:'30 分鐘',level:'專家',
+    icon:'',time:'30 分鐘',level:'專家',
     content: renderCh9
   },
   {
     id:10,title:'AI工具與自動化',subtitle:'用AI加速10倍',
-    icon:'🤖',time:'35 分鐘',level:'專家',
+    icon:'',time:'35 分鐘',level:'專家',
     content: renderCh10
   }
 ];
@@ -424,7 +424,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -442,13 +442,13 @@ function selectScale(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>問卷調查完全指南<br>從小白到專家</h1>
   <p class="desc">10大核心章節 × 滿滿乾貨知識點 × 互動測驗 × 實戰框架，帶你系統性掌握問卷設計的所有技能。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合所有程度</div>
+    <div class="meta-item">總學習時間：約 5 小時</div>
+    <div class="meta-item">10 個章節</div>
+    <div class="meta-item">適合所有程度</div>
   </div>
 </div>
 
@@ -467,35 +467,35 @@ return `
   <div class="step">
     <div class="step-num">1</div>
     <div class="step-content">
-      <div class="step-title">🌱 入門基礎（第1-2章）</div>
+      <div class="step-title">入門基礎（第1-2章）</div>
       <div class="step-desc">理解問卷的本質、類型、適用場景，以及如何設定清晰的研究目標與假設。這是所有後續工作的地基。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-content">
-      <div class="step-title">🔧 設計實戰（第3-4章）</div>
+      <div class="step-title">設計實戰（第3-4章）</div>
       <div class="step-desc">掌握10種題目類型的選擇邏輯、量表設計原理，以及讓人願意填完的問卷結構設計。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">3</div>
     <div class="step-content">
-      <div class="step-title">📡 執行部署（第5-6章）</div>
+      <div class="step-title">執行部署（第5-6章）</div>
       <div class="step-desc">學習抽樣方法、計算所需樣本數，以及讓回收率衝破80%的發放策略與技巧。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">4</div>
     <div class="step-content">
-      <div class="step-title">📊 分析報告（第7-8章）</div>
+      <div class="step-title">分析報告（第7-8章）</div>
       <div class="step-desc">數據清洗、統計分析方法選擇、結果視覺化，以及撰寫有說服力的研究報告。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">5</div>
     <div class="step-content">
-      <div class="step-title">🚀 進階精通（第9-10章）</div>
+      <div class="step-title">進階精通（第9-10章）</div>
       <div class="step-desc">系統性避開常見錯誤、持續優化技巧，以及如何用AI工具讓效率提升10倍。</div>
     </div>
   </div>
@@ -506,16 +506,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：每章知識點環環相扣，建議新手從第1章開始。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：測驗幫助你鞏固知識，60分以上才算過關。</li>
-        <li><span class="check-icon">✅</span>邊學邊實作：每章結束後立即應用到你的實際問卷中。</li>
-        <li><span class="check-icon">✅</span>善用工具箱：每章都有可直接套用的框架、模板與清單。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：每章知識點環環相扣，建議新手從第1章開始。</li>
+        <li><span class="check-icon"></span>做完每章測驗：測驗幫助你鞏固知識，60分以上才算過關。</li>
+        <li><span class="check-icon"></span>邊學邊實作：每章結束後立即應用到你的實際問卷中。</li>
+        <li><span class="check-icon"></span>善用工具箱：每章都有可直接套用的框架、模板與清單。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給有基礎的讀者</div>
+    <div class="box-title">給有基礎的讀者</div>
     <p>如果你已有基本概念，可以直接跳到第3章（題目類型）或第7章（數據分析），課程支援任意跳章。</p>
   </div>
 </div>
@@ -533,12 +533,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>問卷調查基礎<br>認識你最重要的研究工具</h1>
   <p class="desc">問卷不只是「問問題」，它是一門科學。本章帶你建立正確的基本觀念，避免90%的新手在起點就走錯方向。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -551,7 +551,7 @@ return `
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 最常見的錯誤觀念</div>
+    <div class="box-title">最常見的錯誤觀念</div>
     <p>問卷不是「想到什麼問什麼」，也不是「越多題越好」。<br>好的問卷應該是：<strong>每一題都服務於研究目標。</strong></p>
   </div>
 </div>
@@ -562,16 +562,16 @@ return `
   <table>
     <thead><tr><th>方法</th><th>優勢</th><th>劣勢</th><th>最適場景</th></tr></thead>
     <tbody>
-      <tr><td>📋 問卷調查</td><td>大量樣本、低成本、可量化</td><td>表面化、無法追問</td><td>需要統計數字、驗證假設</td></tr>
-      <tr><td>🎤 深度訪談</td><td>深入洞察、可追問</td><td>耗時、樣本小</td><td>探索新議題、需要「為什麼」</td></tr>
-      <tr><td>👥 焦點團體</td><td>互動討論、激發想法</td><td>主導效應、難量化</td><td>產品概念測試、廣告測試</td></tr>
-      <tr><td>👁️ 觀察法</td><td>真實行為、不受自述偏差</td><td>成本高、無法問動機</td><td>使用者體驗、門市行為研究</td></tr>
-      <tr><td>📱 A/B測試</td><td>真實數據、因果明確</td><td>需要技術、情境受限</td><td>數位產品優化</td></tr>
+      <tr><td>問卷調查</td><td>大量樣本、低成本、可量化</td><td>表面化、無法追問</td><td>需要統計數字、驗證假設</td></tr>
+      <tr><td>深度訪談</td><td>深入洞察、可追問</td><td>耗時、樣本小</td><td>探索新議題、需要「為什麼」</td></tr>
+      <tr><td>焦點團體</td><td>互動討論、激發想法</td><td>主導效應、難量化</td><td>產品概念測試、廣告測試</td></tr>
+      <tr><td>觀察法</td><td>真實行為、不受自述偏差</td><td>成本高、無法問動機</td><td>使用者體驗、門市行為研究</td></tr>
+      <tr><td>A/B測試</td><td>真實數據、因果明確</td><td>需要技術、情境受限</td><td>數位產品優化</td></tr>
     </tbody>
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 最佳實踐</div>
+    <div class="box-title">最佳實踐</div>
     <p>問卷常與深度訪談搭配：先用訪談<strong>探索</strong>可能的答案選項，再用問卷<strong>驗證</strong>哪個選項更普遍。</p>
   </div>
 </div>
@@ -580,22 +580,22 @@ return `
   <div class="section-title">問卷的四大類型</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">描述性問卷</div>
       <div class="card-body">描述目標群體的現況特徵。<br>例：「台灣消費者對有機食品的購買行為現況？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">探索性問卷</div>
       <div class="card-body">發現新問題、產生新假設。<br>例：「用戶為什麼不繼續使用我們的App？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔬</div>
+      
       <div class="card-title">解釋性問卷</div>
       <div class="card-body">檢驗變數間的因果/相關關係。<br>例：「員工滿意度是否影響客戶滿意度？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">追蹤性問卷</div>
       <div class="card-body">在不同時間點重複測量，觀察變化。<br>例：「品牌知名度在行銷活動前後的變化」</div>
     </div>
@@ -651,7 +651,7 @@ return `
 <div class="section">
   <div class="section-title">問卷調查的完整流程</div>
   <div class="box box-success">
-    <div class="box-title">✅ 標準流程（每個步驟都不能跳過）</div>
+    <div class="box-title">標準流程（每個步驟都不能跳過）</div>
     <ul>
       <li><strong>Step 1</strong> 明確研究目標與問題 → 不清楚就先停下來</li>
       <li><strong>Step 2</strong> 確定目標對象與抽樣方法</li>
@@ -667,7 +667,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">📋 第一章測驗</span>
+    <span class="quiz-badge">第一章測驗</span>
     <span class="quiz-title">基礎概念確認</span>
   </div>
   <div class="quiz-q" id="q1_1">
@@ -698,7 +698,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -714,12 +714,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>研究設計與目標設定<br>先想清楚再動手</h1>
   <p class="desc">80%的問卷失敗，原因在問卷發出之前就已注定——研究目標不清晰。本章教你用框架讓目標從模糊變精準。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -747,8 +747,8 @@ return `
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見失敗案例</div>
-    <p>❌ 模糊目標：「了解用戶對我們的看法」<br>✅ 清晰目標：「測量用戶對App三大功能的滿意度（1-5分），並找出滿意度低於3分的功能的主要原因」</p>
+    <div class="box-title">常見失敗案例</div>
+    <p>模糊目標：「了解用戶對我們的看法」<br>清晰目標：「測量用戶對App三大功能的滿意度（1-5分），並找出滿意度低於3分的功能的主要原因」</p>
   </div>
 </div>
 
@@ -756,27 +756,27 @@ return `
   <div class="section-title">SMART 研究目標框架</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">S — Specific（具體）</div>
-      <div class="card-body">目標要具體，不能模糊。<br>❌「了解用戶需求」<br>✅「了解25-35歲女性用戶對健身App付費功能的需求優先級」</div>
+      <div class="card-body">目標要具體，不能模糊。<br>「了解用戶需求」<br>「了解25-35歲女性用戶對健身App付費功能的需求優先級」</div>
     </div>
     <div class="card">
-      <div class="card-icon">📏</div>
+      
       <div class="card-title">M — Measurable（可量化）</div>
-      <div class="card-body">目標要能用數字衡量。<br>❌「提高用戶滿意度」<br>✅「將NPS分數從40提升至60」</div>
+      <div class="card-body">目標要能用數字衡量。<br>「提高用戶滿意度」<br>「將NPS分數從40提升至60」</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏹</div>
+      
       <div class="card-title">A — Achievable（可達成）</div>
       <div class="card-body">目標要在研究能力範圍內。<br>確認你的預算、時間、資源能支撐這個研究。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔗</div>
+      
       <div class="card-title">R — Relevant（相關）</div>
       <div class="card-body">研究結果要能直接影響決策。<br>問：「如果得到答案，我會採取什麼行動？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏰</div>
+      
       <div class="card-title">T — Time-bound（有時限）</div>
       <div class="card-body">設定明確的完成期限。<br>確定發放時間、回收截止日、報告出爐日。</div>
     </div>
@@ -795,9 +795,9 @@ return `
   <table>
     <thead><tr><th>類型</th><th>範例假設</th><th>對應問卷設計</th></tr></thead>
     <tbody>
-      <tr><td>📊 描述性假設</td><td>「超過50%的用戶在30天內流失」</td><td>詢問使用頻率、最後使用時間</td></tr>
-      <tr><td>🔍 因果性假設</td><td>「操作複雜度是流失主因」</td><td>評分題：各功能易用性；開放題：流失原因</td></tr>
-      <tr><td>📈 比較性假設</td><td>「付費用戶比免費用戶滿意度高30%」</td><td>區分付費/免費族群的滿意度評分</td></tr>
+      <tr><td>描述性假設</td><td>「超過50%的用戶在30天內流失」</td><td>詢問使用頻率、最後使用時間</td></tr>
+      <tr><td>因果性假設</td><td>「操作複雜度是流失主因」</td><td>評分題：各功能易用性；開放題：流失原因</td></tr>
+      <tr><td>比較性假設</td><td>「付費用戶比免費用戶滿意度高30%」</td><td>區分付費/免費族群的滿意度評分</td></tr>
     </tbody>
   </table>
   </div>
@@ -806,7 +806,7 @@ return `
 <div class="section">
   <div class="section-title">研究設計備忘錄（一頁式規劃表）</div>
   <div class="box box-success">
-    <div class="box-title">📋 填寫範本（建議在設計問卷前完成）</div>
+    <div class="box-title">填寫範本（建議在設計問卷前完成）</div>
     <ul>
       <li><strong>業務問題：</strong>______________________________________</li>
       <li><strong>研究問題（1-3個）：</strong>______________________________</li>
@@ -824,12 +824,12 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>我能用一句話清楚說明這份問卷要解決什麼問題</li>
-        <li><span class="check-icon">✅</span>我知道目標受訪者是誰（有明確的篩選標準）</li>
-        <li><span class="check-icon">✅</span>我知道完成研究後會做什麼決策</li>
-        <li><span class="check-icon">✅</span>我有預算和時間計畫</li>
-        <li><span class="check-icon">✅</span>我確認問卷調查是目前最適合的研究方法</li>
-        <li><span class="check-icon">✅</span>我有至少3個具體的研究假設需要驗證</li>
+        <li><span class="check-icon"></span>我能用一句話清楚說明這份問卷要解決什麼問題</li>
+        <li><span class="check-icon"></span>我知道目標受訪者是誰（有明確的篩選標準）</li>
+        <li><span class="check-icon"></span>我知道完成研究後會做什麼決策</li>
+        <li><span class="check-icon"></span>我有預算和時間計畫</li>
+        <li><span class="check-icon"></span>我確認問卷調查是目前最適合的研究方法</li>
+        <li><span class="check-icon"></span>我有至少3個具體的研究假設需要驗證</li>
       </ul>
     </div>
   </div>
@@ -837,7 +837,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">🎯 第二章測驗</span>
+    <span class="quiz-badge">第二章測驗</span>
     <span class="quiz-title">研究設計概念</span>
   </div>
   <div class="quiz-q">
@@ -868,7 +868,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -884,12 +884,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏗️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>問卷結構設計<br>讓受訪者願意填完</h1>
   <p class="desc">好的問卷結構就像好的用戶體驗設計——讓人不自覺地走完整個流程。本章教你設計讓完成率超過70%的問卷架構。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>30 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔧</span>基礎</div>
+    <div class="meta-item">30 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -898,42 +898,42 @@ return `
   <div class="step">
     <div class="step-num">1</div>
     <div class="step-content">
-      <div class="step-title">📌 開場白（Introduction）— 30秒內說服填答</div>
+      <div class="step-title">開場白（Introduction）— 30秒內說服填答</div>
       <div class="step-desc">包含：研究目的（一句話）、所需時間、匿名保障、感謝語。<br><strong style="color:var(--accent)">關鍵：讓受訪者知道「為什麼我值得花時間填這份問卷」</strong></div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-content">
-      <div class="step-title">🔍 篩選題（Screener）— 確認資格</div>
+      <div class="step-title">篩選題（Screener）— 確認資格</div>
       <div class="step-desc">1-3題確認受訪者是否符合條件。不符合者立即禮貌結束，不要浪費雙方時間。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">3</div>
     <div class="step-content">
-      <div class="step-title">💡 暖身題（Warm-up）— 建立對話節奏</div>
+      <div class="step-title">暖身題（Warm-up）— 建立對話節奏</div>
       <div class="step-desc">2-3題簡單的行為題（如「您多久使用一次...」），讓受訪者進入狀態，不要上來就問敏感或困難的問題。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">4</div>
     <div class="step-content">
-      <div class="step-title">🎯 核心主題（Core）— 研究重心</div>
+      <div class="step-title">核心主題（Core）— 研究重心</div>
       <div class="step-desc">問卷的主體，佔題目總數的60-70%。按照主題分組，每組加上小標題。敏感題放在中段（不要放最前或最後）。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">5</div>
     <div class="step-content">
-      <div class="step-title">👤 人口統計（Demographics）— 放最後</div>
+      <div class="step-title">人口統計（Demographics）— 放最後</div>
       <div class="step-desc">年齡、性別、收入、學歷等。放在最後原因：①不影響核心答案；②敏感問題放最後不易造成放棄；③即使中途放棄，核心數據仍然有效。</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">6</div>
     <div class="step-content">
-      <div class="step-title">🙏 結束語（Closing）— 建立關係</div>
+      <div class="step-title">結束語（Closing）— 建立關係</div>
       <div class="step-desc">感謝填答、告知後續（如結果何時公布）、提供聯繫方式、可加入抽獎說明。</div>
     </div>
   </div>
@@ -943,22 +943,22 @@ return `
   <div class="section-title">題目順序的黃金法則</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔽</div>
+      
       <div class="card-title">漏斗原則（Funnel）</div>
       <div class="card-body">先問廣泛再問具體。先問「您對本產品的整體滿意度」，再問「您對客服的滿意度」。避免先問具體讓受訪者被「錨定」。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏷️</div>
+      
       <div class="card-title">主題分組原則</div>
       <div class="card-body">相同主題的問題放在一起，並加上小標題。跳主題會讓受訪者感到混亂，降低答題品質。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎭</div>
+      
       <div class="card-title">敏感題放中段</div>
       <div class="card-body">收入、政治傾向、個人問題等敏感題，放在問卷中段。此時受訪者已有投入感，不容易放棄。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔀</div>
+      
       <div class="card-title">避免光環效應</div>
       <div class="card-body">如果要比較多個品牌，使用隨機輪換（版本A先問品牌1，版本B先問品牌2），消除順序偏差。</div>
     </div>
@@ -968,15 +968,15 @@ return `
 <div class="section">
   <div class="section-title">跳題邏輯（Skip Logic）設計</div>
   <div class="box box-info">
-    <div class="box-title">💡 什麼是跳題邏輯</div>
+    <div class="box-title">什麼是跳題邏輯</div>
     <p>根據受訪者的回答，自動跳過不相關的問題。這是提高問卷體驗和數據精準度的關鍵技術。</p>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 跳題邏輯範例</div>
+    <div class="box-title">跳題邏輯範例</div>
     <p>Q3：「您過去3個月有無網購過？」<br>→ 選「是」→ 進入 Q4（購物頻率、習慣）<br>→ 選「否」→ 跳到 Q8（不購物的原因）<br><br>Q5：「您對配送速度的滿意度是？」<br>→ 選 1-2分 → 出現 Q5a：「請說明不滿意的原因」<br>→ 選 3-5分 → 跳過 Q5a</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 跳題邏輯設計要點</div>
+    <div class="box-title">跳題邏輯設計要點</div>
     <ul>
       <li>不要讓跳題邏輯太複雜（超過3層分支難以測試和維護）</li>
       <li>所有分支路徑都要預測試，避免死路（受訪者被卡住無法繼續）</li>
@@ -1000,7 +1000,7 @@ return `
   </table>
   </div>
   <div class="box box-danger">
-    <div class="box-title">❌ 超過20分鐘的問卷</div>
+    <div class="box-title">超過20分鐘的問卷</div>
     <p>完成率驟降至30%以下，且後半段的答案品質會顯著惡化（受訪者疲勞作答）。<br>解決方案：①拆成多份短問卷；②移除非必要題目；③提供獎勵誘因。</p>
   </div>
 </div>
@@ -1024,7 +1024,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">🏗️ 第四章測驗</span>
+    <span class="quiz-badge">第四章測驗</span>
     <span class="quiz-title">問卷結構設計</span>
   </div>
   <div class="quiz-q">
@@ -1055,7 +1055,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1071,12 +1071,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎲 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>抽樣與樣本設計<br>誰來填、要幾份</h1>
   <p class="desc">「樣本越多越好」是迷思。本章教你科學計算最低樣本數，選擇正確的抽樣方法，以及如何定義你真正需要的研究對象。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>30 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">📈</span>進階</div>
+    <div class="meta-item">30 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1084,17 +1084,17 @@ return `
   <div class="section-title">三個關鍵概念</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🌍</div>
+      
       <div class="card-title">母體（Population）</div>
       <div class="card-body">你的研究對象的「全集合」。<br>例：「所有在台灣使用智慧手機的25-45歲上班族」</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">樣本（Sample）</div>
       <div class="card-body">從母體中選出的實際受訪者子集。<br>好的樣本要能<strong>代表</strong>母體的特徵分布。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⚠️</div>
+      
       <div class="card-title">抽樣誤差（Sampling Error）</div>
       <div class="card-body">樣本統計結果與母體真實值的差距。<br>樣本越大、誤差越小，但邊際效益遞減。</div>
     </div>
@@ -1116,7 +1116,7 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 常用樣本數快速參考</div>
+    <div class="box-title">常用樣本數快速參考</div>
     <ul>
       <li>95%信心、±5%誤差、p=0.5 → <strong style="color:var(--secondary)">384份</strong>（市場調查標準）</li>
       <li>95%信心、±3%誤差、p=0.5 → <strong style="color:var(--secondary)">1,067份</strong></li>
@@ -1124,7 +1124,7 @@ return `
     </ul>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實際操作建議</div>
+    <div class="box-title">實際操作建議</div>
     <p>計算出最低樣本數後，<strong>多發放20-30%</strong>以補償無效問卷（未完成、直線作答等的剔除率）。例如需要384份，目標回收500份。</p>
   </div>
 </div>
@@ -1143,7 +1143,7 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>② 分層抽樣（Stratified Sampling）⭐ 最推薦</span><span class="acc-arrow">▼</span>
+      <span>② 分層抽樣（Stratified Sampling）最推薦</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">先將母體依關鍵特徵（如年齡、地區）分成不同「層」，再從每層中按比例隨機抽取。<br><strong style="color:var(--text)">優點：</strong>確保各子群體都有足夠代表性，避免某個群體被低估或高估<br><strong style="color:var(--text)">範例：</strong>台灣消費者調查 → 按北中南東各縣市人口比例分配份數</p>
@@ -1204,7 +1204,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">🎲 第五章測驗</span>
+    <span class="quiz-badge">第五章測驗</span>
     <span class="quiz-title">抽樣設計判斷</span>
   </div>
   <div class="quiz-q">
@@ -1226,7 +1226,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1242,12 +1242,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📡 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>發放與回收策略<br>讓填答率衝破80%</h1>
   <p class="desc">問卷設計得再好，沒人填也是零。本章教你選對渠道、寫對邀請信、用對激勵機制，把回收率從30%提升到80%。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">📈</span>進階</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1257,13 +1257,13 @@ return `
   <table>
     <thead><tr><th>渠道</th><th>平均回收率</th><th>成本</th><th>最適場景</th></tr></thead>
     <tbody>
-      <tr><td>📧 Email邀請</td><td>20-40%</td><td>低</td><td>既有客戶/會員、B2B研究</td></tr>
-      <tr><td>💬 即時通訊（LINE/WhatsApp）</td><td>40-70%</td><td>低</td><td>熟識社群、員工調查</td></tr>
-      <tr><td>📱 App內嵌問卷</td><td>10-30%</td><td>中</td><td>用戶體驗研究、功能測試</td></tr>
-      <tr><td>🌐 社群媒體分享</td><td>5-15%</td><td>低</td><td>廣泛認知調查、公眾議題</td></tr>
-      <tr><td>💰 問卷面板（付費樣本）</td><td>85-95%</td><td>高</td><td>需要精準族群、商業研究</td></tr>
-      <tr><td>📲 QR Code（現場）</td><td>30-60%</td><td>低</td><td>門市、活動、餐廳滿意度</td></tr>
-      <tr><td>📞 電話訪問</td><td>5-20%</td><td>高</td><td>老年族群、高敏感議題</td></tr>
+      <tr><td>Email邀請</td><td>20-40%</td><td>低</td><td>既有客戶/會員、B2B研究</td></tr>
+      <tr><td>即時通訊（LINE/WhatsApp）</td><td>40-70%</td><td>低</td><td>熟識社群、員工調查</td></tr>
+      <tr><td>App內嵌問卷</td><td>10-30%</td><td>中</td><td>用戶體驗研究、功能測試</td></tr>
+      <tr><td>社群媒體分享</td><td>5-15%</td><td>低</td><td>廣泛認知調查、公眾議題</td></tr>
+      <tr><td>問卷面板（付費樣本）</td><td>85-95%</td><td>高</td><td>需要精準族群、商業研究</td></tr>
+      <tr><td>QR Code（現場）</td><td>30-60%</td><td>低</td><td>門市、活動、餐廳滿意度</td></tr>
+      <tr><td>電話訪問</td><td>5-20%</td><td>高</td><td>老年族群、高敏感議題</td></tr>
     </tbody>
   </table>
   </div>
@@ -1272,18 +1272,18 @@ return `
 <div class="section">
   <div class="section-title">Email邀請信的5大要素</div>
   <div class="box box-success">
-    <div class="box-title">✅ 高開信率邀請信模板</div>
+    <div class="box-title">高開信率邀請信模板</div>
     <p><strong>主旨：</strong>邀請您參與一項2分鐘的調查（附感謝好禮）<br>
     ↳ 主旨要有：時間估計 + 誘因提示<br><br>
     <strong>正文要素：</strong><br>
-    1️⃣ 個人化稱呼（Hi [姓名]，不要「親愛的用戶」）<br>
-    2️⃣ 一句話說明目的（你的意見如何影響決策）<br>
-    3️⃣ 明確時間（「只需要3分鐘」比「很快」有效）<br>
-    4️⃣ 醒目的CTA按鈕（「立即填寫」），不要用文字連結<br>
-    5️⃣ 截止日期（製造輕微緊迫感）</p>
+ 個人化稱呼（Hi [姓名]，不要「親愛的用戶」）<br>
+ 一句話說明目的（你的意見如何影響決策）<br>
+ 明確時間（「只需要3分鐘」比「很快」有效）<br>
+ 醒目的CTA按鈕（「立即填寫」），不要用文字連結<br>
+ 截止日期（製造輕微緊迫感）</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ Email發放時間建議</div>
+    <div class="box-title">Email發放時間建議</div>
     <ul>
       <li>B2C：週二-四，上午9-11點 or 下午2-4點</li>
       <li>B2B：週二-四，上午8-9點（上班前）</li>
@@ -1297,28 +1297,28 @@ return `
   <div class="section-title">激勵機制設計</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎁</div>
+      
       <div class="card-title">抽獎型</div>
       <div class="card-body">每X位填答者抽出Y名得獎。<br>適合：大眾市調、消費者研究<br>效果：一般好，但會吸引只為抽獎的隨機填答者</div>
     </div>
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">固定回饋型</div>
       <div class="card-body">每位填答者都獲得固定獎勵（點數、折扣碼）。<br>適合：現有客戶研究<br>效果：最佳，但成本高</div>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">結果分享型</div>
       <div class="card-body">承諾分享調查結果給填答者。<br>適合：B2B、學術研究、行業調查<br>效果：對在乎議題的人很有效</div>
     </div>
     <div class="card">
-      <div class="card-icon">❤️</div>
+      
       <div class="card-title">利他型</div>
       <div class="card-body">強調填答對社會/社群的貢獻。<br>適合：非營利、公共衛生、CSR研究<br>效果：對目標族群有高效果</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 獎勵金額參考</div>
+    <div class="box-title">獎勵金額參考</div>
     <p>一般商業問卷（10分鐘以內）：等值NT$50-150的獎勵即有顯著效果。<br>超過15分鐘：建議NT$200以上，否則放棄率會大幅上升。</p>
   </div>
 </div>
@@ -1326,7 +1326,7 @@ return `
 <div class="section">
   <div class="section-title">回收率追蹤儀表板</div>
   <div class="box box-success">
-    <div class="box-title">📊 每日追蹤的關鍵指標</div>
+    <div class="box-title">每日追蹤的關鍵指標</div>
     <ul>
       <li><strong>邀請發出數</strong> vs <strong>開啟率</strong>（Email）</li>
       <li><strong>點擊率</strong>（連結點擊 / 邀請發出）</li>
@@ -1340,7 +1340,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">📡 第六章測驗</span>
+    <span class="quiz-badge">第六章測驗</span>
     <span class="quiz-title">發放策略判斷</span>
   </div>
   <div class="quiz-q">
@@ -1362,7 +1362,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1378,19 +1378,19 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>數據清洗與分析<br>把雜訊變成洞察</h1>
   <p class="desc">拿到原始數據只是開始。本章教你系統性地清洗無效數據、選對分析方法，以及如何從數字中萃取真正有價值的洞察。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>40 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">📈</span>進階</div>
+    <div class="meta-item">40 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">數據清洗：剔除無效問卷</div>
   <div class="box box-danger">
-    <div class="box-title">❌ 以下情況應剔除</div>
+    <div class="box-title">以下情況應剔除</div>
     <ul>
       <li><strong>直線作答：</strong>矩陣題所有選項答案完全相同</li>
       <li><strong>完成時間異常：</strong>填答時間低於預估的1/3（如10分鐘問卷不到3分鐘完成）</li>
@@ -1401,7 +1401,7 @@ return `
     </ul>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 清洗比例的判斷</div>
+    <div class="box-title">清洗比例的判斷</div>
     <p>一般問卷清洗後剔除率為5-15%屬正常範圍。若超過20%，需要重新檢視問卷設計或發放渠道是否有問題。</p>
   </div>
 </div>
@@ -1429,22 +1429,22 @@ return `
   <div class="section-title">描述性統計：最常用的基本分析</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">次數分配 & 百分比</div>
       <div class="card-body">單選/多選題的基本分析。<br>重點：呈現「各選項選了多少人/多少%」<br>陷阱：多選題%加總>100%，需標注「可複選」</div>
     </div>
     <div class="card">
-      <div class="card-icon">📏</div>
+      
       <div class="card-title">平均數 vs 中位數</div>
       <div class="card-body">量表題用平均數，但數據有極端值時用中位數更準確。<br>例：滿意度平均4.2分（但有人故意給1分拉低），看中位數更真實。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📉</div>
+      
       <div class="card-title">標準差</div>
       <div class="card-body">衡量數據的離散程度。<br>標準差大 = 意見分歧；標準差小 = 看法一致<br>例：平均3.5但標準差2.0 = 兩極化嚴重</div>
     </div>
     <div class="card">
-      <div class="card-icon">✂️</div>
+      
       <div class="card-title">交叉分析（Crosstab）</div>
       <div class="card-body">最常用的進階分析。將兩個類別變數對比，找出群體差異。<br>例：男性 vs 女性 各自的購買意願%</div>
     </div>
@@ -1507,7 +1507,7 @@ return `
   </table>
   </div>
   <div class="box box-danger">
-    <div class="box-title">❌ 最常見的圖表錯誤</div>
+    <div class="box-title">最常見的圖表錯誤</div>
     <ul>
       <li>Y軸不從0開始 → 讓差異看起來比實際大</li>
       <li>3D圓餅圖 → 視覺扭曲，面積失真</li>
@@ -1519,7 +1519,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">📊 第七章測驗</span>
+    <span class="quiz-badge">第七章測驗</span>
     <span class="quiz-title">數據分析判斷</span>
   </div>
   <div class="quiz-q">
@@ -1550,7 +1550,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1566,12 +1566,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>報告撰寫與呈現<br>讓數據說話</h1>
   <p class="desc">數據本身不會說話，報告才會。本章教你撰寫有說服力的研究報告、製作簡報，以及如何讓決策者在30秒內抓到核心洞察。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">📈</span>進階</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1625,22 +1625,22 @@ return `
   <div class="section-title">洞察撰寫的SCQA框架</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📌</div>
+      
       <div class="card-title">S — Situation（情境）</div>
       <div class="card-body">「我們針對500位用戶進行了滿意度調查...」設定背景脈絡</div>
     </div>
     <div class="card">
-      <div class="card-icon">❓</div>
+      
       <div class="card-title">C — Complication（問題）</div>
       <div class="card-body">「但研究發現，65%的用戶對結帳流程感到不滿...」揭示核心問題</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">Q — Question（議題）</div>
       <div class="card-body">「這背後的主要原因是什麼？」明確要回答的問題</div>
     </div>
     <div class="card">
-      <div class="card-icon">💡</div>
+      
       <div class="card-title">A — Answer（答案）</div>
       <div class="card-body">「深入分析顯示，42%的不滿來自步驟過多...建議將結帳步驟從5步縮減至3步」</div>
     </div>
@@ -1651,12 +1651,12 @@ return `
   <div class="section-title">「結論先行」vs「數據堆砌」</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">❌</div>
+      
       <div class="card-title">數據堆砌（Bad）</div>
       <div class="card-body" style="font-size:12px;">「問題A：47%選擇1分，23%選擇2分，18%選擇3分，8%選擇4分，4%選擇5分。問題B：32%選擇...（繼續貼數字）」<br><br>讀者看完不知道要怎麼辦。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✅</div>
+      
       <div class="card-title">洞察驅動（Good）</div>
       <div class="card-body" style="font-size:12px;">「<strong>七成用戶認為我們的結帳流程太繁複</strong>（70%滿意度<3/5），其中最大痛點是「步驟過多」（42%提及）。建議優先簡化結帳流程，預計可提升轉換率10-15%。」</div>
     </div>
@@ -1668,16 +1668,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>每個圖表都有標題，說明「這張圖告訴我們什麼」</li>
-        <li><span class="check-icon">✅</span>圖表上直接標注數字，讀者不需要對照Y軸猜測</li>
-        <li><span class="check-icon">✅</span>用「%」而非原始人數表達比例（除非樣本數很小）</li>
-        <li><span class="check-icon">✅</span>在圖表下方加「洞察句」（一句話說明這個圖的含義）</li>
-        <li><span class="check-icon">✅</span>用一致的顏色系統（同一個品牌/選項永遠用同一個顏色）</li>
-        <li><span class="check-icon">✅</span>標注樣本數（N=XXX）讓讀者評估數據可信度</li>
-        <li><span class="check-icon">✅</span>統計顯著性用星號標注（*p<.05, **p<.01）</li>
-        <li><span class="check-icon">✅</span>每個建議都要有具體的行動項目（不只是「改善A」）</li>
-        <li><span class="check-icon">✅</span>誠實說明研究限制（樣本偏差、問卷設計限制等）</li>
-        <li><span class="check-icon">✅</span>結尾提出後續研究建議（這份問卷揭示了哪些新問題？）</li>
+        <li><span class="check-icon"></span>每個圖表都有標題，說明「這張圖告訴我們什麼」</li>
+        <li><span class="check-icon"></span>圖表上直接標注數字，讀者不需要對照Y軸猜測</li>
+        <li><span class="check-icon"></span>用「%」而非原始人數表達比例（除非樣本數很小）</li>
+        <li><span class="check-icon"></span>在圖表下方加「洞察句」（一句話說明這個圖的含義）</li>
+        <li><span class="check-icon"></span>用一致的顏色系統（同一個品牌/選項永遠用同一個顏色）</li>
+        <li><span class="check-icon"></span>標注樣本數（N=XXX）讓讀者評估數據可信度</li>
+        <li><span class="check-icon"></span>統計顯著性用星號標注（*p<.05, **p<.01）</li>
+        <li><span class="check-icon"></span>每個建議都要有具體的行動項目（不只是「改善A」）</li>
+        <li><span class="check-icon"></span>誠實說明研究限制（樣本偏差、問卷設計限制等）</li>
+        <li><span class="check-icon"></span>結尾提出後續研究建議（這份問卷揭示了哪些新問題？）</li>
       </ul>
     </div>
   </div>
@@ -1685,7 +1685,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">📝 第八章測驗</span>
+    <span class="quiz-badge">第八章測驗</span>
     <span class="quiz-title">報告撰寫</span>
   </div>
   <div class="quiz-q">
@@ -1707,7 +1707,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1723,12 +1723,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>常見錯誤與優化<br>避開99%的坑</h1>
   <p class="desc">這一章是整個課程最有實戰價值的部分。我們整理了從設計到分析的50+個真實錯誤案例，讓你看完就能立即自我診斷。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>30 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>專家</div>
+    <div class="meta-item">30 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1737,44 +1737,44 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 誘導性問題（Leading Question）</span><span class="acc-arrow">▼</span>
+      <span>誘導性問題（Leading Question）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">❌ 錯誤：</strong>「您是否認同我們優質的客服讓您的問題得到了解決？」</p>
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">✅ 正確：</strong>「您對我們客服的問題解決能力感到滿意嗎？」</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">錯誤：</strong>「您是否認同我們優質的客服讓您的問題得到了解決？」</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">正確：</strong>「您對我們客服的問題解決能力感到滿意嗎？」</p>
       <p style="font-size:13px;color:var(--text-muted);">問題中包含帶有立場的形容詞（「優質」）會誘導受訪者給出更正面的答案。</p>
     </div>
   </div>
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 雙管問題（Double-barreled Question）</span><span class="acc-arrow">▼</span>
+      <span>雙管問題（Double-barreled Question）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">❌ 錯誤：</strong>「您對我們產品的品質和價格感到滿意嗎？」</p>
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">✅ 正確：</strong>拆成兩題：「您對產品品質的滿意度？」+ 「您對產品價格的滿意度？」</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">錯誤：</strong>「您對我們產品的品質和價格感到滿意嗎？」</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">正確：</strong>拆成兩題：「您對產品品質的滿意度？」+ 「您對產品價格的滿意度？」</p>
       <p style="font-size:13px;color:var(--text-muted);">一題問了兩件事，受訪者不知道要針對哪個回答，數據完全無法解讀。</p>
     </div>
   </div>
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 假設性問題（Assuming Question）</span><span class="acc-arrow">▼</span>
+      <span>假設性問題（Assuming Question）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">❌ 錯誤：</strong>「您最喜歡我們哪個功能？」（假設受訪者有喜歡的功能）</p>
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">✅ 正確：</strong>先問「您有使用過我們的功能嗎？」，再依回答跳題。</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">錯誤：</strong>「您最喜歡我們哪個功能？」（假設受訪者有喜歡的功能）</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">正確：</strong>先問「您有使用過我們的功能嗎？」，再依回答跳題。</p>
     </div>
   </div>
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 模糊詞彙（Vague Wording）</span><span class="acc-arrow">▼</span>
+      <span>模糊詞彙（Vague Wording）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">❌ 問題：</strong>「您時常購買有機食品嗎？」（「時常」每人定義不同）</p>
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">✅ 解決：</strong>「您每週購買有機食品幾次？」（具體數字）</p>
-      <div class="box box-warning" style="margin:8px 0;"><div class="box-title">⚠️ 常見模糊詞</div><p>時常、偶爾、經常、很多、一點點、滿意、重要 → 全部換成具體頻率、數量或程度量表</p></div>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">問題：</strong>「您時常購買有機食品嗎？」（「時常」每人定義不同）</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">解決：</strong>「您每週購買有機食品幾次？」（具體數字）</p>
+      <div class="box box-warning" style="margin:8px 0;"><div class="box-title">常見模糊詞</div><p>時常、偶爾、經常、很多、一點點、滿意、重要 → 全部換成具體頻率、數量或程度量表</p></div>
     </div>
   </div>
 </div>
@@ -1784,17 +1784,17 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 選項重疊（Overlapping Options）</span><span class="acc-arrow">▼</span>
+      <span>選項重疊（Overlapping Options）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">❌ 年齡選項：</strong>○20-30歲 ○30-40歲 ○40-50歲（30歲和40歲的人不知選哪個）</p>
-      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">✅ 正確：</strong>○20-29歲 ○30-39歲 ○40-49歲（明確的右端點排除）</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--danger)">年齡選項：</strong>○20-30歲 ○30-40歲 ○40-50歲（30歲和40歲的人不知選哪個）</p>
+      <p style="font-size:13px;margin-bottom:8px;"><strong style="color:var(--success)">正確：</strong>○20-29歲 ○30-39歲 ○40-49歲（明確的右端點排除）</p>
     </div>
   </div>
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 遺漏選項（Missing Options）</span><span class="acc-arrow">▼</span>
+      <span>遺漏選項（Missing Options）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <p style="font-size:13px;margin-bottom:8px;">沒有「其他」選項，且選項未涵蓋所有可能性。<br>沒有「不適用」選項，強迫不相關的人隨便選一個。<br>量表沒有中間選項，或沒有說明「不知道/無意見」選項。</p>
@@ -1803,7 +1803,7 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 順序偏差（Order Bias）</span><span class="acc-arrow">▼</span>
+      <span>順序偏差（Order Bias）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <p style="font-size:13px;margin-bottom:8px;">選項排在前面的選項，被選中的機率更高（Primary Effect）。<br><strong style="color:var(--success)">解決：</strong>對多選/單選題選項啟用「隨機排列」功能（Google表單/SurveyMonkey都支援）。</p>
@@ -1816,16 +1816,16 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 錨定效應（Anchoring Effect）</span><span class="acc-arrow">▼</span>
+      <span>錨定效應（Anchoring Effect）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;margin-bottom:8px;">先問了具體問題，影響後面整體評價的回答。<br><strong style="color:var(--danger)">❌ 錯誤順序：</strong>Q1詢問「您對客服的滿意度？」→ Q2詢問「整體滿意度？」（Q1的評分會拉高或拉低Q2）<br><strong style="color:var(--success)">✅ 正確：</strong>先問整體，再問細項。</p>
+      <p style="font-size:13px;margin-bottom:8px;">先問了具體問題，影響後面整體評價的回答。<br><strong style="color:var(--danger)">錯誤順序：</strong>Q1詢問「您對客服的滿意度？」→ Q2詢問「整體滿意度？」（Q1的評分會拉高或拉低Q2）<br><strong style="color:var(--success)">正確：</strong>先問整體，再問細項。</p>
     </div>
   </div>
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>❌ 題目過多（Survey Fatigue）</span><span class="acc-arrow">▼</span>
+      <span>題目過多（Survey Fatigue）</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <p style="font-size:13px;">超過20分鐘的問卷，最後幾頁的答案品質會顯著惡化。受訪者開始隨便填、選第一個選項、或直接放棄。<br><br><strong style="color:var(--success)">解法：</strong>每增加一題，問自己「這題的答案會改變我的決策嗎？」不會的話就刪掉。</p>
@@ -1836,7 +1836,7 @@ return `
 <div class="section">
   <div class="section-title">問卷自診斷清單（發放前必做）</div>
   <div class="box box-success">
-    <div class="box-title">✅ 60分鐘問卷品質審查清單</div>
+    <div class="box-title">60分鐘問卷品質審查清單</div>
     <ul>
       <li>□ 每道題都對應至少一個研究目標</li>
       <li>□ 沒有雙管問題（一題問兩件事）</li>
@@ -1855,7 +1855,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">⚠️ 第九章測驗</span>
+    <span class="quiz-badge">第九章測驗</span>
     <span class="quiz-title">錯誤辨識</span>
   </div>
   <div class="quiz-q">
@@ -1886,7 +1886,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1902,12 +1902,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🤖 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>AI工具與自動化<br>用AI讓效率提升10倍</h1>
   <p class="desc">AI正在重新定義問卷研究的每個環節。本章教你在設計、發放、分析和報告四個階段，用AI工具大幅壓縮時間成本。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>35 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>專家</div>
+    <div class="meta-item">35 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1917,12 +1917,12 @@ return `
   <table>
     <thead><tr><th>環節</th><th>AI工具</th><th>具體用途</th><th>節省時間</th></tr></thead>
     <tbody>
-      <tr><td>🎯 研究設計</td><td>ChatGPT / Claude</td><td>生成研究假設、建議問卷框架</td><td>60-70%</td></tr>
-      <tr><td>🔧 問卷撰寫</td><td>ChatGPT / Claude</td><td>生成題目草稿、檢查偏誤、優化措辭</td><td>50-60%</td></tr>
-      <tr><td>🌍 多語言</td><td>DeepL / ChatGPT</td><td>高品質問卷翻譯</td><td>80-90%</td></tr>
-      <tr><td>📊 數據分析</td><td>ChatGPT + Code Interpreter</td><td>自動分析CSV、生成圖表、統計檢定</td><td>70-80%</td></tr>
-      <tr><td>📝 開放題分析</td><td>ChatGPT / Claude</td><td>主題分類、情感分析、摘要洞察</td><td>85-95%</td></tr>
-      <tr><td>📋 報告撰寫</td><td>ChatGPT / Claude</td><td>從數據生成洞察段落、執行摘要</td><td>60-70%</td></tr>
+      <tr><td>研究設計</td><td>ChatGPT / Claude</td><td>生成研究假設、建議問卷框架</td><td>60-70%</td></tr>
+      <tr><td>問卷撰寫</td><td>ChatGPT / Claude</td><td>生成題目草稿、檢查偏誤、優化措辭</td><td>50-60%</td></tr>
+      <tr><td>多語言</td><td>DeepL / ChatGPT</td><td>高品質問卷翻譯</td><td>80-90%</td></tr>
+      <tr><td>數據分析</td><td>ChatGPT + Code Interpreter</td><td>自動分析CSV、生成圖表、統計檢定</td><td>70-80%</td></tr>
+      <tr><td>開放題分析</td><td>ChatGPT / Claude</td><td>主題分類、情感分析、摘要洞察</td><td>85-95%</td></tr>
+      <tr><td>報告撰寫</td><td>ChatGPT / Claude</td><td>從數據生成洞察段落、執行摘要</td><td>60-70%</td></tr>
     </tbody>
   </table>
   </div>
@@ -1933,11 +1933,11 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>🔧 Prompt 1：問卷題目草稿生成</span><span class="acc-arrow">▼</span>
+      <span>Prompt 1：問卷題目草稿生成</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <div class="box box-info">
-        <div class="box-title">💬 複製使用此Prompt</div>
+        <div class="box-title">複製使用此Prompt</div>
         <p style="font-family:monospace;font-size:12px;line-height:1.8;">
         我要設計一份問卷，用途是「[研究目的]」。<br>
         目標受訪者：[目標族群描述]<br>
@@ -1955,11 +1955,11 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>🔍 Prompt 2：問卷偏誤檢查</span><span class="acc-arrow">▼</span>
+      <span>Prompt 2：問卷偏誤檢查</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <div class="box box-info">
-        <div class="box-title">💬 複製使用此Prompt</div>
+        <div class="box-title">複製使用此Prompt</div>
         <p style="font-family:monospace;font-size:12px;line-height:1.8;">
         請扮演問卷設計專家，對以下問卷進行偏誤審查：<br><br>
         [貼上你的問卷]<br><br>
@@ -1977,11 +1977,11 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>📝 Prompt 3：開放題主題分析</span><span class="acc-arrow">▼</span>
+      <span>Prompt 3：開放題主題分析</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <div class="box box-info">
-        <div class="box-title">💬 複製使用此Prompt</div>
+        <div class="box-title">複製使用此Prompt</div>
         <p style="font-family:monospace;font-size:12px;line-height:1.8;">
         以下是我從問卷收到的[N]條開放式回答，問題是「[問題內容]」。<br><br>
         [貼上所有開放題回答]<br><br>
@@ -1998,11 +1998,11 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>📊 Prompt 4：數據洞察生成</span><span class="acc-arrow">▼</span>
+      <span>Prompt 4：數據洞察生成</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <div class="box box-info">
-        <div class="box-title">💬 複製使用此Prompt</div>
+        <div class="box-title">複製使用此Prompt</div>
         <p style="font-family:monospace;font-size:12px;line-height:1.8;">
         以下是我的問卷數據摘要：<br><br>
         [貼上數據：各題的選項%分布，或量表平均分數]<br><br>
@@ -2077,7 +2077,7 @@ return `
 <div class="section">
   <div class="section-title">AI應用的邊界與注意事項</div>
   <div class="box box-danger">
-    <div class="box-title">❌ AI的限制——這些你必須親自做</div>
+    <div class="box-title">AI的限制——這些你必須親自做</div>
     <ul>
       <li>最終問卷設計決策：AI生成草稿，你要做判斷和修改</li>
       <li>樣本代表性判斷：需要你了解業務背景</li>
@@ -2087,7 +2087,7 @@ return `
     </ul>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ AI最適合做什麼</div>
+    <div class="box-title">AI最適合做什麼</div>
     <ul>
       <li>快速生成初稿（60%工作量）</li>
       <li>檢查偏誤和措辭問題</li>
@@ -2100,7 +2100,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">🤖 第十章測驗</span>
+    <span class="quiz-badge">第十章測驗</span>
     <span class="quiz-title">AI工具應用</span>
   </div>
   <div class="quiz-q">
@@ -2122,33 +2122,33 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="section" style="margin-top:48px;">
-  <div class="section-title">🎉 恭喜完成全部課程！</div>
+  <div class="section-title">恭喜完成全部課程！</div>
   <div class="card">
-    <div class="card-icon" style="font-size:48px;text-align:center;">🏆</div>
+    <div class="card-icon" style="font-size:48px;text-align:center;"></div>
     <div class="card-title" style="text-align:center;font-size:20px;margin-bottom:12px;">你已掌握問卷調查完整知識體系</div>
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>第1-2章：建立正確觀念，設定清晰研究目標</li>
-        <li><span class="check-icon">✅</span>第3-4章：掌握10種題型，設計讓人願意填完的問卷結構</li>
-        <li><span class="check-icon">✅</span>第5-6章：科學抽樣，讓回收率超過80%</li>
-        <li><span class="check-icon">✅</span>第7-8章：清洗數據，撰寫有說服力的報告</li>
-        <li><span class="check-icon">✅</span>第9-10章：避開常見錯誤，用AI加速10倍</li>
+        <li><span class="check-icon"></span>第1-2章：建立正確觀念，設定清晰研究目標</li>
+        <li><span class="check-icon"></span>第3-4章：掌握10種題型，設計讓人願意填完的問卷結構</li>
+        <li><span class="check-icon"></span>第5-6章：科學抽樣，讓回收率超過80%</li>
+        <li><span class="check-icon"></span>第7-8章：清洗數據，撰寫有說服力的報告</li>
+        <li><span class="check-icon"></span>第9-10章：避開常見錯誤，用AI加速10倍</li>
       </ul>
     </div>
   </div>
   <div class="box box-info" style="margin-top:16px;">
-    <div class="box-title">💡 下一步行動</div>
+    <div class="box-title">下一步行動</div>
     <p>現在，找一個你真正想解決的問題，從第二章的研究設計備忘錄開始，設計你的第一份真正有價值的問卷。學習只有在實作中才能真正轉化為能力。</p>
   </div>
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">回到總覽 🗺️</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到總覽</button>
 </div>
 `;
 }
@@ -2165,12 +2165,12 @@ goChapter(0);
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔧 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>題目類型全攻略<br>選對題型，事半功倍</h1>
   <p class="desc">問錯類型的題目，就算問題本身是對的，得到的答案也是廢的。本章徹底拆解10種題型的使用時機、優缺點與設計要點。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>35 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔧</span>基礎</div>
+    <div class="meta-item">35 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -2178,18 +2178,18 @@ return `
   <div class="section-title">量化 vs 質性題目</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">量化題目（Closed-ended）</div>
       <div class="card-body">有固定選項，答案可被統計分析。<br><br><span class="tag tag-green">優點</span> 易分析、可比較、效率高<br><span class="tag tag-red">缺點</span> 可能遺漏重要觀點<br><br>包含：單選、多選、評分、排序、矩陣</div>
     </div>
     <div class="card">
-      <div class="card-icon">📝</div>
+      
       <div class="card-title">質性題目（Open-ended）</div>
       <div class="card-body">讓受訪者自由填寫，挖掘深層原因。<br><br><span class="tag tag-green">優點</span> 豐富洞察、發現意外答案<br><span class="tag tag-red">缺點</span> 難量化、填答意願低、分析費時<br><br>包含：短文、長文、補充說明</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 黃金比例</div>
+    <div class="box-title">黃金比例</div>
     <p>一份好的問卷，量化題佔80%、質性題佔20%。關鍵質性題放在「為什麼給低分」或「其他原因」後面。</p>
   </div>
 </div>
@@ -2203,8 +2203,8 @@ return `
     </div>
     <div class="acc-body">
       <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>受訪者只能選一個答案，且選項互斥完整。</p>
-      <div class="box box-success"><div class="box-title">✅ 好的單選題</div><p>「您目前的工作狀態是？」<br>○ 全職受僱 ○ 兼職受僱 ○ 自由工作者 ○ 學生 ○ 其他</p></div>
-      <div class="box box-danger"><div class="box-title">❌ 壞的單選題</div><p>「您通常何時使用手機？」（違反互斥原則，使用手機沒有唯一時間點）</p></div>
+      <div class="box box-success"><div class="box-title">好的單選題</div><p>「您目前的工作狀態是？」<br>○ 全職受僱 ○ 兼職受僱 ○ 自由工作者 ○ 學生 ○ 其他</p></div>
+      <div class="box box-danger"><div class="box-title">壞的單選題</div><p>「您通常何時使用手機？」（違反互斥原則，使用手機沒有唯一時間點）</p></div>
       <p style="font-size:13px;color:var(--text-muted);"><strong style="color:var(--text)">設計要點：</strong>選項3-7個為宜，超過7個考慮改用下拉選單；永遠提供「其他」或「不適用」。</p>
     </div>
   </div>
@@ -2215,7 +2215,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>受訪者可能有多個答案同時為真。</p>
-      <div class="box box-warning"><div class="box-title">⚠️ 重要設計規則</div>
+      <div class="box box-warning"><div class="box-title">重要設計規則</div>
       <ul>
         <li>明確告知「可複選」，且最好設定最多選幾個（如「請選出最主要的3項」）</li>
         <li>不設上限的多選題，數據往往沒有鑑別力（大家什麼都選）</li>
@@ -2228,7 +2228,7 @@ return `
 
   <div class="accordion">
     <div class="acc-header" onclick="accToggle(this)">
-      <span>③ 李克特量表（Likert Scale）⭐ 最重要</span><span class="acc-arrow">▼</span>
+      <span>③ 李克特量表（Likert Scale）最重要</span><span class="acc-arrow">▼</span>
     </div>
     <div class="acc-body">
       <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>測量態度、意見、頻率、同意程度。問卷最常用的題型。</p>
@@ -2255,7 +2255,7 @@ return `
         </tbody>
       </table>
       </div>
-      <div class="box box-danger"><div class="box-title">❌ 最常見錯誤</div><p>同一份問卷混用不同點數量表（如有些5點、有些7點），讓數據無法比較！</p></div>
+      <div class="box box-danger"><div class="box-title">最常見錯誤</div><p>同一份問卷混用不同點數量表（如有些5點、有些7點），讓數據無法比較！</p></div>
     </div>
   </div>
 
@@ -2265,7 +2265,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>測量品牌、產品或人物的形象認知，特別適合行銷研究。</p>
-      <div class="box box-success"><div class="box-title">✅ 範例</div>
+      <div class="box box-success"><div class="box-title">範例</div>
       <p>「請對我們的品牌形象進行評分：」<br>傳統 ←●—●—●—●—●→ 現代<br>嚴肅 ←●—●—●—●—●→ 有趣<br>平價 ←●—●—●—●—●→ 高端</p>
       </div>
     </div>
@@ -2277,7 +2277,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>測量客戶忠誠度與推薦意願的標準問題。</p>
-      <div class="box box-success"><div class="box-title">✅ 標準NPS問題（不要改動！）</div>
+      <div class="box box-success"><div class="box-title">標準NPS問題（不要改動！）</div>
       <p>「您有多大可能向親友推薦[公司/產品/服務]？」<br>0（完全不可能） ——→ 10（極度可能）</p>
       </div>
       <div class="formula">NPS = 推薦者%(9-10分) − 批評者%(0-6分)</div>
@@ -2301,7 +2301,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>了解受訪者的優先順序，而不只是「有沒有」。</p>
-      <div class="box box-warning"><div class="box-title">⚠️ 使用限制</div>
+      <div class="box box-warning"><div class="box-title">使用限制</div>
       <ul>
         <li>排序選項不能超過7個（認知負擔過重）</li>
         <li>如果只需要前3名，就說「請選出最重要的3項並排序」</li>
@@ -2317,7 +2317,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>對多個項目用相同量表評分，節省版面。</p>
-      <div class="box box-danger"><div class="box-title">❌ 矩陣題的三大死穴</div>
+      <div class="box box-danger"><div class="box-title">矩陣題的三大死穴</div>
       <ul>
         <li><strong>直線作答（Straightlining）：</strong>受訪者懶得看，對所有項目都選同一個答案</li>
         <li><strong>認知過載：</strong>超過8列的矩陣題，數據品質會大幅下降</li>
@@ -2334,7 +2334,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>當你需要「原因」、「建議」或未預期的答案。</p>
-      <div class="box box-success"><div class="box-title">✅ 開放題最佳實踐</div>
+      <div class="box box-success"><div class="box-title">開放題最佳實踐</div>
       <ul>
         <li>放在量化題之後（先讓受訪者有具體框架）</li>
         <li>一份問卷最多2-3個開放題</li>
@@ -2351,7 +2351,7 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>測試視覺設計偏好、包裝測試、廣告創意測試。</p>
-      <div class="box box-info"><div class="box-title">💡 應用場景</div>
+      <div class="box box-info"><div class="box-title">應用場景</div>
       <ul>
         <li>「哪個產品包裝最吸引您？」（品牌設計研究）</li>
         <li>「哪個廣告最能引起您的共鳴？」（廣告測試）</li>
@@ -2367,11 +2367,11 @@ return `
     </div>
     <div class="acc-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"><strong style="color:var(--text)">使用時機：</strong>問卷開頭，過濾不符合條件的受訪者。</p>
-      <div class="box box-warning"><div class="box-title">⚠️ 篩選題設計要點</div>
+      <div class="box box-warning"><div class="box-title">篩選題設計要點</div>
       <ul>
         <li>不要讓篩選條件太明顯，否則受訪者會「假裝符合」</li>
-        <li>❌「您是否使用過我們的App？」（太明顯，人人都說是）</li>
-        <li>✅「您在過去3個月使用過哪些App？」（列出多個，包含你的App）</li>
+        <li>「您是否使用過我們的App？」（太明顯，人人都說是）</li>
+        <li>「您在過去3個月使用過哪些App？」（列出多個，包含你的App）</li>
       </ul>
       </div>
     </div>
@@ -2401,7 +2401,7 @@ return `
 
 <div class="quiz-card">
   <div class="quiz-header">
-    <span class="quiz-badge">🔧 第三章測驗</span>
+    <span class="quiz-badge">第三章測驗</span>
     <span class="quiz-title">題型選擇判斷</span>
   </div>
   <div class="quiz-q">
@@ -2432,7 +2432,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">

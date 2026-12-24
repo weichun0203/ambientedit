@@ -239,7 +239,7 @@
   <div id="app">
     <nav id="sidebar" aria-label="課程章節目錄">
       <div class="sidebar-header">
-        <div class="sidebar-logo" id="sb-cat">📚 常溫課程天地</div>
+        <div class="sidebar-logo" id="sb-cat">常溫課程天地</div>
         <div class="sidebar-title" id="sb-title">&nbsp;</div>
         <div class="progress-bar-wrap">
           <div class="progress-label"><span>學習完成進度</span><span id="progress-pct">0%</span></div>
@@ -336,22 +336,22 @@
           }
           var firstQ = qLines[0] || '';
           var boxType = 'box-info';
-          var boxTitle = '💡 核心觀念提示';
+          var boxTitle = '核心觀念提示';
           if (/^\[!(警告|注意|提醒|WARNING)\]\s*/i.test(firstQ)) {
             boxType = 'box-warning';
-            boxTitle = '⚠️ 實戰注意事項';
+            boxTitle = '實戰注意事項';
             qLines[0] = firstQ.replace(/^\[![^\]]+\]\s*/, '');
           } else if (/^\[!(成功|行動|結論|TIP)\]\s*/i.test(firstQ)) {
             boxType = 'box-success';
-            boxTitle = '✅ 立即可執行的行動建議';
+            boxTitle = '立即可執行的行動建議';
             qLines[0] = firstQ.replace(/^\[![^\]]+\]\s*/, '');
           } else if (/^\[!(危險|避坑|紅旗|DANGER)\]\s*/i.test(firstQ)) {
             boxType = 'box-danger';
-            boxTitle = '🚨 常見誤區與避坑警告';
+            boxTitle = '常見誤區與避坑警告';
             qLines[0] = firstQ.replace(/^\[![^\]]+\]\s*/, '');
           } else if (/^\[!([^\]]+)\]\s*/.test(firstQ)) {
             var mTitle = firstQ.match(/^\[!([^\]]+)\]\s*(.*)/);
-            boxTitle = '📌 ' + mTitle[1];
+            boxTitle = '' + mTitle[1];
             qLines[0] = mTitle[2];
           }
           var bodyQ = qLines.filter(Boolean).map(formatInline).join('<br>');
@@ -421,10 +421,10 @@
         }
 
         // Checklist: - [ ] or - [x] or ✓
-        if (/^(?:-\s*\[[ xX]\]|[✓✔✅])\s+/.test(trimmed)) {
+        if (/^(?:-\s*\[[ xX]\]|[✓✔])\s+/.test(trimmed)) {
           var chkItems = [];
-          while (i < lines.length && /^(?:-\s*\[[ xX]\]|[✓✔✅])\s+/.test(lines[i].trim())) {
-            chkItems.push(lines[i].trim().replace(/^(?:-\s*\[[ xX]\]|[✓✔✅])\s+/, ''));
+          while (i < lines.length && /^(?:-\s*\[[ xX]\]|[✓✔])\s+/.test(lines[i].trim())) {
+            chkItems.push(lines[i].trim().replace(/^(?:-\s*\[[ xX]\]|[✓✔])\s+/, ''));
             i++;
           }
           html.push('<ul class="checklist">' + chkItems.map(function (it) {
@@ -471,7 +471,7 @@
         while (
           i < lines.length &&
           lines[i].trim() &&
-          !/^(?:#{1,3}\s|>\s|```|---+$|!\[|[-*•✓✔✅]\s|\d+\.\s|\|)/.test(lines[i].trim())
+          !/^(?:#{1,3}\s|>\s|```|---+$|!\[|[-*•✓✔]\s|\d+\.\s|\|)/.test(lines[i].trim())
         ) {
           pLines.push(formatInline(lines[i].trim()));
           i++;
@@ -525,7 +525,7 @@
                    return '<button type="button" class="quiz-opt" data-opt="' + oIdx + '">' + letters[oIdx] + '. ' + formatInline(opt) + '</button>';
                  }).join('') +
             '  </div>' +
-            (q.exp ? '<div class="quiz-exp">💡 <b>解析：</b>' + formatInline(q.exp) + '</div>' : '') +
+            (q.exp ? '<div class="quiz-exp"><b>解析：</b>' + formatInline(q.exp) + '</div>' : '') +
             '</div>'
           );
         }).join('') +
@@ -600,7 +600,7 @@
       var metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', course.d);
 
-      document.getElementById('sb-cat').textContent = '📚 ' + course.cat + ' · ' + course.lvl;
+      document.getElementById('sb-cat').textContent = '' + course.cat + ' · ' + course.lvl;
       document.getElementById('sb-title').textContent = course.t;
 
       // Sync existing saved progress into completedChapters Set
@@ -611,7 +611,7 @@
       });
 
       var rawChapters = Array.isArray(course.chapters) && course.chapters.length ? course.chapters : [
-        { title: '第 1 章：課程導覽', subtitle: course.cat, icon: '📖', time: '10 分鐘', body: course.d, quiz: [] }
+        { title: '第 1 章：課程導覽', subtitle: course.cat, icon: '', time: '10 分鐘', body: course.d, quiz: [] }
       ];
 
       window.chapters = rawChapters.map(function (ch, idx) {
@@ -619,7 +619,7 @@
           id: idx,
           title: ch.title || ('第 ' + (idx + 1) + ' 章'),
           subtitle: ch.subtitle || '',
-          icon: ch.icon || (idx === 0 ? '🗺️' : '📘'),
+          icon: ch.icon || (idx === 0 ? '' : ''),
           time: ch.time || '10 分鐘',
           level: course.lvl || '入門',
           content: function () {
@@ -629,8 +629,8 @@
             var nextBtn = idx < rawChapters.length - 1
               ? '<button type="button" class="btn btn-primary" onclick="window.goChapter(' + (idx + 1) + ')">下一章：' + esc(rawChapters[idx + 1].title) + ' →</button>'
               : (course.tool && course.tool[0]
-                  ? '<a class="btn btn-primary" href="' + esc(course.tool[0]) + '" style="text-decoration:none">🧮 前往課後實戰工具：' + esc(course.tool[1]) + ' →</a>'
-                  : '<a class="btn btn-primary" href="/courses/#me" style="text-decoration:none">🎉 完成全課！查看我的學習紀錄 →</a>');
+                  ? '<a class="btn btn-primary" href="' + esc(course.tool[0]) + '" style="text-decoration:none">前往課後實戰工具：' + esc(course.tool[1]) + ' →</a>'
+                  : '<a class="btn btn-primary" href="/courses/#me" style="text-decoration:none">完成全課！查看我的學習紀錄 →</a>');
 
             return (
               '<div class="chapter-hero">' +
@@ -638,9 +638,9 @@
               '  <h1>' + esc((ch.icon ? ch.icon + ' ' : '') + ch.title) + '</h1>' +
               (ch.subtitle ? '<p class="desc">' + esc(ch.subtitle) + '</p>' : '') +
               '  <div class="meta">' +
-              '    <span>⏱️ 預計閱讀：' + esc(ch.time || '10 分鐘') + '</span>' +
-              '    <span>🎯 難度：' + esc(course.lvl) + '</span>' +
-              (Array.isArray(ch.quiz) && ch.quiz.length ? '<span>✍️ 含 ' + ch.quiz.length + ' 題隨堂測驗</span>' : '') +
+              '    <span>預計閱讀：' + esc(ch.time || '10 分鐘') + '</span>' +
+              '    <span>難度：' + esc(course.lvl) + '</span>' +
+              (Array.isArray(ch.quiz) && ch.quiz.length ? '<span>含 ' + ch.quiz.length + ' 題隨堂測驗</span>' : '') +
               '  </div>' +
               '</div>' +
               '<div class="dyn-prose">' +

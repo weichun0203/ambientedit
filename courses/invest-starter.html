@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📈 投資小白入門課</div>
+    <div class="sidebar-logo">投資小白入門課</div>
     <div class="sidebar-title">投資小白入門課程<br>從零開始建立正確的投資觀念</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,16 +248,16 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'投資的本質與複利魔法', subtitle:'為什麼要投資？時間如何幫你賺錢', icon:'🌱', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'先懂風險，再談報酬', subtitle:'風險與報酬的關係、你能承受多少', icon:'⚖️', time:'15 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'認識常見投資工具', subtitle:'股票、ETF、基金、債券怎麼選', icon:'🧰', time:'20 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'資產配置與分散風險', subtitle:'不要把雞蛋放在同一個籃子', icon:'🥚', time:'18 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'開始投資的第一步', subtitle:'開戶、下單、手續費實戰教學', icon:'🏦', time:'18 分鐘', level:'基礎', content: renderCh5 },
-  { id:6, title:'定期定額 vs 單筆投資', subtitle:'兩種進場策略的優缺點比較', icon:'📆', time:'15 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'新手最容易踩的心理陷阱', subtitle:'FOMO、追高殺低、過度交易', icon:'🧠', time:'18 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'常見詐騙與風險管理', subtitle:'辨識詐騙話術、守住你的本金', icon:'🚨', time:'15 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'打造你的第一份投資計畫', subtitle:'總複習：把知識變成行動', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh9 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'投資的本質與複利魔法', subtitle:'為什麼要投資？時間如何幫你賺錢', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'先懂風險，再談報酬', subtitle:'風險與報酬的關係、你能承受多少', icon:'', time:'15 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'認識常見投資工具', subtitle:'股票、ETF、基金、債券怎麼選', icon:'', time:'20 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'資產配置與分散風險', subtitle:'不要把雞蛋放在同一個籃子', icon:'', time:'18 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'開始投資的第一步', subtitle:'開戶、下單、手續費實戰教學', icon:'', time:'18 分鐘', level:'基礎', content: renderCh5 },
+  { id:6, title:'定期定額 vs 單筆投資', subtitle:'兩種進場策略的優缺點比較', icon:'', time:'15 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'新手最容易踩的心理陷阱', subtitle:'FOMO、追高殺低、過度交易', icon:'', time:'18 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'常見詐騙與風險管理', subtitle:'辨識詐騙話術、守住你的本金', icon:'', time:'15 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'打造你的第一份投資計畫', subtitle:'總複習：把知識變成行動', icon:'', time:'15 分鐘', level:'總複習', content: renderCh9 }
 ];
 
 let currentChapter = 0;
@@ -333,7 +333,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -347,13 +347,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>投資小白入門課程<br>從零開始建立正確的投資觀念</h1>
   <p class="desc">這是一套專為完全沒有投資經驗的人設計的入門課程。不推薦明牌、不談當沖，專注在「觀念」與「習慣」：搞懂風險、認識工具、學會配置、避開陷阱，讓你可以放心跨出第一步。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合完全沒有投資經驗的新手</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">10 個章節</div>
+    <div class="meta-item">適合完全沒有投資經驗的新手</div>
   </div>
 </div>
 
@@ -373,35 +373,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🌱 核心觀念（第1-2章）</div>
+        <div class="step-title">核心觀念（第1-2章）</div>
         <div class="step-desc">為什麼要投資、複利怎麼運作，以及風險與報酬的關係、如何判斷自己能承受多少風險，是後面所有決策的基礎。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🧰 工具與配置（第3-4章）</div>
+        <div class="step-title">工具與配置（第3-4章）</div>
         <div class="step-desc">認識股票、ETF、基金、債券等常見工具的特性與差異，並學習如何做資產配置、分散風險。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🏦 實戰上手（第5-6章）</div>
+        <div class="step-title">實戰上手（第5-6章）</div>
         <div class="step-desc">從開戶、下單到選擇進場策略：定期定額或單筆投入，讓觀念真正落地成為可執行的行動。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🧠 心理與風險管理（第7-8章）</div>
+        <div class="step-title">心理與風險管理（第7-8章）</div>
         <div class="step-desc">認識新手最容易犯的心理偏誤（FOMO、追高殺低），以及如何辨識常見投資詐騙，守住本金。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">📝 總複習與行動（第9章）</div>
+        <div class="step-title">總複習與行動（第9章）</div>
         <div class="step-desc">整合所學，寫下屬於自己的第一份投資計畫，把知識轉換成具體、可執行的下一步。</div>
       </div>
     </div>
@@ -413,16 +413,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1-2章的風險報酬觀念，是後面所有工具與策略選擇的判斷基準。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊記錄：讀完每章後，寫下1-2個你想套用在自己身上的做法。</li>
-        <li><span class="check-icon">✅</span>不要急著下單：先完成整套課程，再決定要不要開始投入資金。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1-2章的風險報酬觀念，是後面所有工具與策略選擇的判斷基準。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊記錄：讀完每章後，寫下1-2個你想套用在自己身上的做法。</li>
+        <li><span class="check-icon"></span>不要急著下單：先完成整套課程，再決定要不要開始投入資金。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程僅提供一般性的理財教育內容，不構成個別的投資建議，也不保證任何報酬。實際投資前，請依自己的財務狀況審慎評估，並可諮詢合格的理財顧問。</p>
   </div>
 </div>
@@ -440,12 +440,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌱 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>投資的本質與複利魔法<br>為什麼「越早開始」比「投入多少」更重要</h1>
   <p class="desc">投資不是賭博，也不是明牌。它的本質是「讓錢替你工作」。這一章帶你搞懂投資與儲蓄的差異，以及複利如何隨時間放大成果。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -453,18 +453,18 @@ return `
   <div class="section-title">儲蓄 vs 投資：差在哪裡</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🏺</div>
+      
       <div class="card-title">儲蓄</div>
       <div class="card-body">把錢放在銀行存款或現金，目的是「保本」與「隨時能用」。優點是幾乎沒有本金風險，缺點是報酬率通常低於通膨，長期下來購買力會被侵蝕。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">投資</div>
       <div class="card-body">把錢投入股票、ETF、債券等資產，目的是讓資產「隨時間成長」。優點是長期報酬潛力較高，缺點是價格會波動，短期可能虧損，需要承擔一定風險。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>儲蓄是為了「保住現在的錢」，投資是為了「讓錢在未來變多」。兩者都需要，比例則依你的目標與時間長短而定，例如緊急預備金適合儲蓄，長期目標（退休、子女教育）適合投資。</p>
   </div>
 </div>
@@ -484,7 +484,7 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 重點結論</div>
+    <div class="box-title">重點結論</div>
     <p>晚10年開始，投入總金額只差120萬，但最終資產卻少了超過350萬。這就是複利的威力：早開始，比多投入更重要。（以上為示意計算，未考慮通膨與稅負，實際報酬會隨市場波動。）</p>
   </div>
 </div>
@@ -527,7 +527,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌱 第一章測驗</span><span class="quiz-title">投資本質與複利觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">投資本質與複利觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼「越早開始投資」比「投入金額多寡」更重要？</div>
     <div class="quiz-options">
@@ -547,7 +547,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -563,19 +563,19 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚖️ 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>先懂風險，再談報酬<br>高報酬的另一面，永遠是高風險</h1>
   <p class="desc">很多新手一開始就在找「哪個標的報酬最高」，卻忘了問「我能承受多少虧損」。這一章帶你認識風險的種類，並學會評估自己的風險承受度。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">風險與報酬的關係</div>
   <div class="box box-info">
-    <div class="box-title">💡 金融市場的基本假設</div>
+    <div class="box-title">金融市場的基本假設</div>
     <p>在效率市場中，「預期報酬越高，通常代表要承擔的風險越大」。沒有一種投資工具能同時做到「高報酬、低風險、高流動性」三者兼得，投資人必須在三者之間取捨。</p>
   </div>
   <div class="table-wrap">
@@ -597,22 +597,22 @@ return `
   <div class="section-title">認識不同種類的風險</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📉</div>
+      
       <div class="card-title">市場風險</div>
       <div class="card-body">整體市場下跌造成資產價格波動，例如經濟衰退、升息、地緣政治事件。這種風險無法完全避免，只能靠分散與長期持有降低影響。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏢</div>
+      
       <div class="card-title">個別公司風險</div>
       <div class="card-body">單一公司經營不善、財報造假、產業被淘汰等，導致股價大跌甚至下市。這種風險可以透過「不重壓單一個股」來分散。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💧</div>
+      
       <div class="card-title">流動性風險</div>
       <div class="card-body">想賣出時找不到買家，或必須大幅降價才能賣掉，常見於冷門股票或某些另類投資。流動性差的資產不適合放太多短期要用的錢。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💸</div>
+      
       <div class="card-title">通膨風險</div>
       <div class="card-body">物價上漲侵蝕購買力，把錢全部放定存，長期下來實質購買力可能反而下降，這也是「不投資」本身也是一種風險的原因。</div>
     </div>
@@ -622,7 +622,7 @@ return `
 <div class="section">
   <div class="section-title">波動 ≠ 虧損</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 新手最容易混淆的觀念</div>
+    <div class="box-title">新手最容易混淆的觀念</div>
     <p>資產價格短期下跌，稱為「帳面虧損」；只有當你「真的賣出」，虧損才會變成實際虧損。長期投資人不需要對每一次下跌都感到恐慌，重點是你的資產品質，以及你原本設定的投資期限是否還沒到。</p>
   </div>
 </div>
@@ -631,15 +631,15 @@ return `
   <div class="section-title">評估自己的風險承受度</div>
   <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">風險承受度包含兩個層面：「風險承受能力」（財務上能不能承受）與「風險承受意願」（心理上能不能承受）。可以問自己以下問題：</p>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>這筆錢預計幾年後會用到？時間越長，越能承受短期波動。</li>
-    <li><span class="check-icon">✅</span>如果投資組合一年內下跌30%，我的生活會不會受影響？</li>
-    <li><span class="check-icon">✅</span>看到帳面虧損時，我會不會睡不著、忍不住想全部賣掉？</li>
-    <li><span class="check-icon">✅</span>我是否有穩定收入來源，短期內不需要動用這筆投資？</li>
+    <li><span class="check-icon"></span>這筆錢預計幾年後會用到？時間越長，越能承受短期波動。</li>
+    <li><span class="check-icon"></span>如果投資組合一年內下跌30%，我的生活會不會受影響？</li>
+    <li><span class="check-icon"></span>看到帳面虧損時，我會不會睡不著、忍不住想全部賣掉？</li>
+    <li><span class="check-icon"></span>我是否有穩定收入來源，短期內不需要動用這筆投資？</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚖️ 第二章測驗</span><span class="quiz-title">風險與報酬觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">風險與報酬觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於風險與報酬的關係，下列敘述何者正確？</div>
     <div class="quiz-options">
@@ -659,7 +659,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -675,12 +675,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧰 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>認識常見投資工具<br>股票、ETF、基金、債券怎麼選</h1>
   <p class="desc">市面上的投資工具琳瑯滿目，但新手其實只需要先搞懂幾種最基礎、最常用的工具，就能建立起一個合理的投資組合。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -737,13 +737,13 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 新手起手式建議</div>
+    <div class="box-title">新手起手式建議</div>
     <p>許多理財教育資源會建議新手從「市值型ETF＋緊急預備金」開始，等熟悉市場波動、累積知識後，再視需求逐步加入債券、個股等其他工具，而不是一開始就把資金分散到自己還不了解的複雜商品上。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧰 第三章測驗</span><span class="quiz-title">投資工具認識檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">投資工具認識檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. ETF與買進單一個股相比，最主要的差異是？</div>
     <div class="quiz-options">
@@ -763,7 +763,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -779,12 +779,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🥚 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>資產配置與分散風險<br>不要把雞蛋放在同一個籃子</h1>
   <p class="desc">研究顯示，投資組合長期報酬的主要來源之一，是「資產配置」（股債比例等），而不是挑對某一檔明星股票。這一章帶你認識分散風險的基本方法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -830,7 +830,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>這只是一個簡化的參考起點，實際配置還需考量你的收入穩定度、其他資產（如自住房）、投資目標與心理承受度，並沒有一體適用的標準答案。</p>
   </div>
 </div>
@@ -839,12 +839,12 @@ return `
   <div class="section-title">核心－衛星投資法（一種常見架構）</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">核心部位（Core）</div>
       <div class="card-body">占投資組合大部分比例（例如70-90%），通常是低成本、高度分散的市值型ETF，追求貼近大盤的長期報酬，交易頻率低。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🛰️</div>
+      
       <div class="card-title">衛星部位（Satellite）</div>
       <div class="card-body">占較小比例（例如10-30%），可以放個人有研究、感興趣的個股或主題型ETF，用來追求額外報酬或參與特定機會，但風險較集中，比例不宜過高。</div>
     </div>
@@ -854,13 +854,13 @@ return `
 <div class="section">
   <div class="section-title">再平衡（Rebalancing）</div>
   <div class="box box-success">
-    <div class="box-title">✅ 什麼是再平衡</div>
+    <div class="box-title">什麼是再平衡</div>
     <p>經過一段時間，股票或債券的比例會因為漲跌而偏離原本設定（例如原本股6債4，股票大漲後變成股7債3）。再平衡就是定期（例如每年一次）把比例調回原本設定，做法通常是賣掉漲多的、買進相對少的，紀律性地「逢高減碼、逢低加碼」。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🥚 第四章測驗</span><span class="quiz-title">資產配置觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">資產配置觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「再平衡」的主要目的是什麼？</div>
     <div class="quiz-options">
@@ -880,7 +880,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -896,22 +896,22 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏦 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>開始投資的第一步<br>開戶、下單、手續費實戰教學</h1>
   <p class="desc">觀念學再多，最終還是要走完「開戶→入金→下單」的流程。這一章帶你認識實際操作上會遇到的名詞與步驟，減少第一次操作的緊張感。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">開戶前要準備什麼</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>身分證件與第二證件（用於證券戶開戶身份驗證）</li>
-    <li><span class="check-icon">✅</span>已開立的銀行帳戶，用於股款交割</li>
-    <li><span class="check-icon">✅</span>手機／電腦，多數券商已支援線上開戶</li>
-    <li><span class="check-icon">✅</span>先想清楚：這是要投資「台股」、「美股」，還是複委託／海外券商投資海外市場</li>
+    <li><span class="check-icon"></span>身分證件與第二證件（用於證券戶開戶身份驗證）</li>
+    <li><span class="check-icon"></span>已開立的銀行帳戶，用於股款交割</li>
+    <li><span class="check-icon"></span>手機／電腦，多數券商已支援線上開戶</li>
+    <li><span class="check-icon"></span>先想清楚：這是要投資「台股」、「美股」，還是複委託／海外券商投資海外市場</li>
   </ul>
 </div>
 
@@ -971,13 +971,13 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給第一次下單的你</div>
+    <div class="box-title">給第一次下單的你</div>
     <p>第一次下單建議先用小額、你能承受的金額練習整個流程，熟悉介面與交割時間後，再逐步增加投入金額，不需要一開始就投入大筆資金。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏦 第五章測驗</span><span class="quiz-title">開戶與下單實務檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">開戶與下單實務檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「限價單」與「市價單」的差別是？</div>
     <div class="quiz-options">
@@ -997,7 +997,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1013,12 +1013,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📆 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>定期定額 vs 單筆投資<br>兩種進場策略的優缺點比較</h1>
   <p class="desc">「現在到底該不該進場？」是新手最常見的焦慮。這一章介紹兩種最常見的進場策略，幫助你選擇適合自己的方式。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1026,12 +1026,12 @@ return `
   <div class="section-title">兩種策略介紹</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📆</div>
+      
       <div class="card-title">定期定額</div>
       <div class="card-body">在固定的時間間隔（例如每月）投入固定金額，不論當下市場漲跌都持續投入。優點是紀律性強、不需要判斷時機、能平均買進成本；缺點是若市場長期上漲，累積報酬可能略遜於一開始就單筆投入。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">單筆投資</div>
       <div class="card-body">一次投入一大筆資金。優點是若市場之後上漲，資金能更早、更完整地參與漲幅；缺點是若進場後市場立刻下跌，心理壓力較大，且需要承擔「買在高點」的時機風險。</div>
     </div>
@@ -1041,7 +1041,7 @@ return `
 <div class="section">
   <div class="section-title">微笑曲線：定期定額的核心邏輯</div>
   <div class="box box-info">
-    <div class="box-title">💡 平均成本法（Dollar-Cost Averaging）</div>
+    <div class="box-title">平均成本法（Dollar-Cost Averaging）</div>
     <p>當市場下跌時，固定金額能買到「更多股數」；當市場上漲時，固定金額買到「較少股數」。長期下來，你的平均買進成本會被市場的波動自然攤平，不需要精準預測高低點。</p>
   </div>
   <div class="table-wrap">
@@ -1071,13 +1071,13 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 折衷做法</div>
+    <div class="box-title">折衷做法</div>
     <p>如果手上有一大筆資金，又擔心一次投入後立刻下跌，可以考慮「分批單筆」：把資金分成幾份，在幾個月內分批投入，兼顧紀律性與参與市場的效率，是介於兩者之間的做法。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📆 第六章測驗</span><span class="quiz-title">投資策略觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">投資策略觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 定期定額的核心邏輯是？</div>
     <div class="quiz-options">
@@ -1097,7 +1097,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1113,12 +1113,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>新手最容易踩的心理陷阱<br>你的敵人往往不是市場，而是自己</h1>
   <p class="desc">投資成敗常常不是輸在知識不足，而是輸在心理偏誤。這一章整理新手最容易犯的幾種行為模式，幫助你提前意識並避開。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1162,15 +1162,15 @@ return `
 <div class="section" style="margin-top:32px;">
   <div class="section-title">建立紀律的實用方法</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>投資前先寫下自己的投資計畫與規則（見第九章），照計畫執行。</li>
-    <li><span class="check-icon">✅</span>盡量減少查看行情的頻率，避免被短期波動影響情緒。</li>
-    <li><span class="check-icon">✅</span>用定期定額等自動化機制，減少臨時判斷的空間。</li>
-    <li><span class="check-icon">✅</span>做決策前，先問自己：「這是根據計畫，還是根據情緒？」</li>
+    <li><span class="check-icon"></span>投資前先寫下自己的投資計畫與規則（見第九章），照計畫執行。</li>
+    <li><span class="check-icon"></span>盡量減少查看行情的頻率，避免被短期波動影響情緒。</li>
+    <li><span class="check-icon"></span>用定期定額等自動化機制，減少臨時判斷的空間。</li>
+    <li><span class="check-icon"></span>做決策前，先問自己：「這是根據計畫，還是根據情緒？」</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第七章測驗</span><span class="quiz-title">投資心理陷阱檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">投資心理陷阱檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「處分效應」指的是什麼行為？</div>
     <div class="quiz-options">
@@ -1190,7 +1190,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1206,12 +1206,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚨 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>常見詐騙與風險管理<br>守住本金，比追求報酬更重要</h1>
   <p class="desc">投資新手是詐騙集團鎖定的主要對象之一。這一章教你辨識常見話術，並建立基本的風險管理習慣。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1219,22 +1219,22 @@ return `
   <div class="section-title">投資詐騙常見警訊</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">保證高報酬、零風險</div>
       <div class="card-body">任何宣稱「保證年化報酬20%以上」「穩賺不賠」的話術，都嚴重違反投資的基本常識——報酬與風險必然相伴。合法金融商品不會、也不被允許保證獲利。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏰</div>
+      
       <div class="card-title">製造急迫感</div>
       <div class="card-body">「名額有限、今晚截止、錯過就沒有了」這類話術，目的是不讓你有時間冷靜查證與思考，是常見的心理操縱手法。</div>
     </div>
     <div class="card">
-      <div class="card-icon">👥</div>
+      
       <div class="card-title">要求拉人頭、發展下線</div>
       <div class="card-body">如果一項「投資」的獲利主要來自於介紹新人加入，而非實際的商業活動或資產增值，很可能是龐氏騙局或老鼠會的結構。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📱</div>
+      
       <div class="card-title">來路不明的投資群組／老師</div>
       <div class="card-body">透過交友軟體、社群平台認識、聲稱能帶你「內線消息」或「穩賺投資群」，並引導你到非正規平台入金，是近年常見的投資詐騙手法。</div>
     </div>
@@ -1244,14 +1244,14 @@ return `
 <div class="section">
   <div class="section-title">自保檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>確認對方或平台是否為政府核准、合法立案的金融機構或從業人員。</li>
-    <li><span class="check-icon">✅</span>對任何「保證獲利」的說法，直接視為高度警訊。</li>
-    <li><span class="check-icon">✅</span>不透過陌生人推薦的非正規App或網站入金，資金只透過正規開戶管道操作。</li>
-    <li><span class="check-icon">✅</span>不因為「感情」或「人情壓力」而倉促投入大筆資金。</li>
-    <li><span class="check-icon">✅</span>投資決策前，先與信任的家人朋友討論，或多方查證再行動。</li>
+    <li><span class="check-icon"></span>確認對方或平台是否為政府核准、合法立案的金融機構或從業人員。</li>
+    <li><span class="check-icon"></span>對任何「保證獲利」的說法，直接視為高度警訊。</li>
+    <li><span class="check-icon"></span>不透過陌生人推薦的非正規App或網站入金，資金只透過正規開戶管道操作。</li>
+    <li><span class="check-icon"></span>不因為「感情」或「人情壓力」而倉促投入大筆資金。</li>
+    <li><span class="check-icon"></span>投資決策前，先與信任的家人朋友討論，或多方查證再行動。</li>
   </ul>
   <div class="box box-danger">
-    <div class="box-title">🚨 記住一句話</div>
+    <div class="box-title">記住一句話</div>
     <p>如果一個投資機會聽起來「好到不像真的」，它通常就不是真的。遇到任何催促你「馬上決定」的情境，先讓自己暫停，查證清楚再說。</p>
   </div>
 </div>
@@ -1273,7 +1273,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚨 第八章測驗</span><span class="quiz-title">詐騙辨識與風險管理檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">詐騙辨識與風險管理檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 遇到「保證年化報酬20%、穩賺不賠」的投資邀約，最合理的反應是？</div>
     <div class="quiz-options">
@@ -1293,7 +1293,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1309,12 +1309,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>打造你的第一份投資計畫<br>把知識變成行動</h1>
   <p class="desc">恭喜你完成整套課程！這一章帶你把前面所學整合成一份簡單的投資計畫，以及總複習測驗，確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1337,17 +1337,17 @@ return `
 <div class="section">
   <div class="section-title">你的第一份投資計畫檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我已準備好3-6個月生活費的緊急預備金。</li>
-    <li><span class="check-icon">✅</span>我清楚這筆投資的目標與大約使用時間。</li>
-    <li><span class="check-icon">✅</span>我已評估自己的風險承受能力與意願。</li>
-    <li><span class="check-icon">✅</span>我已決定股票、債券等資產的大致配置比例。</li>
-    <li><span class="check-icon">✅</span>我已決定要用定期定額、單筆或分批單筆進場。</li>
-    <li><span class="check-icon">✅</span>我已開立證券戶並了解基本下單流程。</li>
-    <li><span class="check-icon">✅</span>我知道如何辨識常見的投資詐騙話術。</li>
-    <li><span class="check-icon">✅</span>我打算每年至少檢視並再平衡一次投資組合。</li>
+    <li><span class="check-icon"></span>我已準備好3-6個月生活費的緊急預備金。</li>
+    <li><span class="check-icon"></span>我清楚這筆投資的目標與大約使用時間。</li>
+    <li><span class="check-icon"></span>我已評估自己的風險承受能力與意願。</li>
+    <li><span class="check-icon"></span>我已決定股票、債券等資產的大致配置比例。</li>
+    <li><span class="check-icon"></span>我已決定要用定期定額、單筆或分批單筆進場。</li>
+    <li><span class="check-icon"></span>我已開立證券戶並了解基本下單流程。</li>
+    <li><span class="check-icon"></span>我知道如何辨識常見的投資詐騙話術。</li>
+    <li><span class="check-icon"></span>我打算每年至少檢視並再平衡一次投資組合。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把以上檢查表印出來或存到手機備忘錄，逐項確認。不需要一次全部到位，可以先從「準備緊急預備金」與「選定一檔核心ETF開始定期定額」這兩步驟做起。</p>
   </div>
 </div>
@@ -1355,7 +1355,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">投資小白入門課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">投資小白入門課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 下列何者最能說明「投資」與「儲蓄」的差異？</div>
       <div class="quiz-options">
@@ -1393,17 +1393,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性理財教育之用，旨在協助建立投資基礎觀念，不構成對任何個別商品或標的的投資建議，亦不保證任何報酬。過去績效不代表未來表現，所有投資均有虧損本金的可能。做出實際投資決策前，請依自身財務狀況、風險承受能力審慎評估，必要時可諮詢合格的理財顧問或金融機構。
+ 免責聲明：本課程內容僅為一般性理財教育之用，旨在協助建立投資基礎觀念，不構成對任何個別商品或標的的投資建議，亦不保證任何報酬。過去績效不代表未來表現，所有投資均有虧損本金的可能。做出實際投資決策前，請依自身財務狀況、風險承受能力審慎評估，必要時可諮詢合格的理財顧問或金融機構。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

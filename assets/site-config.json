@@ -10,25 +10,25 @@
   "roadmaps": [
     {
       "slug": "finance-roadmap",
-      "icon": "🧭",
+      "icon": "",
       "title": "理財學習地圖",
       "stages": 7
     },
     {
       "slug": "psychology-roadmap",
-      "icon": "🧠",
+      "icon": "",
       "title": "心理學學習地圖",
       "stages": 6
     },
     {
       "slug": "design-roadmap",
-      "icon": "🎨",
+      "icon": "",
       "title": "設計學習地圖",
       "stages": 6
     },
     {
       "slug": "coding-roadmap",
-      "icon": "💻",
+      "icon": "",
       "title": "程式學習地圖",
       "stages": 6
     }

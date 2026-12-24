@@ -225,7 +225,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎬 剪輯與鉤子全攻略</div>
+    <div class="sidebar-logo">剪輯與鉤子全攻略</div>
     <div class="sidebar-title">短影音剪輯與鉤子設計全攻略<br>從剪輯原理到爆款複製</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -254,19 +254,19 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'8 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'剪輯的原理', subtitle:'剪與接：每個剪輯點都是一次決策', icon:'✂️', time:'15 分鐘', level:'入門', content: renderCh1 },
-  { id:2, title:'剪輯六大核心面向', subtitle:'文字・聲音・字幕・顏色・節奏・特效', icon:'🧩', time:'20 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'剪輯整體架構', subtitle:'開場鉤子、資訊密度、音樂節拍', icon:'⏱️', time:'18 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'剪輯術語', subtitle:'J-Cut、順剪、B-Roll…剪輯師的共同語言', icon:'📖', time:'18 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'輸出注意事項', subtitle:'各平台安全框與畫面遮擋', icon:'📤', time:'15 分鐘', level:'實戰', content: renderCh5 },
-  { id:6, title:'鏡頭機位', subtitle:'景別、角度與構圖的基本語言', icon:'🎥', time:'15 分鐘', level:'基礎', content: renderCh6 },
-  { id:7, title:'轉場設計', subtitle:'用鏡頭移動銜接畫面，而非後製特效', icon:'🔀', time:'18 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'鉤子Hook設計', subtitle:'核心定義、三大任務與鉤子類型總覽', icon:'🎯', time:'20 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'分析爆款', subtitle:'拆解高流量影片的共同結構', icon:'🔥', time:'18 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'資源包', subtitle:'鉤子開場白總覽、音效與免費素材網站', icon:'🧰', time:'15 分鐘', level:'資源', content: renderCh10 },
-  { id:11, title:'AI提示詞', subtitle:'把公式變成可直接使用的AI指令', icon:'🤖', time:'15 分鐘', level:'實戰', content: renderCh11 },
-  { id:12, title:'注意事項', subtitle:'剪輯與鉤子設計的風險與總複習', icon:'⚠️', time:'15 分鐘', level:'總複習', content: renderCh12 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'8 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'剪輯的原理', subtitle:'剪與接：每個剪輯點都是一次決策', icon:'', time:'15 分鐘', level:'入門', content: renderCh1 },
+  { id:2, title:'剪輯六大核心面向', subtitle:'文字・聲音・字幕・顏色・節奏・特效', icon:'', time:'20 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'剪輯整體架構', subtitle:'開場鉤子、資訊密度、音樂節拍', icon:'', time:'18 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'剪輯術語', subtitle:'J-Cut、順剪、B-Roll…剪輯師的共同語言', icon:'', time:'18 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'輸出注意事項', subtitle:'各平台安全框與畫面遮擋', icon:'', time:'15 分鐘', level:'實戰', content: renderCh5 },
+  { id:6, title:'鏡頭機位', subtitle:'景別、角度與構圖的基本語言', icon:'', time:'15 分鐘', level:'基礎', content: renderCh6 },
+  { id:7, title:'轉場設計', subtitle:'用鏡頭移動銜接畫面，而非後製特效', icon:'', time:'18 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'鉤子Hook設計', subtitle:'核心定義、三大任務與鉤子類型總覽', icon:'', time:'20 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'分析爆款', subtitle:'拆解高流量影片的共同結構', icon:'', time:'18 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'資源包', subtitle:'鉤子開場白總覽、音效與免費素材網站', icon:'', time:'15 分鐘', level:'資源', content: renderCh10 },
+  { id:11, title:'AI提示詞', subtitle:'把公式變成可直接使用的AI指令', icon:'', time:'15 分鐘', level:'實戰', content: renderCh11 },
+  { id:12, title:'注意事項', subtitle:'剪輯與鉤子設計的風險與總複習', icon:'', time:'15 分鐘', level:'總複習', content: renderCh12 }
 ];
 
 let currentChapter = 0;
@@ -342,7 +342,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -483,15 +483,15 @@ const hookData = {
 };
 
 const hookMeta = [
-  {key:'curiosity', label:'❓ 好奇心驅動', desc:'利用資訊缺口，讓觀眾想填補未知'},
-  {key:'pain', label:'😰 痛點/恐懼驅動', desc:'戳中焦慮與損失規避心理'},
-  {key:'value', label:'💰 利益/價值驅動', desc:'先給好處承諾，再談內容'},
-  {key:'contrast', label:'⚡ 反差/衝突驅動', desc:'打破既有認知，製造反轉'},
-  {key:'emotion', label:'💗 情緒共鳴驅動', desc:'用故事與同理心引發共鳴'},
-  {key:'social', label:'👥 社會認同驅動', desc:'借勢從眾效應與權威背書'},
-  {key:'visual', label:'👁️ 視覺/感官驅動', desc:'用畫面與聲音製造衝擊'},
-  {key:'interactive', label:'💬 互動參與驅動', desc:'邀請留言、投票、猜測'},
-  {key:'urgency', label:'⏳ 緊迫/稀缺驅動', desc:'用時間壓力與名額限制催促行動'},
+  {key:'curiosity', label:'好奇心驅動', desc:'利用資訊缺口，讓觀眾想填補未知'},
+  {key:'pain', label:'痛點/恐懼驅動', desc:'戳中焦慮與損失規避心理'},
+  {key:'value', label:'利益/價值驅動', desc:'先給好處承諾，再談內容'},
+  {key:'contrast', label:'反差/衝突驅動', desc:'打破既有認知，製造反轉'},
+  {key:'emotion', label:'情緒共鳴驅動', desc:'用故事與同理心引發共鳴'},
+  {key:'social', label:'社會認同驅動', desc:'借勢從眾效應與權威背書'},
+  {key:'visual', label:'視覺/感官驅動', desc:'用畫面與聲音製造衝擊'},
+  {key:'interactive', label:'互動參與驅動', desc:'邀請留言、投票、猜測'},
+  {key:'urgency', label:'緊迫/稀缺驅動', desc:'用時間壓力與名額限制催促行動'},
 ];
 
 function renderHookTable(rows){
@@ -507,13 +507,13 @@ function renderHookTable(rows){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>短影音剪輯與鉤子設計全攻略<br>從剪輯原理到爆款複製</h1>
   <p class="desc">剪輯不是「把素材接起來」，而是一連串針對文字、聲音、字幕、顏色、節奏、特效的決策總和；而鉤子（Hook）則決定了觀眾會不會給這些決策一個被看見的機會。這套課程把兩件事整合在一起：先建立正確的剪輯邏輯與規範，再學會設計留住注意力的開場，最後教你怎麼拆解別人的爆款、建立自己的資源庫與AI工作流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>13 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已有基礎剪輯經驗、想系統化提升留存率與鉤子設計能力的創作者</div>
+    <div class="meta-item">總學習時間：約 3 小時</div>
+    <div class="meta-item">13 個章節</div>
+    <div class="meta-item">適合已有基礎剪輯經驗、想系統化提升留存率與鉤子設計能力的創作者</div>
   </div>
 </div>
 
@@ -533,35 +533,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">✂️🧩 剪輯基礎（第1-2章）</div>
+        <div class="step-title">剪輯基礎（第1-2章）</div>
         <div class="step-desc">先搞懂「剪」與「接」的本質，再認識文字、聲音、字幕、顏色、節奏、特效六大核心面向，建立後面所有決策的判斷基準。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">⏱️📖 架構與術語（第3-4章）</div>
+        <div class="step-title">架構與術語（第3-4章）</div>
         <div class="step-desc">學會用節奏掌控觀眾的注意力曲線，並熟悉J-Cut、順剪、B-Roll等剪輯師之間溝通用的專業詞彙。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">📤🎥🔀 進階拍攝與轉場（第5-7章）</div>
+        <div class="step-title">進階拍攝與轉場（第5-7章）</div>
         <div class="step-desc">了解各平台的畫面遮擋安全框，再學會景別、角度與構圖的基本語言，以及用鏡頭移動本身完成轉場，而不只是依賴後製特效。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🎯🔥 鉤子與爆款（第8-9章）</div>
+        <div class="step-title">鉤子與爆款（第8-9章）</div>
         <div class="step-desc">建立好Hook必須完成的三大任務與9大驅動力總覽，再學會拆解競品爆款影片的共同結構，而不只是憑感覺模仿。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🧰🤖⚠️ 資源與總複習（第10-12章）</div>
+        <div class="step-title">資源與總複習（第10-12章）</div>
         <div class="step-desc">108種鉤子公式全收錄、免費音效與素材網站、可直接複製使用的AI提示詞，最後用風險檢查清單為每支影片把關。</div>
       </div>
     </div>
@@ -573,16 +573,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1-2章的核心觀念，是後面判斷「這段要不要留、要不要加特效」的基準。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊建立自己的清單：讀完鉤子公式或術語表後，挑3-5個最常用在你內容類型的，整理成自己的常用清單。</li>
-        <li><span class="check-icon">✅</span>實際套用在下一支影片：不用一次套用所有技巧，先從「開場3秒鉤子」與「字幕停留秒數公式」開始最容易看到成效。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1-2章的核心觀念，是後面判斷「這段要不要留、要不要加特效」的基準。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊建立自己的清單：讀完鉤子公式或術語表後，挑3-5個最常用在你內容類型的，整理成自己的常用清單。</li>
+        <li><span class="check-icon"></span>實際套用在下一支影片：不用一次套用所有技巧，先從「開場3秒鉤子」與「字幕停留秒數公式」開始最容易看到成效。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>課程中提到的秒數、比例、平台規格等數值，是業界常見的實務參考範圍，會隨平台演算法與介面設計而變動。建議搭配自己帳號後台的實際數據（完播率、重播率、留存曲線）持續調整，而非機械式套用固定公式。</p>
   </div>
 </div>
@@ -600,12 +600,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✂️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>剪輯的原理<br>剪與接：每個剪輯點都是一次決策</h1>
   <p class="desc">在學任何技巧或公式之前，先搞懂剪輯到底在做什麼。剪輯的英文「Editing」本質上就是兩個動作的組合：剪（Cut，拿掉不需要的）與接（Join，把留下的部分依邏輯順序組合起來）。這一章建立貫穿全課程的思考框架。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -613,18 +613,18 @@ return `
   <div class="section-title">剪輯的本質：一半是「剪」，一半是「接」</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">✂️</div>
+      
       <div class="card-title">剪（Cut）——減法</div>
       <div class="card-body">從所有拍攝素材中，決定「哪些畫面不需要」：NG片段、冗長的停頓、與主題無關的畫面、重複的資訊。剪輯師80%的工作其實是在做刪除的判斷，而不是特效或轉場。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔗</div>
+      
       <div class="card-title">接（Join）——順序設計</div>
       <div class="card-body">把留下的片段依照「觀眾最容易理解、最容易產生情緒」的順序重新排列組合。同樣的素材，不同的接法，會產生完全不同的節奏感與敘事效果。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>剪輯 = 減法（拿掉不需要的） + 順序設計（把留下的組合成最有效的樣子）。特效、轉場、調色都是輔助這兩件事的工具，不是剪輯本身的目的。</p>
   </div>
 </div>
@@ -633,17 +633,17 @@ return `
   <div class="section-title">為什麼要剪：三個決定性理由</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">⏳</div>
+      
       <div class="card-title">時間壓縮</div>
       <div class="card-body">把現實中冗長的過程（例如一小時的烹飪）壓縮成觀眾願意花的時間（例如1分鐘），同時保留關鍵資訊與情緒轉折點。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">重點凸顯</div>
       <div class="card-body">透過取捨畫面、調整順序、搭配字卡與特效，把觀眾的注意力導向你真正想傳達的核心訊息，過濾掉會分散焦點的雜訊。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎭</div>
+      
       <div class="card-title">情緒引導</div>
       <div class="card-body">畫面切換的快慢、音樂與剪輯點的搭配，能主動塑造觀眾的情緒節奏——緊張、放鬆、感動、驚喜——而非只是被動記錄發生的事。</div>
     </div>
@@ -653,11 +653,11 @@ return `
 <div class="section">
   <div class="section-title">隱形剪輯：好的剪輯讓人感覺不到剪輯</div>
   <div class="box box-success">
-    <div class="box-title">✅ Invisible Editing 的概念</div>
+    <div class="box-title">Invisible Editing 的概念</div>
     <p>專業剪輯追求的效果，往往是讓觀眾把注意力完全放在「內容本身」，而不會意識到「這裡剪接了一次」。畫面切換得越自然（動作連戲、視線方向一致、聲音銜接順暢），觀眾就越不會出戲。相反地，突兀的跳接、不合邏輯的鏡頭順序，會讓觀眾分心去注意「剪輯」這件事，反而削弱了內容本身的說服力。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 短影音的例外</div>
+    <div class="box-title">短影音的例外</div>
     <p>短影音常刻意運用「有存在感」的剪輯手法（口播跳接、快速變焦、動畫字卡）作為風格與節奏工具，這與傳統隱形剪輯的邏輯並不衝突——差別在於：這些手法是「刻意選擇的風格」，而不是因為不會剪才產生的違和感。第四章會介紹更多具體術語。</p>
   </div>
 </div>
@@ -665,7 +665,7 @@ return `
 <div class="section">
   <div class="section-title">每個剪輯決策都要有理由</div>
   <div class="box box-info">
-    <div class="box-title">💡 貫穿全課程的原則</div>
+    <div class="box-title">貫穿全課程的原則</div>
     <p>每一個剪輯決策——這段字卡要停留幾秒、這裡要不要加轉場、這句話要不要用字幕強調——背後都應該有一個明確的理由：「這樣做，是為了讓觀眾更容易理解、更不容易流失、更符合這支影片的目的」。剪輯技巧是工具，不是目的本身。</p>
   </div>
   <div class="steps">
@@ -677,7 +677,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">✂️ 第一章測驗</span><span class="quiz-title">剪輯原理檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">剪輯原理檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於「剪輯 = 剪 + 接」的說法，下列何者最正確？</div>
     <div class="quiz-options">
@@ -697,7 +697,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -713,12 +713,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧩 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>剪輯六大核心面向<br>文字・聲音・字幕・顏色・節奏・特效</h1>
   <p class="desc">剪輯不是單一技巧，而是六個面向的綜合決策。這一章先建立每個面向的核心原則與關鍵數字，讓你有一份可以隨時對照的判斷基準；節奏的細節會在第三章深入展開，特效與轉場術語會在第四章深入展開。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -726,32 +726,32 @@ return `
   <div class="section-title">六大核心面向總覽</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📝</div>
+      
       <div class="card-title">文字（字卡）</div>
       <div class="card-body">用詞精簡有力，字體整支影片建議1-2種為主。停留秒數公式：<b>(字數÷4)+1秒緩衝</b>。重點強調的關鍵詞控制在2-3個以內，全部強調等於沒有重點。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔊</div>
+      
       <div class="card-title">聲音</div>
       <div class="card-body">人聲清晰永遠是第一優先，背景音樂不能蓋過旁白，可用「閃避（Ducking）」在人聲出現時調降音樂音量。音效用來輔助轉場或強調重點，但需節制使用。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💬</div>
+      
       <div class="card-title">字幕</div>
       <div class="card-body">單行不超過15-20字，停留2-3秒（低於1.5秒太快、超過4秒太慢）。位置固定、高對比底色，是觀眾「無聲觀看」時唯一能接收到的語言訊息來源。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎨</div>
+      
       <div class="card-title">顏色</div>
       <div class="card-body">全片色調透過調色（Color Grading）維持一致，避免鏡頭切換時色彩跳動。品牌影片需符合CI規範，強調用的重點色建議控制在2-3種以內。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏱️</div>
+      
       <div class="card-title">節奏</div>
       <div class="card-body">開場3秒要有鉤子、5-8秒說明主題，短影音建議每2-3秒一次明顯視覺變化。詳細的節奏掌控與剪輯點技巧，見第三章。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🗣️</div>
+      
       <div class="card-title">特效／轉場</div>
       <div class="card-body">多數專業影片其實大量使用簡單的「切（Straight Cut）」與基本淡入淡出，過多花俏轉場反而顯得業餘。特效是點綴，不是主角。相關術語見第四章。</div>
     </div>
@@ -771,13 +771,13 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見錯誤：文字顏色被畫面顏色吃掉</div>
+    <div class="box-title">常見錯誤：文字顏色被畫面顏色吃掉</div>
     <p>白色文字疊在明亮背景上、深色文字疊在暗色場景上，都會導致可讀性大幅下降。最穩定的做法是固定使用高對比的文字加半透明底色組合，而非依畫面動態調整顏色（後者會大幅增加後製工作量）。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧩 第二章測驗</span><span class="quiz-title">六大核心面向檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">六大核心面向檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 依公式「(字數÷4)+1秒緩衝」，一句12字的字卡建議停留幾秒？</div>
     <div class="quiz-options">
@@ -806,7 +806,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -822,12 +822,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⏱️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>剪輯整體架構<br>開場鉤子、資訊密度、音樂節拍</h1>
   <p class="desc">節奏是剪輯中最難量化、卻最直接影響觀眾是否會滑走的因素。這一章提供具體的秒數參考，幫助你建立整支影片的節奏框架——從開場的黃金3秒，到資訊密度的鬆緊調整，再到剪輯點與音樂節拍的對齊。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -864,11 +864,11 @@ return `
 <section class="section">
   <div class="section-title">短影音的「每2-3秒視覺變化」原則</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 短影音特有的高頻率變化需求</div>
+    <div class="box-title">短影音特有的高頻率變化需求</div>
     <p>短影音平台的用戶滑動速度極快，建議每2-3秒就要有一次明顯的視覺變化（換鏡頭、加入新字卡、加入音效轉場），維持畫面的新鮮感，避免觀眾在單一畫面停留過久而失去耐心滑走。這個頻率遠高於傳統長影片的剪輯節奏，是短影音特有的製作邏輯。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 常見錯誤：開頭放太久的品牌介紹</div>
+    <div class="box-title">常見錯誤：開頭放太久的品牌介紹</div>
     <p>開頭不要放Logo或品牌介紹超過1秒，應該先讓內容本身抓住觀眾注意力，品牌識別可以留到片尾或以較不搶戲的方式呈現在畫面角落，而非一開場就用大篇幅的品牌動畫消耗掉最寶貴的前3秒黃金時間。</p>
   </div>
 </section>
@@ -876,21 +876,21 @@ return `
 <div class="section">
   <div class="section-title">資訊密度的節奏調整</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🐢</div><div class="card-title">資訊量大的段落：放慢</div><div class="card-body">需要觀眾理解、記憶的關鍵資訊（如數據、步驟說明），應放慢節奏，給予足夠的字卡停留時間（回顧第二章公式），避免資訊來不及吸收就切換畫面。</div></div>
-    <div class="card"><div class="card-icon">🐇</div><div class="card-title">情緒/動作段落：加快</div><div class="card-body">單純傳達氛圍、情緒轉換或動作過程的畫面，可以用較快的剪輯節奏（短鏡頭快速切換）維持能量感與張力，不需要每個畫面都停留太久。</div></div>
+    <div class="card"><div class="card-title">資訊量大的段落：放慢</div><div class="card-body">需要觀眾理解、記憶的關鍵資訊（如數據、步驟說明），應放慢節奏，給予足夠的字卡停留時間（回顧第二章公式），避免資訊來不及吸收就切換畫面。</div></div>
+    <div class="card"><div class="card-title">情緒/動作段落：加快</div><div class="card-body">單純傳達氛圍、情緒轉換或動作過程的畫面，可以用較快的剪輯節奏（短鏡頭快速切換）維持能量感與張力，不需要每個畫面都停留太久。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">音樂節拍與剪輯點</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼要對齊音樂節拍</div>
+    <div class="box-title">為什麼要對齊音樂節拍</div>
     <p>剪輯點盡量配合音樂節拍或語句的自然停頓進行切換，畫面的節奏會與聽覺節奏產生共振，觀感明顯更加流暢。淡入淡出（fade in/out）轉場建議控制在0.5-1秒，太快顯得突兀，太慢則會拖沓，削弱整體節奏感。冗長、重複的畫面應該果斷刪除，這是維持觀眾留存率最直接有效的做法之一。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⏱️ 第三章測驗</span><span class="quiz-title">整體架構檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">整體架構檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 短影音建議每隔多久就要有一次明顯的視覺變化？</div>
     <div class="quiz-options">
@@ -910,7 +910,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -926,12 +926,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📖 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>剪輯術語<br>J-Cut、順剪、B-Roll…剪輯師的共同語言</h1>
   <p class="desc">認識這些術語，不只是為了聽起來專業，而是能更精準地描述「我想要什麼效果」——不論是跟團隊溝通、跟AI下指令，或是分析別人的影片時能講出具體的技法名稱。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1046,7 +1046,7 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 記憶技巧</div>
+    <div class="box-title">記憶技巧</div>
     <p>把剪輯點想像成字母的形狀：J-Cut的聲音（長邊）在前、畫面（短邊）在後接上；L-Cut的畫面（長邊）在前延續、聲音（短邊）先結束。兩者都是為了讓聲音與畫面的切換點「不對齊」，藉此消除生硬的剪輯感。</p>
   </div>
 </div>
@@ -1068,13 +1068,13 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 使用原則（呼應第二章）</div>
+    <div class="box-title">使用原則（呼應第二章）</div>
     <p>轉場特效（疊化、甩鏡等）適度使用能增加趣味，但過多花俏轉場反而顯得業餘、分散觀眾對內容本身的注意力。多數專業影片其實大量使用直切或基本淡入淡出，特效是點綴而非主體。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📖 第四章測驗</span><span class="quiz-title">剪輯術語檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">剪輯術語檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. J-Cut指的是？</div>
     <div class="quiz-options">
@@ -1094,7 +1094,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1110,12 +1110,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📤 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>輸出注意事項<br>各平台安全框與畫面遮擋</h1>
   <p class="desc">影片在你的剪輯軟體裡看起來完美，上傳到平台後卻可能被使用者頭像、按讚留言按鈕、字幕欄位擋住重點文字或人臉。這一章教你在輸出前預留「安全框」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>實戰</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 
@@ -1152,7 +1152,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 規格與版位會不斷變動</div>
+    <div class="box-title">規格與版位會不斷變動</div>
     <p>各平台的介面設計、按鈕位置與演算法偏好會隨版本更新調整，上述比例僅為近期常見的參考範圍。輸出前務必在真實手機上、用該平台的App實際預覽一次，而不是只在剪輯軟體的預覽畫面判斷。</p>
   </div>
 </div>
@@ -1160,10 +1160,10 @@ return `
 <div class="section">
   <div class="section-title">輸出前的畫面檢查重點</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>人臉、重點字卡、關鍵數字是否都落在中央安全區，沒有被右側互動圖示或底部欄位擋住。</li>
-    <li><span class="check-icon">✅</span>字幕位置是否與平台原生字幕欄、翻譯按鈕重疊（部分平台會自動加上額外的互動元素）。</li>
-    <li><span class="check-icon">✅</span>橫式素材轉直式時，是否重新構圖而非暴力拉伸或置中裁切導致主體被切掉。</li>
-    <li><span class="check-icon">✅</span>不同平台是否需要輸出不同版本（見下方版本管理），而非一套素材直接套用所有平台。</li>
+    <li><span class="check-icon"></span>人臉、重點字卡、關鍵數字是否都落在中央安全區，沒有被右側互動圖示或底部欄位擋住。</li>
+    <li><span class="check-icon"></span>字幕位置是否與平台原生字幕欄、翻譯按鈕重疊（部分平台會自動加上額外的互動元素）。</li>
+    <li><span class="check-icon"></span>橫式素材轉直式時，是否重新構圖而非暴力拉伸或置中裁切導致主體被切掉。</li>
+    <li><span class="check-icon"></span>不同平台是否需要輸出不同版本（見下方版本管理），而非一套素材直接套用所有平台。</li>
   </ul>
 </div>
 
@@ -1178,7 +1178,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📤 第五章測驗</span><span class="quiz-title">輸出與安全框檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">輸出與安全框檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 短影音直式畫面中，最常被平台介面元素遮擋的位置是？</div>
     <div class="quiz-options">
@@ -1198,7 +1198,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1214,12 +1214,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎥 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>鏡頭機位<br>景別、角度與構圖的基本語言</h1>
   <p class="desc">鏡頭要拍多近多遠、擺在什麼角度，決定了觀眾接收到的資訊量與情緒強度。這一章建立挑選鏡頭與規劃機位的判斷基準，也是下一章「轉場設計」能不能做得漂亮的前提。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -1283,7 +1283,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實務原則</div>
+    <div class="box-title">實務原則</div>
     <p>短影音常見的做法是「開場用較近的景別（中景/特寫）快速建立親密感」，再視內容需要穿插遠景或大特寫做節奏變化，避免整支影片只用單一景別導致視覺疲乏。</p>
   </div>
 </div>
@@ -1379,7 +1379,7 @@ return `
 <div class="section">
   <div class="section-title">180度線原則：維持觀眾的空間方向感</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 為什麼要遵守180度線</div>
+    <div class="box-title">為什麼要遵守180度線</div>
     <p>兩個角色對話或主體與物件互動時，假想在他們之間畫一條線，攝影機應該固定在這條線的同一側拍攝。如果中途「跳到線的另一側」，畫面中人物的左右位置會突然對調，觀眾會瞬間感到方向錯亂——這正是第一章「隱形剪輯」與第四章「順剪」想避免的違和感來源之一。</p>
   </div>
 </div>
@@ -1393,12 +1393,12 @@ return `
       <div class="card-body">把畫面切成三等分的九宮格，把主體或視覺重點放在交叉點上，比正中央置中更有畫面張力。</div>
     </div>
     <div class="card">
-      <div class="card-icon">↗️</div>
+      <div class="card-icon">↗</div>
       <div class="card-title">引導線 Leading Lines</div>
       <div class="card-body">利用畫面中的線條（道路、欄杆、光影）引導觀眾視線走向主體，增加畫面的深度感。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⬜</div>
+      
       <div class="card-title">留白 Negative Space</div>
       <div class="card-body">主體周圍保留適度空白，避免畫面過於擁擠，也方便後續疊加字卡或字幕而不遮擋主體。</div>
     </div>
@@ -1406,7 +1406,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎥 第六章測驗</span><span class="quiz-title">鏡頭機位檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">鏡頭機位檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「180度線原則」的目的是什麼？</div>
     <div class="quiz-options">
@@ -1426,7 +1426,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1442,12 +1442,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔀 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>轉場設計<br>用鏡頭移動銜接畫面，而非後製特效</h1>
   <p class="desc">轉場不一定要靠後製特效才能做到流暢銜接。這一章聚焦在拍攝當下就能規劃的「運鏡轉場」技巧——用鏡頭本身的移動完成兩個畫面之間的過渡，比套用軟體特效更有質感、更不容易顯得業餘（呼應第二、四章的特效節制原則）。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1472,22 +1472,22 @@ return `
   <div class="section-title">用運鏡「做」轉場的四種具體技巧</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">💨</div>
+      
       <div class="card-title">甩鏡轉場 Whip Pan Transition</div>
       <div class="card-body">鏡頭快速橫搖到畫面模糊，緊接下一鏡頭用同方向甩鏡帶入，兩段模糊畫面相接，觀眾感覺不到剪輯點，只感覺鏡頭「咻」地帶到了新場景。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚪</div>
+      
       <div class="card-title">遮擋轉場 Match-Cut by Obstruction</div>
       <div class="card-body">前景物體（手掌、身體、門片）劃過鏡頭完全遮住畫面，趁遮擋的瞬間切到下一場景，再讓物體移開露出新畫面，銜接感非常流暢。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">推近轉場 Push-in Transition</div>
       <div class="card-body">鏡頭推進到主體佔滿整個畫面（甚至變成純色或全黑），下一鏡頭再從同樣的特寫往外拉開，展開新場景，製造時間或空間跳躍的隱喻。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚶</div>
+      
       <div class="card-title">走位轉場 Walk-through Transition</div>
       <div class="card-body">主體走出畫面、或走入前景遮住鏡頭，藉由這個動作自然銜接時間或空間的跳躍，常見於Vlog或穿搭類影片的場景切換。</div>
     </div>
@@ -1495,7 +1495,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 拍攝前必須預留的兩段素材</div>
+  <div class="box-title">拍攝前必須預留的兩段素材</div>
   <p>運鏡轉場需要「進入遮擋」與「離開遮擋」前後兩段對應的素材——現場拍攝時要刻意分別拍下這兩段，剪輯時才能無縫銜接。這跟後製特效轉場（直接在軟體套用效果）在工作流程上完全不同：運鏡轉場的「效果」是在拍攝當下就設計好的，事後補救的空間很小，因此前期規劃（呼應第一章的腳本與分鏡）在這裡格外重要。</p>
 </div>
 
@@ -1503,12 +1503,12 @@ return `
   <div class="section-title">運鏡節奏與情緒</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🐢</div>
+      
       <div class="card-title">慢速運鏡</div>
       <div class="card-body">緩慢的推軌或搖鏡傳遞沉穩、高級、細膩的氛圍，適合品牌形象、質感類內容。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⚡</div>
+      
       <div class="card-title">快速甩鏡</div>
       <div class="card-body">快速的甩鏡或跟拍傳遞緊張、活力、年輕化的能量感，適合短影音節奏較快的內容（呼應第三章「每2-3秒視覺變化」原則）。</div>
     </div>
@@ -1516,12 +1516,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 與第二、四章特效原則的呼應</div>
+  <div class="box-title">與第二、四章特效原則的呼應</div>
   <p>第二章提醒過「特效是點綴，不是主角」；這一章的運鏡轉場則是另一種「用拍攝本身」完成的過渡效果，同樣不該喧賓奪主——重點永遠是讓觀眾更順暢地理解內容，而不是炫耀鏡頭技巧本身。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔀 第七章測驗</span><span class="quiz-title">轉場設計檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">轉場設計檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「遮擋轉場」的關鍵技巧是什麼？</div>
     <div class="quiz-options">
@@ -1541,7 +1541,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1557,12 +1557,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>鉤子Hook設計<br>核心定義、三大任務與鉤子類型總覽</h1>
   <p class="desc">前七章建立了剪輯的邏輯、拍攝與轉場規範，這一章開始進入「怎麼讓觀眾願意留下來看」。在學任何公式之前，你必須先搞懂Hook到底要做什麼——本章建立判斷「這是不是一個好Hook」的基準，第十章收錄的108種公式都是為了完成這三大任務。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1580,17 +1580,17 @@ return `
   <div class="section-title">好Hook必須同時做到的三大任務</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">❓</div>
+      
       <div class="card-title">① 引發好奇</div>
       <div class="card-body">留下一個未解的懸念或好奇點，讓觀眾產生「我想知道接下來會怎樣」的衝動。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">② 建立相關性</div>
       <div class="card-body">讓受眾在一秒內判斷「這跟我有關」，如果內容跟自己無關，再有趣也會被滑走。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💎</div>
+      
       <div class="card-title">③ 暗示價值</div>
       <div class="card-body">清楚暗示看下去能得到什麼具體好處或情緒價值，讓觀眾覺得「花時間看值得」。</div>
     </div>
@@ -1601,18 +1601,18 @@ return `
   <div class="section-title">Hook的兩大類型</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎬</div>
+      
       <div class="card-title">視覺型Hook</div>
       <div class="card-body">利用畫面、動作、剪輯節奏在極短時間內抓住眼球，常見於短影音。例如：突然的動作、反差畫面、快速變焦、文字動畫強調。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✍️</div>
+      
       <div class="card-title">文字型Hook</div>
       <div class="card-body">透過標題、旁白或字幕的語句設計來引發好奇或情緒共鳴，適用於文章、圖文貼文、影片旁白開場。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實務上如何搭配</div>
+    <div class="box-title">實務上如何搭配</div>
     <p>短影音通常是「視覺型Hook做第一擊，文字型Hook做補刀」——畫面先抓住眼球，緊接著的字幕/旁白再把懸念和價值講清楚，兩者缺一不可。</p>
   </div>
 </div>
@@ -1622,14 +1622,14 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">相關性檢查</strong>：受眾能不能在一秒內判斷「這跟我有關」</li>
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">懸念檢查</strong>：內容是否留下一個未解的懸念或好奇點</li>
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">價值檢查</strong>：是否清楚暗示看下去能得到什麼具體好處或情緒價值</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">相關性檢查</strong>：受眾能不能在一秒內判斷「這跟我有關」</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">懸念檢查</strong>：內容是否留下一個未解的懸念或好奇點</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">價值檢查</strong>：是否清楚暗示看下去能得到什麼具體好處或情緒價值</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤區</div>
+    <div class="box-title">常見誤區</div>
     <ul>
       <li>只顧著製造噱頭或懸念，卻沒有暗示任何價值，觀眾看完覺得被騙、產生負面觀感</li>
       <li>Hook跟正文內容脫節（標題黨），短期拉高點擊率但長期傷害帳號信任度</li>
@@ -1688,7 +1688,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第八章測驗</span><span class="quiz-title">核心觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">核心觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 好的Hook必須同時做到哪三件事？</div>
     <div class="quiz-options">
@@ -1717,7 +1717,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1733,19 +1733,19 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔥 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>分析爆款<br>拆解高流量影片的共同結構</h1>
   <p class="desc">看到爆款影片，多數人只會截圖收藏「這個畫面好好看」。真正有用的做法，是用前六章建立的框架，把爆款拆解成可複用的結構元件，而不是照抄畫面或文案。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">為什麼要拆解結構，而不是模仿畫面</div>
   <div class="box box-info">
-    <div class="box-title">💡 抽象化 vs 照抄</div>
+    <div class="box-title">抽象化 vs 照抄</div>
     <p>同一支爆款影片，模仿畫面只能複製一次；但抽出「它用了哪種鉤子驅動力」「它的資訊密度怎麼分配」「它的剪輯點怎麼對齊音樂」這些結構層的規律，可以套用在完全不同的主題上重複使用。這正是本課程第一到六章想建立的判斷語言——分析爆款，其實是把前面學的東西倒過來用。</p>
   </div>
 </div>
@@ -1771,22 +1771,22 @@ return `
   </div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">① Hook層</div>
       <div class="card-body">前3秒用了哪一種驅動力（好奇心／痛點／反差…）？屬於視覺型還是文字型？對照第八章的三個檢查要素，它是怎麼同時做到相關性、懸念、價值的？</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏱️</div>
+      
       <div class="card-title">② 節奏層</div>
       <div class="card-body">每隔幾秒切一次畫面？資訊量大的段落有沒有放慢？剪輯點是否對齊音樂節拍？對照第三章的節奏公式，抓出它的「剪輯點地圖」。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🗣️</div>
+      
       <div class="card-title">③ 敘事層</div>
       <div class="card-body">整支影片有沒有一個單一核心訊息？結尾是怎麼收尾的（CTA、總結、還是情緒收尾）？有沒有換位思考、避免自說自話？</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎨</div>
+      
       <div class="card-title">④ 技術層</div>
       <div class="card-body">字卡怎麼強調重點？字幕風格如何？色調與重點色的使用？用了哪些第四章的術語手法（J-Cut、跳接、疊化…）？</div>
     </div>
@@ -1807,7 +1807,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 感覺會騙人</div>
+    <div class="box-title">感覺會騙人</div>
     <p>「這支影片畫面很好看」不等於「這支影片留存率高」。同樣重要的還有：觀眾在哪一秒開始大量流失？是Hook沒抓住人，還是中段資訊密度太低讓人失去耐心？沒有數據佐證的分析，容易複製到錯誤的元素。</p>
   </div>
 </div>
@@ -1823,12 +1823,12 @@ return `
 </div>
 
 <div class="box box-danger">
-  <div class="box-title">🚨 抄襲與借鏡的界線</div>
+  <div class="box-title">抄襲與借鏡的界線</div>
   <p>複製「結構、公式、節奏邏輯」是業界常見且合法的學習方式；但逐字複製文案、直接使用他人畫面或音樂，可能涉及著作權問題，也會讓你的內容缺乏原創性與辨識度。建議做「結構化筆記」（記下驅動力、節奏、敘事手法）而非截圖收藏畫面本身。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔥 第九章測驗</span><span class="quiz-title">爆款拆解檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">爆款拆解檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 分析爆款影片時，比「畫面好不好看」更重要的判斷依據是？</div>
     <div class="quiz-options">
@@ -1848,7 +1848,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1864,12 +1864,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧰 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>資源包<br>鉤子開場白總覽、音效與免費素材網站</h1>
   <p class="desc">這一章是查閱型章節：完整108種鉤子公式（點開每個分類展開對照表），以及製作影片常用的免費音效、圖片與影片素材網站。建議加入書籤，剪片時隨時回來查。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>資源</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">資源</div>
   </div>
 </div>
 
@@ -1916,7 +1916,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用前務必核對授權</div>
+    <div class="box-title">使用前務必核對授權</div>
     <p>「免費」不代表「完全沒有限制」——部分素材要求標示來源（Attribution），部分禁止用於商業廣告或AI訓練，部分平台的免費額度會隨帳號等級變動。下載前務必點開該素材頁面的授權說明，尤其是商業案、品牌委託案，建議保留授權截圖備查。</p>
   </div>
 </div>
@@ -1934,12 +1934,12 @@ return `
 function renderCh11(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🤖 第十一章</div>
+  <div class="chapter-badge">第十一章</div>
   <h1>AI提示詞<br>把公式變成可直接使用的AI指令</h1>
   <p class="desc">學會108種公式與剪輯規範後，這一章教你把它們寫成現成的AI提示詞，複製貼上、替換欄位就能直接使用，加速從構想到產出的速度。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>實戰</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 
@@ -2034,12 +2034,12 @@ Hook文案：【貼上你寫好的Hook】
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 工作坊練習建議</div>
+  <div class="box-title">工作坊練習建議</div>
   <p>拿你目前正在經營的一個主題，依序套用「提示詞①→③」設計Hook，再用「提示詞④」檢查剪輯節奏，親自體驗一次完整流程，會比單純閱讀公式更快內化。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🤖 第十一章測驗</span><span class="quiz-title">AI提示詞應用檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十一章測驗</span><span class="quiz-title">AI提示詞應用檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 把Hook改寫成長影音版本時，最需要補足的是？</div>
     <div class="quiz-options">
@@ -2059,7 +2059,7 @@ Hook文案：【貼上你寫好的Hook】
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -2075,12 +2075,12 @@ Hook文案：【貼上你寫好的Hook】
 function renderCh12(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第十二章</div>
+  <div class="chapter-badge">第十二章</div>
   <h1>注意事項<br>剪輯與鉤子設計的風險與總複習</h1>
   <p class="desc">技巧學再多，若忽略誠信、版權與後續內容的兌現，反而會變成傷害帳號的地雷。本章整理剪輯與鉤子設計最常見的風險與對策，並用總複習測驗檢查全課程的吸收狀況。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -2151,21 +2151,21 @@ return `
 <div class="section">
   <div class="section-title">上片前最後檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>開場3秒是否有清楚的Hook，並通過相關性/懸念/價值三個檢查要素？</li>
-    <li><span class="check-icon">✅</span>有無錯字、字幕跑掉、音畫不同步的問題？</li>
-    <li><span class="check-icon">✅</span>有無版權問題（音樂、素材授權是否合法取得）？</li>
-    <li><span class="check-icon">✅</span>匯出格式、解析度、畫面比例是否符合目標平台要求？</li>
-    <li><span class="check-icon">✅</span>重點文字與人臉是否避開平台介面會遮擋的安全框區域？</li>
-    <li><span class="check-icon">✅</span>整體節奏是否流暢，有無冗長畫面尚未刪除？</li>
-    <li><span class="check-icon">✅</span>結尾是否有明確的收尾方式（CTA、總結或感性收尾）？</li>
-    <li><span class="check-icon">✅</span>是否找他人試看，確認邏輯與節奏是否順暢，而非只憑自己反覆觀看的主觀判斷？</li>
+    <li><span class="check-icon"></span>開場3秒是否有清楚的Hook，並通過相關性/懸念/價值三個檢查要素？</li>
+    <li><span class="check-icon"></span>有無錯字、字幕跑掉、音畫不同步的問題？</li>
+    <li><span class="check-icon"></span>有無版權問題（音樂、素材授權是否合法取得）？</li>
+    <li><span class="check-icon"></span>匯出格式、解析度、畫面比例是否符合目標平台要求？</li>
+    <li><span class="check-icon"></span>重點文字與人臉是否避開平台介面會遮擋的安全框區域？</li>
+    <li><span class="check-icon"></span>整體節奏是否流暢，有無冗長畫面尚未刪除？</li>
+    <li><span class="check-icon"></span>結尾是否有明確的收尾方式（CTA、總結或感性收尾）？</li>
+    <li><span class="check-icon"></span>是否找他人試看，確認邏輯與節奏是否順暢，而非只憑自己反覆觀看的主觀判斷？</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">剪輯與鉤子設計全攻略總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">剪輯與鉤子設計全攻略總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「剪輯 = 剪 + 接」中，「接」指的是什麼？</div>
       <div class="quiz-options">
@@ -2212,17 +2212,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 說明：本課程內容整合、重新編排自使用者提供的兩份參考文件（影片剪輯完全指南、短影音鉤子HOOK設計課程），並依指定架構重新組織章節、補充剪輯術語與爆款分析框架等內容。文中的秒數、比例、平台規格等數值為業界常見的實務參考範圍，實際最適數值會因內容類型、目標受眾、平台演算法變化而有所不同，建議搭配實際數據回饋（如平台後台的完播率、留存曲線）持續調整優化，而非機械套用固定公式。素材與音效資源請於使用前自行核對當次授權條款。
+ 說明：本課程內容整合、重新編排自使用者提供的兩份參考文件（影片剪輯完全指南、短影音鉤子HOOK設計課程），並依指定架構重新組織章節、補充剪輯術語與爆款分析框架等內容。文中的秒數、比例、平台規格等數值為業界常見的實務參考範圍，實際最適數值會因內容類型、目標受眾、平台演算法變化而有所不同，建議搭配實際數據回饋（如平台後台的完播率、留存曲線）持續調整優化，而非機械套用固定公式。素材與音效資源請於使用前自行核對當次授權條款。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(11)">← 第十一章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

@@ -225,7 +225,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📐 技術分析型態學</div>
+    <div class="sidebar-logo">技術分析型態學</div>
     <div class="sidebar-title">技術分析型態學完全指南<br>K線、反轉、整理、缺口、指標</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>閱讀進度</span><span id="progress-pct">0%</span></div>
@@ -254,15 +254,15 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'總覽', subtitle:'為什麼要學型態學，以及怎麼用', icon:'🗺️', time:'5 分鐘', content: renderCh0 },
-  { id:1, title:'K線型態基礎', subtitle:'單根K線與組合K線', icon:'🕯️', time:'20 分鐘', content: renderCh1 },
-  { id:2, title:'反轉型態', subtitle:'頭肩頂/底、雙頂/雙底、三重頂/底、圓弧、V型', icon:'🔄', time:'24 分鐘', content: renderCh2 },
-  { id:3, title:'整理型態', subtitle:'三角收斂、旗形、楔形、矩形、杯柄型', icon:'📐', time:'22 分鐘', content: renderCh3 },
-  { id:4, title:'缺口理論', subtitle:'普通缺口、突破缺口、逃逸缺口、竭盡缺口', icon:'🕳️', time:'14 分鐘', content: renderCh4 },
-  { id:5, title:'動能與震盪指標', subtitle:'RSI、MACD、KD、布林通道', icon:'📡', time:'22 分鐘', content: renderCh5 },
-  { id:6, title:'量價關係與型態確認', subtitle:'成交量如何驗證型態的可信度', icon:'📊', time:'16 分鐘', content: renderCh6 },
-  { id:7, title:'型態失敗與風險管理', subtitle:'假突破、停損設定、部位控管', icon:'🛑', time:'16 分鐘', content: renderCh7 },
-  { id:8, title:'實戰整合與總複習', subtitle:'型態速查表與檢查清單', icon:'📋', time:'18 分鐘', content: renderCh8 }
+  { id:0, title:'總覽', subtitle:'為什麼要學型態學，以及怎麼用', icon:'', time:'5 分鐘', content: renderCh0 },
+  { id:1, title:'K線型態基礎', subtitle:'單根K線與組合K線', icon:'', time:'20 分鐘', content: renderCh1 },
+  { id:2, title:'反轉型態', subtitle:'頭肩頂/底、雙頂/雙底、三重頂/底、圓弧、V型', icon:'', time:'24 分鐘', content: renderCh2 },
+  { id:3, title:'整理型態', subtitle:'三角收斂、旗形、楔形、矩形、杯柄型', icon:'', time:'22 分鐘', content: renderCh3 },
+  { id:4, title:'缺口理論', subtitle:'普通缺口、突破缺口、逃逸缺口、竭盡缺口', icon:'', time:'14 分鐘', content: renderCh4 },
+  { id:5, title:'動能與震盪指標', subtitle:'RSI、MACD、KD、布林通道', icon:'', time:'22 分鐘', content: renderCh5 },
+  { id:6, title:'量價關係與型態確認', subtitle:'成交量如何驗證型態的可信度', icon:'', time:'16 分鐘', content: renderCh6 },
+  { id:7, title:'型態失敗與風險管理', subtitle:'假突破、停損設定、部位控管', icon:'', time:'16 分鐘', content: renderCh7 },
+  { id:8, title:'實戰整合與總複習', subtitle:'型態速查表與檢查清單', icon:'', time:'18 分鐘', content: renderCh8 }
 ];
 
 let currentChapter = 0;
@@ -338,7 +338,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本節核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本節核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -352,18 +352,18 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 總覽</div>
+  <div class="chapter-badge">總覽</div>
   <h1>技術分析型態學完全指南<br>K線、反轉型態、整理型態、缺口與指標</h1>
   <p class="desc">這份指南把技術分析中最核心的「型態辨識」能力，從K線基礎一路延伸到動能指標與量價確認，並附上大量圖示，幫助你建立系統化的圖表判讀能力。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總閱讀時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>9 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已有基礎、想系統化整理技術分析知識者</div>
+    <div class="meta-item">總閱讀時間：約 2.5 小時</div>
+    <div class="meta-item">9 個章節</div>
+    <div class="meta-item">適合已有基礎、想系統化整理技術分析知識者</div>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 使用本指南前的心理建設</div>
+  <div class="box-title">使用本指南前的心理建設</div>
   <p>技術分析反映的是「過去」的價格與成交量行為模式，並不能保證「未來」會重複相同的走勢。任何型態或指標都可能失敗，本指南的目的是幫助你建立辨識能力與風險意識，不構成投資建議，也不保證任何交易績效。技術分析建議搭配基本面分析與嚴謹的風險管理一起使用，而非單獨作為交易依據。</p>
 </div>
 
@@ -373,35 +373,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🕯️ K線基礎（第1章）</div>
+        <div class="step-title">K線基礎（第1章）</div>
         <div class="step-desc">從單根K線的意義，到常見的多根K線組合型態，這是所有技術分析的最小單位。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🔄📐 型態學核心（第2-3章）</div>
+        <div class="step-title">型態學核心（第2-3章）</div>
         <div class="step-desc">反轉型態告訴你趨勢可能要變盤了，整理型態告訴你市場正在盤整蓄力，這是本指南份量最重的部分。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🕳️ 缺口理論（第4章）</div>
+        <div class="step-title">缺口理論（第4章）</div>
         <div class="step-desc">價格跳空留下的缺口，往往透露出市場情緒的線索。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">📡📊 指標與量價（第5-6章）</div>
+        <div class="step-title">指標與量價（第5-6章）</div>
         <div class="step-desc">用RSI、MACD、KD、布林通道等指標，搭配成交量，交叉驗證型態的可信度。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🛑📋 風控與整合（第7-8章）</div>
+        <div class="step-title">風控與整合（第7-8章）</div>
         <div class="step-desc">認識型態失敗的常見情況，並用一份速查表把所有內容整合成可實際操作的檢查流程。</div>
       </div>
     </div>
@@ -416,10 +416,10 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕯️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>K線型態基礎<br>單根K線與組合K線</h1>
   <p class="desc">所有技術分析都建立在K線之上。這一章先複習單根K線的意義，再介紹幾種最常見、辨識度最高的單根與組合K線型態。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div></div>
+  <div class="meta"><div class="meta-item">20 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -460,34 +460,34 @@ return `
   <div class="section-title">常見組合K線型態</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🟢🔴</div>
+      
       <div class="card-title">多頭吞噬（Bullish Engulfing）</div>
       <div class="card-body">下跌趨勢中，一根小綠K之後出現一根實體完全包覆前一根的大紅K，代表買方力道明顯壓過賣方，常被視為偏多反轉訊號。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔴🟢</div>
+      
       <div class="card-title">空頭吞噬（Bearish Engulfing）</div>
       <div class="card-body">上漲趨勢中，一根小紅K之後出現一根實體完全包覆前一根的大綠K，代表賣方力道明顯壓過買方，常被視為偏空反轉訊號。</div>
     </div>
     <div class="card">
-      <div class="card-icon">☁️</div>
+      
       <div class="card-title">烏雲罩頂（Dark Cloud Cover）</div>
       <div class="card-body">上漲趨勢中，紅K之後出現一根開盤跳高但收盤卻深入前一根紅K實體中段以下的綠K，暗示買氣轉弱，賣壓開始出現。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌅</div>
+      
       <div class="card-title">曙光乍現（Piercing Line）</div>
       <div class="card-body">烏雲罩頂的鏡像型態，下跌趨勢中出現開低但收盤深入前一根綠K實體中段以上的紅K，暗示賣壓減弱，買方開始進場。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>單根或雙根K線型態的訊號效力通常較短暫，建議搭配所在的趨勢位置（是否真的處於下跌或上漲末端）與後續K線的確認（如隔日是否持續同方向），而不要看到單一型態就直接進出場。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🕯️ 第一章測驗</span><span class="quiz-title">K線型態基礎檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">K線型態基礎檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「槌子線」與「吊人線」形狀相同，如何區分兩者的意義？</div>
     <div class="quiz-options">
@@ -507,7 +507,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -523,10 +523,10 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔄 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>反轉型態<br>頭肩頂/底、雙頂/雙底、三重頂/底、圓弧、V型</h1>
   <p class="desc">反轉型態暗示原本的趨勢可能即將結束、反轉方向。這一章完整收錄最常見的幾種反轉型態。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>24 分鐘</div></div>
+  <div class="meta"><div class="meta-item">24 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -540,8 +540,8 @@ return `
     </svg>
   </div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📉</div><div class="card-title">頭肩頂</div><div class="card-body">上漲趨勢末端出現，由左肩、頭（最高點）、右肩三個高點組成。跌破頸線（伴隨量增）常視為轉空訊號。</div></div>
-    <div class="card"><div class="card-icon">📈</div><div class="card-title">頭肩底</div><div class="card-body">頭肩頂的鏡像，下跌趨勢末端出現。突破頸線常視為轉多訊號。</div></div>
+    <div class="card"><div class="card-title">頭肩頂</div><div class="card-body">上漲趨勢末端出現，由左肩、頭（最高點）、右肩三個高點組成。跌破頸線（伴隨量增）常視為轉空訊號。</div></div>
+    <div class="card"><div class="card-title">頭肩底</div><div class="card-body">頭肩頂的鏡像，下跌趨勢末端出現。突破頸線常視為轉多訊號。</div></div>
   </div>
 </div>
 
@@ -598,13 +598,13 @@ return `
     </svg>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ V型反轉的特殊性</div>
+    <div class="box-title">V型反轉的特殊性</div>
     <p>V型反轉沒有像其他型態一樣的打底或整理過程，價格急跌後又急速反彈，通常發生在市場受到單一重大意外消息衝擊後又迅速消化（如短期恐慌性拋售後的修正）。這種型態難以在發生當下即時辨識，多半是事後回顧才能確認，實務上不建議把「猜測V型反轉即將發生」作為交易策略的核心依據。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔄 第二章測驗</span><span class="quiz-title">反轉型態檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">反轉型態檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 圓弧頂與頭肩頂最主要的差異是？</div>
     <div class="quiz-options">
@@ -624,7 +624,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -640,10 +640,10 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📐 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>整理型態<br>三角收斂、旗形、楔形、矩形、杯柄型</h1>
   <p class="desc">整理型態通常代表市場處於「蓄力」階段，價格在原趨勢中暫時休息，最終多半會朝原趨勢方向延續（但也可能反轉）。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div></div>
+  <div class="meta"><div class="meta-item">22 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -677,8 +677,8 @@ return `
     </svg>
   </div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🚩</div><div class="card-title">旗形</div><div class="card-body">在一段急漲或急跌之後（旗竿），價格進入一個與原趨勢方向相反、呈現平行通道的小幅整理（旗面），整理後通常會延續原本旗竿的方向繼續前進。整理時間通常較短（數天到數週）。</div></div>
-    <div class="card"><div class="card-icon">📏</div><div class="card-title">楔形</div><div class="card-body">與三角收斂類似都是收斂型態，但楔形的兩條邊界線方向一致（同時向上或同時向下傾斜），而非一上一下。上升楔形常出現在漲勢末端，可能偏空；下降楔形常出現在跌勢末端，可能偏多，與整理方向相反的解讀，是楔形較特殊之處。</div></div>
+    <div class="card"><div class="card-title">旗形</div><div class="card-body">在一段急漲或急跌之後（旗竿），價格進入一個與原趨勢方向相反、呈現平行通道的小幅整理（旗面），整理後通常會延續原本旗竿的方向繼續前進。整理時間通常較短（數天到數週）。</div></div>
+    <div class="card"><div class="card-title">楔形</div><div class="card-body">與三角收斂類似都是收斂型態，但楔形的兩條邊界線方向一致（同時向上或同時向下傾斜），而非一上一下。上升楔形常出現在漲勢末端，可能偏空；下降楔形常出現在跌勢末端，可能偏多，與整理方向相反的解讀，是楔形較特殊之處。</div></div>
   </div>
 </div>
 
@@ -712,12 +712,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 整理型態的共同提醒</div>
+  <div class="box-title">整理型態的共同提醒</div>
   <p>整理型態的「突破方向」才是關鍵，型態本身只是告訴你「市場正在猶豫、蓄力」，不代表突破方向一定會如教科書所述發生。務必等待實際突破且有成交量確認後再判斷，而非提前預測突破方向並提前佈局。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📐 第三章測驗</span><span class="quiz-title">整理型態檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">整理型態檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「上升三角」型態的圖形特徵是？</div>
     <div class="quiz-options">
@@ -737,7 +737,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -753,10 +753,10 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕳️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>缺口理論<br>普通缺口、突破缺口、逃逸缺口、竭盡缺口</h1>
   <p class="desc">當股價跳空開盤、與前一日收盤價之間出現一段沒有交易發生的「空隙」，就形成了缺口。不同位置出現的缺口，往往代表不同的市場意義。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>14 分鐘</div></div>
+  <div class="meta"><div class="meta-item">14 分鐘</div></div>
 </div>
 
 <div class="chart-demo">
@@ -791,17 +791,17 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 判斷缺口類型的實用方法</div>
+    <div class="box-title">判斷缺口類型的實用方法</div>
     <p>缺口類型往往需要「事後」搭配其出現的位置（整理區間內、突破點、趨勢中段、趨勢末端）才能較準確判斷，同一個缺口在剛出現的當下，有時難以立即確定是逃逸缺口還是竭盡缺口，需要觀察後續價格是否延續原趨勢，或反而開始回填、反轉。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 「缺口必回補」是常見迷思</div>
+    <div class="box-title">「缺口必回補」是常見迷思</div>
     <p>坊間常有「缺口一定會回補」的說法，但這並非絕對定律，尤其是突破缺口與逃逸缺口在強勢趨勢中，可能長時間甚至永遠不會被完全回補。過度相信這個說法而進行逆勢交易（例如做空等待缺口回補），可能承擔與趨勢方向相反的風險。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🕳️ 第四章測驗</span><span class="quiz-title">缺口理論檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">缺口理論檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「逃逸缺口」與「竭盡缺口」的主要差異是什麼？</div>
     <div class="quiz-options">
@@ -821,7 +821,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -837,10 +837,10 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📡 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>動能與震盪指標<br>RSI、MACD、KD、布林通道</h1>
   <p class="desc">型態學觀察的是價格的「形狀」，這一章介紹的指標則是用數學方式量化價格的「動能」與「波動範圍」，作為型態判讀的交叉驗證工具。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div></div>
+  <div class="meta"><div class="meta-item">22 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -870,8 +870,8 @@ return `
     </svg>
   </div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🔀</div><div class="card-title">黃金/死亡交叉</div><div class="card-body">DIF由下往上穿越訊號線為偏多訊號，由上往下穿越為偏空訊號。</div></div>
-    <div class="card"><div class="card-icon">📐</div><div class="card-title">背離</div><div class="card-body">股價創新高但MACD未同步創高（頂背離），或股價創新低但MACD未同步破低（底背離），可能暗示動能減弱。</div></div>
+    <div class="card"><div class="card-title">黃金/死亡交叉</div><div class="card-body">DIF由下往上穿越訊號線為偏多訊號，由上往下穿越為偏空訊號。</div></div>
+    <div class="card"><div class="card-title">背離</div><div class="card-body">股價創新高但MACD未同步創高（頂背離），或股價創新低但MACD未同步破低（底背離），可能暗示動能減弱。</div></div>
   </div>
 </div>
 
@@ -895,18 +895,18 @@ return `
     </svg>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>布林通道由三條線組成：中軌（通常是20日均線）、上軌與下軌（中軌加減2倍標準差）。通道寬度會隨市場波動度變化：波動加大時通道張開，波動縮小時通道收窄（稱為「縮口」，常被視為醞釀變盤的訊號之一）。價格觸及上軌不代表一定要下跌，觸及下軌也不代表一定要反彈，在強勢趨勢中價格可能沿著上軌或下軌行進一段時間（稱為「軌道走勢」）。</p>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 指標使用的共同提醒</div>
+  <div class="box-title">指標使用的共同提醒</div>
   <p>所有動能與震盪指標都是根據「過去」的價格數據計算，本質上具有一定的落後性，且不同指標之間常會出現互相矛盾的訊號。建議選定少數幾個你熟悉的指標深入理解其計算邏輯與侷限，而非同時堆疊大量指標卻缺乏一致的判讀框架。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📡 第五章測驗</span><span class="quiz-title">動能與震盪指標檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">動能與震盪指標檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 布林通道「縮口」現象通常代表什麼？</div>
     <div class="quiz-options">
@@ -926,7 +926,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -942,16 +942,16 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>量價關係與型態確認<br>成交量如何驗證型態的可信度</h1>
   <p class="desc">前面幾章介紹的所有型態，幾乎都提到「需搭配成交量確認」。這一章統整量價關係在型態確認上的具體應用方式。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div></div>
+  <div class="meta"><div class="meta-item">16 分鐘</div></div>
 </div>
 
 <div class="section">
   <div class="section-title">為什麼型態需要成交量確認</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心邏輯</div>
+    <div class="box-title">核心邏輯</div>
     <p>價格型態只反映「價格」這一個維度，成交量則反映「有多少參與者、多少資金真正投入這個價格變動」。一個沒有成交量支撐的突破，可能只是少數交易造成的價格波動，缺乏廣泛市場共識，較容易失敗；而伴隨成交量放大的突破，代表更多市場參與者認同這個方向，訊號的可信度通常較高。</p>
   </div>
 </div>
@@ -974,13 +974,13 @@ return `
 <div class="section">
   <div class="section-title">「量價背離」的警示意義</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見的量價背離情境</div>
+    <div class="box-title">常見的量價背離情境</div>
     <p>股價創新高，但成交量卻未同步放大甚至萎縮，稱為「價量背離」，暗示追價力道可能不如表面看起來強勁，是需要提高警覺的訊號之一。類似地，股價創新低但成交量卻未明顯放大，也可能暗示賣壓已經接近尾聲。這種量價背離的判讀邏輯，與第五章MACD指標的「背離」概念相通，只是換成用實際成交量而非計算出來的指標數值來觀察。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📊 第六章測驗</span><span class="quiz-title">量價關係檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">量價關係檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼技術型態的突破，通常建議搭配成交量放大確認？</div>
     <div class="quiz-options">
@@ -1000,7 +1000,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1016,10 +1016,10 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛑 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>型態失敗與風險管理<br>假突破、停損設定、部位控管</h1>
   <p class="desc">再完美的型態，都有失敗的可能。這一章討論如何辨識「假突破」，以及型態交易中不可或缺的風險管理原則。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div></div>
+  <div class="meta"><div class="meta-item">16 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -1034,7 +1034,7 @@ return `
     </svg>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 假突破的常見特徵</div>
+    <div class="box-title">假突破的常見特徵</div>
     <p>價格短暫突破壓力或頸線，但沒有成交量放大確認，且很快又拉回到原本的區間內，這種情況稱為「假突破」，是型態交易者最常遇到的挫折之一。假突破常見於：整體大盤氛圍不佳、成交量明顯不足、或是主力刻意誘多／誘空的情境。</p>
   </div>
   <div class="table-wrap">
@@ -1053,22 +1053,22 @@ return `
 <div class="section">
   <div class="section-title">停損設定的常見方法</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📏</div><div class="card-title">固定百分比停損</div><div class="card-body">設定進場價下跌一定百分比（如8%）即停損出場，方法簡單直觀，但沒有考慮個別標的的波動特性。</div></div>
-    <div class="card"><div class="card-icon">🧱</div><div class="card-title">關鍵價位停損</div><div class="card-body">依型態的頸線、支撐位等關鍵技術價位設定停損點，若價格有效跌破該價位即出場，較能反映型態邏輯本身的失敗條件。</div></div>
-    <div class="card"><div class="card-icon">📊</div><div class="card-title">波動度調整停損</div><div class="card-body">依標的近期波動幅度（如平均真實區間ATR）動態調整停損距離，波動大的標的給予較寬的停損空間，避免被正常波動雜訊洗出場。</div></div>
+    <div class="card"><div class="card-title">固定百分比停損</div><div class="card-body">設定進場價下跌一定百分比（如8%）即停損出場，方法簡單直觀，但沒有考慮個別標的的波動特性。</div></div>
+    <div class="card"><div class="card-title">關鍵價位停損</div><div class="card-body">依型態的頸線、支撐位等關鍵技術價位設定停損點，若價格有效跌破該價位即出場，較能反映型態邏輯本身的失敗條件。</div></div>
+    <div class="card"><div class="card-title">波動度調整停損</div><div class="card-body">依標的近期波動幅度（如平均真實區間ATR）動態調整停損距離，波動大的標的給予較寬的停損空間，避免被正常波動雜訊洗出場。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">部位大小與風險控管的整合</div>
   <div class="box box-success">
-    <div class="box-title">✅ 核心原則</div>
+    <div class="box-title">核心原則</div>
     <p>技術分析交易的部位大小，應該與「停損距離」連動決定，而非固定投入相同金額。停損距離越遠（代表這筆交易的潛在風險越大），應相應縮小投入的部位；停損距離越近，可以相對放大部位，但整體目標是讓「單筆交易若觸發停損，虧損金額占總資金的比例維持在你能接受的固定範圍內」（例如每筆交易最大虧損不超過總資金的1-2%），這與高級與專業級課程介紹的破產風險、部位大小控管概念完全一致。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛑 第七章測驗</span><span class="quiz-title">型態失敗與風控檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">型態失敗與風控檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 降低假突破誤判的常見做法，下列何者正確？</div>
     <div class="quiz-options">
@@ -1088,7 +1088,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1104,10 +1104,10 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>實戰整合與總複習<br>型態速查表與檢查清單</h1>
   <p class="desc">最後一章把整份指南濃縮成一份速查表與實戰檢查清單，方便你日後快速對照複習。</p>
-  <div class="meta"><div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div></div>
+  <div class="meta"><div class="meta-item">18 分鐘</div></div>
 </div>
 
 <div class="section">
@@ -1133,20 +1133,20 @@ return `
 <div class="section">
   <div class="section-title">實戰檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>先確認目前處於什麼樣的大趨勢（多時間框架分析），型態訊號應優先與主要趨勢方向一致。</li>
-    <li><span class="check-icon">✅</span>辨識出型態後，先不急著行動，等待關鍵價位（頸線/壓力/支撐）被有效突破或跌破，且收盤價確認。</li>
-    <li><span class="check-icon">✅</span>檢查突破當下的成交量是否明顯放大，量能不足需提高警覺。</li>
-    <li><span class="check-icon">✅</span>交叉比對至少一個動能指標（RSI/MACD/KD）是否與型態訊號方向一致，留意是否有背離現象。</li>
-    <li><span class="check-icon">✅</span>設定明確的停損價位（通常是型態失敗的判定價位），並依停損距離反推合理的部位大小。</li>
-    <li><span class="check-icon">✅</span>技術面訊號應與基本面分析（財報、估值、護城河）交叉確認，而非單獨作為交易依據。</li>
-    <li><span class="check-icon">✅</span>記錄每次型態交易的判斷依據與結果，定期回顧，找出自己判讀上最容易犯的錯誤模式。</li>
+    <li><span class="check-icon"></span>先確認目前處於什麼樣的大趨勢（多時間框架分析），型態訊號應優先與主要趨勢方向一致。</li>
+    <li><span class="check-icon"></span>辨識出型態後，先不急著行動，等待關鍵價位（頸線/壓力/支撐）被有效突破或跌破，且收盤價確認。</li>
+    <li><span class="check-icon"></span>檢查突破當下的成交量是否明顯放大，量能不足需提高警覺。</li>
+    <li><span class="check-icon"></span>交叉比對至少一個動能指標（RSI/MACD/KD）是否與型態訊號方向一致，留意是否有背離現象。</li>
+    <li><span class="check-icon"></span>設定明確的停損價位（通常是型態失敗的判定價位），並依停損距離反推合理的部位大小。</li>
+    <li><span class="check-icon"></span>技術面訊號應與基本面分析（財報、估值、護城河）交叉確認，而非單獨作為交易依據。</li>
+    <li><span class="check-icon"></span>記錄每次型態交易的判斷依據與結果，定期回顧，找出自己判讀上最容易犯的錯誤模式。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全內容總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">技術分析型態學總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">技術分析型態學總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「多頭吞噬」與「烏雲罩頂」的差異是？</div>
       <div class="quiz-options">
@@ -1184,17 +1184,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本指南內容僅為一般性技術分析教育之用，介紹K線型態、反轉型態、整理型態、缺口理論、動能指標與量價關係等圖表判讀知識，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬或勝率。任何技術型態或指標訊號都可能失敗，過去的價格行為模式不保證未來會重複發生。技術分析建議搭配基本面分析與嚴謹的風險管理（如停損設定、部位大小控管）一起使用，實際交易前請審慎評估自身財務狀況與風險承受能力。
+ 免責聲明：本指南內容僅為一般性技術分析教育之用，介紹K線型態、反轉型態、整理型態、缺口理論、動能指標與量價關係等圖表判讀知識，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬或勝率。任何技術型態或指標訊號都可能失敗，過去的價格行為模式不保證未來會重複發生。技術分析建議搭配基本面分析與嚴謹的風險管理（如停損設定、部位大小控管）一起使用，實際交易前請審慎評估自身財務狀況與風險承受能力。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到總覽</button>
 </div>
 `;
 }

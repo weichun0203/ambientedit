@@ -252,24 +252,24 @@
         <a href="/tools/" class="nav-sub-trigger" aria-haspopup="true">全部工具 <span class="nav-caret" aria-hidden="true">▾</span></a>
         <div class="nav-submenu" role="menu" aria-label="全部工具與階段式學習地圖子選單">
           <a href="/tools/" class="nav-sub-item" role="menuitem">
-            <span class="nav-sub-icon" aria-hidden="true">🧰</span>
+            <span class="nav-sub-icon" aria-hidden="true"></span>
             <span class="nav-sub-text"><strong>全部工具箱總覽</strong><small>94 款免費線上計算與決策工具</small></span>
           </a>
           <div class="nav-sub-divider" role="separator"><span class="nav-sub-label">階段式學習地圖</span></div>
           <a href="/finance-roadmap" class="nav-sub-item" role="menuitem">
-            <span class="nav-sub-icon" aria-hidden="true">🧭</span>
+            <span class="nav-sub-icon" aria-hidden="true"></span>
             <span class="nav-sub-text"><strong>理財學習地圖</strong><small>7 階段財商、ETF 存股與 FIRE 路線</small></span>
           </a>
           <a href="/psychology-roadmap" class="nav-sub-item" role="menuitem">
-            <span class="nav-sub-icon" aria-hidden="true">🧠</span>
+            <span class="nav-sub-icon" aria-hidden="true"></span>
             <span class="nav-sub-text"><strong>心理學學習地圖</strong><small>6 階段自我覺察、依附關係與認知決策</small></span>
           </a>
           <a href="/design-roadmap" class="nav-sub-item" role="menuitem">
-            <span class="nav-sub-icon" aria-hidden="true">🎨</span>
+            <span class="nav-sub-icon" aria-hidden="true"></span>
             <span class="nav-sub-text"><strong>設計學習地圖</strong><small>6 階段品牌色彩、網頁排版與視覺影音</small></span>
           </a>
           <a href="/coding-roadmap" class="nav-sub-item" role="menuitem">
-            <span class="nav-sub-icon" aria-hidden="true">💻</span>
+            <span class="nav-sub-icon" aria-hidden="true"></span>
             <span class="nav-sub-text"><strong>程式學習地圖</strong><small>6 階段前端佈局、JS 工具與 GAS 自動化</small></span>
           </a>
         </div>
@@ -289,10 +289,10 @@
       <li class="drawer-has-sub">
         <a href="/tools/" class="drawer-link"><span>全部工具 (94)</span><span aria-hidden="true">→</span></a>
         <div class="drawer-subgrid">
-          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧭 理財地圖</span><span aria-hidden="true">→</span></a>
-          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 🧠 心理學地圖</span><span aria-hidden="true">→</span></a>
-          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 🎨 設計地圖</span><span aria-hidden="true">→</span></a>
-          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 💻 程式地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/finance-roadmap" class="drawer-link drawer-sublink"><span>↳ 理財地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/psychology-roadmap" class="drawer-link drawer-sublink"><span>↳ 心理學地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/design-roadmap" class="drawer-link drawer-sublink"><span>↳ 設計地圖</span><span aria-hidden="true">→</span></a>
+          <a href="/coding-roadmap" class="drawer-link drawer-sublink"><span>↳ 程式地圖</span><span aria-hidden="true">→</span></a>
         </div>
       </li>
       <li><a href="/articles/" class="drawer-link"><span>文章專區 (144)</span><span aria-hidden="true">→</span></a></li>
@@ -323,10 +323,10 @@
       <div class="field" style="margin:0">
         <div class="field-top"><span>歸類象限</span></div>
         <select id="eb-quad-sel">
-          <option value="q2">🌱 Q2 重要 × 不緊急（排程深耕・最關鍵）</option>
-          <option value="q1">🔥 Q1 重要 × 緊急（今天立刻做）</option>
-          <option value="q3">⚡ Q3 不重要 × 緊急（快速批次／委派）</option>
-          <option value="q4">🍃 Q4 不重要 × 不緊急（刪減／休息後置）</option>
+          <option value="q2">Q2 重要 × 不緊急（排程深耕・最關鍵）</option>
+          <option value="q1">Q1 重要 × 緊急（今天立刻做）</option>
+          <option value="q3">Q3 不重要 × 緊急（快速批次／委派）</option>
+          <option value="q4">Q4 不重要 × 不緊急（刪減／休息後置）</option>
         </select>
       </div>
       <button type="button" class="act-btn" id="eb-add" style="height:41px">+ 加入看板</button>
@@ -334,19 +334,19 @@
 
     <div class="eb-grid">
       <div class="eb-quad q1">
-        <div class="eb-qhead"><div><div class="eb-qtitle">🔥 Q1 重要且緊急 · 立刻執行 (Do)</div><div class="eb-qsub">今日死線、重大危機、客戶急件</div></div><span class="field-val" id="eb-c-q1">0</span></div>
+        <div class="eb-qhead"><div><div class="eb-qtitle">Q1 重要且緊急 · 立刻執行 (Do)</div><div class="eb-qsub">今日死線、重大危機、客戶急件</div></div><span class="field-val" id="eb-c-q1">0</span></div>
         <div id="eb-list-q1"></div>
       </div>
       <div class="eb-quad q2">
-        <div class="eb-qhead"><div><div class="eb-qtitle">🌱 Q2 重要但不緊急 · 排入時間區塊 (Schedule)</div><div class="eb-qsub">長期複利專案、學習進修、系統優化、健康</div></div><span class="field-val" id="eb-c-q2">0</span></div>
+        <div class="eb-qhead"><div><div class="eb-qtitle">Q2 重要但不緊急 · 排入時間區塊 (Schedule)</div><div class="eb-qsub">長期複利專案、學習進修、系統優化、健康</div></div><span class="field-val" id="eb-c-q2">0</span></div>
         <div id="eb-list-q2"></div>
       </div>
       <div class="eb-quad q3">
-        <div class="eb-qhead"><div><div class="eb-qtitle">⚡ Q3 緊急但不重要 · 委派或限時處理 (Delegate)</div><div class="eb-qsub">例行回覆信件、臨時雜務、非核心會議</div></div><span class="field-val" id="eb-c-q3">0</span></div>
+        <div class="eb-qhead"><div><div class="eb-qtitle">Q3 緊急但不重要 · 委派或限時處理 (Delegate)</div><div class="eb-qsub">例行回覆信件、臨時雜務、非核心會議</div></div><span class="field-val" id="eb-c-q3">0</span></div>
         <div id="eb-list-q3"></div>
       </div>
       <div class="eb-quad q4">
-        <div class="eb-qhead"><div><div class="eb-qtitle">🍃 Q4 不重要也不緊急 · 斷捨離不做 (Eliminate)</div><div class="eb-qsub">無意識滑手機、過度完美主義微調、無效社交</div></div><span class="field-val" id="eb-c-q4">0</span></div>
+        <div class="eb-qhead"><div><div class="eb-qtitle">Q4 不重要也不緊急 · 斷捨離不做 (Eliminate)</div><div class="eb-qsub">無意識滑手機、過度完美主義微調、無效社交</div></div><span class="field-val" id="eb-c-q4">0</span></div>
         <div id="eb-list-q4"></div>
       </div>
     </div>
@@ -382,7 +382,7 @@
   <div class="ae-seo-links-box">
     <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
     <div class="ae-seo-rel-grid">
-      <a href="/articles/time-blocking-calendar-deep-focus" class="ae-seo-rel-link is-article">📖 結合「時間區塊法」落實重要不緊急任務</a>
+      <a href="/articles/time-blocking-calendar-deep-focus" class="ae-seo-rel-link is-article">結合「時間區塊法」落實重要不緊急任務</a>
       <a href="/pomodoro-focus" class="ae-seo-rel-link">番茄鐘與深度工作專注計時器</a>
       <a href="/daily-task" class="ae-seo-rel-link">生活任務小卡・微行動待辦清單</a>
       <a href="/mandala-chart" class="ae-seo-rel-link">曼陀羅九宮格目標思考工具</a>

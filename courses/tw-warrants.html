@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎫 台灣權證課</div>
+    <div class="sidebar-logo">台灣權證課</div>
     <div class="sidebar-title">台灣權證 Know-how<br>定價・挑選・造市・風控</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'權證是什麼', subtitle:'認購、認售與發行商', icon:'🎫', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'權證規格與交易規則', subtitle:'行使比例、到期、稅費', icon:'📋', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'權證的價格組成', subtitle:'內含價值、時間價值、Delta', icon:'🧾', time:'22 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'挑選權證的關鍵指標', subtitle:'實質槓桿、隱波、價差比、外流比', icon:'🔍', time:'25 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'發行商與造市機制', subtitle:'你的交易對手是誰', icon:'🏦', time:'20 分鐘', level:'核心', content: renderCh5 },
-  { id:6, title:'牛熊證', subtitle:'限制價、財務費用與提前到期', icon:'🐂', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'權證交易策略', subtitle:'用標的判斷、用權證執行', icon:'🎯', time:'22 分鐘', level:'實戰', content: renderCh7 },
-  { id:8, title:'風險與部位控管', subtitle:'以全損為前提的資金規劃', icon:'🛡️', time:'18 分鐘', level:'實戰', content: renderCh8 },
-  { id:9, title:'常見錯誤與心理陷阱', subtitle:'買最便宜、抱到到期、報牌群', icon:'🧠', time:'15 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'交易計畫與總複習', subtitle:'挑選流程與檢查表', icon:'📝', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'權證是什麼', subtitle:'認購、認售與發行商', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'權證規格與交易規則', subtitle:'行使比例、到期、稅費', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'權證的價格組成', subtitle:'內含價值、時間價值、Delta', icon:'', time:'22 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'挑選權證的關鍵指標', subtitle:'實質槓桿、隱波、價差比、外流比', icon:'', time:'25 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'發行商與造市機制', subtitle:'你的交易對手是誰', icon:'', time:'20 分鐘', level:'核心', content: renderCh5 },
+  { id:6, title:'牛熊證', subtitle:'限制價、財務費用與提前到期', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'權證交易策略', subtitle:'用標的判斷、用權證執行', icon:'', time:'22 分鐘', level:'實戰', content: renderCh7 },
+  { id:8, title:'風險與部位控管', subtitle:'以全損為前提的資金規劃', icon:'', time:'18 分鐘', level:'實戰', content: renderCh8 },
+  { id:9, title:'常見錯誤與心理陷阱', subtitle:'買最便宜、抱到到期、報牌群', icon:'', time:'15 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'交易計畫與總複習', subtitle:'挑選流程與檢查表', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,12 +350,12 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>台灣權證 Domain Know-how<br>同一檔股票、上百檔權證，差別在哪裡</h1>
   <p class="desc">權證讓你用證券戶就能以小資金參與個股漲跌，但同一檔標的常有數十甚至上百檔權證，價格、槓桿、時間成本與造市品質差異很大。這套課程整理挑選與交易權證需要的領域知識：規格與定價、關鍵指標、發行商造市機制、牛熊證，以及以「可能全損」為前提的風險控管。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3 小時</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>適合已有股票經驗、想了解權證的交易者</div>
+    <div class="meta-item">總學習時間：約 3 小時</div>
+    <div class="meta-item">適合已有股票經驗、想了解權證的交易者</div>
   </div>
 </div>
 <div class="section">
@@ -370,23 +370,23 @@ return `
 <div class="section">
   <div class="section-title">完整學習路線圖</div>
 <div class="steps">
-  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">🎫 基本觀念與規格（第1-2章）</div><div class="step-desc">權證的權利、發行商角色、行使比例、到期與交易規則。</div></div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">🧾 定價與挑選（第3-4章）</div><div class="step-desc">權證價格如何組成，以及實質槓桿、隱含波動率、買賣價差比、外流比等挑選指標。</div></div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">🏦 造市與牛熊證（第5-6章）</div><div class="step-desc">發行商如何報價、什麼是降波與價差擴大；牛熊證的限制價與提前到期機制。</div></div></div>
-  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">🎯 策略與風控（第7-8章）</div><div class="step-desc">用標的判斷方向、用權證執行交易；以全損為前提的部位與出場規劃。</div></div></div>
-  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">🧠 陷阱與系統（第9-10章）</div><div class="step-desc">最常見的錯誤與報牌陷阱，最後整合成一套挑選與交易流程。</div></div></div>
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">基本觀念與規格（第1-2章）</div><div class="step-desc">權證的權利、發行商角色、行使比例、到期與交易規則。</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">定價與挑選（第3-4章）</div><div class="step-desc">權證價格如何組成，以及實質槓桿、隱含波動率、買賣價差比、外流比等挑選指標。</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">造市與牛熊證（第5-6章）</div><div class="step-desc">發行商如何報價、什麼是降波與價差擴大；牛熊證的限制價與提前到期機制。</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">策略與風控（第7-8章）</div><div class="step-desc">用標的判斷方向、用權證執行交易；以全損為前提的部位與出場規劃。</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">陷阱與系統（第9-10章）</div><div class="step-desc">最常見的錯誤與報牌陷阱，最後整合成一套挑選與交易流程。</div></div></div>
 </div>
 <div class="section-title">如何使用本課程</div>
 <div class="card"><div class="card-body"><ul class="checklist">
-  <li><span class="check-icon">✅</span>第4章（挑選指標）和第5章（發行商造市）是權證獨有、也最影響績效的兩章，建議精讀。</li>
-  <li><span class="check-icon">✅</span>若已讀過選擇權課程，第3章可快速複習；權證本質上就是券商發行的選擇權。</li>
-  <li><span class="check-icon">✅</span>學完第4章後，打開發行商或證交所的權證搜尋工具，實際比較同一標的的多檔權證。</li>
-  <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-  <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+  <li><span class="check-icon"></span>第4章（挑選指標）和第5章（發行商造市）是權證獨有、也最影響績效的兩章，建議精讀。</li>
+  <li><span class="check-icon"></span>若已讀過選擇權課程，第3章可快速複習；權證本質上就是券商發行的選擇權。</li>
+  <li><span class="check-icon"></span>學完第4章後，打開發行商或證交所的權證搜尋工具，實際比較同一標的的多檔權證。</li>
+  <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+  <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
 </ul>
 </div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 開始前的提醒</div>
+  <div class="box-title">開始前的提醒</div>
   <p>本課程為個人學習用的權證知識整理，不構成任何交易建議。權證具高槓桿與時間價值耗損特性，到期時可能價值歸零、損失全部投入金額。文中的股價、權證價格、Delta 等數字皆為說明用的假設值，實際規則以臺灣證券交易所、證券櫃檯買賣中心及發行券商公告為準。</p>
 </div>
 
@@ -404,22 +404,22 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎫 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>權證是什麼<br>券商發行、在股市交易的選擇權</h1>
   <p class="desc">權證是由券商（發行商）發行的一種有價證券，持有人有權在特定期間或到期時，以約定的履約價格買進或賣出標的股票，或以現金結算差價。它和選擇權概念相同，但交易方式和股票一樣，用一般證券戶就能買賣。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">兩種基本權證</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">📈</div><div class="card-title">認購權證（Call）</div><div class="card-body">標的股價上漲時，權證價格傾向上漲。看好標的時買進。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">認售權證（Put）</div><div class="card-body">標的股價下跌時，權證價格傾向上漲。看壞標的、或想為持股避險時買進。</div></div>
+  <div class="card"><div class="card-title">認購權證（Call）</div><div class="card-body">標的股價上漲時，權證價格傾向上漲。看好標的時買進。</div></div>
+  <div class="card"><div class="card-title">認售權證（Put）</div><div class="card-body">標的股價下跌時，權證價格傾向上漲。看壞標的、或想為持股避險時買進。</div></div>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 投資人只能「買方」</div>
+  <div class="box-title">投資人只能「買方」</div>
   <p>一般投資人只能買進權證、再賣出權證，無法像選擇權一樣「賣出開倉」當賣方。所以你的最大虧損就是買進權證付出的金額，不會有追繳保證金的問題。賣方角色由發行商承擔。</p>
 </div>
 
@@ -445,19 +445,19 @@ return `
 <div class="section">
   <div class="section-title">為什麼會有人用權證</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">💰</div><div class="card-title">小資金參與高價股</div><div class="card-body">用幾千元到幾萬元，就能參與高價股的漲跌。</div></div>
-  <div class="card"><div class="card-icon">⚡</div><div class="card-title">槓桿效果</div><div class="card-body">標的漲 1%，權證可能漲數個百分點；相反地，跌時也放大虧損。</div></div>
-  <div class="card"><div class="card-icon">🛑</div><div class="card-title">虧損有上限</div><div class="card-body">最多虧掉買進金額，不像融資或期貨會被追繳。</div></div>
-  <div class="card"><div class="card-icon">☂️</div><div class="card-title">避險工具</div><div class="card-body">持有股票時買認售權證，可以在下跌時部分抵銷損失。</div></div>
+  <div class="card"><div class="card-title">小資金參與高價股</div><div class="card-body">用幾千元到幾萬元，就能參與高價股的漲跌。</div></div>
+  <div class="card"><div class="card-title">槓桿效果</div><div class="card-body">標的漲 1%，權證可能漲數個百分點；相反地，跌時也放大虧損。</div></div>
+  <div class="card"><div class="card-title">虧損有上限</div><div class="card-body">最多虧掉買進金額，不像融資或期貨會被追繳。</div></div>
+  <div class="card"><div class="card-title">避險工具</div><div class="card-body">持有股票時買認售權證，可以在下跌時部分抵銷損失。</div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 另一面</div>
+  <div class="box-title">另一面</div>
   <p>權證有時間價值耗損，放著不動也會每天變便宜；槓桿讓虧損速度同樣很快；流動性依賴發行商，挑錯權證可能「看對標的卻賺不到錢」。這些都是後面章節要處理的問題。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎫 第一章測驗</span><span class="quiz-title">權證基本觀念</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">權證基本觀念</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一般投資人交易權證時，可以扮演哪一種角色？</div>
     <div class="quiz-options">
@@ -477,7 +477,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(0)">← 課程總覽</button>
@@ -492,12 +492,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>權證規格與交易規則<br>看懂權證的「身分證」</h1>
   <p class="desc">每一檔權證都有自己的規格：標的、類型、履約價、行使比例、到期日、履約方式。看不懂這些，就無法計算權證真正的價值與風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 <div class="section">
@@ -517,7 +517,7 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 行使比例的意義</div>
+  <div class="box-title">行使比例的意義</div>
   <p>1 張權證 = 1,000 單位。行使比例 0.1 代表 1 張權證對應 100 股標的。標的每漲 1 元，這張權證的內含價值最多增加 1 × 0.1 × 1,000 = 100 元。比較不同權證時，一定要換算行使比例，否則價格高低沒有可比性。</p>
 </div>
 
@@ -525,10 +525,10 @@ return `
 <div class="section">
   <div class="section-title">交易規則</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">⏰</div><div class="card-title">交易時間</div><div class="card-body">與股票相同，一般交易 9:00–13:30，在證交所或櫃買中心掛牌交易。</div></div>
-  <div class="card"><div class="card-icon">✍️</div><div class="card-title">首次交易</div><div class="card-body">首次買賣權證前，須向券商簽署權證風險預告書；牛熊證等特殊商品可能有另外的規定。</div></div>
-  <div class="card"><div class="card-icon">🏁</div><div class="card-title">最後交易日</div><div class="card-body">通常為到期日前兩個營業日，之後無法在市場賣出，只能等到期結算。</div></div>
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">到期結算</div><div class="card-body">到期時若為價內，多數權證會自動以現金結算價內金額；價外則價值歸零。</div></div>
+  <div class="card"><div class="card-title">交易時間</div><div class="card-body">與股票相同，一般交易 9:00–13:30，在證交所或櫃買中心掛牌交易。</div></div>
+  <div class="card"><div class="card-title">首次交易</div><div class="card-body">首次買賣權證前，須向券商簽署權證風險預告書；牛熊證等特殊商品可能有另外的規定。</div></div>
+  <div class="card"><div class="card-title">最後交易日</div><div class="card-body">通常為到期日前兩個營業日，之後無法在市場賣出，只能等到期結算。</div></div>
+  <div class="card"><div class="card-title">到期結算</div><div class="card-body">到期時若為價內，多數權證會自動以現金結算價內金額；價外則價值歸零。</div></div>
 </div>
 
 </div>
@@ -545,13 +545,13 @@ return `
 </table>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 隱性成本最重要</div>
+  <div class="box-title">隱性成本最重要</div>
   <p>權證單價低，買賣報價的一個價位跳動，可能就占權證價格的 1-3% 甚至更高。這個「買賣價差」是權證交易最容易被忽略、卻常常最大的成本（第四章會教你怎麼計算）。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📋 第二章測驗</span><span class="quiz-title">規格與規則</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">規格與規則</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 行使比例 0.1 的認購權證，1 張（1,000 單位）對應多少股標的？</div>
     <div class="quiz-options">
@@ -571,7 +571,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(1)">← 第一章</button>
@@ -586,12 +586,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧾 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>權證的價格組成<br>權證價格 = (內含價值 + 時間價值) × 行使比例</h1>
   <p class="desc">權證的定價原理和選擇權相同，只是多乘上一個行使比例。這一章教你拆解權證價格、計算損益平衡點，並理解 Delta、時間價值與隱含波動率如何影響價格。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -634,13 +634,13 @@ return `
 </table>
 </div>
 <div class="box box-info">
-  <div class="box-title">💡 Delta 在權證的用法</div>
+  <div class="box-title">Delta 在權證的用法</div>
   <p>Delta 表示標的每漲 1 元，權證「每股對應」價格變動多少。換算到權證時要乘上行使比例：權證價格變動 ≈ Delta × 標的變動 × 行使比例。例：Delta 0.35、標的漲 5 元，權證約漲 0.35 × 5 × 0.1 = 0.175 元。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧾 第三章測驗</span><span class="quiz-title">權證定價</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">權證定價</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 標的 100 元，認購權證履約價 90 元、行使比例 0.1，其內含價值是多少？</div>
     <div class="quiz-options">
@@ -660,7 +660,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(2)">← 第二章</button>
@@ -675,12 +675,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔍 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>挑選權證的關鍵指標<br>選對標的只是一半，選對權證是另一半</h1>
   <p class="desc">同一檔股票可能有上百檔權證，看對方向卻選錯權證，常常賺得比預期少、甚至賠錢。這一章介紹六個最重要的挑選指標，以及它們彼此之間的取捨。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
@@ -688,7 +688,7 @@ return `
 <div class="formula">實質槓桿 = Delta × 標的價 × 行使比例 ÷ 權證價格</div>
 <div class="card"><div class="card-body">續用範例：Delta 0.35、標的 100 元、行使比例 0.1、權證 0.80 元。<br>實質槓桿 = 0.35 × 100 × 0.1 ÷ 0.80 ≈ 4.4 倍。<br>代表標的漲 5%，權證約漲 4.4 × 5% ≈ 22%；標的跌 5%，權證約跌 22%（未計時間價值與隱波變化）。</div></div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 槓桿越高不一定越好</div>
+  <div class="box-title">槓桿越高不一定越好</div>
   <p>高槓桿通常來自深價外、剩餘天數短的權證，代表歸零機率高、時間價值流失快。比較槓桿時，要同時看價內外程度和剩餘天數。</p>
 </div>
 
@@ -713,7 +713,7 @@ return `
 <div class="formula">買賣價差比 = (委賣價 − 委買價) ÷ 委賣價</div>
 <div class="card"><div class="card-body">範例：權證委買 0.78、委賣 0.80，價差比 = 0.02 ÷ 0.80 = 2.5%。代表你一買進，若立刻賣出就先虧約 2.5%，再加上手續費與稅。權證價格越低，一個跳動占比越高；價差比過大的權證，短線交易很難賺錢。</div></div>
 <div class="box box-success">
-  <div class="box-title">✅ 價差比與槓桿要一起看</div>
+  <div class="box-title">價差比與槓桿要一起看</div>
   <p>價差比 ÷ 實質槓桿，約略等於「標的要先漲多少，才能補回價差成本」。例：價差比 2.5%、槓桿 4.4 倍，標的要先漲約 0.57% 才打平價差。這個數字越小越好。</p>
 </div>
 
@@ -741,7 +741,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔍 第四章測驗</span><span class="quiz-title">挑選指標</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">挑選指標</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. Delta 0.5、標的 50 元、行使比例 0.1、權證 1 元，實質槓桿約為？</div>
     <div class="quiz-options">
@@ -761,7 +761,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(3)">← 第三章</button>
@@ -776,44 +776,44 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏦 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>發行商與造市機制<br>你的交易對手，是發行權證的券商</h1>
   <p class="desc">權證市場的流動性主要來自發行商的造市：發行商持續掛出委買委賣報價。發行商的報價品質，直接決定你能不能用合理價格買進、賣出。這是權證和股票最大的不同，也是權證交易最關鍵的 know-how。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">發行商如何賺錢與避險</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">💵</div><div class="card-title">發行時的權利金</div><div class="card-body">發行商把權證賣給投資人，收取權證價格。</div></div>
-  <div class="card"><div class="card-icon">⚖️</div><div class="card-title">買賣價差</div><div class="card-body">造市時委賣價高於委買價，價差是發行商的收益之一。</div></div>
-  <div class="card"><div class="card-icon">🛡️</div><div class="card-title">Delta 避險</div><div class="card-body">發行商賣出認購權證後，會在市場買進一定比例的標的股票避險；標的漲跌時動態調整。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">時間價值與波動率</div><div class="card-body">投資人付出的時間價值與隱含波動率溢價，也是發行商的收益來源之一。</div></div>
+  <div class="card"><div class="card-title">發行時的權利金</div><div class="card-body">發行商把權證賣給投資人，收取權證價格。</div></div>
+  <div class="card"><div class="card-title">買賣價差</div><div class="card-body">造市時委賣價高於委買價，價差是發行商的收益之一。</div></div>
+  <div class="card"><div class="card-title">Delta 避險</div><div class="card-body">發行商賣出認購權證後，會在市場買進一定比例的標的股票避險；標的漲跌時動態調整。</div></div>
+  <div class="card"><div class="card-title">時間價值與波動率</div><div class="card-body">投資人付出的時間價值與隱含波動率溢價，也是發行商的收益來源之一。</div></div>
 </div>
 
 </div>
 <div class="section">
   <div class="section-title">常見的不良造市行為</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📉 降波（調降隱含波動率）</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>降波（調降隱含波動率）</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">發行商調低委買報價所使用的隱含波動率，讓權證價格下降。即使標的沒動，權證也可能突然變便宜，投資人賣出時被迫吃虧。常見時機包括標的大漲後、外流比升高時。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>↔️ 價差擴大</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>↔ 價差擴大</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">發行商把委買委賣價差拉大，或只掛少量委買，讓投資人賣出時成交價不佳。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>⏸️ 報價不連續</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>報價不連續</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">在盤中某些時段或標的急漲急跌時，暫停掛單或掛單量很少，讓投資人無法及時出場。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📊 標的漲、權證不漲</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>標的漲、權證不漲</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">標的上漲時，權證漲幅明顯小於理論值（Delta × 標的漲幅 × 行使比例），常是降波或價差擴大的結果。</p></div>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 規範與實務</div>
+  <div class="box-title">規範與實務</div>
   <p>主管機關與交易所對造市有規範，發行商也會公布造市與報價原則，並有權證資訊平台揭露各檔權證的報價品質。但實務上報價品質仍有差異，所以要優先選擇造市紀錄穩定的發行商。</p>
 </div>
 
@@ -821,25 +821,25 @@ return `
 <div class="section">
   <div class="section-title">如何評估發行商</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>觀察同一檔權證歷史隱含波動率是否穩定，是否常在標的上漲後突然下降。</li>
-  <li><span class="check-icon">✅</span>觀察委買委賣是否持續、掛單量是否足夠、價差是否穩定。</li>
-  <li><span class="check-icon">✅</span>參考交易所或權證資訊網站提供的造市評比、報價品質統計。</li>
-  <li><span class="check-icon">✅</span>同一標的若有多家發行商，比較相近條件權證的報價行為，長期累積自己的「好發行商名單」。</li>
-  <li><span class="check-icon">✅</span>外流比升高時，同一發行商的報價品質可能變差，需提高警覺。</li>
+  <li><span class="check-icon"></span>觀察同一檔權證歷史隱含波動率是否穩定，是否常在標的上漲後突然下降。</li>
+  <li><span class="check-icon"></span>觀察委買委賣是否持續、掛單量是否足夠、價差是否穩定。</li>
+  <li><span class="check-icon"></span>參考交易所或權證資訊網站提供的造市評比、報價品質統計。</li>
+  <li><span class="check-icon"></span>同一標的若有多家發行商，比較相近條件權證的報價行為，長期累積自己的「好發行商名單」。</li>
+  <li><span class="check-icon"></span>外流比升高時，同一發行商的報價品質可能變差，需提高警覺。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">實務技巧</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🧮</div><div class="card-title">用理論值檢查</div><div class="card-body">標的漲 1%，權證理論上應漲約「實質槓桿 × 1%」。實際漲幅明顯偏低時，檢查是否被降波。</div></div>
-  <div class="card"><div class="card-icon">⏰</div><div class="card-title">避開開盤與收盤前</div><div class="card-body">開盤初期與收盤前發行商報價可能較不穩定，價差也較大。</div></div>
-  <div class="card"><div class="card-icon">📝</div><div class="card-title">掛限價單</div><div class="card-body">避免直接用市價成交，以發行商委買委賣價附近的限價單進出。</div></div>
+  <div class="card"><div class="card-title">用理論值檢查</div><div class="card-body">標的漲 1%，權證理論上應漲約「實質槓桿 × 1%」。實際漲幅明顯偏低時，檢查是否被降波。</div></div>
+  <div class="card"><div class="card-title">避開開盤與收盤前</div><div class="card-body">開盤初期與收盤前發行商報價可能較不穩定，價差也較大。</div></div>
+  <div class="card"><div class="card-title">掛限價單</div><div class="card-body">避免直接用市價成交，以發行商委買委賣價附近的限價單進出。</div></div>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏦 第五章測驗</span><span class="quiz-title">發行商與造市</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">發行商與造市</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 標的股價沒有下跌，但權證價格卻突然下降，最可能的原因是？</div>
     <div class="quiz-options">
@@ -859,7 +859,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(4)">← 第四章</button>
@@ -874,19 +874,19 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🐂 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>牛熊證<br>時間價值較少，但多了「提前出局」的規則</h1>
   <p class="desc">牛熊證是一種有「限制價」（又稱回收價）的權證：牛證看多、熊證看空，一旦標的價格觸及限制價，牛熊證就會提前到期。它的價格結構和一般權證不同，時間價值與隱含波動率的影響較小。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">牛證與熊證</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🐂</div><div class="card-title">牛證（下限型認購）</div><div class="card-body">看多標的。限制價設在履約價之上、標的現價之下，標的跌到限制價即提前到期。</div></div>
-  <div class="card"><div class="card-icon">🐻</div><div class="card-title">熊證（上限型認售）</div><div class="card-body">看空標的。限制價設在履約價之下、標的現價之上，標的漲到限制價即提前到期。</div></div>
+  <div class="card"><div class="card-title">牛證（下限型認購）</div><div class="card-body">看多標的。限制價設在履約價之上、標的現價之下，標的跌到限制價即提前到期。</div></div>
+  <div class="card"><div class="card-title">熊證（上限型認售）</div><div class="card-body">看空標的。限制價設在履約價之下、標的現價之上，標的漲到限制價即提前到期。</div></div>
 </div>
 <div class="formula">牛證價格 ≈ (標的價 − 履約價) × 行使比例 + 財務費用
 熊證價格 ≈ (履約價 − 標的價) × 行使比例 + 財務費用</div>
@@ -917,7 +917,7 @@ return `
   <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">無法再參與反彈</div><div class="step-desc">即使標的之後立刻回到原方向，已到期的牛熊證也不會恢復。</div></div></div>
 </div>
 <div class="box box-danger">
-  <div class="box-title">🚫 被「掃出場」的風險</div>
+  <div class="box-title">被「掃出場」的風險</div>
   <p>標的在盤中短暫急跌觸及限制價又拉回，牛證已經提前到期出局。挑選牛熊證時，要確認限制價與標的現價的距離，是否足以容納標的的正常波動。</p>
 </div>
 
@@ -925,18 +925,18 @@ return `
 <div class="section">
   <div class="section-title">適合使用牛熊證的情境</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>想要價格走勢貼近標的、不想承擔隱含波動率變化風險。</li>
-  <li><span class="check-icon">✅</span>對標的方向有明確判斷，而且願意接受觸及限制價就出局的規則（類似內建停損）。</li>
-  <li><span class="check-icon">✅</span>持有期間相對較長、希望避免一般權證快速的時間價值流失。</li>
+  <li><span class="check-icon"></span>想要價格走勢貼近標的、不想承擔隱含波動率變化風險。</li>
+  <li><span class="check-icon"></span>對標的方向有明確判斷，而且願意接受觸及限制價就出局的規則（類似內建停損）。</li>
+  <li><span class="check-icon"></span>持有期間相對較長、希望避免一般權證快速的時間價值流失。</li>
 </ul>
 <div class="box box-info">
-  <div class="box-title">💡 挑選重點</div>
+  <div class="box-title">挑選重點</div>
   <p>比較財務費用高低、限制價距離（通常以標的波動度衡量是否足夠）、行使比例與槓桿。牛熊證同樣需要看發行商報價品質與買賣價差。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🐂 第六章測驗</span><span class="quiz-title">牛熊證</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">牛熊證</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 牛證的標的價格觸及限制價時，會發生什麼事？</div>
     <div class="quiz-options">
@@ -956,7 +956,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(5)">← 第五章</button>
@@ -971,18 +971,18 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>權證交易策略<br>用標的做判斷，用權證做執行</h1>
   <p class="desc">權證本身沒有基本面，所有的判斷都應該回到標的：趨勢、籌碼、題材與關鍵價位。權證只是執行工具。這一章整理幾種常見的權證使用方式，以及進出場的設計邏輯。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">核心原則：看標的，不看權證走勢</div>
 <div class="box box-info">
-  <div class="box-title">💡 一句話理解</div>
+  <div class="box-title">一句話理解</div>
   <p>權證的 K 線被發行商報價、時間價值與隱波影響，技術分析意義有限。進出場訊號、停損停利都應該以「標的股價」為依據，權證只負責放大部位。（標的判斷方法可參考台股波段課程。）</p>
 </div>
 
@@ -990,19 +990,19 @@ return `
 <div class="section">
   <div class="section-title">常見策略</div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>⚡ 短線波段：搭配標的突破或拉回</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>短線波段：搭配標的突破或拉回</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">標的出現突破整理區或回測支撐的訊號時買進認購權證，持有數天到數週。優先選擇剩餘天數夠長、價差比低、發行商穩定的權證。停損以標的跌破關鍵價位為準。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>📅 事件交易：財報、營收、法說</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>事件交易：財報、營收、法說</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">在標的預期有重要消息前布局。要注意消息公布前隱含波動率可能已被墊高，公布後即使方向正確，權證也可能因 IV 下降而漲幅有限（和選擇權的 IV Crush 相同）。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>💸 以權證替代部分持股</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>以權證替代部分持股</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">看好標的但不想投入大量資金，用少量資金買進較價內、槓桿適中的認購權證參與上漲，其餘資金保留現金。最大虧損有限，但仍要承受時間價值成本。</p></div>
 </div>
 <div class="accordion">
-  <div class="acc-header" onclick="accToggle(this)"><span>☂️ 用認售權證為持股避險</span><span class="acc-arrow">▼</span></div>
+  <div class="acc-header" onclick="accToggle(this)"><span>用認售權證為持股避險</span><span class="acc-arrow">▼</span></div>
   <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">持有股票又擔心短期回檔，可買進對應標的的認售權證。避險張數可依 Delta 與行使比例估算，但要留意認售權證流動性通常較認購權證差。</p></div>
 </div>
 
@@ -1025,7 +1025,7 @@ return `
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第七章測驗</span><span class="quiz-title">交易策略</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">交易策略</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 權證交易的進出場訊號，較合理的依據是？</div>
     <div class="quiz-options">
@@ -1045,7 +1045,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(6)">← 第六章</button>
@@ -1060,23 +1060,23 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>風險與部位控管<br>把每一筆權證都當作可能全損</h1>
   <p class="desc">權證的最大虧損是投入金額，但因為槓桿與時間價值，全損的機率比股票高得多。正確的風控方式是：以「全損或停損後的虧損」來決定投入金額，而不是以權證便宜來決定買多少。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 <div class="section">
   <div class="section-title">權證的主要風險</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">⏳</div><div class="card-title">時間價值耗損</div><div class="card-body">標的不動，權證也會每天變便宜，越接近到期越快。</div></div>
-  <div class="card"><div class="card-icon">📉</div><div class="card-title">槓桿虧損</div><div class="card-body">標的反向變動時，權證虧損速度是標的的數倍。</div></div>
-  <div class="card"><div class="card-icon">🏦</div><div class="card-title">發行商報價風險</div><div class="card-body">降波、價差擴大、報價不連續，讓你無法以合理價格出場。</div></div>
-  <div class="card"><div class="card-icon">💧</div><div class="card-title">流動性風險</div><div class="card-body">冷門權證、外流比高或認售權證，市場承接可能不足。</div></div>
-  <div class="card"><div class="card-icon">0️⃣</div><div class="card-title">歸零風險</div><div class="card-body">到期時為價外，價值歸零；牛熊證觸及限制價也可能歸零。</div></div>
-  <div class="card"><div class="card-icon">🏢</div><div class="card-title">發行商信用風險</div><div class="card-body">權證是發行商的債務性承諾，極端情況下仍需考量發行商的財務狀況。</div></div>
+  <div class="card"><div class="card-title">時間價值耗損</div><div class="card-body">標的不動，權證也會每天變便宜，越接近到期越快。</div></div>
+  <div class="card"><div class="card-title">槓桿虧損</div><div class="card-body">標的反向變動時，權證虧損速度是標的的數倍。</div></div>
+  <div class="card"><div class="card-title">發行商報價風險</div><div class="card-body">降波、價差擴大、報價不連續，讓你無法以合理價格出場。</div></div>
+  <div class="card"><div class="card-title">流動性風險</div><div class="card-body">冷門權證、外流比高或認售權證，市場承接可能不足。</div></div>
+  <div class="card"><div class="card-title">歸零風險</div><div class="card-body">到期時為價外，價值歸零；牛熊證觸及限制價也可能歸零。</div></div>
+  <div class="card"><div class="card-title">發行商信用風險</div><div class="card-body">權證是發行商的債務性承諾，極端情況下仍需考量發行商的財務狀況。</div></div>
 </div>
 
 </div>
@@ -1086,7 +1086,7 @@ return `
 方法二（停損法）：單筆投入 = 總資金 × 風險% ÷ 預估停損時的權證跌幅%</div>
 <div class="card"><div class="card-body">範例：總資金 100 萬、單筆風險 1%（1 萬元）。<br>• 全損法：最多投入 1 萬元。<br>• 停損法：若標的觸及停損時，權證預估下跌約 40%，則投入 = 10,000 ÷ 40% = 25,000 元。<br>停損法需要嚴格執行出場，並考慮降波與跳空讓實際虧損超過預估。</div></div>
 <div class="box box-success">
-  <div class="box-title">✅ 權證的總曝險上限</div>
+  <div class="box-title">權證的總曝險上限</div>
   <p>除了單筆上限，也建議設定所有權證部位加總的上限（例如總資金的 5-10%）。權證適合作為「放大特定機會」的衛星部位，而不是資產的主力。</p>
 </div>
 
@@ -1094,15 +1094,15 @@ return `
 <div class="section">
   <div class="section-title">到期前的處理</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>記住最後交易日通常在到期日前兩個營業日，過了就無法在市場賣出。</li>
-  <li><span class="check-icon">✅</span>剩餘天數低於一個月時，時間價值流失加快，除非有明確理由，否則考慮提前出場或換成較長天期權證（換倉）。</li>
-  <li><span class="check-icon">✅</span>價內權證若持有到期，會依結算規則自動以現金結算，確認結算價的計算方式。</li>
-  <li><span class="check-icon">✅</span>價外權證接近到期時價格可能只剩最低價位，賣出成本可能高於剩餘價值。</li>
+  <li><span class="check-icon"></span>記住最後交易日通常在到期日前兩個營業日，過了就無法在市場賣出。</li>
+  <li><span class="check-icon"></span>剩餘天數低於一個月時，時間價值流失加快，除非有明確理由，否則考慮提前出場或換成較長天期權證（換倉）。</li>
+  <li><span class="check-icon"></span>價內權證若持有到期，會依結算規則自動以現金結算，確認結算價的計算方式。</li>
+  <li><span class="check-icon"></span>價外權證接近到期時價格可能只剩最低價位，賣出成本可能高於剩餘價值。</li>
 </ul>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第八章測驗</span><span class="quiz-title">風險與部位</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">風險與部位</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 總資金 50 萬、單筆風險 1%，以「全損法」計算，單筆權證最多投入多少？</div>
     <div class="quiz-options">
@@ -1122,7 +1122,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(7)">← 第七章</button>
@@ -1137,12 +1137,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>常見錯誤與心理陷阱<br>權證賠錢，常常不是看錯方向</h1>
   <p class="desc">許多權證交易者的經驗是「股票漲了，權證卻沒賺」。這通常不是運氣不好，而是犯了挑選、持有或心態上的錯誤。這一章整理最常見的陷阱。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 <div class="section">
@@ -1180,22 +1180,22 @@ return `
 <div class="section">
   <div class="section-title">心理陷阱</div>
 <div class="card-grid">
-  <div class="card"><div class="card-icon">🎰</div><div class="card-title">樂透心態</div><div class="card-body">偶爾遇到權證一天翻倍，就不斷追逐下一檔「飆權證」，忽略長期期望值。</div></div>
-  <div class="card"><div class="card-icon">🧮</div><div class="card-title">小額錯覺</div><div class="card-body">「只是幾千元而已」，結果交易頻率與張數越來越高，累積虧損遠超預期。</div></div>
-  <div class="card"><div class="card-icon">🔁</div><div class="card-title">不願認賠</div><div class="card-body">權證跌 50% 後覺得「剩這點錢賣掉也沒差」，乾脆放到歸零。</div></div>
+  <div class="card"><div class="card-title">樂透心態</div><div class="card-body">偶爾遇到權證一天翻倍，就不斷追逐下一檔「飆權證」，忽略長期期望值。</div></div>
+  <div class="card"><div class="card-title">小額錯覺</div><div class="card-body">「只是幾千元而已」，結果交易頻率與張數越來越高，累積虧損遠超預期。</div></div>
+  <div class="card"><div class="card-title">不願認賠</div><div class="card-body">權證跌 50% 後覺得「剩這點錢賣掉也沒差」，乾脆放到歸零。</div></div>
 </div>
 
 </div>
 <div class="section">
   <div class="section-title">報牌群與權證詐騙</div>
 <div class="box box-danger">
-  <div class="box-title">🚫 提高警覺</div>
+  <div class="box-title">提高警覺</div>
   <p>網路上常見「權證飆股」「保證翻倍」的群組或老師，可能推薦冷門權證讓成員集體追價，或以教學名義收費、要求匯款到私人帳戶。合法交易只會在你本人的證券帳戶進行，沒有人能保證獲利；疑似詐騙可撥打 165 反詐騙諮詢專線查證。</p>
 </div>
 
 </div>
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第九章測驗</span><span class="quiz-title">常見錯誤</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">常見錯誤</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 標的上漲，但持有的權證沒賺錢，下列何者「不太可能」是原因？</div>
     <div class="quiz-options">
@@ -1215,7 +1215,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
@@ -1230,12 +1230,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>交易計畫與總複習<br>先選標的，再選權證，最後定部位</h1>
   <p class="desc">恭喜走到最後一章！權證交易可以整理成一條清楚的流程：用標的判斷方向與進出場，再用指標挑出合適的權證，最後以全損或停損法決定投入金額。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 <div class="section">
@@ -1253,26 +1253,26 @@ return `
 <div class="section">
   <div class="section-title">交易前檢查表</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>我是因為標的訊號而交易，不是因為權證便宜。</li>
-  <li><span class="check-icon">✅</span>我已確認權證的行使比例、履約價、到期日與最後交易日。</li>
-  <li><span class="check-icon">✅</span>買賣價差比在可接受範圍，並算過「價差比 ÷ 槓桿」。</li>
-  <li><span class="check-icon">✅</span>同條件權證中，我選擇了隱含波動率較低、發行商報價較穩定的。</li>
-  <li><span class="check-icon">✅</span>外流比沒有過高，牛熊證的限制價距離足夠。</li>
-  <li><span class="check-icon">✅</span>投入金額符合單筆與總曝險上限，並寫下停損與時間停損條件。</li>
+  <li><span class="check-icon"></span>我是因為標的訊號而交易，不是因為權證便宜。</li>
+  <li><span class="check-icon"></span>我已確認權證的行使比例、履約價、到期日與最後交易日。</li>
+  <li><span class="check-icon"></span>買賣價差比在可接受範圍，並算過「價差比 ÷ 槓桿」。</li>
+  <li><span class="check-icon"></span>同條件權證中，我選擇了隱含波動率較低、發行商報價較穩定的。</li>
+  <li><span class="check-icon"></span>外流比沒有過高，牛熊證的限制價距離足夠。</li>
+  <li><span class="check-icon"></span>投入金額符合單筆與總曝險上限，並寫下停損與時間停損條件。</li>
 </ul>
 
 </div>
 <div class="section">
   <div class="section-title">交易日誌要記什麼</div>
 <ul class="checklist">
-  <li><span class="check-icon">✅</span>標的、權證代號、發行商、類型、履約價、行使比例、剩餘天數。</li>
-  <li><span class="check-icon">✅</span>進場時的隱含波動率、實質槓桿、價差比。</li>
-  <li><span class="check-icon">✅</span>標的進出場價、權證進出場價、損益。</li>
-  <li><span class="check-icon">✅</span>權證實際漲跌是否符合理論值（檢查是否被降波）。</li>
-  <li><span class="check-icon">✅</span>累積數據後，整理出報價穩定的「好發行商名單」與需要避開的名單。</li>
+  <li><span class="check-icon"></span>標的、權證代號、發行商、類型、履約價、行使比例、剩餘天數。</li>
+  <li><span class="check-icon"></span>進場時的隱含波動率、實質槓桿、價差比。</li>
+  <li><span class="check-icon"></span>標的進出場價、權證進出場價、損益。</li>
+  <li><span class="check-icon"></span>權證實際漲跌是否符合理論值（檢查是否被降波）。</li>
+  <li><span class="check-icon"></span>累積數據後，整理出報價穩定的「好發行商名單」與需要避開的名單。</li>
 </ul>
 <div class="box box-info">
-  <div class="box-title">💡 建議行動</div>
+  <div class="box-title">建議行動</div>
   <p>先挑一檔你熟悉的標的，用權證搜尋工具列出所有權證，依本課程的指標逐一比較並寫下選擇理由。以極小金額實際交易幾次，觀察權證相對標的的漲跌是否符合預期，再逐步建立自己的挑選標準。</p>
 </div>
 
@@ -1280,7 +1280,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
 <div class="quiz-card" style="margin-top:0;">
-  <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">台灣權證總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">台灣權證總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一般投資人交易權證的最大虧損是？</div>
     <div class="quiz-options">
@@ -1327,16 +1327,16 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 </div>
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容為個人學習用的權證知識整理，不構成對任何權證、股票或金融商品的交易建議，亦不保證任何報酬。權證具高槓桿與時間價值耗損特性，可能損失全部投入金額；牛熊證觸及限制價即提前到期，可能價值歸零。文中股價、權證價格、Delta、隱含波動率等數字均為說明用的假設值。權證發行條件、交易規則、稅費與造市規範可能調整，請以臺灣證券交易所、證券櫃檯買賣中心、金管會及發行券商之最新公告為準。
+ 免責聲明：本課程內容為個人學習用的權證知識整理，不構成對任何權證、股票或金融商品的交易建議，亦不保證任何報酬。權證具高槓桿與時間價值耗損特性，可能損失全部投入金額；牛熊證觸及限制價即提前到期，可能價值歸零。文中股價、權證價格、Delta、隱含波動率等數字均為說明用的假設值。權證發行條件、交易規則、稅費與造市規範可能調整，請以臺灣證券交易所、證券櫃檯買賣中心、金管會及發行券商之最新公告為準。
 </div>
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

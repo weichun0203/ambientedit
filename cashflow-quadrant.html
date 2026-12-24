@@ -234,7 +234,7 @@
   <div class="ae-seo-links-box">
     <p class="ae-seo-subhead">延伸閱讀與相關實用工具</p>
     <div class="ae-seo-rel-grid">
-      <a href="/articles/cashflow-time-value-guide" class="ae-seo-rel-link is-article">📖 專欄圖解：你的「真實時薪」是多少？從時間價值換算到現金流四象限的人生帳本 →</a>
+      <a href="/articles/cashflow-time-value-guide" class="ae-seo-rel-link is-article">專欄圖解：你的「真實時薪」是多少？從時間價值換算到現金流四象限的人生帳本 →</a>
       <a href="/time-value-of-money" class="ae-seo-rel-link">時間價值與生命工時換算機</a>
       <a href="/dividend-investing" class="ae-seo-rel-link">存股加薪與股息被動收入計算機</a>
       <a href="/fire-number-calc" class="ae-seo-rel-link">Coast FIRE 滑行財務自由計算機</a>
@@ -847,20 +847,20 @@
             
             // Logic for Freedom
             if (freedomRatio >= 100) {
-                analysis += "🏆 **財務自由達成**\n太驚人了！您的被動收入已經大於生活開銷。您工作的每一分鐘都是因為「想做」，而不是「必須做」。\n\n";
+                analysis += "**財務自由達成**\n太驚人了！您的被動收入已經大於生活開銷。您工作的每一分鐘都是因為「想做」，而不是「必須做」。\n\n";
             } else if (freedomRatio >= 50) {
-                analysis += "🌱 **半自由狀態**\n您的資產已經能負擔一半的生活。這是最舒服也最危險的階段，請小心「生活水準通膨」，別讓開銷吃掉您的自由。\n\n";
+                analysis += "**半自由狀態**\n您的資產已經能負擔一半的生活。這是最舒服也最危險的階段，請小心「生活水準通膨」，別讓開銷吃掉您的自由。\n\n";
             } else {
-                analysis += "🏗️ **累積階段**\n目前您仍需要工作來維持生活。這很正常，但請將目標鎖定在提高「右側象限收入」，而不僅僅是加薪。\n\n";
+                analysis += "**累積階段**\n目前您仍需要工作來維持生活。這很正常，但請將目標鎖定在提高「右側象限收入」，而不僅僅是加薪。\n\n";
             }
 
             // Logic for Real Wage & Structure
             if (activeIncome > 0 && hoursPerWeek > 50 && realWage < 300) {
-                analysis += "⚠️ **時間警訊**\n您的工時過長，稀釋了您的時薪。您可能陷入了「窮忙」的陷阱。請思考：有什麼工作是可以外包或自動化的？";
+                analysis += "**時間警訊**\n您的工時過長，稀釋了您的時薪。您可能陷入了「窮忙」的陷阱。請思考：有什麼工作是可以外包或自動化的？";
             } else if (passiveRatio < 10) {
-                analysis += "💡 **常溫建議**\n您高度依賴主動收入。風險在於「手停口停」。試著將每個月收入的 20% 強制轉移到投資帳戶，這是建立護城河的唯一方法。";
+                analysis += "**常溫建議**\n您高度依賴主動收入。風險在於「手停口停」。試著將每個月收入的 20% 強制轉移到投資帳戶，這是建立護城河的唯一方法。";
             } else if (passiveRatio >= 30) {
-                analysis += "✨ **優質結構**\n您的收入結構很健康，擁有不錯的抗風險能力。繼續保持複利效應，時間是您最好的朋友。";
+                analysis += "**優質結構**\n您的收入結構很健康，擁有不錯的抗風險能力。繼續保持複利效應，時間是您最好的朋友。";
             }
 
             document.getElementById('deep-analysis').textContent = analysis;

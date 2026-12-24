@@ -230,7 +230,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📚 實戰案例課</div>
+    <div class="sidebar-logo">實戰案例課</div>
     <div class="sidebar-title">技術分析實戰案例課程<br>12個經典K線案例逐一拆解</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -259,19 +259,19 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'如何使用這份案例庫', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'噴出後拉回', subtitle:'案例一:主升段後的獲利了結', icon:'🚀', time:'10 分鐘', level:'複習', content: renderCh1 },
-  { id:2, title:'底部反轉', subtitle:'案例二:量先價行的低檔翻揚', icon:'🔄', time:'10 分鐘', level:'複習', content: renderCh2 },
-  { id:3, title:'假跌破後快速收復', subtitle:'案例三:單一根跌破K棒別急著殺低', icon:'⚡', time:'10 分鐘', level:'複習', content: renderCh3 },
-  { id:4, title:'頂部量價背離', subtitle:'案例四:價創新高、量卻走弱的出貨訊號', icon:'📉', time:'10 分鐘', level:'複習', content: renderCh4 },
-  { id:5, title:'健康拉回不破支撐', subtitle:'案例五:上升趨勢中最理想的拉回', icon:'✅', time:'10 分鐘', level:'複習', content: renderCh5 },
-  { id:6, title:'假突破誘多後真跌破', subtitle:'案例六:衝過壓力卻無量,反手向下', icon:'🎭', time:'10 分鐘', level:'新案例', content: renderCh6 },
-  { id:7, title:'箱型整理後突破', subtitle:'案例七:向上與向下對照', icon:'📦', time:'15 分鐘', level:'新案例·合併', content: renderCh7 },
-  { id:8, title:'均線交叉確認趨勢', subtitle:'案例八:黃金交叉與死亡交叉對照', icon:'✨', time:'15 分鐘', level:'新案例·合併', content: renderCh8 },
-  { id:9, title:'M頭與W底反轉型態', subtitle:'案例九:雙重頂與雙重底對照', icon:'🗻', time:'15 分鐘', level:'新案例·合併', content: renderCh9 },
-  { id:10, title:'V轉與倒V轉', subtitle:'案例十:急速反轉走勢對照', icon:'⚡', time:'15 分鐘', level:'新案例·合併', content: renderCh10 },
-  { id:11, title:'跳空缺口與回補', subtitle:'案例十一:向上與向下跳空對照', icon:'🕳️', time:'15 分鐘', level:'新案例·合併', content: renderCh11 },
-  { id:12, title:'總複習與案例分類表', subtitle:'11個章節一次盤點,總複習測驗', icon:'📝', time:'15 分鐘', level:'總複習', content: renderCh12 }
+  { id:0, title:'課程總覽', subtitle:'如何使用這份案例庫', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'噴出後拉回', subtitle:'案例一:主升段後的獲利了結', icon:'', time:'10 分鐘', level:'複習', content: renderCh1 },
+  { id:2, title:'底部反轉', subtitle:'案例二:量先價行的低檔翻揚', icon:'', time:'10 分鐘', level:'複習', content: renderCh2 },
+  { id:3, title:'假跌破後快速收復', subtitle:'案例三:單一根跌破K棒別急著殺低', icon:'', time:'10 分鐘', level:'複習', content: renderCh3 },
+  { id:4, title:'頂部量價背離', subtitle:'案例四:價創新高、量卻走弱的出貨訊號', icon:'', time:'10 分鐘', level:'複習', content: renderCh4 },
+  { id:5, title:'健康拉回不破支撐', subtitle:'案例五:上升趨勢中最理想的拉回', icon:'', time:'10 分鐘', level:'複習', content: renderCh5 },
+  { id:6, title:'假突破誘多後真跌破', subtitle:'案例六:衝過壓力卻無量,反手向下', icon:'', time:'10 分鐘', level:'新案例', content: renderCh6 },
+  { id:7, title:'箱型整理後突破', subtitle:'案例七:向上與向下對照', icon:'', time:'15 分鐘', level:'新案例·合併', content: renderCh7 },
+  { id:8, title:'均線交叉確認趨勢', subtitle:'案例八:黃金交叉與死亡交叉對照', icon:'', time:'15 分鐘', level:'新案例·合併', content: renderCh8 },
+  { id:9, title:'M頭與W底反轉型態', subtitle:'案例九:雙重頂與雙重底對照', icon:'', time:'15 分鐘', level:'新案例·合併', content: renderCh9 },
+  { id:10, title:'V轉與倒V轉', subtitle:'案例十:急速反轉走勢對照', icon:'', time:'15 分鐘', level:'新案例·合併', content: renderCh10 },
+  { id:11, title:'跳空缺口與回補', subtitle:'案例十一:向上與向下跳空對照', icon:'', time:'15 分鐘', level:'新案例·合併', content: renderCh11 },
+  { id:12, title:'總複習與案例分類表', subtitle:'11個章節一次盤點,總複習測驗', icon:'', time:'15 分鐘', level:'總複習', content: renderCh12 }
 ];
 
 let currentChapter = 0;
@@ -347,7 +347,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -358,13 +358,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>技術分析實戰案例課程<br>經典K線案例逐一拆解</h1>
   <p class="desc">這是一份專注在「實戰案例」的技術分析案例庫,適合已經了解K線、均線、量價關係等基礎知識的人,拿真實常見的走勢情境反覆練習判讀。每個案例都套用同一套「讀圖五步驟」拆解,並附上小測驗檢查理解。前六個案例延續自入門課程,方便你隨時複習;後五個章節是全新內容,同類型的案例(箱型突破、均線交叉、M頭W底、V轉倒V轉、跳空缺口)都合併成單一章節,用左右對照圖直接比較差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>18 張案例圖 + 總複習</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已具備技術分析基礎的人</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">18 張案例圖 + 總複習</div>
+    <div class="meta-item">適合已具備技術分析基礎的人</div>
   </div>
 </div>
 
@@ -381,17 +381,17 @@ return `
 <div class="section">
   <div class="section-title">快速跳轉：11個章節一覽</div>
   <div class="case-nav-grid">
-    <div class="case-nav-item" onclick="goChapter(1)">🚀 案例一<br>噴出後拉回</div>
-    <div class="case-nav-item" onclick="goChapter(2)">🔄 案例二<br>底部反轉</div>
-    <div class="case-nav-item" onclick="goChapter(3)">⚡ 案例三<br>假跌破快速收復</div>
-    <div class="case-nav-item" onclick="goChapter(4)">📉 案例四<br>頂部量價背離</div>
-    <div class="case-nav-item" onclick="goChapter(5)">✅ 案例五<br>健康拉回不破支撐</div>
-    <div class="case-nav-item" onclick="goChapter(6)">🎭 案例六<br>假突破真跌破</div>
-    <div class="case-nav-item" onclick="goChapter(7)">📦 案例七<br>箱型突破(上/下對照)</div>
-    <div class="case-nav-item" onclick="goChapter(8)">✨ 案例八<br>均線交叉(黃金/死亡對照)</div>
-    <div class="case-nav-item" onclick="goChapter(9)">🗻 案例九<br>M頭/W底對照</div>
-    <div class="case-nav-item" onclick="goChapter(10)">⚡ 案例十<br>V轉/倒V轉對照</div>
-    <div class="case-nav-item" onclick="goChapter(11)">🕳️ 案例十一<br>跳空缺口對照</div>
+    <div class="case-nav-item" onclick="goChapter(1)">案例一<br>噴出後拉回</div>
+    <div class="case-nav-item" onclick="goChapter(2)">案例二<br>底部反轉</div>
+    <div class="case-nav-item" onclick="goChapter(3)">案例三<br>假跌破快速收復</div>
+    <div class="case-nav-item" onclick="goChapter(4)">案例四<br>頂部量價背離</div>
+    <div class="case-nav-item" onclick="goChapter(5)">案例五<br>健康拉回不破支撐</div>
+    <div class="case-nav-item" onclick="goChapter(6)">案例六<br>假突破真跌破</div>
+    <div class="case-nav-item" onclick="goChapter(7)">案例七<br>箱型突破(上/下對照)</div>
+    <div class="case-nav-item" onclick="goChapter(8)">案例八<br>均線交叉(黃金/死亡對照)</div>
+    <div class="case-nav-item" onclick="goChapter(9)">案例九<br>M頭/W底對照</div>
+    <div class="case-nav-item" onclick="goChapter(10)">案例十<br>V轉/倒V轉對照</div>
+    <div class="case-nav-item" onclick="goChapter(11)">案例十一<br>跳空缺口對照</div>
   </div>
 </div>
 
@@ -400,16 +400,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>已經熟悉K線、均線、量價關係的人,可以直接照順序做一輪案例練習。</li>
-        <li><span class="check-icon">✅</span>每個案例都套用相同的「讀圖五步驟」,建議先自己看圖試著分析,再對照文字說明。</li>
-        <li><span class="check-icon">✅</span>案例一~六是入門課程的原班案例,適合快速複習;案例七~十一是全新章節,每章都用左右對照圖比較兩種相反或鏡像的走勢。</li>
-        <li><span class="check-icon">✅</span>所有圖表皆為合成教學用圖,用來呈現典型走勢邏輯,並非任何真實個股的實際數據。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄,可隨時從側邊欄跳到任何一個案例複習。</li>
+        <li><span class="check-icon"></span>已經熟悉K線、均線、量價關係的人,可以直接照順序做一輪案例練習。</li>
+        <li><span class="check-icon"></span>每個案例都套用相同的「讀圖五步驟」,建議先自己看圖試著分析,再對照文字說明。</li>
+        <li><span class="check-icon"></span>案例一~六是入門課程的原班案例,適合快速複習;案例七~十一是全新章節,每章都用左右對照圖比較兩種相反或鏡像的走勢。</li>
+        <li><span class="check-icon"></span>所有圖表皆為合成教學用圖,用來呈現典型走勢邏輯,並非任何真實個股的實際數據。</li>
+        <li><span class="check-icon"></span>進度自動記錄,可隨時從側邊欄跳到任何一個案例複習。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程內容僅為一般性技術分析知識教育之用,案例圖表皆為合成教學示意圖,不代表任何真實個股,亦不構成投資建議或報酬保證。技術分析有其局限性,實際操作前請自行審慎評估風險。</p>
   </div>
 </div>
@@ -424,12 +424,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚀 案例一</div>
+  <div class="chapter-badge">案例一</div>
   <h1>噴出後拉回<br>主升段後的獲利了結</h1>
   <p class="desc">以一張常見的月線圖為例:股價從低檔緩漲開始,期間出現兩次帶量急漲並創下波段新高,均線一度呈現由下往上的多頭排列。創高後股價從高點拉回,跌破短期均線(MA5、MA10),同時成交量明顯萎縮,遠低於近5日、近10日均量。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>複習</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">複習</div>
   </div>
 </div>
 
@@ -501,13 +501,13 @@ return `
     <div class="chart-caption">示意圖:兩次帶量急漲推升至波段高點,拉回階段成交量明顯萎縮(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖中可以看到兩次帶量急漲(標示「第一次帶量急漲」「第二次帶量急漲」)把股價推升到「波段高點」,隨後股價拉回。下方VOL量能圖清楚顯示拉回階段的柱狀圖(標示「拉回量能明顯萎縮」)明顯比前面兩次急漲時矮了一大截,這個量能落差正是判斷這波拉回性質的關鍵線索。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例一隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例一隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 這個案例中,股價從高點拉回時出現了什麼關鍵訊號?</div>
     <div class="quiz-options">
@@ -518,7 +518,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -531,12 +531,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔄 案例二</div>
+  <div class="chapter-badge">案例二</div>
   <h1>底部反轉<br>量先價行的低檔翻揚</h1>
   <p class="desc">股價經過一段持續下跌後進入低檔盤整,某天出現一根帶量長紅棒,成交量明顯放大遠超近期均量,股價站上短期均線。經過幾天整理後再度出現帶量上攻,確認低檔買盤持續進駐。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>複習</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">複習</div>
   </div>
 </div>
 
@@ -606,13 +606,13 @@ return `
     <div class="chart-caption">示意圖:低檔出現兩次帶量長紅棒,確認買盤持續進駐(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖中「波段低點」標出了下跌段的最低點,緊接著出現「低檔爆量長紅」的柱狀量能明顯拉高,對應價格上的長紅K棒。後續「再次帶量確認」顯示買盤不是曇花一現,而是持續進場,這也是判斷底部反轉是否可信的重要依據。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例二隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例二隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 「量先價行」在這個底部反轉案例中,具體指的是什麼現象?</div>
     <div class="quiz-options">
@@ -623,7 +623,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -636,12 +636,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚡ 案例三</div>
+  <div class="chapter-badge">案例三</div>
   <h1>假跌破後快速收復<br>單一根跌破K棒別急著殺低</h1>
   <p class="desc">股價原本區間整理,某天以一根黑K跌破先前的支撐區,但當天成交量並沒有明顯放大,顯示賣壓其實並不沉重。接下來幾天股價迅速回到支撐區之上,並在收復關鍵均線時出現放量長紅,確認這只是一次假跌破。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>複習</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">複習</div>
   </div>
 </div>
 
@@ -711,13 +711,13 @@ return `
     <div class="chart-caption">示意圖:跌破當天量能不大,收復當天明顯放量確認(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖上「假跌破」標記的那一天,對照下方VOL量能圖的「跌破量能不大」,可以發現柱狀圖並沒有特別突出。幾天後「快速收復」對應的「收復爆量確認」則明顯放大,這種「跌破無量、收復有量」的組合,是分辨真假跌破最直接的視覺線索。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例三隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例三隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 判斷一次跌破是「假跌破」還是「真跌破」,最關鍵的搭配觀察是什麼?</div>
     <div class="quiz-options">
@@ -728,7 +728,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -741,12 +741,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📉 案例四</div>
+  <div class="chapter-badge">案例四</div>
   <h1>頂部量價背離<br>價創新高、量卻走弱的出貨訊號</h1>
   <p class="desc">股價一路墊高,連續創下三個波段新高,乍看之下氣勢如虹。但仔細比對成交量會發現:第一次創高時量能最大,第二次略為縮小,第三次創下最終新高時,量能反而是三次之中最小的一次——這正是「量價背離」的經典教材。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>複習</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">複習</div>
   </div>
 </div>
 
@@ -818,13 +818,13 @@ return `
     <div class="chart-caption">示意圖:三次波段新高,成交量卻一次比一次小,典型的頂部量價背離(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖上用虛線把「高點①」和「高點③創新高」連起來,顯示價格確實一路墊高;但對照下方VOL量能圖的「第一次量最大」「第二次量縮小」「創高量反而更小」三段標示,會發現柱狀圖的高度是逐次遞減的。價格與量能這兩條線走勢相反,就是「背離」兩個字的具體畫面。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例四隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例四隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 這個案例中,「量價背離」具體表現在哪裡?</div>
     <div class="quiz-options">
@@ -835,7 +835,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -848,12 +848,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✅ 案例五</div>
+  <div class="chapter-badge">案例五</div>
   <h1>健康拉回不破支撐<br>上升趨勢中最理想的拉回</h1>
   <p class="desc">股價處於上升趨勢,途中出現兩次正常的拉回,但兩次拉回的低點都沒有跌破前一波的低點,且都在拉回後帶量重新上攻,最終股價續創新高。這是與案例一形成對比的另一種結果——同樣是「上漲後拉回」,但這次拉回沒有破壞原本的多頭結構。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>複習</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">複習</div>
   </div>
 </div>
 
@@ -923,13 +923,13 @@ return `
     <div class="chart-caption">示意圖:兩次拉回都不破前低且帶量回攻,趨勢健康延續(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖上的綠色虛線標出支撐區的位置,「拉回不破」與「再次不破」兩個標記都落在支撐線之上,說明兩次拉回都守住了同一個價位。搭配下方VOL量能圖的「第一次帶量上攻」「第二次帶量上攻」,可以看到每次股價重新站上高點時,量能都同步放大,最終走到「續創新高」。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例五隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例五隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 這個案例和案例一(噴出後拉回)最關鍵的差異是什麼?</div>
     <div class="quiz-options">
@@ -940,7 +940,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -953,12 +953,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎭 案例六</div>
+  <div class="chapter-badge">案例六</div>
   <h1>假突破誘多後真跌破<br>衝過壓力卻無量,反手向下</h1>
   <p class="desc">股價原本區間整理後嘗試向上突破前波高點,吸引買盤進場,但當天量能並不特別出色。隨後股價迅速回落,並帶量跌破原本的整理區間,確認這是一次「假突破」誘多後的真實下跌。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>10 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例</div>
+    <div class="meta-item">10 分鐘</div>
+    <div class="meta-item">新案例</div>
   </div>
 </div>
 
@@ -1029,13 +1029,13 @@ return `
     <div class="chart-caption">示意圖:向上突破當天量能普通,隨後跌破整理區間反而放量(合成教學用圖,非真實個股數據)</div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>圖上紅色虛線標出前波高點的壓力位置,「假突破」標記處雖然價格站上這條線,但對照下方VOL量能圖的「突破量不大」,柱狀圖並沒有明顯放大。真正的變化發生在「真跌破」處,搭配「跌破反而放量」的柱狀圖明顯拉高,說明賣壓才是這波走勢真正的主導力量。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例六隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例六隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 這個案例中,判斷「假突破」的關鍵線索是什麼?</div>
     <div class="quiz-options">
@@ -1046,7 +1046,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1059,12 +1059,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📦 案例七</div>
+  <div class="chapter-badge">案例七</div>
   <h1>箱型整理後突破<br>向上與向下對照</h1>
   <p class="desc">股價長時間在一個區間內來回震盪,成交量持續低迷,顯示多空僵持、觀望氣氛濃厚。盤整結束後,股價會帶量突破區間的上緣或下緣——這兩張圖用完全相同的起手式(同樣長度的盤整、同樣的量縮特徵),分別走出向上與向下兩種結果,方便直接對照。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例·合併對照</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">新案例·合併對照</div>
   </div>
 </div>
 
@@ -1160,13 +1160,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>兩張圖的灰色虛線都標出箱型區間的上緣與下緣,盤整期間的量能柱狀圖同樣偏低。差異就在最後一天:左圖在「向上突破」時放出「突破爆量」,右圖則在「向下跌破」時放出「跌破爆量」——起手式一模一樣,最後的量價訊號卻完全相反,這正是這組對照圖想呈現的重點。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例七隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例七隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 對照這兩張圖,箱型整理格局最重要的共同啟示是什麼?</div>
     <div class="quiz-options">
@@ -1186,7 +1186,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1199,12 +1199,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✨ 案例八</div>
+  <div class="chapter-badge">案例八</div>
   <h1>均線交叉確認趨勢<br>黃金交叉與死亡交叉對照</h1>
   <p class="desc">短期均線(MA5)與長期均線(MA10)的交叉,是最常被討論的均線訊號。黃金交叉(短均上穿長均)常被視為偏多訊號,死亡交叉(短均下穿長均)則常被視為偏空訊號。這兩張圖分別呈現交叉後續有量能與價格持續確認的「確認型」案例,方便對照上漲與下跌兩種鏡像走勢。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例·合併對照</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">新案例·合併對照</div>
   </div>
 </div>
 
@@ -1300,13 +1300,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>左圖黃色的MA5線在「黃金交叉」標記處向上穿越藍色的MA10線,右圖則在「死亡交叉」標記處向下跌破。兩張圖交叉之後都出現兩次量能標示(「交叉後帶量攻擊/下殺」「延續性帶量上攻/下跌」),量能連續放大的節奏完全相同,只是方向相反——這正是「確認型」交叉訊號該有的樣子。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例八隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例八隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 為什麼「確認型」的均線交叉會比單純的交叉訊號更可靠?</div>
     <div class="quiz-options">
@@ -1326,7 +1326,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1339,12 +1339,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗻 案例九</div>
+  <div class="chapter-badge">案例九</div>
   <h1>M頭與W底反轉型態<br>雙重頂與雙重底對照</h1>
   <p class="desc">M頭(雙重頂)與W底(雙重底)是最經典的反轉型態,兩者的判斷邏輯完全對稱:都需要兩個高度相近的高點(或低點),中間夾著一條「頸線」,且第二次量能明顯小於第一次,最後價格確實突破或跌破頸線,型態才算真正成立。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例·合併對照</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">新案例·合併對照</div>
   </div>
 </div>
 
@@ -1444,13 +1444,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>左圖「頭①」「頭②」兩個高點高度相近,右圖「底①」「底②」兩個低點高度相近,中間的灰色虛線都是頸線。兩張圖的VOL量能圖都呈現「第一次量大→第二次量縮小→跌破/突破頸線放量」的三段式節奏,把這兩張圖上下對照著看,能更清楚體會「頭部」與「底部」在鏡像邏輯上的一致性。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例九隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例九隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. M頭與W底在判斷是否成立時,共同的關鍵條件是什麼?</div>
     <div class="quiz-options">
@@ -1470,7 +1470,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1483,12 +1483,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚡ 案例十</div>
+  <div class="chapter-badge">案例十</div>
   <h1>V轉與倒V轉<br>急速反轉走勢對照</h1>
   <p class="desc">V轉(V型反轉)與倒V轉是「急速反轉」的代表:不像案例二(底部反轉)或案例一(噴出後拉回)那樣需要多天醞釀,V轉與倒V轉往往在一兩天內就急速改變方向,轉折點通常伴隨當天的爆量,是一種節奏更快、更容易讓人措手不及的走勢型態。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例·合併對照</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">新案例·合併對照</div>
   </div>
 </div>
 
@@ -1584,13 +1584,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>兩張圖的轉折點都標示在圖上(「V型急速反轉」「倒V型急速反轉」),對照下方VOL量能圖會發現,轉折當下都出現「恐慌性爆量」或「衝高爆量出貨」的異常高柱,這就是急速反轉最典型的量能特徵——反轉不是慢慢醞釀出來的,而是在轉折的那一兩天就用巨量表態。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例十隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例十隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. V轉與倒V轉這類「急速反轉」,和案例二(底部反轉)最主要的差異是什麼?</div>
     <div class="quiz-options">
@@ -1610,7 +1610,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1623,12 +1623,12 @@ return `
 function renderCh11(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕳️ 案例十一</div>
+  <div class="chapter-badge">案例十一</div>
   <h1>跳空缺口與回補<br>向上與向下跳空對照</h1>
   <p class="desc">跳空缺口是指今天的價格區間和昨天的價格區間之間出現一段「沒有成交」的空隙,常發生在重大消息公布或市場情緒劇烈變化時。如果缺口出現後遲遲沒有被填補(回補),通常代表這是一個「趨勢缺口」,顯示原方向的力道相當強勁。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>新案例·合併對照</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">新案例·合併對照</div>
   </div>
 </div>
 
@@ -1720,13 +1720,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">🔍 圖表重點解讀</div>
+    <div class="box-title">圖表重點解讀</div>
     <p>兩張圖中間都用色塊標出「跳空」當天與前一天之間的價格空隙——左圖是「向上跳空」,色塊上方沒有任何K棒經過,顯示缺口完全沒有被回補,股價持續墊高;右圖「向下跳空」則是色塊下方沒有K棒經過,股價持續破底。兩張圖跳空當天的VOL量能都放出「跳空當天爆量」,呼應「量夠大才是真缺口」的判斷原則。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 案例小測驗</span><span class="quiz-title">案例十一隨堂測驗</span></div>
+  <div class="quiz-header"><span class="quiz-badge">案例小測驗</span><span class="quiz-title">案例十一隨堂測驗</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q. 判斷一個跳空缺口是否為「趨勢缺口」,最重要的觀察重點是什麼?</div>
     <div class="quiz-options">
@@ -1746,7 +1746,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1759,12 +1759,12 @@ return `
 function renderCh12(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 案例十二</div>
+  <div class="chapter-badge">案例十二</div>
   <h1>總複習與案例分類表<br>11個章節一次盤點</h1>
   <p class="desc">恭喜你走完整套案例庫!這一章用一張分類表把所有案例重新整理,並提供一份總複習測驗,檢查你是否能分辨相似情境之間的關鍵差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1794,7 +1794,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用建議</div>
+    <div class="box-title">使用建議</div>
     <p>之後看盤時,若發現當下走勢跟某個分類「感覺很像」,可以回到對應的案例章節重新對照五步驟拆解,會比單純憑印象判斷更扎實。同類型的章節(七、八、九、十、十一)都是左右對照圖,建議兩張一起看,體會「同樣的起手式、相反的結果」這件事有多常發生。</p>
   </div>
 </div>
@@ -1802,7 +1802,7 @@ return `
 <div class="section">
   <div class="section-title">全案例庫總複習測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">案例庫總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">案例庫總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 案例一(噴出後拉回)與案例五(健康拉回不破支撐)最主要的差異是什麼?</div>
       <div class="quiz-options">
@@ -1876,17 +1876,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性技術分析知識教育之用,所有案例圖表皆為合成教學示意圖,用來呈現典型走勢邏輯,不代表任何真實個股或商品的實際數據,不構成投資建議,亦不保證任何報酬。技術分析有其局限性,過去走勢不代表未來表現,所有投資均有虧損本金的可能。做出實際投資決策前,請自行審慎評估並留意風險,必要時可諮詢合格的理財顧問或金融機構。
+ 免責聲明：本課程內容僅為一般性技術分析知識教育之用,所有案例圖表皆為合成教學示意圖,用來呈現典型走勢邏輯,不代表任何真實個股或商品的實際數據,不構成投資建議,亦不保證任何報酬。技術分析有其局限性,過去走勢不代表未來表現,所有投資均有虧損本金的可能。做出實際投資決策前,請自行審慎評估並留意風險,必要時可諮詢合格的理財顧問或金融機構。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(11)">← 案例十一</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

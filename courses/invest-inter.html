@@ -223,7 +223,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🌳 投資中級課程</div>
+    <div class="sidebar-logo">投資中級課程</div>
     <div class="sidebar-title">投資中級課程<br>學會分析：財報、估值、總經與技術面</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -252,17 +252,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'從初級到中級，你要補上的分析能力', icon:'🗺️', time:'6 分鐘', level:'中級', content: renderCh0 },
-  { id:1, title:'讀懂財報', subtitle:'三大報表與關鍵財務指標', icon:'📑', time:'25 分鐘', level:'中級', content: renderCh1 },
-  { id:2, title:'估值方法', subtitle:'PE、PB、PEG、殖利率、DCF概念', icon:'🧮', time:'22 分鐘', level:'中級', content: renderCh2 },
-  { id:3, title:'總體經濟與市場週期', subtitle:'升降息、通膨、景氣循環', icon:'🌐', time:'20 分鐘', level:'中級', content: renderCh3 },
-  { id:4, title:'產業與競爭優勢分析', subtitle:'護城河、產業生命週期', icon:'🏰', time:'18 分鐘', level:'中級', content: renderCh4 },
-  { id:5, title:'技術分析進階I', subtitle:'均線、成交量、支撐與壓力', icon:'📉', time:'20 分鐘', level:'中級', content: renderCh5 },
-  { id:6, title:'技術分析進階II', subtitle:'型態學基礎：頭肩頂、雙頂雙底、三角收斂', icon:'📐', time:'20 分鐘', level:'中級', content: renderCh6 },
-  { id:7, title:'進階資產配置', subtitle:'因子投資、產業輪動、匯率風險', icon:'🧩', time:'18 分鐘', level:'中級', content: renderCh7 },
-  { id:8, title:'稅務與交易成本優化', subtitle:'複委託 vs 海外券商比較', icon:'💵', time:'16 分鐘', level:'中級', content: renderCh8 },
-  { id:9, title:'行為財務學進階', subtitle:'錨定效應、近因偏誤、敘事謬誤', icon:'🧠', time:'16 分鐘', level:'中級', content: renderCh9 },
-  { id:10, title:'建立你的中級投資組合', subtitle:'案例演練與總複習', icon:'🏗️', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'從初級到中級，你要補上的分析能力', icon:'', time:'6 分鐘', level:'中級', content: renderCh0 },
+  { id:1, title:'讀懂財報', subtitle:'三大報表與關鍵財務指標', icon:'', time:'25 分鐘', level:'中級', content: renderCh1 },
+  { id:2, title:'估值方法', subtitle:'PE、PB、PEG、殖利率、DCF概念', icon:'', time:'22 分鐘', level:'中級', content: renderCh2 },
+  { id:3, title:'總體經濟與市場週期', subtitle:'升降息、通膨、景氣循環', icon:'', time:'20 分鐘', level:'中級', content: renderCh3 },
+  { id:4, title:'產業與競爭優勢分析', subtitle:'護城河、產業生命週期', icon:'', time:'18 分鐘', level:'中級', content: renderCh4 },
+  { id:5, title:'技術分析進階I', subtitle:'均線、成交量、支撐與壓力', icon:'', time:'20 分鐘', level:'中級', content: renderCh5 },
+  { id:6, title:'技術分析進階II', subtitle:'型態學基礎：頭肩頂、雙頂雙底、三角收斂', icon:'', time:'20 分鐘', level:'中級', content: renderCh6 },
+  { id:7, title:'進階資產配置', subtitle:'因子投資、產業輪動、匯率風險', icon:'', time:'18 分鐘', level:'中級', content: renderCh7 },
+  { id:8, title:'稅務與交易成本優化', subtitle:'複委託 vs 海外券商比較', icon:'', time:'16 分鐘', level:'中級', content: renderCh8 },
+  { id:9, title:'行為財務學進階', subtitle:'錨定效應、近因偏誤、敘事謬誤', icon:'', time:'16 分鐘', level:'中級', content: renderCh9 },
+  { id:10, title:'建立你的中級投資組合', subtitle:'案例演練與總複習', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -338,7 +338,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -352,17 +352,17 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>投資中級課程<br>學會分析：財報、估值、總經與技術面</h1>
   <p class="desc">初級課程教你把觀念變成習慣、看得懂工具與圖表；中級課程要帶你更進一步：學會自己分析一家公司的體質、判斷價格貴不貴、理解總體經濟如何牽動市場，並第一次深入學習技術分析的實際判讀方法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已完成初級課程、有實際投資經驗6個月以上者</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合已完成初級課程、有實際投資經驗6個月以上者</div>
   </div>
 </div>
 
-<div class="prereq">📌 <div><b>建議先修：</b>本課程假設你已完成「投資初級課程」，熟悉ETF與債券的分類細節、懶人組合的建立方式、對帳單與績效計算、財報趨勢初步判讀，以及K線與圖表的基礎閱讀。若尚未熟悉，建議先完成初級課程再開始本課程。</div></div>
+<div class="prereq"><div><b>建議先修：</b>本課程假設你已完成「投資初級課程」，熟悉ETF與債券的分類細節、懶人組合的建立方式、對帳單與績效計算、財報趨勢初步判讀，以及K線與圖表的基礎閱讀。若尚未熟悉，建議先完成初級課程再開始本課程。</div></div>
 
 <div class="section">
   <div class="section-title">你將學到什麼</div>
@@ -380,35 +380,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">📑 基本面分析能力（第1-2章）</div>
+        <div class="step-title">基本面分析能力（第1-2章）</div>
         <div class="step-desc">學會閱讀三大財務報表、掌握關鍵財務比率，並認識本益比、股價淨值比、現金流折現等估值方法。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🌐 總經與產業視野（第3-4章）</div>
+        <div class="step-title">總經與產業視野（第3-4章）</div>
         <div class="step-desc">理解升降息、通膨、景氣循環如何牽動不同資產，並學習用護城河概念判斷一家公司的競爭優勢是否持久。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">📐 技術分析深化（第5-6章）</div>
+        <div class="step-title">技術分析深化（第5-6章）</div>
         <div class="step-desc">這是本課程份量最重的部分：從均線、成交量、支撐壓力，到頭肩頂、雙頂雙底、三角收斂等經典型態，建立完整的圖表判讀能力。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🧩 配置、成本與心理（第7-9章）</div>
+        <div class="step-title">配置、成本與心理（第7-9章）</div>
         <div class="step-desc">學習因子投資、跨國配置與匯率風險，比較不同投資管道的稅務成本，並認識更細緻的行為財務偏誤。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🏗️ 整合與行動（第10章）</div>
+        <div class="step-title">整合與行動（第10章）</div>
         <div class="step-desc">透過案例演練，把基本面、總經、技術面整合成一套屬於你自己的中級投資組合。</div>
       </div>
     </div>
@@ -420,16 +420,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：財報與估值（第1-2章）是後面所有章節的基礎判讀能力。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關。</li>
-        <li><span class="check-icon">✅</span>技術分析章節份量較重，建議搭配真實的股價走勢圖練習辨認，而不只是背誦定義。</li>
-        <li><span class="check-icon">✅</span>邊學邊練習：試著找一檔你熟悉的公司，實際套用本課程教的財報、估值與技術面方法分析看看。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：財報與估值（第1-2章）是後面所有章節的基礎判讀能力。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關。</li>
+        <li><span class="check-icon"></span>技術分析章節份量較重，建議搭配真實的股價走勢圖練習辨認，而不只是背誦定義。</li>
+        <li><span class="check-icon"></span>邊學邊練習：試著找一檔你熟悉的公司，實際套用本課程教的財報、估值與技術面方法分析看看。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程屬於一般性理財教育內容，用以強化分析與判讀能力，不構成對任何個別商品或標的的投資建議，也不保證任何報酬。技術分析型態的出現，不保證後續走勢必然如型態所示，任何型態都可能失敗，請勿將技術訊號視為保證獲利的依據。</p>
   </div>
 </div>
@@ -447,12 +447,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📑 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>讀懂財報<br>三大報表與關鍵財務指標</h1>
   <p class="desc">初級課程教你看營收與獲利的趨勢圖，這一章正式進入財報分析：認識三大報表的功能，以及幾個最常用來判斷公司體質的關鍵比率。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -460,23 +460,23 @@ return `
   <div class="section-title">三大財務報表</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">損益表</div>
       <div class="card-body">呈現公司在一段期間內的營收、成本、費用與最終獲利（淨利）。回答的問題是：「這家公司這段時間有沒有賺錢、賺多少？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏦</div>
+      
       <div class="card-title">資產負債表</div>
       <div class="card-body">呈現某一時間點公司擁有的資產、欠的負債，以及股東權益。回答的問題是：「這家公司現在的財務體質健不健康？」</div>
     </div>
     <div class="card">
-      <div class="card-icon">💧</div>
+      
       <div class="card-title">現金流量表</div>
       <div class="card-body">呈現現金實際流入流出的狀況，分為營業、投資、籌資三大活動。回答的問題是：「公司帳上的獲利，有沒有真正變成現金？」</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 為什麼現金流量表特別重要</div>
+    <div class="box-title">為什麼現金流量表特別重要</div>
     <p>損益表上的「淨利」是會計上的數字，可能包含尚未收到現金的應收帳款。一家公司若長期「有獲利、卻沒有對應的現金流入」，可能是財報品質的警訊，值得進一步留意。</p>
   </div>
 </div>
@@ -512,7 +512,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 解讀示範</div>
+    <div class="box-title">解讀示範</div>
     <p>公司A呈現的是「穩健、可預期」的體質特徵；公司B則出現「毛利率下滑、獲利與現金流背離」等需要進一步追查的警訊，即使短期EPS數字亮眼，也不代表體質健全。這說明了為什麼看單一年度數字容易被誤導，需要拉長期間、交叉比對多項指標。</p>
   </div>
 </div>
@@ -545,7 +545,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📑 第一章測驗</span><span class="quiz-title">財報分析觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">財報分析觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 現金流量表主要用來回答什麼問題？</div>
     <div class="quiz-options">
@@ -565,7 +565,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -581,12 +581,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧮 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>估值方法<br>PE、PB、PEG、殖利率、DCF概念</h1>
   <p class="desc">同樣一家公司，股價100元可能很貴，也可能很便宜，關鍵在於「相對於獲利與資產，這個價格合不合理」。這一章介紹幾種最常用的估值方法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -605,7 +605,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤用</div>
+    <div class="box-title">常見誤用</div>
     <p>「本益比低＝便宜」是常見的誤解。本益比低也可能反映市場認為該公司未來成長性差、產業前景不佳，或存在特定風險，需要搭配產業狀況、成長性、財務體質一併判斷，而非單看一個數字。</p>
   </div>
 </div>
@@ -613,7 +613,7 @@ return `
 <div class="section">
   <div class="section-title">現金流折現法（DCF）的基本概念</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心邏輯</div>
+    <div class="box-title">核心邏輯</div>
     <p>DCF的概念是：一家公司的合理價值，等於它「未來能創造的所有現金流」，換算回「現在的價值」之後的總和。由於未來的錢不如現在的錢值錢（有時間成本與不確定性），需要用一個折現率把未來現金流「打折」回現在。</p>
   </div>
   <div class="formula">簡化概念：公司價值 ≈ 未來各年現金流 ÷ (1+折現率)^年數 之總和</div>
@@ -626,24 +626,24 @@ return `
   <div class="section-title">相對估值 vs 絕對估值</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔀</div>
+      
       <div class="card-title">相對估值法</div>
       <div class="card-body">如本益比、股價淨值比，是把一家公司拿來跟「同產業其他公司」或「自己的歷史區間」比較，判斷相對貴賤。優點是直覺、容易取得資料；缺點是若整個產業都被高估，相對估值也會失真。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">絕對估值法</div>
       <div class="card-body">如DCF，試圖直接算出公司的「內在價值」，不依賴其他公司的定價。優點是理論上更嚴謹；缺點是高度依賴假設，主觀性也不低。</div>
     </div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實務建議</div>
+    <div class="box-title">實務建議</div>
     <p>中級投資人可以先從相對估值（PE、PB、殖利率）搭配同業與歷史區間比較入手，作為初步篩選工具；若想更深入評估個別標的，再逐步學習DCF等絕對估值方法的細節與敏感度分析。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧮 第二章測驗</span><span class="quiz-title">估值方法觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">估值方法觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「本益比較低」代表什麼？</div>
     <div class="quiz-options">
@@ -663,7 +663,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -679,12 +679,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌐 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>總體經濟與市場週期<br>升降息、通膨、景氣循環如何影響資產</h1>
   <p class="desc">個別公司體質再好，也很難完全不受大環境影響。這一章帶你認識幾個最重要的總體經濟變數，以及它們如何牽動不同資產的表現。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -700,7 +700,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼債券價格與利率呈反向關係</div>
+    <div class="box-title">為什麼債券價格與利率呈反向關係</div>
     <p>假設你持有一張配息3%的舊債券，當市場新發行的債券利率升高到5%，你手上舊債券的相對吸引力下降，若要在市場上賣出，價格通常需要打折，才能讓買方獲得與新債券相當的報酬率，這就是利率上升時債券價格下跌的基本邏輯。</p>
   </div>
 </div>
@@ -709,12 +709,12 @@ return `
   <div class="section-title">通膨對投資的影響</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">溫和通膨</div>
       <div class="card-body">通常伴隨經濟成長，企業營收與獲利有機會隨物價上漲，對股票市場不一定是壞事，但仍需留意央行是否因此升息。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔥</div>
+      
       <div class="card-title">高通膨／通膨失控</div>
       <div class="card-body">侵蝕消費者購買力，央行往往被迫大幅升息以抑制通膨，可能同時對股票與債券估值造成壓力，是相對不利投資市場的環境。</div>
     </div>
@@ -754,13 +754,13 @@ return `
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>景氣循環的階段劃分是簡化模型，實務上各階段的長度與特徵並不固定，也難以精準預測轉折點。與其嘗試「精準抓對每個階段進出場」，更務實的做法是透過長期資產配置與分散，降低對單一總經預測的依賴。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌐 第三章測驗</span><span class="quiz-title">總體經濟觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">總體經濟觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 當央行升息時，既有的低利率舊債券價格通常會如何變化？</div>
     <div class="quiz-options">
@@ -780,7 +780,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -796,12 +796,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏰 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>產業與競爭優勢分析<br>護城河、產業生命週期</h1>
   <p class="desc">財報告訴你「公司現在的獲利如何」，但「護城河」告訴你「這個獲利能力能撐多久」。這一章帶你認識判斷企業競爭優勢的基本框架。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -809,33 +809,33 @@ return `
   <div class="section-title">護城河的常見類型</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔀</div>
+      
       <div class="card-title">轉換成本</div>
       <div class="card-body">客戶要換用競爭對手的產品或服務，需要付出時間、金錢或學習成本，例如企業導入的核心軟體系統、銀行帳戶。轉換成本越高，客戶黏著度通常越高。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌐</div>
+      
       <div class="card-title">網路效應</div>
       <div class="card-body">使用者越多，產品或平台對每個使用者的價值越高，形成正向循環，常見於社群平台、電商平台等雙邊或多邊市場。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏭</div>
+      
       <div class="card-title">規模經濟</div>
       <div class="card-body">生產或營運規模越大，平均成本越低，形成成本優勢，讓後進者難以用相同價格競爭，常見於製造業、零售通路。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🛡️</div>
+      
       <div class="card-title">無形資產</div>
       <div class="card-body">包含專利、品牌、特許執照等，能在法律或消費者心智上形成競爭壁壘，讓公司維持較高的定價能力。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⚙️</div>
+      
       <div class="card-title">高效率生產者</div>
       <div class="card-body">透過技術或流程優勢，能以低於同業的成本提供相同品質的產品，即使產業整體毛利率不高，仍能維持相對優勢。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 判斷護城河的實務提問</div>
+    <div class="box-title">判斷護城河的實務提問</div>
     <p>可以問自己：「如果我有100億資金與最優秀的團隊，能不能在5年內複製出一個能威脅這家公司的競爭對手？」如果答案是很難，代表這家公司可能具備某種護城河；如果答案是相對容易，護城河可能較薄弱。</p>
   </div>
 </div>
@@ -854,13 +854,13 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>處於成長期的產業不代表個股一定值得投資，仍需搭配估值（第二章）判斷市場是否已經把樂觀預期反映在股價中；成熟期產業也不代表沒有投資價值，穩定的現金流與股利同樣具有吸引力。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏰 第四章測驗</span><span class="quiz-title">產業與護城河觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">產業與護城河觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「網路效應」作為護城河的核心邏輯是？</div>
     <div class="quiz-options">
@@ -880,7 +880,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -896,17 +896,17 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📉 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>技術分析進階I<br>均線、成交量、支撐與壓力</h1>
   <p class="desc">初級課程只教你認識K線長相，這一章正式開始技術分析的實務判讀：均線的應用、量價關係，以及支撐壓力的概念。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
 <div class="box box-warning" style="margin-bottom:24px;">
-  <div class="box-title">⚠️ 使用技術分析前的心理建設</div>
+  <div class="box-title">使用技術分析前的心理建設</div>
   <p>技術分析反映的是「過去」的價格與成交量型態，並不能保證「未來」會重複相同的走勢。它比較適合作為進出場時機的「輔助參考」，並建議與第一至四章的基本面分析搭配使用，而非單獨作為交易依據。</p>
 </div>
 
@@ -914,12 +914,12 @@ return `
   <div class="section-title">移動平均線（均線）</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">均線的意義</div>
       <div class="card-body">將過去N天（例如20天、60天）的收盤價取平均，連成一條線，用來平滑短期波動、觀察中長期趨勢方向。常見有月線（約20日）、季線（約60日）、年線（約240日）。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔀</div>
+      
       <div class="card-title">黃金交叉／死亡交叉</div>
       <div class="card-body">短期均線由下往上穿越長期均線，稱為「黃金交叉」，常被視為偏多訊號；反之短期均線由上往下穿越長期均線，稱為「死亡交叉」，常被視為偏空訊號。惟這類訊號常有落後性，且並非每次都準確。</div>
     </div>
@@ -962,7 +962,7 @@ return `
   <p style="color:var(--text-muted);font-size:12.5px;">（示意圖：橘線為短期均線，藍線為長期均線，綠點標示黃金交叉發生位置。此為說明概念用的示意走勢，非真實個股數據。）</p>
 
   <div class="box box-info">
-    <div class="box-title">💡 均線排列的觀察</div>
+    <div class="box-title">均線排列的觀察</div>
     <p>當短、中、長期均線由上而下依序排列（如月線在季線之上、季線在年線之上）並同步向上發散，常被稱為「多頭排列」，代表不同時間週期的買方力道一致偏多；反之則稱為「空頭排列」。這只是觀察趨勢一致性的參考方式，不是絕對的買賣訊號。</p>
   </div>
 </div>
@@ -970,7 +970,7 @@ return `
 <div class="section">
   <div class="section-title">成交量：價格背後的力道</div>
   <div class="box box-info">
-    <div class="box-title">💡 量價關係的基本邏輯</div>
+    <div class="box-title">量價關係的基本邏輯</div>
     <p>價格上漲時若伴隨成交量放大，通常被視為趨勢較有支撐；若價格上漲但成交量萎縮，可能代表買盤力道不足，趨勢延續性存疑。同樣地，下跌時的成交量變化，也可用類似邏輯輔助判斷。</p>
   </div>
 
@@ -1029,12 +1029,12 @@ return `
   <div class="section-title">支撐與壓力</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🧱</div>
+      
       <div class="card-title">支撐（Support）</div>
       <div class="card-body">股價下跌到某個價位附近時，買盤傾向增加、使下跌力道減緩甚至反彈，這個價位常是過去的重要低點或大量成交區間。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚧</div>
+      
       <div class="card-title">壓力（Resistance）</div>
       <div class="card-body">股價上漲到某個價位附近時，賣壓傾向增加、使上漲力道趨緩甚至回落，這個價位常是過去的重要高點。</div>
     </div>
@@ -1057,13 +1057,13 @@ return `
   <p style="color:var(--text-muted);font-size:12.5px;">（示意圖：股價在同一個高點區間多次受阻回落（紅點＝壓力），在同一個低點區間多次獲得支撐反彈（綠點＝支撐），形成一個區間震盪的走勢。此為說明概念用的示意走勢，非真實個股數據。）</p>
 
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>支撐與壓力並非牢不可破的價位，一旦被有效突破（通常需搭配成交量放大確認），原本的支撐可能轉為新的壓力，原本的壓力也可能轉為新的支撐，這種現象稱為「角色互換」。不要把支撐壓力視為絕對不會被跌破或突破的價格關卡。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📉 第五章測驗</span><span class="quiz-title">均線與量價關係檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">均線與量價關係檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「多頭排列」通常指的是什麼情況？</div>
     <div class="quiz-options">
@@ -1083,7 +1083,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1099,12 +1099,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📐 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>技術分析進階II<br>型態學基礎：頭肩頂、雙頂雙底、三角收斂</h1>
   <p class="desc">延續上一章的均線與量價關係，這一章介紹幾個經典的價格型態，這些型態是無數投資人長期觀察歸納出的價格行為模式，但同樣不保證每次都準確。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -1122,12 +1122,12 @@ return `
   </div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📉</div>
+      
       <div class="card-title">頭肩頂（Head and Shoulders Top）</div>
       <div class="card-body">出現在上漲趨勢末端，由左肩、頭部（最高點）、右肩三個高點組成，連接兩個低點的線稱為「頸線」。當股價向下跌破頸線（通常伴隨成交量放大），常被視為趨勢可能由多轉空的訊號。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">頭肩底（Head and Shoulders Bottom）</div>
       <div class="card-body">頭肩頂的鏡像型態，出現在下跌趨勢末端，由左肩、頭部（最低點）、右肩三個低點組成。當股價向上突破頸線，常被視為趨勢可能由空轉多的訊號。</div>
     </div>
@@ -1175,15 +1175,15 @@ return `
 <div class="section">
   <div class="section-title">使用型態學的重要提醒</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>型態需要成交量配合確認，單純的價格形狀相似度不足以作為判斷依據。</li>
-    <li><span class="check-icon">✅</span>同一段走勢圖，不同人可能畫出不同的型態解讀，帶有一定主觀性，不是精確科學。</li>
-    <li><span class="check-icon">✅</span>型態失敗（跌破頸線後又拉回、突破後又回落）是常見情況，應搭配停損原則使用，而非盲目堅信型態一定成立。</li>
-    <li><span class="check-icon">✅</span>型態學適合作為「輔助判斷」，建議搭配第一至四章的基本面分析交叉驗證。</li>
+    <li><span class="check-icon"></span>型態需要成交量配合確認，單純的價格形狀相似度不足以作為判斷依據。</li>
+    <li><span class="check-icon"></span>同一段走勢圖，不同人可能畫出不同的型態解讀，帶有一定主觀性，不是精確科學。</li>
+    <li><span class="check-icon"></span>型態失敗（跌破頸線後又拉回、突破後又回落）是常見情況，應搭配停損原則使用，而非盲目堅信型態一定成立。</li>
+    <li><span class="check-icon"></span>型態學適合作為「輔助判斷」，建議搭配第一至四章的基本面分析交叉驗證。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📐 第六章測驗</span><span class="quiz-title">型態學基礎檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">型態學基礎檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 頭肩頂型態中，「頸線」被有效跌破時，常被視為什麼訊號？</div>
     <div class="quiz-options">
@@ -1203,7 +1203,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1219,12 +1219,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧩 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>進階資產配置<br>因子投資、產業輪動、匯率風險</h1>
   <p class="desc">初級課程介紹了懶人組合的建立方式，這一章帶你認識更細緻的配置工具，幫助你打造更貼近自己需求的投資組合。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -1244,7 +1244,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 提醒</div>
+    <div class="box-title">提醒</div>
     <p>不同因子在不同市場環境下表現不一，並非某個因子永遠優於大盤。以上ETF範例僅供對照分類概念之用，並非投資建議，因子投資通常作為核心市值型部位之外的補充，而非全面取代。</p>
   </div>
 </div>
@@ -1260,24 +1260,24 @@ return `
   <div class="section-title">跨國配置與匯率風險</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🌍</div>
+      
       <div class="card-title">為什麼要跨國配置</div>
       <div class="card-body">單一國家市場可能面臨特定的政治、產業或人口結構風險，跨國配置有助分散這類集中風險，並參與其他市場的成長機會。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💱</div>
+      
       <div class="card-title">匯率風險</div>
       <div class="card-body">投資海外資產時，最終換算回台幣的報酬會受匯率波動影響。即使海外資產本身上漲，若當地貨幣兌台幣貶值，實際換算報酬可能被侵蝕，反之亦然。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 因應匯率風險的常見做法</div>
+    <div class="box-title">因應匯率風險的常見做法</div>
     <p>常見做法包括：選擇「有匯率避險」的基金或ETF（會產生額外避險成本）、將跨國配置視為長期部位以平滑短期匯率波動，或單純接受匯率波動為跨國配置必然的一部分。沒有絕對正確的做法，取決於你的投資目標與對匯率波動的承受度。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧩 第七章測驗</span><span class="quiz-title">進階資產配置觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">進階資產配置觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於因子投資，下列敘述何者正確？</div>
     <div class="quiz-options">
@@ -1297,7 +1297,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1313,12 +1313,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💵 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>稅務與交易成本優化<br>複委託、海外券商、稅負比較</h1>
   <p class="desc">同樣的報酬率，扣掉不同的成本與稅負後，最終落袋的金額可能差異不小。這一章帶你認識常見的投資管道成本結構。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -1335,7 +1335,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 選擇原則</div>
+    <div class="box-title">選擇原則</div>
     <p>沒有絕對最好的管道，需綜合考量：投資金額大小（金額小可能海外券商手續費優勢不明顯）、操作複雜度接受度、稅務申報的方便性，以及是否需要中文客服等因素，選擇最符合自己需求的方式。</p>
   </div>
 </div>
@@ -1344,23 +1344,23 @@ return `
   <div class="section-title">常見的投資相關稅負概念</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🏷️</div>
+      
       <div class="card-title">證券交易稅</div>
       <div class="card-body">賣出台股時，依成交金額課徵的固定比例稅金，屬於交易成本的一部分，買進時通常不課徵。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💹</div>
+      
       <div class="card-title">股利所得稅</div>
       <div class="card-body">領取現金股利需計入所得課稅，實務上有不同課稅方式可選擇（如合併計稅或分離計稅），適用方式會依個人整體所得狀況而有差異。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌎</div>
+      
       <div class="card-title">海外所得相關規定</div>
       <div class="card-body">投資海外市場產生的資本利得與股利，可能涉及海外所得或最低稅負制的申報規定，實際適用規則會因個人狀況與居住地稅制而不同。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 重要提醒</div>
+    <div class="box-title">重要提醒</div>
     <p>稅務規定經常修改，且會因個人綜合所得狀況、居住地稅制而有很大差異，本課程僅提供概念性介紹，不構成稅務建議。實際申報前，建議查詢最新法規或諮詢會計師／稅務顧問，以你的實際情況為準。</p>
   </div>
 </div>
@@ -1368,15 +1368,15 @@ return `
 <div class="section">
   <div class="section-title">降低交易成本的實用做法</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>減少不必要的頻繁交易，降低手續費與稅負的累積侵蝕。</li>
-    <li><span class="check-icon">✅</span>比較不同券商的手續費率與優惠方案，尤其是長期會頻繁交易的部位。</li>
-    <li><span class="check-icon">✅</span>留意基金或ETF的「內扣總開銷比率（如經理費、保管費）」，長期複利下差異可能很可觀。</li>
-    <li><span class="check-icon">✅</span>將稅務與成本納入整體報酬評估，而非只看名目報酬率。</li>
+    <li><span class="check-icon"></span>減少不必要的頻繁交易，降低手續費與稅負的累積侵蝕。</li>
+    <li><span class="check-icon"></span>比較不同券商的手續費率與優惠方案，尤其是長期會頻繁交易的部位。</li>
+    <li><span class="check-icon"></span>留意基金或ETF的「內扣總開銷比率（如經理費、保管費）」，長期複利下差異可能很可觀。</li>
+    <li><span class="check-icon"></span>將稅務與成本納入整體報酬評估，而非只看名目報酬率。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💵 第八章測驗</span><span class="quiz-title">稅務與成本觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">稅務與成本觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於選擇海外投資管道，下列敘述何者較為合理？</div>
     <div class="quiz-options">
@@ -1396,7 +1396,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1412,12 +1412,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>行為財務學進階<br>錨定效應、近因偏誤、敘事謬誤</h1>
   <p class="desc">初級課程介紹了大跌時的應對原則，這一章帶你認識更細緻的行為偏誤，並學習如何建立一套系統化的紀律機制來對抗它們。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>中級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">中級</div>
   </div>
 </div>
 
@@ -1487,7 +1487,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第九章測驗</span><span class="quiz-title">行為財務學進階檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">行為財務學進階檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「錨定效應」在投資上常見的表現是什麼？</div>
     <div class="quiz-options">
@@ -1507,7 +1507,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1523,12 +1523,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏗️ 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>建立你的中級投資組合<br>案例演練與總複習</h1>
   <p class="desc">恭喜你完成整套中級課程！這一章透過一個簡化案例演練，帶你把基本面、總經、技術面整合起來，並用總複習測驗確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1572,7 +1572,7 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 提醒</div>
+    <div class="box-title">提醒</div>
     <p>以上流程是一個簡化的思考架構範例，實務上每個人可依自己的偏好與能力調整步驟的深度與順序，重點是建立一套「自己會重複使用」的一致流程，而非每次都用不同標準做決策。</p>
   </div>
 </div>
@@ -1580,21 +1580,21 @@ return `
 <div class="section">
   <div class="section-title">中級投資人行動檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我能看懂三大財務報表的基本結構，並找出關鍵財務比率。</li>
-    <li><span class="check-icon">✅</span>我知道至少兩種以上的估值方法，並理解其侷限。</li>
-    <li><span class="check-icon">✅</span>我了解升降息、通膨對股票與債券的一般影響方向。</li>
-    <li><span class="check-icon">✅</span>我能判斷一家公司的護城河類型，以及所屬產業的生命週期階段。</li>
-    <li><span class="check-icon">✅</span>我能看懂均線排列、量價關係，並辨認基本的反轉與整理型態。</li>
-    <li><span class="check-icon">✅</span>我的投資組合已考慮因子、產業、跨國配置等更細緻的分散面向。</li>
-    <li><span class="check-icon">✅</span>我已比較過不同投資管道的成本與稅務結構，選擇適合自己的方式。</li>
-    <li><span class="check-icon">✅</span>我已建立自己的投資規則、檢查清單與決策日誌習慣。</li>
+    <li><span class="check-icon"></span>我能看懂三大財務報表的基本結構，並找出關鍵財務比率。</li>
+    <li><span class="check-icon"></span>我知道至少兩種以上的估值方法，並理解其侷限。</li>
+    <li><span class="check-icon"></span>我了解升降息、通膨對股票與債券的一般影響方向。</li>
+    <li><span class="check-icon"></span>我能判斷一家公司的護城河類型，以及所屬產業的生命週期階段。</li>
+    <li><span class="check-icon"></span>我能看懂均線排列、量價關係，並辨認基本的反轉與整理型態。</li>
+    <li><span class="check-icon"></span>我的投資組合已考慮因子、產業、跨國配置等更細緻的分散面向。</li>
+    <li><span class="check-icon"></span>我已比較過不同投資管道的成本與稅務結構，選擇適合自己的方式。</li>
+    <li><span class="check-icon"></span>我已建立自己的投資規則、檢查清單與決策日誌習慣。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">投資中級課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">投資中級課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 財報分析中，若淨利持續成長但營業活動現金流長期落後，代表什麼？</div>
       <div class="quiz-options">
@@ -1641,17 +1641,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性理財教育之用，旨在強化財報判讀、估值、總體經濟、產業分析與技術面判讀等分析能力，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬。文中出現的個股、ETF代碼僅作為分類概念的範例說明，不代表推薦買賣。技術分析型態的出現不保證後續走勢必然如型態所示，任何型態都可能失敗。過去績效不代表未來表現，稅務與法規規定可能隨時異動，實際規劃請以主管機關最新公告及專業顧問意見為準。
+ 免責聲明：本課程內容僅為一般性理財教育之用，旨在強化財報判讀、估值、總體經濟、產業分析與技術面判讀等分析能力，不構成對任何個別商品、標的或交易策略的投資建議，亦不保證任何報酬。文中出現的個股、ETF代碼僅作為分類概念的範例說明，不代表推薦買賣。技術分析型態的出現不保證後續走勢必然如型態所示，任何型態都可能失敗。過去績效不代表未來表現，稅務與法規規定可能隨時異動，實際規劃請以主管機關最新公告及專業顧問意見為準。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

@@ -236,7 +236,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎬 剪輯 SOP</div>
+    <div class="sidebar-logo">剪輯 SOP</div>
     <div class="sidebar-title">影片剪輯<br>從素材到成片的效率流程</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -268,17 +268,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 // DATA
 // ============================================================
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'剪輯流程地圖', icon:'🗺️', time:'8 分鐘', level:'所有程度', content: renderCh0 },
-  { id:1, title:'剪輯前的準備工作', subtitle:'素材整理與命名規範', icon:'🗂️', time:'15 分鐘', level:'入門', content: renderCh1 },
-  { id:2, title:'需求釐清與腳本對齊', subtitle:'先想清楚再動手', icon:'🎯', time:'15 分鐘', level:'入門', content: renderCh2 },
-  { id:3, title:'專案範本與快捷鍵設定', subtitle:'把重複工作系統化', icon:'🧰', time:'15 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'粗剪：先求有', subtitle:'建立骨架版本', icon:'✂️', time:'15 分鐘', level:'基礎', content: renderCh4 },
-  { id:5, title:'精剪：節奏與剪接技巧', subtitle:'把骨架剪出血肉', icon:'🎞️', time:'20 分鐘', level:'基礎', content: renderCh5 },
-  { id:6, title:'聲音設計與混音', subtitle:'觀眾對聲音比畫面敏感', icon:'🔊', time:'15 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'調色：一級與二級', subtitle:'先校正再風格化', icon:'🎨', time:'15 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'字幕與動態圖形', subtitle:'讓內容更好懂也更好看', icon:'💬', time:'15 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'輸出與品管檢查', subtitle:'避免重工的最後防線', icon:'📤', time:'12 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'常見陷阱與風險管理', subtitle:'剪輯師最容易踩的坑', icon:'⚠️', time:'18 分鐘', level:'專家', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'剪輯流程地圖', icon:'', time:'8 分鐘', level:'所有程度', content: renderCh0 },
+  { id:1, title:'剪輯前的準備工作', subtitle:'素材整理與命名規範', icon:'', time:'15 分鐘', level:'入門', content: renderCh1 },
+  { id:2, title:'需求釐清與腳本對齊', subtitle:'先想清楚再動手', icon:'', time:'15 分鐘', level:'入門', content: renderCh2 },
+  { id:3, title:'專案範本與快捷鍵設定', subtitle:'把重複工作系統化', icon:'', time:'15 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'粗剪：先求有', subtitle:'建立骨架版本', icon:'', time:'15 分鐘', level:'基礎', content: renderCh4 },
+  { id:5, title:'精剪：節奏與剪接技巧', subtitle:'把骨架剪出血肉', icon:'', time:'20 分鐘', level:'基礎', content: renderCh5 },
+  { id:6, title:'聲音設計與混音', subtitle:'觀眾對聲音比畫面敏感', icon:'', time:'15 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'調色：一級與二級', subtitle:'先校正再風格化', icon:'', time:'15 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'字幕與動態圖形', subtitle:'讓內容更好懂也更好看', icon:'', time:'15 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'輸出與品管檢查', subtitle:'避免重工的最後防線', icon:'', time:'12 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'常見陷阱與風險管理', subtitle:'剪輯師最容易踩的坑', icon:'', time:'18 分鐘', level:'專家', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -360,7 +360,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -374,13 +374,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>影片剪輯 SOP 完全指南<br>從素材到成片的效率流程</h1>
   <p class="desc">5大流程階段 × 20+ 實用技巧 × 常見陷阱清單 × 互動測驗，帶你建立一套可複製、可交接的剪輯工作流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合各階段剪輯師</div>
+    <div class="meta-item">總學習時間：約 3 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合各階段剪輯師</div>
   </div>
 </div>
 
@@ -400,35 +400,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🗂️ 前置整理（第1-3章）</div>
+        <div class="step-title">前置整理（第1-3章）</div>
         <div class="step-desc">素材命名與資料夾架構、需求釐清與腳本對齊、專案範本與快捷鍵設定，把重複性工作系統化，讓每次開新案都能快速上手。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">✂️ 剪輯執行（第4-5章）</div>
+        <div class="step-title">剪輯執行（第4-5章）</div>
         <div class="step-desc">從粗剪建立骨架版本，到精剪打磨節奏與剪接手法，先求有再求好，避免一開始就陷入細節微調。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🔊🎨 聲音與調色（第6-7章）</div>
+        <div class="step-title">聲音與調色（第6-7章）</div>
         <div class="step-desc">聲音設計與混音、一級與二級調色，這兩項後製工序往往是「業餘感」與「專業感」的分水嶺。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">📤 輸出品管（第8-9章）</div>
+        <div class="step-title">輸出品管（第8-9章）</div>
         <div class="step-desc">字幕與動態圖形製作技巧，以及輸出前必做的品管檢查清單，避免上架後才發現問題。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">⚠️ 風險管理（第10章）</div>
+        <div class="step-title">風險管理（第10章）</div>
         <div class="step-desc">版權授權、備份容錯、硬體效能、溝通管理等六大常見陷阱，任何一項踩雷都可能讓專案翻車。</div>
       </div>
     </div>
@@ -440,16 +440,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：每章環環相扣，建議新手從第1章開始。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊套用：每章結束後立即應用到手邊的剪輯專案。</li>
-        <li><span class="check-icon">✅</span>善用檢查清單：第9、10章的清單可直接印出貼在螢幕旁。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：每章環環相扣，建議新手從第1章開始。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊套用：每章結束後立即應用到手邊的剪輯專案。</li>
+        <li><span class="check-icon"></span>善用檢查清單：第9、10章的清單可直接印出貼在螢幕旁。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給有經驗的剪輯師</div>
+    <div class="box-title">給有經驗的剪輯師</div>
     <p>如果你已有基本流程概念，可以直接跳到第6章（聲音設計）或第10章（常見陷阱），課程支援任意跳章。</p>
   </div>
 </div>
@@ -467,12 +467,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗂️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>剪輯前的準備工作<br>磨刀不誤砍柴工</h1>
   <p class="desc">剪輯效率有八成決定於「開始剪之前」。本章教你建立資料夾架構、命名規範與代理剪輯流程，讓剪輯中不再頻繁中斷找檔案。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -515,7 +515,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見錯誤</div>
+  <div class="box-title">常見錯誤</div>
   <ul>
     <li>檔名使用中文全形空白或特殊符號，容易在跨系統轉檔時出錯</li>
     <li>日期格式不統一（有時 2026/8/4，有時 08-04-26），排序時會亂掉</li>
@@ -523,7 +523,7 @@ return `
   </ul>
 </div>
 <div class="box box-success">
-  <div class="box-title">✅ 建議做法</div>
+  <div class="box-title">建議做法</div>
   <p>命名全部使用半形英數字與底線，日期固定 8 碼格式，版本號從 v1 開始遞增，最終定版另存為 _final。</p>
 </div>
 
@@ -550,7 +550,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🗂️ 第一章測驗</span><span class="quiz-title">準備工作觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">準備工作觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 剪輯效率主要由什麼決定？</div>
     <div class="quiz-options">
@@ -579,7 +579,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -595,12 +595,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>需求釐清與腳本對齊<br>先想清楚再動手</h1>
   <p class="desc">動手剪輯前先確認平台規格、腳本節奏與核心訊息，才能在後續剪輯時果斷取捨，避免剪到一半才發現方向錯誤。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -638,16 +638,16 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 沒有腳本怎麼辦</div>
+  <div class="box-title">沒有腳本怎麼辦</div>
   <p>若素材是先拍再剪、沒有現成腳本，建議先花 10-15 分鐘寫一份「剪輯大綱」：列出每個段落要傳達的一句話重點與大致順序，再開始瀏覽素材，會比邊看邊想快很多。</p>
 </div>
 <div class="box box-warning">
-  <div class="box-title">⚠️ 忽略平台規格的代價</div>
+  <div class="box-title">忽略平台規格的代價</div>
   <p>剪成橫式後才發現要投放 Reels，事後裁切經常造成構圖跑掉、重要畫面被裁掉，等於得重新剪一次。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第二章測驗</span><span class="quiz-title">需求釐清判斷</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">需求釐清判斷</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. Instagram Reels 為什麼幾乎「必須」加字幕？</div>
     <div class="quiz-options">
@@ -667,7 +667,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -683,25 +683,25 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧰 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>專案範本與快捷鍵設定<br>把重複工作系統化</h1>
   <p class="desc">若剪輯工作具有重複性，建立標準專案範本與熟悉快捷鍵，能省下大量重複設定與操作時間。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔧</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">建立可重複使用的專案範本</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">💬</div><div class="card-title">字幕樣式模板</div><div class="card-body">固定字型、大小、描邊與位置，新專案直接套用，不用每次重調。</div></div>
-    <div class="card"><div class="card-icon">🏷️</div><div class="card-title">Logo 動畫 / 片頭片尾</div><div class="card-body">固定的開場與結尾動畫，統一品牌識別，也省去重新製作的時間。</div></div>
-    <div class="card"><div class="card-icon">🎨</div><div class="card-title">調色 LUT / 色彩配置</div><div class="card-body">預先建立好的色彩風格檔，套用後再微調即可，不必從零開始。</div></div>
-    <div class="card"><div class="card-icon">✨</div><div class="card-title">轉場與音樂淡入淡出預設</div><div class="card-body">常用轉場效果與音樂淡入淡出參數存成預設，一鍵套用。</div></div>
+    <div class="card"><div class="card-title">字幕樣式模板</div><div class="card-body">固定字型、大小、描邊與位置，新專案直接套用，不用每次重調。</div></div>
+    <div class="card"><div class="card-title">Logo 動畫 / 片頭片尾</div><div class="card-body">固定的開場與結尾動畫，統一品牌識別，也省去重新製作的時間。</div></div>
+    <div class="card"><div class="card-title">調色 LUT / 色彩配置</div><div class="card-body">預先建立好的色彩風格檔，套用後再微調即可，不必從零開始。</div></div>
+    <div class="card"><div class="card-title">轉場與音樂淡入淡出預設</div><div class="card-body">常用轉場效果與音樂淡入淡出參數存成預設，一鍵套用。</div></div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 範本的價值</div>
+    <div class="box-title">範本的價值</div>
     <p>有了範本，每次新專案只需匯入素材套用範本，即可省下大量重複設定的時間，也能確保系列作品風格一致。</p>
   </div>
 </div>
@@ -720,7 +720,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 建議做法</div>
+    <div class="box-title">建議做法</div>
     <p>花時間依照自己的操作習慣客製化快捷鍵配置，熟練後可將操作速度提升數倍，這是投資報酬率最高的練習之一。</p>
   </div>
 </div>
@@ -728,7 +728,7 @@ return `
 <div class="section">
   <div class="section-title">硬體與工作環境</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 硬體效能瓶頸提醒</div>
+    <div class="box-title">硬體效能瓶頸提醒</div>
     <p>若電腦效能不足，即使流程再完善也會被拖累。應評估儲存讀寫速度（建議使用 SSD）、記憶體容量與顯示卡編碼解碼能力，必要時搭配代理剪輯流程彌補硬體限制。</p>
   </div>
   <div class="card">
@@ -738,7 +738,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧰 第三章測驗</span><span class="quiz-title">範本與效率工具</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">範本與效率工具</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 建立專案範本最主要的好處是？</div>
     <div class="quiz-options">
@@ -758,7 +758,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -774,17 +774,17 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✂️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>粗剪 Rough Cut<br>先求有，再求好</h1>
   <p class="desc">高效率的剪輯應遵循「先求有、再求好」的原則，避免一開始就陷入細節微調。粗剪階段追求速度而非美感。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔧</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 粗剪的核心心法</div>
+  <div class="box-title">粗剪的核心心法</div>
   <p>先不管轉場、特效、調色，專注於「說故事的節奏」。這個階段追求的是速度而非美感，目的是盡快確認整體結構是否成立。</p>
 </div>
 
@@ -811,7 +811,7 @@ return `
 </div>
 
 <div class="box box-danger">
-  <div class="box-title">❌ 粗剪階段常見錯誤</div>
+  <div class="box-title">粗剪階段常見錯誤</div>
   <ul>
     <li>太早開始調色，結果後面剪接大幅調整，調色工夫白費</li>
     <li>太早摳字幕逐字校對，結果段落被刪掉，字幕也跟著作廢</li>
@@ -824,17 +824,17 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>整體結構是否符合原先設定的核心訊息？</li>
-        <li><span class="check-icon">✅</span>時長是否落在目標範圍附近（誤差可先容許）？</li>
-        <li><span class="check-icon">✅</span>是否有明顯冗長、可以整段刪除的部分？</li>
-        <li><span class="check-icon">✅</span>骨架版本完整看過一次，感覺節奏是否成立？</li>
+        <li><span class="check-icon"></span>整體結構是否符合原先設定的核心訊息？</li>
+        <li><span class="check-icon"></span>時長是否落在目標範圍附近（誤差可先容許）？</li>
+        <li><span class="check-icon"></span>是否有明顯冗長、可以整段刪除的部分？</li>
+        <li><span class="check-icon"></span>骨架版本完整看過一次，感覺節奏是否成立？</li>
       </ul>
     </div>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">✂️ 第四章測驗</span><span class="quiz-title">粗剪觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">粗剪觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 粗剪階段最應該優先追求的是？</div>
     <div class="quiz-options">
@@ -854,7 +854,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -870,22 +870,22 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎞️ 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>精剪 Fine Cut<br>節奏感與剪接技巧</h1>
   <p class="desc">在骨架版本確定後，進行細部修剪，優化節奏並運用聲畫不同步的剪接技巧，讓對話與畫面切換更自然流暢。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🔧</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">精剪重點</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🎯</div><div class="card-title">進出點微調</div><div class="card-body">逐格調整每個鏡頭的入點與出點，去除多餘的空白與延遲。</div></div>
-    <div class="card"><div class="card-icon">🎵</div><div class="card-title">節奏優化</div><div class="card-body">依對話與音樂節拍調整剪點時機，讓切換更有韻律感。</div></div>
-    <div class="card"><div class="card-icon">🧹</div><div class="card-title">刪除贅字口誤</div><div class="card-body">去除「呃」「那個」等贅字與不必要的停頓，讓內容更緊湊。</div></div>
-    <div class="card"><div class="card-icon">🔀</div><div class="card-title">聲畫不同步剪接</div><div class="card-body">搭配 J-Cut、L-Cut 讓聲音與畫面不同時切換，過渡更自然。</div></div>
+    <div class="card"><div class="card-title">進出點微調</div><div class="card-body">逐格調整每個鏡頭的入點與出點，去除多餘的空白與延遲。</div></div>
+    <div class="card"><div class="card-title">節奏優化</div><div class="card-body">依對話與音樂節拍調整剪點時機，讓切換更有韻律感。</div></div>
+    <div class="card"><div class="card-title">刪除贅字口誤</div><div class="card-body">去除「呃」「那個」等贅字與不必要的停頓，讓內容更緊湊。</div></div>
+    <div class="card"><div class="card-title">聲畫不同步剪接</div><div class="card-body">搭配 J-Cut、L-Cut 讓聲音與畫面不同時切換，過渡更自然。</div></div>
   </div>
 </div>
 
@@ -925,7 +925,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎞️ 第五章測驗</span><span class="quiz-title">剪接手法判斷</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">剪接手法判斷</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 訪談影片中希望前一句話的聲音延續到下一個畫面，這是哪種手法？</div>
     <div class="quiz-options">
@@ -945,7 +945,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -961,12 +961,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔊 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>聲音設計與混音<br>觀眾對聲音比畫面更敏感</h1>
   <p class="desc">許多剪輯師容易忽略聲音的重要性，但觀眾對聲音品質的敏感度往往高於畫面，粗糙的收音會直接讓觀眾流失。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1009,7 +1009,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見錯誤</div>
+  <div class="box-title">常見錯誤</div>
   <ul>
     <li>背景音樂音量蓋過人聲，觀眾聽不清楚對白內容</li>
     <li>忽略左右聲道平衡，手機喇叭播放時聲音明顯偏一邊</li>
@@ -1018,7 +1018,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔊 第六章測驗</span><span class="quiz-title">聲音處理觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">聲音處理觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 混音時，人聲與背景音樂的音量原則應該是？</div>
     <div class="quiz-options">
@@ -1038,7 +1038,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1054,25 +1054,25 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎨 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>調色 Color Grading<br>一級與二級調色</h1>
   <p class="desc">調色應在畫面剪接確定後才進行，避免剪接過程中反覆調整浪費時間。先校正、再風格化，是效率與品質兼顧的做法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">一級調色 vs 二級調色</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">⚖️</div><div class="card-title">一級調色 Primary</div><div class="card-body">統一整體曝光、白平衡與對比，讓不同機身、不同時段拍攝的素材看起來一致。</div></div>
-    <div class="card"><div class="card-icon">🎭</div><div class="card-title">二級調色 Secondary</div><div class="card-body">在一級校正的基礎上，建立風格化的色調氛圍，例如電影感、清新明亮、復古懷舊等。</div></div>
+    <div class="card"><div class="card-title">一級調色 Primary</div><div class="card-body">統一整體曝光、白平衡與對比，讓不同機身、不同時段拍攝的素材看起來一致。</div></div>
+    <div class="card"><div class="card-title">二級調色 Secondary</div><div class="card-body">在一級校正的基礎上，建立風格化的色調氛圍，例如電影感、清新明亮、復古懷舊等。</div></div>
   </div>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 LUT 使用建議</div>
+  <div class="box-title">LUT 使用建議</div>
   <p>若專案量大，建立並套用 LUT（色彩查找表）可大幅加快此階段速度，套用後再依鏡頭微調，不必每顆鏡頭從零開始調整。</p>
 </div>
 
@@ -1092,7 +1092,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎨 第七章測驗</span><span class="quiz-title">調色觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">調色觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 調色最適合安排在哪個階段進行？</div>
     <div class="quiz-options">
@@ -1112,7 +1112,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1128,12 +1128,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💬 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>字幕與動態圖形<br>讓內容更好懂也更好看</h1>
   <p class="desc">字幕製作善用語音辨識可大幅提升速度；動態圖形範本化能同時節省時間並統一視覺風格。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1162,14 +1162,14 @@ return `
 <div class="section">
   <div class="section-title">動態圖形範本化</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🏷️</div><div class="card-title">標題卡模板</div><div class="card-body">章節開頭或重點提示使用的標題卡，固定樣式套用即可。</div></div>
-    <div class="card"><div class="card-icon">📛</div><div class="card-title">Lower Third 下標</div><div class="card-body">受訪者姓名職稱等資訊條，統一風格提升專業感。</div></div>
-    <div class="card"><div class="card-icon">🔀</div><div class="card-title">轉場圖卡</div><div class="card-body">段落之間的轉場動畫，範本化後可重複套用在系列影片中。</div></div>
+    <div class="card"><div class="card-title">標題卡模板</div><div class="card-body">章節開頭或重點提示使用的標題卡，固定樣式套用即可。</div></div>
+    <div class="card"><div class="card-title">Lower Third 下標</div><div class="card-body">受訪者姓名職稱等資訊條，統一風格提升專業感。</div></div>
+    <div class="card"><div class="card-title">轉場圖卡</div><div class="card-body">段落之間的轉場動畫，範本化後可重複套用在系列影片中。</div></div>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 字幕常見錯誤</div>
+  <div class="box-title">字幕常見錯誤</div>
   <ul>
     <li>單行字幕字數過多，觀眾來不及讀完就切到下一句</li>
     <li>字幕停留時間不足，尤其是資訊量大的句子</li>
@@ -1179,7 +1179,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💬 第八章測驗</span><span class="quiz-title">字幕與動態圖形</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">字幕與動態圖形</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 使用語音辨識軟體產生字幕初稿的主要好處是？</div>
     <div class="quiz-options">
@@ -1199,7 +1199,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1215,12 +1215,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📤 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>輸出與品管檢查<br>避免重工的最後一道防線</h1>
   <p class="desc">輸出前的檢查往往被忽略，卻是避免「重工」的關鍵一步。建立固定的檢查清單，能大幅降低上架後才發現問題的風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>12 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🚀</span>進階</div>
+    <div class="meta-item">12 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1229,10 +1229,10 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>完整播放一次成品，確認無跳格、音畫不同步、字幕錯字。</li>
-        <li><span class="check-icon">✅</span>確認輸出格式、解析度、編碼（如 H.264 / H.265）、影格率符合平台要求。</li>
-        <li><span class="check-icon">✅</span>針對不同平台輸出對應版本（直式給 Reels，橫式給 YouTube），避免事後裁切構圖跑掉。</li>
-        <li><span class="check-icon">✅</span>保留專案檔與素材備份，並將輸出檔案依版本命名歸檔，方便日後追蹤。</li>
+        <li><span class="check-icon"></span>完整播放一次成品，確認無跳格、音畫不同步、字幕錯字。</li>
+        <li><span class="check-icon"></span>確認輸出格式、解析度、編碼（如 H.264 / H.265）、影格率符合平台要求。</li>
+        <li><span class="check-icon"></span>針對不同平台輸出對應版本（直式給 Reels，橫式給 YouTube），避免事後裁切構圖跑掉。</li>
+        <li><span class="check-icon"></span>保留專案檔與素材備份，並將輸出檔案依版本命名歸檔，方便日後追蹤。</li>
       </ul>
     </div>
   </div>
@@ -1254,12 +1254,12 @@ return `
 </div>
 
 <div class="box box-danger">
-  <div class="box-title">❌ 沒做品管的代價</div>
+  <div class="box-title">沒做品管的代價</div>
   <p>上架後才被觀眾發現字幕跑版、音畫不同步，不僅需要重新輸出與上傳，也會直接影響觀眾對內容專業度的觀感，甚至造成平台審核或下架風險。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📤 第九章測驗</span><span class="quiz-title">輸出品管檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">輸出品管檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 輸出前完整播放一次成品的主要目的？</div>
     <div class="quiz-options">
@@ -1279,7 +1279,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1295,12 +1295,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>常見陷阱與風險管理<br>剪輯師最容易踩的坑</h1>
   <p class="desc">流程再完善，若忽略版權、備份、硬體與溝通管理，仍可能讓專案翻車。本章整理六大常見陷阱與對策。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>專家</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1359,7 +1359,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚠️ 第十章測驗</span><span class="quiz-title">風險管理總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十章測驗</span><span class="quiz-title">風險管理總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「3-2-1 備份原則」指的是？</div>
     <div class="quiz-options">
@@ -1388,12 +1388,12 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

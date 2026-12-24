@@ -225,7 +225,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📷 攝影入門</div>
+    <div class="sidebar-logo">攝影入門</div>
     <div class="sidebar-title">攝影入門完全指南<br>從看懂相機到拍出好照片</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -284,17 +284,17 @@ function diagramExposureTriangle(){
     <text x="250" y="228" text-anchor="middle" font-size="12" fill="var(--text-muted)">(亮度)</text>
 
     <circle cx="250" cy="55" r="34" fill="var(--primary)"/>
-    <text x="250" y="60" text-anchor="middle" font-size="16" fill="#fff">🔵</text>
+    <text x="250" y="60" text-anchor="middle" font-size="16" fill="#fff"></text>
     <text x="250" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">光圈</text>
     <text x="250" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">進光量 + 景深</text>
 
     <circle cx="80" cy="330" r="34" fill="var(--secondary)"/>
-    <text x="80" y="335" text-anchor="middle" font-size="16" fill="#0F172A">⏱️</text>
+    <text x="80" y="335" text-anchor="middle" font-size="16" fill="#0F172A"></text>
     <text x="80" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">快門速度</text>
     <text x="80" y="395" text-anchor="middle" font-size="11" fill="var(--text-muted)">曝光時間 + 動態感</text>
 
     <circle cx="420" cy="330" r="34" fill="var(--accent)"/>
-    <text x="420" y="335" text-anchor="middle" font-size="16" fill="#0F172A">✨</text>
+    <text x="420" y="335" text-anchor="middle" font-size="16" fill="#0F172A"></text>
     <text x="420" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ISO</text>
     <text x="420" y="395" text-anchor="middle" font-size="11" fill="var(--text-muted)">感光度 + 雜訊</text>
   `;
@@ -493,11 +493,11 @@ function diagramLightDirection(){
 // ⑩ 色溫 K 值光譜
 function diagramColorTemp(){
   const marks = [
-    {k:'1900K',x:40,icon:'🕯️',label:'蠟燭'},
-    {k:'3200K',x:150,icon:'💡',label:'鎢絲燈'},
-    {k:'5500K',x:260,icon:'☀️',label:'日光'},
-    {k:'6500K',x:350,icon:'☁️',label:'陰天'},
-    {k:'10000K+',x:450,icon:'🌤️',label:'藍天陰影'},
+    {k:'1900K',x:40,icon:'',label:'蠟燭'},
+    {k:'3200K',x:150,icon:'',label:'鎢絲燈'},
+    {k:'5500K',x:260,icon:'',label:'日光'},
+    {k:'6500K',x:350,icon:'',label:'陰天'},
+    {k:'10000K+',x:450,icon:'',label:'藍天陰影'},
   ];
   const nodes = marks.map(m=>`
     <text x="${m.x}" y="45" text-anchor="middle" font-size="16">${m.icon}</text>
@@ -569,7 +569,7 @@ function diagramHistogram(){
 }
 
 function analogyBox(title, text){
-  return `<div class="analogy-box"><div class="analogy-title">💬 ${title}</div><p>${text}</p></div>`;
+  return `<div class="analogy-box"><div class="analogy-title">${title}</div><p>${text}</p></div>`;
 }
 
 // 小卡式圖解（用於「每個情境都有一張圖」的九宮格/八宮格）
@@ -703,17 +703,17 @@ function renderLightGrid(){
 // 章節資料
 // ============================================================
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'攝影學習地圖', icon:'🗺️', time:'8 分鐘', level:'所有程度', content: renderCh0 },
-  { id:1, title:'曝光三角：光圈快門ISO', subtitle:'攝影最核心的觀念', icon:'🔺', time:'18 分鐘', level:'入門', content: renderCh1 },
-  { id:2, title:'認識你的相機', subtitle:'拍攝模式與基本操作', icon:'📷', time:'15 分鐘', level:'入門', content: renderCh2 },
-  { id:3, title:'光圈與景深控制', subtitle:'決定背景虛化的關鍵', icon:'🎯', time:'15 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'快門速度與動態捕捉', subtitle:'凝結瞬間或拍出光軌', icon:'⏱️', time:'15 分鐘', level:'基礎', content: renderCh4 },
-  { id:5, title:'ISO與雜訊控制', subtitle:'弱光環境的取捨', icon:'✨', time:'12 分鐘', level:'基礎', content: renderCh5 },
-  { id:6, title:'構圖原則與視覺引導', subtitle:'讓照片有主題、有層次', icon:'🖼️', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'光線的運用', subtitle:'攝影的靈魂', icon:'☀️', time:'15 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'白平衡與色彩', subtitle:'還原真實或營造氛圍', icon:'🎨', time:'12 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'鏡頭選擇與焦段應用', subtitle:'不同焦段拍出不同故事', icon:'🔭', time:'15 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'後製基礎與常見陷阱', subtitle:'新手最容易踩的坑', icon:'⚠️', time:'15 分鐘', level:'專家', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'攝影學習地圖', icon:'', time:'8 分鐘', level:'所有程度', content: renderCh0 },
+  { id:1, title:'曝光三角：光圈快門ISO', subtitle:'攝影最核心的觀念', icon:'', time:'18 分鐘', level:'入門', content: renderCh1 },
+  { id:2, title:'認識你的相機', subtitle:'拍攝模式與基本操作', icon:'', time:'15 分鐘', level:'入門', content: renderCh2 },
+  { id:3, title:'光圈與景深控制', subtitle:'決定背景虛化的關鍵', icon:'', time:'15 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'快門速度與動態捕捉', subtitle:'凝結瞬間或拍出光軌', icon:'', time:'15 分鐘', level:'基礎', content: renderCh4 },
+  { id:5, title:'ISO與雜訊控制', subtitle:'弱光環境的取捨', icon:'', time:'12 分鐘', level:'基礎', content: renderCh5 },
+  { id:6, title:'構圖原則與視覺引導', subtitle:'讓照片有主題、有層次', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'光線的運用', subtitle:'攝影的靈魂', icon:'', time:'15 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'白平衡與色彩', subtitle:'還原真實或營造氛圍', icon:'', time:'12 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'鏡頭選擇與焦段應用', subtitle:'不同焦段拍出不同故事', icon:'', time:'15 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'後製基礎與常見陷阱', subtitle:'新手最容易踩的坑', icon:'', time:'15 分鐘', level:'專家', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -789,7 +789,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -803,13 +803,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>攝影入門完全指南<br>從看懂相機到拍出好照片</h1>
   <p class="desc">曝光三要素 × 構圖公式 × 光線運用 × 後製基礎，帶你從完全不懂相機，到能獨立判斷、拍出一張想要的照片。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合完全新手</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合完全新手</div>
   </div>
 </div>
 
@@ -829,35 +829,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">📷 相機基礎（第1-2章）</div>
+        <div class="step-title">相機基礎（第1-2章）</div>
         <div class="step-desc">曝光三角（光圈/快門/ISO）的核心觀念，以及相機拍攝模式與基本操作，這是所有後續內容的地基。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🎯 曝光控制（第3-5章）</div>
+        <div class="step-title">曝光控制（第3-5章）</div>
         <div class="step-desc">分別深入光圈與景深、快門速度與動態捕捉、ISO與雜訊控制，學會依畫面需求主動選擇參數，而不是只會用自動模式。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🖼️ 畫面設計（第6章）</div>
+        <div class="step-title">畫面設計（第6章）</div>
         <div class="step-desc">構圖原則與視覺引導技巧，讓照片有明確主題、層次感與觀看動線。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">☀️🎨 光線與色彩（第7-8章）</div>
+        <div class="step-title">光線與色彩（第7-8章）</div>
         <div class="step-desc">光線的方向與時段運用、白平衡與色溫概念，這兩項往往是「隨手拍」與「有質感」的分水嶺。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🔭⚠️ 鏡頭與後製（第9-10章）</div>
+        <div class="step-title">鏡頭與後製（第9-10章）</div>
         <div class="step-desc">不同焦段鏡頭的應用場景，以及後製基礎流程與新手最容易踩的六大陷阱。</div>
       </div>
     </div>
@@ -869,16 +869,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1章的曝光三角是後面所有章節的基礎觀念。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊實拍：每章結束後，帶著相機實際練習該章的技巧。</li>
-        <li><span class="check-icon">✅</span>善用對照表：第3-5章的參數對照表可以存起來，拍攝時隨時查閱。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1章的曝光三角是後面所有章節的基礎觀念。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊實拍：每章結束後，帶著相機實際練習該章的技巧。</li>
+        <li><span class="check-icon"></span>善用對照表：第3-5章的參數對照表可以存起來，拍攝時隨時查閱。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給已有基礎的學習者</div>
+    <div class="box-title">給已有基礎的學習者</div>
     <p>如果你已經熟悉曝光三角，可以直接跳到第6章（構圖）或第7章（光線運用），課程支援任意跳章。</p>
   </div>
 </div>
@@ -896,12 +896,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔺 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>曝光三角：光圈、快門、ISO<br>攝影最核心的觀念</h1>
   <p class="desc">在學任何技巧之前，你必須先搞懂「曝光」是怎麼決定的。這三個參數彼此牽動、互相補償，是後面所有章節的地基。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -921,17 +921,17 @@ return `
   <div class="section-title">三大要素各自的雙重作用</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔵</div>
+      
       <div class="card-title">光圈 Aperture（f值）</div>
       <div class="card-body">控制進光量，同時也決定景深（背景清晰或模糊）。f值越小，光圈越大，進光越多、景深越淺。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⏱️</div>
+      
       <div class="card-title">快門速度 Shutter Speed</div>
       <div class="card-body">控制感光元件曝光的時間長短，同時也決定畫面是否有動態模糊。快門越快，越能凝結瞬間。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✨</div>
+      
       <div class="card-title">ISO 感光度</div>
       <div class="card-body">控制感光元件對光線的敏感度，同時也影響畫面雜訊。ISO越高，弱光下越亮，但雜訊也越明顯。</div>
     </div>
@@ -945,13 +945,13 @@ return `
 → 或 ISO提高2倍（提升感光度補回亮度）
 最終畫面亮度維持不變，但景深/動態模糊/雜訊三種「副作用」各不相同</div>
   <div class="box box-info">
-    <div class="box-title">💡 選擇順序建議</div>
+    <div class="box-title">選擇順序建議</div>
     <p>新手可以先決定「我最在意哪個效果」：想要人像背景模糊 → 先決定光圈；想要凝結運動瞬間 → 先決定快門；光線充足時 → ISO盡量維持最低（畫質最佳）。</p>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見誤區</div>
+  <div class="box-title">常見誤區</div>
   <ul>
     <li>只會用全自動模式，永遠不知道為什麼有些照片模糊、有些背景沒有虛化</li>
     <li>誤以為ISO調高「只是」讓照片變亮，忽略雜訊會跟著變多</li>
@@ -982,7 +982,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔺 第一章測驗</span><span class="quiz-title">曝光三角觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">曝光三角觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 決定一張照片曝光的三大參數是？</div>
     <div class="quiz-options">
@@ -1011,7 +1011,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1027,12 +1027,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📷 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>認識你的相機<br>拍攝模式與基本操作</h1>
   <p class="desc">搞懂曝光三角後，這一章帶你認識相機轉盤上那些英文字母代表什麼，以及開機到按下快門前該檢查哪些設定。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -1056,12 +1056,12 @@ return `
   <div class="section-title">對焦模式</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">單次對焦（AF-S）</div>
       <div class="card-body">半按快門對焦一次後鎖定，適合拍攝靜止的人像、風景、靜物。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏃</div>
+      
       <div class="card-title">連續對焦（AF-C）</div>
       <div class="card-body">半按快門後持續追蹤對焦，適合拍攝移動中的主體，例如運動、寵物、小孩。</div>
     </div>
@@ -1069,7 +1069,7 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 測光模式選擇</div>
+  <div class="box-title">測光模式選擇</div>
   <p>權衡測光（整張畫面平均）適合大部分日常場景；中央重點測光適合主體位於畫面中央的人像；點測光適合逆光或高反差場景，只針對主體局部測光。</p>
 </div>
 
@@ -1078,10 +1078,10 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>拍攝格式選擇 RAW＋JPEG，RAW保留最大後製彈性</li>
-        <li><span class="check-icon">✅</span>開啟防手震功能（鏡頭或機身），降低手持模糊機率</li>
-        <li><span class="check-icon">✅</span>拍攝重要瞬間時切換連拍模式，提高抓到好瞬間的機率</li>
-        <li><span class="check-icon">✅</span>白平衡先設自動（AWB），熟悉後再依場景手動調整（見第八章）</li>
+        <li><span class="check-icon"></span>拍攝格式選擇 RAW＋JPEG，RAW保留最大後製彈性</li>
+        <li><span class="check-icon"></span>開啟防手震功能（鏡頭或機身），降低手持模糊機率</li>
+        <li><span class="check-icon"></span>拍攝重要瞬間時切換連拍模式，提高抓到好瞬間的機率</li>
+        <li><span class="check-icon"></span>白平衡先設自動（AWB），熟悉後再依場景手動調整（見第八章）</li>
       </ul>
     </div>
   </div>
@@ -1110,7 +1110,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📷 第二章測驗</span><span class="quiz-title">相機操作觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">相機操作觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 想拍出人像背景模糊效果，最適合使用哪個模式？</div>
     <div class="quiz-options">
@@ -1130,7 +1130,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1146,12 +1146,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>光圈與景深控制<br>決定背景虛化的關鍵</h1>
   <p class="desc">光圈不只控制進光量，更是決定「背景模糊程度」的最主要因素。本章教你依拍攝主題選擇合適的光圈值。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -1191,12 +1191,12 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 應用場景</div>
+  <div class="box-title">應用場景</div>
   <p>人像攝影通常使用大光圈（f/1.8-f/2.8）讓背景柔化、主體突出；風景攝影則常用小光圈（f/8-f/11）確保前後景都清晰；團體合照要注意光圈不能太大，否則後排的人可能失焦。</p>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見錯誤</div>
+  <div class="box-title">常見錯誤</div>
   <ul>
     <li>拍多人合照用f/1.8這種大光圈，導致後排的人臉模糊</li>
     <li>誤以為光圈只影響亮度，忽略它同時決定景深</li>
@@ -1205,7 +1205,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第三章測驗</span><span class="quiz-title">光圈與景深檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">光圈與景深檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 想拍出背景大幅模糊的人像特寫，應該選擇？</div>
     <div class="quiz-options">
@@ -1225,7 +1225,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1241,12 +1241,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⏱️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>快門速度與動態捕捉<br>凝結瞬間或拍出光軌</h1>
   <p class="desc">快門速度決定畫面中的「時間感」——是要凝結瞬間的清晰動作，還是要拍出流動的軌跡與絲滑效果。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -1267,7 +1267,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 手持安全快門公式</div>
+  <div class="box-title">手持安全快門公式</div>
   <p>經驗法則：手持拍攝時，快門速度應不慢於「1/焦距」，例如使用50mm鏡頭，快門建議不慢於1/50秒，否則容易因手震而模糊（有防手震功能可放寬此標準）。</p>
 </div>
 
@@ -1275,17 +1275,17 @@ return `
   <div class="section-title">應用場景</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🏃</div>
+      
       <div class="card-title">運動攝影</div>
       <div class="card-body">使用高速快門（1/1000秒以上）凝結瞬間動作，避免模糊。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💧</div>
+      
       <div class="card-title">瀑布絲滑效果</div>
       <div class="card-body">使用慢速快門（1秒以上）拍出流水的柔滑感，通常需搭配ND減光鏡與腳架。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌀</div>
+      
       <div class="card-title">追焦技巧（Panning）</div>
       <div class="card-body">用中等快門速度（約1/30-1/60秒）跟隨移動主體轉動相機，讓主體清晰、背景產生動態線條。</div>
     </div>
@@ -1315,7 +1315,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⏱️ 第四章測驗</span><span class="quiz-title">快門速度檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">快門速度檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 想凝結運動員跳躍的瞬間，應該使用？</div>
     <div class="quiz-options">
@@ -1335,7 +1335,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1351,12 +1351,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✨ 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>ISO與雜訊控制<br>弱光環境的取捨</h1>
   <p class="desc">ISO是曝光三角中最後一塊拼圖，也是最常被新手誤用的參數。本章教你何時該提高ISO、何時該優先調整光圈或快門。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>12 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>基礎</div>
+    <div class="meta-item">12 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -1377,12 +1377,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 雜訊產生的兩種來源</div>
+  <div class="box-title">雜訊產生的兩種來源</div>
   <p>「高ISO雜訊」來自感光度提升時訊號被放大；「長曝光雜訊」則是感光元件長時間工作發熱造成。兩者成因不同，因此夜間長曝光時，即使ISO不高，仍可能出現雜訊。</p>
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 降噪技巧</div>
+  <div class="box-title">降噪技巧</div>
   <ul>
     <li>拍攝RAW格式，後製時有更大的降噪與細節保留空間</li>
     <li>使用大光圈鏡頭（如f/1.8），弱光下可以不用把ISO調太高</li>
@@ -1399,7 +1399,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">✨ 第五章測驗</span><span class="quiz-title">ISO與雜訊控制檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">ISO與雜訊控制檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. ISO提高的主要代價是？</div>
     <div class="quiz-options">
@@ -1419,7 +1419,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1435,12 +1435,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🖼️ 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>構圖原則與視覺引導<br>讓照片有主題、有層次</h1>
   <p class="desc">曝光正確只是及格線，構圖才是決定照片「有沒有故事感」的關鍵。本章整理9個最實用的構圖原則。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌳</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1469,12 +1469,12 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 練習建議</div>
+  <div class="box-title">練習建議</div>
   <p>不需要一次用上所有構圖法，建議每次外拍選定1-2種原則刻意練習，例如今天只練「三分法+引導線」，養成肌肉記憶後再逐步疊加其他技巧。</p>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 常見錯誤</div>
+  <div class="box-title">常見錯誤</div>
   <ul>
     <li>主體永遠放正中央，畫面缺乏動態與呼吸感</li>
     <li>背景雜亂，觀者不知道畫面的主題是什麼</li>
@@ -1483,7 +1483,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🖼️ 第六章測驗</span><span class="quiz-title">構圖原則檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">構圖原則檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「三分法」構圖的做法是？</div>
     <div class="quiz-options">
@@ -1503,7 +1503,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1519,12 +1519,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">☀️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>光線的運用<br>攝影的靈魂</h1>
   <p class="desc">攝影（Photography）的字源就是「用光繪畫」。同一個場景，光線的方向與時段不同，畫面情緒與品質會完全不同。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌳</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1552,12 +1552,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 如何培養找光的直覺</div>
+  <div class="box-title">如何培養找光的直覺</div>
   <p>養成觀察陰影方向與長短的習慣：陰影越短代表光線越接近頂光（通常畫質較硬），陰影越長且柔和則多半是黃金時刻的斜射光線，是拍人像的絕佳時機。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">☀️ 第七章測驗</span><span class="quiz-title">光線運用檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">光線運用檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「黃金時刻」指的是？</div>
     <div class="quiz-options">
@@ -1577,7 +1577,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1593,12 +1593,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎨 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>白平衡與色彩<br>還原真實或營造氛圍</h1>
   <p class="desc">同一個場景，白平衡設定不同，照片可能偏黃、偏藍或色彩自然。本章教你理解色溫概念，並依情境正確設定白平衡。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>12 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌳</span>進階</div>
+    <div class="meta-item">12 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1635,17 +1635,17 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 混合光源的挑戰</div>
+  <div class="box-title">混合光源的挑戰</div>
   <p>當畫面同時存在多種光源（例如室內鎢絲燈＋窗外日光），單一白平衡設定無法同時校正所有光源，此時建議以主體所在的光源為準，或拍攝RAW後製時再分區調整。</p>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 刻意「不還原真實」也是一種創作</div>
+  <div class="box-title">刻意「不還原真實」也是一種創作</div>
   <p>白平衡不一定要追求「準確」，刻意保留黃金時刻的暖色調、或刻意調冷讓畫面顯得清冷孤寂，都是常見的風格化手法，重點是符合你想傳達的情緒。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎨 第八章測驗</span><span class="quiz-title">白平衡與色彩檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">白平衡與色彩檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 色溫數值越低，代表色調越？</div>
     <div class="quiz-options">
@@ -1665,7 +1665,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1681,12 +1681,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔭 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>鏡頭選擇與焦段應用<br>不同焦段拍出不同故事</h1>
   <p class="desc">鏡頭焦段決定了視角範圍與畫面透視感，選對焦段往往比選對相機機身更影響最終畫面效果。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌳</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1723,12 +1723,12 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 最大光圈值的意義</div>
+  <div class="box-title">最大光圈值的意義</div>
   <p>鏡頭標示的「f/1.8」或「f/2.8-4」代表該鏡頭能開到的最大光圈範圍，數字越小代表進光能力越強、弱光表現越好、也越能拍出淺景深效果，通常也代表價格較高。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔭 第九章測驗</span><span class="quiz-title">鏡頭與焦段應用檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">鏡頭與焦段應用檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 想拍攝半身人像並讓背景有壓縮虛化感，最適合的焦段是？</div>
     <div class="quiz-options">
@@ -1748,7 +1748,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1764,12 +1764,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>後製基礎與常見陷阱<br>新手最容易踩的坑</h1>
   <p class="desc">拍攝技巧再好，若忽略後製流程與一些基本習慣，仍可能讓好素材無法變成好照片。本章整理六大常見陷阱與對策。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>專家</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1828,7 +1828,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚠️ 第十章測驗</span><span class="quiz-title">後製與風險管理總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十章測驗</span><span class="quiz-title">後製與風險管理總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. RAW格式相較於JPEG的主要優勢是？</div>
     <div class="quiz-options">
@@ -1857,12 +1857,12 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

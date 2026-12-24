@@ -226,7 +226,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🌿 投資初級課程</div>
+    <div class="sidebar-logo">投資初級課程</div>
     <div class="sidebar-title">投資初級課程<br>把觀念變成穩定的投資習慣</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -255,17 +255,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'從新手到初級，你該養成的習慣', icon:'🗺️', time:'5 分鐘', level:'初級', content: renderCh0 },
-  { id:1, title:'ETF深度認識', subtitle:'市值型/產業型/主題型、內扣費用、追蹤誤差', icon:'🧺', time:'18 分鐘', level:'初級', content: renderCh1 },
-  { id:2, title:'債券不只一種', subtitle:'公債/公司債/投資等級/高收益債的風險光譜', icon:'📜', time:'16 分鐘', level:'初級', content: renderCh2 },
-  { id:3, title:'懶人組合實作', subtitle:'建立你的第一個多資產投資組合', icon:'🥗', time:'16 分鐘', level:'初級', content: renderCh3 },
-  { id:4, title:'看懂對帳單與績效', subtitle:'報酬率怎麼算，含息 vs 價格報酬', icon:'🧾', time:'16 分鐘', level:'初級', content: renderCh4 },
-  { id:5, title:'財報初認識', subtitle:'不談比率，先學會看趨勢圖', icon:'📈', time:'16 分鐘', level:'初級', content: renderCh5 },
-  { id:6, title:'K線基礎與圖表閱讀入門', subtitle:'看得懂圖，還不做交易判斷', icon:'🕯️', time:'18 分鐘', level:'初級', content: renderCh6 },
-  { id:7, title:'再平衡實作', subtitle:'多久做一次、怎麼判斷該不該調整', icon:'⚖️', time:'14 分鐘', level:'初級', content: renderCh7 },
-  { id:8, title:'進階定期定額', subtitle:'大跌該加碼還是停扣？', icon:'📉', time:'14 分鐘', level:'初級', content: renderCh8 },
-  { id:9, title:'投資新聞與資訊判讀', subtitle:'分辨資訊、分析，還是廣告', icon:'📰', time:'16 分鐘', level:'初級', content: renderCh9 },
-  { id:10, title:'寫下你的個人投資守則', subtitle:'總複習：簡易版IPS', icon:'📝', time:'16 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'從新手到初級，你該養成的習慣', icon:'', time:'5 分鐘', level:'初級', content: renderCh0 },
+  { id:1, title:'ETF深度認識', subtitle:'市值型/產業型/主題型、內扣費用、追蹤誤差', icon:'', time:'18 分鐘', level:'初級', content: renderCh1 },
+  { id:2, title:'債券不只一種', subtitle:'公債/公司債/投資等級/高收益債的風險光譜', icon:'', time:'16 分鐘', level:'初級', content: renderCh2 },
+  { id:3, title:'懶人組合實作', subtitle:'建立你的第一個多資產投資組合', icon:'', time:'16 分鐘', level:'初級', content: renderCh3 },
+  { id:4, title:'看懂對帳單與績效', subtitle:'報酬率怎麼算，含息 vs 價格報酬', icon:'', time:'16 分鐘', level:'初級', content: renderCh4 },
+  { id:5, title:'財報初認識', subtitle:'不談比率，先學會看趨勢圖', icon:'', time:'16 分鐘', level:'初級', content: renderCh5 },
+  { id:6, title:'K線基礎與圖表閱讀入門', subtitle:'看得懂圖，還不做交易判斷', icon:'', time:'18 分鐘', level:'初級', content: renderCh6 },
+  { id:7, title:'再平衡實作', subtitle:'多久做一次、怎麼判斷該不該調整', icon:'', time:'14 分鐘', level:'初級', content: renderCh7 },
+  { id:8, title:'進階定期定額', subtitle:'大跌該加碼還是停扣？', icon:'', time:'14 分鐘', level:'初級', content: renderCh8 },
+  { id:9, title:'投資新聞與資訊判讀', subtitle:'分辨資訊、分析，還是廣告', icon:'', time:'16 分鐘', level:'初級', content: renderCh9 },
+  { id:10, title:'寫下你的個人投資守則', subtitle:'總複習：簡易版IPS', icon:'', time:'16 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -341,7 +341,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -355,17 +355,17 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>投資初級課程<br>把觀念變成穩定的投資習慣</h1>
   <p class="desc">這是「投資小白入門課程」的下一步。入門課教你「為什麼要投資、風險是什麼、怎麼開戶」；初級課的任務是把這些觀念變成你每個月都會重複執行的習慣，同時補齊工具細節，並第一次接觸「看圖表」這件事。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已完成入門課程、開始定期投資3-6個月以上者</div>
+    <div class="meta-item">總學習時間：約 3 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合已完成入門課程、開始定期投資3-6個月以上者</div>
   </div>
 </div>
 
-<div class="prereq">📌 <div><b>建議先修：</b>本課程假設你已完成「投資小白入門課程」，熟悉風險與報酬的關係、基本工具（股票/ETF/基金/債券）、簡化版股債配置、定期定額、以及常見心理陷阱與詐騙警訊。若尚未熟悉，建議先完成入門課程。</div></div>
+<div class="prereq"><div><b>建議先修：</b>本課程假設你已完成「投資小白入門課程」，熟悉風險與報酬的關係、基本工具（股票/ETF/基金/債券）、簡化版股債配置、定期定額、以及常見心理陷阱與詐騙警訊。若尚未熟悉，建議先完成入門課程。</div></div>
 
 <div class="section">
   <div class="section-title">你將學到什麼</div>
@@ -383,35 +383,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🧺 工具細節補齊（第1-2章）</div>
+        <div class="step-title">工具細節補齊（第1-2章）</div>
         <div class="step-desc">深入認識ETF的分類與費用結構、債券的風險光譜，讓你選工具時不再只憑名字猜測。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🥗 實際動手配置（第3-4章）</div>
+        <div class="step-title">實際動手配置（第3-4章）</div>
         <div class="step-desc">用懶人組合模板建立第一個多資產投資組合，並學會看懂對帳單、計算真實績效。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">📈 第一次接觸圖表判讀（第5-6章）</div>
+        <div class="step-title">第一次接觸圖表判讀（第5-6章）</div>
         <div class="step-desc">學會看財報趨勢圖、認識K線基礎，重點是「看得懂」，還不需要做任何交易判斷。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">⚖️ 持續管理的習慣（第7-9章）</div>
+        <div class="step-title">持續管理的習慣（第7-9章）</div>
         <div class="step-desc">學習再平衡的實際做法、市場大跌時該怎麼應對、以及如何判讀投資新聞與資訊來源的可信度。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">📝 整合成習慣（第10章）</div>
+        <div class="step-title">整合成習慣（第10章）</div>
         <div class="step-desc">把所學整合成一份簡易版的「個人投資守則」，作為未來所有決策的參考依據。</div>
       </div>
     </div>
@@ -423,16 +423,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：先補齊工具知識（第1-2章），再動手建立組合（第3章）會更踏實。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關。</li>
-        <li><span class="check-icon">✅</span>邊學邊操作：第4章開始，建議打開你自己的證券帳戶對帳單，實際練習計算。</li>
-        <li><span class="check-icon">✅</span>K線章節請保持謹慎：這一章的目的是「看懂圖」，不是教你做短線交易。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：先補齊工具知識（第1-2章），再動手建立組合（第3章）會更踏實。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關。</li>
+        <li><span class="check-icon"></span>邊學邊操作：第4章開始，建議打開你自己的證券帳戶對帳單，實際練習計算。</li>
+        <li><span class="check-icon"></span>K線章節請保持謹慎：這一章的目的是「看懂圖」，不是教你做短線交易。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程屬於一般性理財教育內容，不構成對任何個別商品或標的的投資建議，也不保證任何報酬。技術圖表判讀在本課程僅作為「認識工具」之用，實際投資決策仍應以長期資產配置與分散風險為核心原則。</p>
   </div>
 </div>
@@ -450,12 +450,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧺 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>ETF深度認識<br>市值型、產業型、主題型的差異</h1>
   <p class="desc">入門課程告訴你「ETF是一籃子股票」，這一章帶你認識ETF的不同分類方式，以及挑選ETF時真正該看的兩個關鍵數字：內扣費用與追蹤誤差。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -463,23 +463,23 @@ return `
   <div class="section-title">ETF的三種常見分類</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🌍</div>
+      
       <div class="card-title">市值型ETF</div>
       <div class="card-body">追蹤大盤指數（如台灣加權指數、S&P 500），持股是市場上市值最大的一群公司，高度分散、產業自然分佈。是最適合作為「核心部位」的類型。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏭</div>
+      
       <div class="card-title">產業型ETF</div>
       <div class="card-body">只投資特定產業（如半導體、金融、生技），分散度低於市值型，報酬與該產業景氣高度連動，波動通常較大。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💡</div>
+      
       <div class="card-title">主題型ETF</div>
       <div class="card-body">圍繞特定趨勢或概念（如AI、電動車、ESG）選股，題材新穎、行銷聲量大，但成分股變動可能較頻繁，長期績效不確定性較高，需特別留意費用與追蹤品質。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給初級投資人的建議</div>
+    <div class="box-title">給初級投資人的建議</div>
     <p>市值型ETF適合作為長期核心部位；產業型與主題型可以是「衛星部位」，用你能承受的較小比例參與特定機會，而不是把大部分資金都投入單一題材。</p>
   </div>
 </div>
@@ -501,7 +501,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>以上僅為市場上知名度較高、規模較大的範例，用來幫助你把「市值型／全球型／高股息型／產業型」這些分類概念與實際商品名稱連結起來，不代表這些標的保證獲利，也不代表適合每一個人。挑選時仍請依第一章教的費用率、追蹤誤差等原則自行評估，且ETF成分股與規模排名會隨時間變動，實際資訊請以你使用的券商平台或發行機構公告的最新資料為準。</p>
   </div>
 </div>
@@ -519,7 +519,7 @@ return `
   </div>
   <div class="formula">長期成本影響示意：費用率每差0.5%，20年後資產可能相差超過10%</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤區</div>
+    <div class="box-title">常見誤區</div>
     <p>不要只看「規模大小」或「近一年報酬率」挑ETF。規模小的新ETF可能流動性較差；短期報酬率高，可能只是剛好搭上某個題材熱潮，不代表長期穩定性。</p>
   </div>
 </div>
@@ -527,15 +527,15 @@ return `
 <div class="section">
   <div class="section-title">其他挑選時要留意的細節</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>成分股是否夠分散，還是集中在少數幾檔權值股？</li>
-    <li><span class="check-icon">✅</span>配息方式：現金配息或直接再投入，是否符合你的資金需求？</li>
-    <li><span class="check-icon">✅</span>是否有貨幣避險版本，避險與不避險的費用與報酬會不同。</li>
-    <li><span class="check-icon">✅</span>基金規模與日均成交量，避免流動性不足導致買賣價差過大。</li>
+    <li><span class="check-icon"></span>成分股是否夠分散，還是集中在少數幾檔權值股？</li>
+    <li><span class="check-icon"></span>配息方式：現金配息或直接再投入，是否符合你的資金需求？</li>
+    <li><span class="check-icon"></span>是否有貨幣避險版本，避險與不避險的費用與報酬會不同。</li>
+    <li><span class="check-icon"></span>基金規模與日均成交量，避免流動性不足導致買賣價差過大。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧺 第一章測驗</span><span class="quiz-title">ETF深度認識檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">ETF深度認識檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 市值型ETF與主題型ETF相比，最主要的差異是？</div>
     <div class="quiz-options">
@@ -555,7 +555,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -571,12 +571,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📜 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>債券不只一種<br>公債、公司債、投資等級、高收益債的風險光譜</h1>
   <p class="desc">入門課程把債券當成「相對安全」的資產，但債券其實也有從很安全到很不安全的完整光譜。這一章帶你認識不同類型債券的風險差異。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -593,7 +593,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>「債券」這個名字本身不代表安全。高收益債在市場恐慌時，價格波動可能與股票同步下跌，並不具備分散股票風險的效果，投資前務必確認自己買的是哪一種債券。</p>
   </div>
 </div>
@@ -614,7 +614,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>債券ETF名稱中的「天期」（如20年、1-3年）就是存續期間長短的線索，天期越長通常代表利率敏感度越高、價格波動也可能越大。實際選擇仍須搭配自己的配置目的，且商品內容可能隨時間調整，請以發行機構最新公告為準。</p>
   </div>
 </div>
@@ -622,7 +622,7 @@ return `
 <div class="section">
   <div class="section-title">存續期間（Duration）：利率敏感度的簡單概念</div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>存續期間可以理解為「債券價格對利率變動的敏感程度」，數字越大代表利率變動時，債券價格波動幅度越大。到期時間越長的債券，存續期間通常也越長。若擔心升息風險，可考慮存續期間較短的債券或債券ETF。</p>
   </div>
 </div>
@@ -631,12 +631,12 @@ return `
   <div class="section-title">債券在投資組合中的角色</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🛡️</div>
+      
       <div class="card-title">緩衝股票波動</div>
       <div class="card-body">公債與投資等級公司債，在股市大跌時往往較為抗跌甚至上漲，能降低整體投資組合的波動幅度。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💵</div>
+      
       <div class="card-title">提供穩定現金流</div>
       <div class="card-body">透過配息，債券可以提供相對可預期的現金流，適合有固定資金需求（如退休後）的投資人。</div>
     </div>
@@ -644,7 +644,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📜 第二章測驗</span><span class="quiz-title">債券光譜觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">債券光譜觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 高收益債（垃圾債）為什麼利率通常比公債高？</div>
     <div class="quiz-options">
@@ -664,7 +664,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -680,12 +680,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🥗 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>懶人組合實作<br>建立你的第一個多資產投資組合</h1>
   <p class="desc">「懶人組合」指的是用少數幾檔ETF，就能建立一個具備基本分散效果的投資組合，不需要每天研究、也不需要挑選幾十檔標的。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -702,7 +702,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 選擇原則</div>
+    <div class="box-title">選擇原則</div>
     <p>組合檔數不是越多越好。研究顯示，超過一定數量後，再增加持股對分散效果的邊際貢獻很小，卻會增加管理的複雜度。對初級投資人而言，2-4檔ETF通常已經足夠建立一個合理分散的組合。</p>
   </div>
 </div>
@@ -745,12 +745,12 @@ return `
   <div class="section-title">組合範例（僅供參考，非投資建議）</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🌱</div>
+      
       <div class="card-title">穩健型示意</div>
       <div class="card-body">本國股票型ETF 40%（如0050）／ 海外股票型ETF 30%（如VT或VOO）／ 債券型ETF 30%（如00679B或BND）。波動相對較低，適合風險承受度中等、資金5年內可能會用到的情境。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚀</div>
+      
       <div class="card-title">積極型示意</div>
       <div class="card-body">本國股票型ETF 30%（如0050）／ 海外股票型ETF 50%（如VT或VTI）／ 債券型ETF 20%（如BND）。波動相對較高，適合風險承受度較高、資金10年以上才會用到的情境。</div>
     </div>
@@ -766,13 +766,13 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 提醒</div>
+    <div class="box-title">提醒</div>
     <p>以上僅為示意組合與市場上常見的ETF範例，用來幫助你把模板概念具體化，<b>並非投資建議或推薦</b>。實際比例與標的選擇應依你個人的財務狀況、風險承受度與投資目標決定，並沒有適用所有人的標準答案，且ETF成分與規模會隨時間變動，請以最新公開資訊為準。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🥗 第三章測驗</span><span class="quiz-title">懶人組合實作檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">懶人組合實作檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於懶人組合的檔數，下列敘述何者正確？</div>
     <div class="quiz-options">
@@ -792,7 +792,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -808,12 +808,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧾 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>看懂對帳單與績效計算<br>報酬率怎麼算，含息 vs 價格報酬</h1>
   <p class="desc">很多投資人只看「股價漲了多少」，卻忽略配息也是報酬的一部分，甚至算錯自己真正的報酬率。這一章教你正確計算與檢視自己的投資績效。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -822,7 +822,7 @@ return `
   <div class="formula">價格報酬 = （賣出價格－買進價格）÷ 買進價格
 含息總報酬 = （賣出價格＋期間領到的股利／配息－買進價格）÷ 買進價格</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤區</div>
+    <div class="box-title">常見誤區</div>
     <p>新聞常引用的指數漲跌幅，多半只是「價格報酬」，沒有計入股利再投入的效果。長期而言，含息總報酬通常明顯高於純價格報酬，比較不同商品或指數表現時，務必確認基準是否一致。</p>
   </div>
 </div>
@@ -831,12 +831,12 @@ return `
   <div class="section-title">單筆 vs 分批投入的報酬率計算</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">單筆投入：簡單報酬率</div>
       <div class="card-body">只要用「目前市值」與「當初投入金額」相減再除以投入金額，即可算出簡單報酬率，計算方式直觀。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📆</div>
+      
       <div class="card-title">定期定額：需用加權方式計算</div>
       <div class="card-body">因為每期投入時間點不同，不能直接套用單筆公式，通常需要用「內部報酬率（IRR）」等加權方式，才能反映每筆資金實際承受市場波動的時間長短。多數券商App會提供這類計算功能，不需要自己手算。</div>
     </div>
@@ -862,14 +862,14 @@ return `
 <div class="section">
   <div class="section-title">建立定期檢視的習慣</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>建議每季或每半年檢視一次投資組合，而非每天緊盯。</li>
-    <li><span class="check-icon">✅</span>檢視時同時看「含息總報酬」與「目前配置比例」，而不只是損益金額。</li>
-    <li><span class="check-icon">✅</span>把每期檢視結果簡單記錄下來，方便日後回顧與比較。</li>
+    <li><span class="check-icon"></span>建議每季或每半年檢視一次投資組合，而非每天緊盯。</li>
+    <li><span class="check-icon"></span>檢視時同時看「含息總報酬」與「目前配置比例」，而不只是損益金額。</li>
+    <li><span class="check-icon"></span>把每期檢視結果簡單記錄下來，方便日後回顧與比較。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧾 第四章測驗</span><span class="quiz-title">績效計算觀念檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">績效計算觀念檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「含息總報酬」與「價格報酬」的差別是？</div>
     <div class="quiz-options">
@@ -889,7 +889,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -905,12 +905,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📈 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>財報初認識<br>不談比率，先學會看趨勢圖</h1>
   <p class="desc">深度財報分析（比率、估值）會留到中級課程，這一章只做「初步認識」：學會看營收與獲利的成長趨勢圖，建立基本的財報敏感度。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -918,12 +918,12 @@ return `
   <div class="section-title">兩個最容易上手的觀察指標</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">營收（月營收／季營收）</div>
       <div class="card-body">公司賣出商品或服務所得到的總金額，通常每月或每季公布。觀察重點是「趨勢」：近1-2年是持續成長、持平，還是衰退？</div>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">稅後淨利／EPS</div>
       <div class="card-body">扣除所有成本費用後的最終獲利。觀察重點同樣是趨勢，並留意獲利成長速度是否與營收成長速度一致，落差過大可能代表成本結構出現變化。</div>
     </div>
@@ -956,13 +956,13 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 這一章的定位</div>
+    <div class="box-title">這一章的定位</div>
     <p>本章只培養「看圖」的敏感度，還不涉及本益比、ROE等比率計算，也不要求你據此做買賣決策。目的是讓你在進入中級課程學習完整財報分析之前，先熟悉財報數字長什麼樣子。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📈 第五章測驗</span><span class="quiz-title">財報初認識檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">財報初認識檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 看到某零售公司單月營收較上月下滑，最合理的第一步是？</div>
     <div class="quiz-options">
@@ -982,7 +982,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -998,17 +998,17 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕯️ 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>K線基礎與圖表閱讀入門<br>看得懂圖，還不做交易判斷</h1>
   <p class="desc">這是本課程第一次接觸「技術面」的內容。目標只有一個：讓你打開股價走勢圖時，看得懂上面在畫什麼，而不是感到一片茫然。完整的技術分析判讀方法，會留到中級與高級課程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
 <div class="box box-warning" style="margin-bottom:24px;">
-  <div class="box-title">⚠️ 這一章不是教你做短線交易</div>
+  <div class="box-title">這一章不是教你做短線交易</div>
   <p>認識K線的目的，是讓你未來查看任何股票、ETF的走勢圖時，能理解圖上的基本資訊，並在後面章節學習更完整判讀方式時有基礎可以銜接。本章不會教你任何買賣訊號，請勿僅憑本章內容做交易決策。</p>
 </div>
 
@@ -1056,7 +1056,7 @@ return `
 <div class="section">
   <div class="section-title">認識簡單趨勢線</div>
   <div class="box box-info">
-    <div class="box-title">💡 什麼是趨勢線</div>
+    <div class="box-title">什麼是趨勢線</div>
     <p>把一段時間內股價的高點（或低點）用一條直線連起來，可以粗略觀察價格是處於「上升趨勢」（低點越墊越高）、「下降趨勢」（高點越走越低），還是「盤整」（在一個區間內來回震盪）。這只是一個初步的視覺化工具，不是精準的預測方法。</p>
   </div>
   <div class="card">
@@ -1070,7 +1070,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🕯️ 第六章測驗</span><span class="quiz-title">K線基礎檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">K線基礎檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. K線的「實體」部分代表什麼？</div>
     <div class="quiz-options">
@@ -1090,7 +1090,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1106,12 +1106,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚖️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>再平衡實作<br>多久做一次、怎麼判斷該不該調整</h1>
   <p class="desc">中階課程介紹過再平衡的概念，這一章聚焦在「實際怎麼做」：多久檢查一次、偏離多少該調整、調整時該注意什麼。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>14 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">14 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -1119,18 +1119,18 @@ return `
   <div class="section-title">兩種常見的再平衡時機規則</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📅</div>
+      
       <div class="card-title">定期再平衡</div>
       <div class="card-body">固定每半年或每年檢查一次配置比例，不論當下市場如何都照表操課。優點是簡單、不需要一直盯盤；缺點是可能錯過期間內的大幅偏離。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📏</div>
+      
       <div class="card-title">門檻式再平衡</div>
       <div class="card-body">設定一個偏離門檻（例如±5個百分點），只要配置比例偏離超過門檻就進行調整，不受固定時間限制。優點是能更即時反映市場大幅波動；缺點是需要更頻繁地檢查比例。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給初級投資人的建議</div>
+    <div class="box-title">給初級投資人的建議</div>
     <p>對大多數初級投資人而言，「每年一次的定期再平衡」已經足夠，不需要過度頻繁地調整，避免因小幅波動就反覆進出，反而增加交易成本與心理負擔。</p>
   </div>
 </div>
@@ -1170,12 +1170,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 提醒</div>
+  <div class="box-title">提醒</div>
   <p>再平衡本質上是「逢高減碼、逢低加碼」的紀律性做法，過程中可能會覺得「賣掉表現好的資產」不太直覺，但這正是再平衡控制風險、維持原定配置的核心價值所在。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚖️ 第七章測驗</span><span class="quiz-title">再平衡實作檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">再平衡實作檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「門檻式再平衡」的做法是？</div>
     <div class="quiz-options">
@@ -1195,7 +1195,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1211,12 +1211,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📉 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>進階定期定額<br>大跌該加碼還是停扣？</h1>
   <p class="desc">市場大跌時是初級投資人最容易動搖的時刻。這一章討論幾種常見的應對方式，幫助你在真正遇到時，能依原則行動而非臨時恐慌。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>14 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">14 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -1233,7 +1233,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 停止扣款的常見陷阱</div>
+    <div class="box-title">停止扣款的常見陷阱</div>
     <p>停止扣款往往發生在市場已經下跌一段時間、情緒最恐慌的時候，這剛好是定期定額「應該持續買進」的時機。若因為害怕而暫停，反而可能錯過之後反彈時累積的股數，長期下來影響最終報酬。</p>
   </div>
 </div>
@@ -1266,12 +1266,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 重點提醒</div>
+  <div class="box-title">重點提醒</div>
   <p>對大多數初級投資人而言，「維持原計畫、不停扣、不因恐慌做重大改變」已經是很好的策略。加碼與否是進階選項，不是必要條件，重點是不要在原本設定好的紀律之外，因情緒做出反向決策（停止扣款）。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📉 第八章測驗</span><span class="quiz-title">市場大跌應對檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">市場大跌應對檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 市場大跌時「停止定期定額扣款」最主要的風險是什麼？</div>
     <div class="quiz-options">
@@ -1291,7 +1291,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1307,12 +1307,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📰 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>投資新聞與資訊判讀<br>分辨資訊、分析，還是廣告</h1>
   <p class="desc">網路上充斥各種「投資分析」內容，這一章教你分辨資訊來源的性質，避免被包裝成分析的行銷內容誤導。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>初級</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">初級</div>
   </div>
 </div>
 
@@ -1320,17 +1320,17 @@ return `
   <div class="section-title">三種常見的內容類型</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📄</div>
+      
       <div class="card-title">事實性資訊</div>
       <div class="card-body">如公司公告、財報數字、經濟數據，屬於客觀事實，較少涉及主觀判斷，是分析的基礎素材。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
+      
       <div class="card-title">分析與觀點</div>
       <div class="card-body">基於事實資訊做出的推論與判斷，例如「這項數據可能反映產業轉折」。分析本身帶有主觀性，不同分析師可能有不同結論，需要交叉比對。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📢</div>
+      
       <div class="card-title">行銷與廣告內容</div>
       <div class="card-body">目的是導流到特定商品、課程或服務，即使包裝成「分析」或「教學」，核心目的是銷售，需要特別留意其中是否有選擇性呈現資訊的情況。</div>
     </div>
@@ -1340,10 +1340,10 @@ return `
 <div class="section">
   <div class="section-title">辨識廣告偽裝成分析的警訊</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>內容最後導向「加入付費社群」「購買課程」「下載特定App開戶」。</li>
-    <li><span class="check-icon">✅</span>只呈現對某個結論有利的數據，忽略反面資訊。</li>
-    <li><span class="check-icon">✅</span>用強烈情緒字眼（「錯過就後悔一輩子」）取代具體數據論證。</li>
-    <li><span class="check-icon">✅</span>發布者身分不透明，看不出是否具備相關專業背景或利益關係揭露。</li>
+    <li><span class="check-icon"></span>內容最後導向「加入付費社群」「購買課程」「下載特定App開戶」。</li>
+    <li><span class="check-icon"></span>只呈現對某個結論有利的數據，忽略反面資訊。</li>
+    <li><span class="check-icon"></span>用強烈情緒字眼（「錯過就後悔一輩子」）取代具體數據論證。</li>
+    <li><span class="check-icon"></span>發布者身分不透明，看不出是否具備相關專業背景或利益關係揭露。</li>
   </ul>
 </div>
 
@@ -1375,7 +1375,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📰 第九章測驗</span><span class="quiz-title">資訊判讀能力檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">資訊判讀能力檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 內容中出現「只呈現對某個結論有利的數據，忽略反面資訊」，這是什麼警訊？</div>
     <div class="quiz-options">
@@ -1395,7 +1395,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1411,12 +1411,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>寫下你的個人投資守則<br>總複習：簡易版投資政策聲明書（IPS）</h1>
   <p class="desc">恭喜你完成初級課程！這一章帶你把前面所學整合成一份簡易版的「個人投資守則」，這是專業投資機構常用的「投資政策聲明書（IPS）」的簡化版本，未來遇到任何市場波動或誘惑，都可以回來對照。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>16 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">16 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1440,16 +1440,16 @@ return `
 <div class="section">
   <div class="section-title">你的個人投資守則檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我已明確寫下這筆投資的目標與大約使用時間。</li>
-    <li><span class="check-icon">✅</span>我已用第一、二章學到的知識，選定具體的ETF與債券配置比例。</li>
-    <li><span class="check-icon">✅</span>我已建立至少一個懶人組合，並記錄目標配置比例（第三章）。</li>
-    <li><span class="check-icon">✅</span>我知道如何計算含息總報酬，並看得懂自己的對帳單（第四章）。</li>
-    <li><span class="check-icon">✅</span>我已決定再平衡的時機規則，定期或門檻式（第七章）。</li>
-    <li><span class="check-icon">✅</span>我已寫下市場大跌時的應對原則，避免臨時恐慌停扣（第八章）。</li>
-    <li><span class="check-icon">✅</span>我知道如何分辨事實、分析與廣告內容（第九章）。</li>
+    <li><span class="check-icon"></span>我已明確寫下這筆投資的目標與大約使用時間。</li>
+    <li><span class="check-icon"></span>我已用第一、二章學到的知識，選定具體的ETF與債券配置比例。</li>
+    <li><span class="check-icon"></span>我已建立至少一個懶人組合，並記錄目標配置比例（第三章）。</li>
+    <li><span class="check-icon"></span>我知道如何計算含息總報酬，並看得懂自己的對帳單（第四章）。</li>
+    <li><span class="check-icon"></span>我已決定再平衡的時機規則，定期或門檻式（第七章）。</li>
+    <li><span class="check-icon"></span>我已寫下市場大跌時的應對原則，避免臨時恐慌停扣（第八章）。</li>
+    <li><span class="check-icon"></span>我知道如何分辨事實、分析與廣告內容（第九章）。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把這份守則寫在筆記本、備忘錄或試算表中，並在每次做重大投資決策前先拿出來對照。你不需要一次寫得很完美，隨著經驗累積，可以逐步修訂內容。</p>
   </div>
 </div>
@@ -1457,7 +1457,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">投資初級課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">投資初級課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 挑選ETF時，「總開銷比率」與「追蹤誤差」分別反映什麼？</div>
       <div class="quiz-options">
@@ -1495,17 +1495,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容僅為一般性理財教育之用，旨在協助建立穩定的投資習慣與工具判讀能力，不構成對任何個別商品或標的的投資建議，亦不保證任何報酬。K線與圖表內容僅作認識用途，不建議僅憑本課程內容進行短線交易決策。過去績效不代表未來表現，所有投資均有虧損本金的可能。做出實際投資決策前，請依自身財務狀況、風險承受能力審慎評估，必要時可諮詢合格的理財顧問或金融機構。
+ 免責聲明：本課程內容僅為一般性理財教育之用，旨在協助建立穩定的投資習慣與工具判讀能力，不構成對任何個別商品或標的的投資建議，亦不保證任何報酬。K線與圖表內容僅作認識用途，不建議僅憑本課程內容進行短線交易決策。過去績效不代表未來表現，所有投資均有虧損本金的可能。做出實際投資決策前，請依自身財務狀況、風險承受能力審慎評估，必要時可諮詢合格的理財顧問或金融機構。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

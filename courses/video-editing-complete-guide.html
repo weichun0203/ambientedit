@@ -205,7 +205,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎬 影片剪輯完全指南</div>
+    <div class="sidebar-logo">影片剪輯完全指南</div>
     <div class="sidebar-title">影片剪輯完全指南<br>從前期規劃到上片檢查</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -234,17 +234,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'剪輯是決策的總和，不是特效展示', icon:'🗺️', content: renderCh0 },
-  { id:1, title:'前期規劃', subtitle:'目的受眾、腳本分鏡、素材整理', icon:'📋', content: renderCh1 },
-  { id:2, title:'文字與字卡設計', subtitle:'用詞、字體、時機與停留秒數公式', icon:'📝', content: renderCh2 },
-  { id:3, title:'聲音與音樂設計', subtitle:'人聲、配樂、音效、收音品質', icon:'🔊', content: renderCh3 },
-  { id:4, title:'字幕製作規範', subtitle:'字數、位置、對比、同步時機', icon:'💬', content: renderCh4 },
-  { id:5, title:'顏色與調色', subtitle:'色調一致性、CI規範、重點色控制', icon:'🎨', content: renderCh5 },
-  { id:6, title:'節奏掌控與剪輯點', subtitle:'開場鉤子、資訊密度、音樂節拍', icon:'⏱️', content: renderCh6 },
-  { id:7, title:'敘事表達與結構', subtitle:'起承轉合、單一核心訊息、結尾設計', icon:'🗣️', content: renderCh7 },
-  { id:8, title:'轉場銜接與構圖穩定度', subtitle:'跳接、鏡頭邏輯、畫面裁切', icon:'🎬', content: renderCh8 },
-  { id:9, title:'平台適配與版本管理', subtitle:'直橫式、無聲觀看、多版本規劃', icon:'📱', content: renderCh9 },
-  { id:10, title:'實戰數值速查與總複習', subtitle:'公式彙整、上片前檢查清單', icon:'📋', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'剪輯是決策的總和，不是特效展示', icon:'', content: renderCh0 },
+  { id:1, title:'前期規劃', subtitle:'目的受眾、腳本分鏡、素材整理', icon:'', content: renderCh1 },
+  { id:2, title:'文字與字卡設計', subtitle:'用詞、字體、時機與停留秒數公式', icon:'', content: renderCh2 },
+  { id:3, title:'聲音與音樂設計', subtitle:'人聲、配樂、音效、收音品質', icon:'', content: renderCh3 },
+  { id:4, title:'字幕製作規範', subtitle:'字數、位置、對比、同步時機', icon:'', content: renderCh4 },
+  { id:5, title:'顏色與調色', subtitle:'色調一致性、CI規範、重點色控制', icon:'', content: renderCh5 },
+  { id:6, title:'節奏掌控與剪輯點', subtitle:'開場鉤子、資訊密度、音樂節拍', icon:'', content: renderCh6 },
+  { id:7, title:'敘事表達與結構', subtitle:'起承轉合、單一核心訊息、結尾設計', icon:'', content: renderCh7 },
+  { id:8, title:'轉場銜接與構圖穩定度', subtitle:'跳接、鏡頭邏輯、畫面裁切', icon:'', content: renderCh8 },
+  { id:9, title:'平台適配與版本管理', subtitle:'直橫式、無聲觀看、多版本規劃', icon:'', content: renderCh9 },
+  { id:10, title:'實戰數值速查與總複習', subtitle:'公式彙整、上片前檢查清單', icon:'', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -320,7 +320,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 
@@ -330,40 +330,40 @@ function showQuizResult(card){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>影片剪輯完全指南<br>從前期規劃到上片檢查</h1>
   <p class="desc">剪輯不是「把素材接起來」，而是一連串針對文字、聲音、字幕、顏色、節奏、敘事的決策總和。這套課程把剪輯拆解成六大核心面向，加上前期規劃、轉場構圖、平台適配等實務細節，並提供具體的秒數公式，讓你不再只靠「感覺」剪片。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">11 個章節</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">六大核心面向</div>
   <div class="stat-grid">
-    <div class="stat-card"><div class="stat-num">📝</div><div class="stat-label">文字</div></div>
-    <div class="stat-card"><div class="stat-num">🔊</div><div class="stat-label">聲音</div></div>
-    <div class="stat-card"><div class="stat-num">💬</div><div class="stat-label">字幕</div></div>
-    <div class="stat-card"><div class="stat-num">🎨</div><div class="stat-label">顏色</div></div>
-    <div class="stat-card"><div class="stat-num">⏱️</div><div class="stat-label">節奏</div></div>
-    <div class="stat-card"><div class="stat-num">🗣️</div><div class="stat-label">表達</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">文字</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">聲音</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">字幕</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">顏色</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">節奏</div></div>
+    <div class="stat-card"><div class="stat-num"></div><div class="stat-label">表達</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">內容地圖</div>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">📋 前期規劃（第1章）</div><div class="step-desc">剪輯前的準備工作，決定了後面所有決策的方向。</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">📝🔊💬🎨 六大核心面向（第2-5章）</div><div class="step-desc">文字、聲音、字幕、顏色的具體規範與實用公式。</div></div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">⏱️🗣️ 節奏與敘事（第6-7章）</div><div class="step-desc">如何掌控觀眾的注意力曲線，並把訊息說清楚。</div></div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">🎬📱 技術與平台（第8-9章）</div><div class="step-desc">轉場構圖的技術細節，以及不同平台的適配策略。</div></div></div>
-    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">📋 總複習（第10章）</div><div class="step-desc">把所有數值公式與檢查清單整合成一份速查表。</div></div></div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">前期規劃（第1章）</div><div class="step-desc">剪輯前的準備工作，決定了後面所有決策的方向。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">六大核心面向（第2-5章）</div><div class="step-desc">文字、聲音、字幕、顏色的具體規範與實用公式。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">節奏與敘事（第6-7章）</div><div class="step-desc">如何掌控觀眾的注意力曲線，並把訊息說清楚。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">技術與平台（第8-9章）</div><div class="step-desc">轉場構圖的技術細節，以及不同平台的適配策略。</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">總複習（第10章）</div><div class="step-desc">把所有數值公式與檢查清單整合成一份速查表。</div></div></div>
   </div>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 貫穿全課程的原則</div>
+  <div class="box-title">貫穿全課程的原則</div>
   <p>每一個剪輯決策——這段字卡要停留幾秒、這裡要不要加轉場、這句話要不要用字幕強調——背後都應該有一個明確的理由：「這樣做，是為了讓觀眾更容易理解、更不容易流失、更符合這支影片的目的」。剪輯技巧是工具，不是目的本身。</p>
 </div>
 `;
@@ -375,7 +375,7 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>前期規劃<br>目的受眾、腳本分鏡、素材整理</h1>
   <p class="desc">剪輯階段常見的「迷失方向」，多半源自前期規劃不足。這一章談的是動剪輯軟體之前，你該先想清楚的事。</p>
 </div>
@@ -383,16 +383,16 @@ return `
 <div class="section">
   <div class="section-title">先回答三個問題</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🎯</div><div class="card-title">這支影片給誰看？</div><div class="card-body">受眾決定了用詞難度、節奏快慢、平台選擇，甚至決定了「有沒有必要用字幕」（例如給長輩看的教學影片，字體要更大、語速要更慢）。</div></div>
-    <div class="card"><div class="card-icon">🏆</div><div class="card-title">要達成什麼效果？</div><div class="card-body">教學型影片重視「講清楚」，宣傳型影片重視「引發行動」，娛樂型影片重視「留住注意力」，三種目的所需要的剪輯策略完全不同。</div></div>
-    <div class="card"><div class="card-icon">📐</div><div class="card-title">會出現在哪個平台？</div><div class="card-body">會影響時長、畫面比例（直式／橫式）、字幕必要性（第九章詳述），這些應該在拍攝前就先確定，而非剪輯時才發現規格不合。</div></div>
+    <div class="card"><div class="card-title">這支影片給誰看？</div><div class="card-body">受眾決定了用詞難度、節奏快慢、平台選擇，甚至決定了「有沒有必要用字幕」（例如給長輩看的教學影片，字體要更大、語速要更慢）。</div></div>
+    <div class="card"><div class="card-title">要達成什麼效果？</div><div class="card-body">教學型影片重視「講清楚」，宣傳型影片重視「引發行動」，娛樂型影片重視「留住注意力」，三種目的所需要的剪輯策略完全不同。</div></div>
+    <div class="card"><div class="card-title">會出現在哪個平台？</div><div class="card-body">會影響時長、畫面比例（直式／橫式）、字幕必要性（第九章詳述），這些應該在拍攝前就先確定，而非剪輯時才發現規格不合。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">腳本與分鏡的價值</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼即使是短影音也建議先有大致架構</div>
+    <div class="box-title">為什麼即使是短影音也建議先有大致架構</div>
     <p>腳本不需要逐字寫死，但至少要有清楚的「段落順序」與「每個段落想傳達的一句話重點」。有了這個骨架，剪輯時遇到「這段素材要不要留」的猶豫，可以直接回頭問：「這段有沒有對應到腳本裡的哪個重點？」沒有的話，通常就是可以刪除的候選畫面，這能大幅減少剪輯過程中迷失方向、反覆猶豫的時間。</p>
   </div>
 </div>
@@ -400,15 +400,15 @@ return `
 <div class="section">
   <div class="section-title">素材整理與備用鏡頭（B-roll）</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>拍攝時預留比預期更多的B-roll（輔助畫面），剪輯時常需要用來銜接主要鏡頭之間的跳躍感。</li>
-    <li><span class="check-icon">✅</span>同一個場景盡量拍攝不同角度、不同景別（特寫/中景/遠景），增加剪輯時的靈活度。</li>
-    <li><span class="check-icon">✅</span>素材匯入後立即依段落、場景分類命名歸檔，避免剪輯過程中在大量檔案中反覆搜尋，浪費時間。</li>
-    <li><span class="check-icon">✅</span>重要的訪談或口白，建議當場確認收音品質是否可用，避免事後才發現需要補錄（第三章詳述）。</li>
+    <li><span class="check-icon"></span>拍攝時預留比預期更多的B-roll（輔助畫面），剪輯時常需要用來銜接主要鏡頭之間的跳躍感。</li>
+    <li><span class="check-icon"></span>同一個場景盡量拍攝不同角度、不同景別（特寫/中景/遠景），增加剪輯時的靈活度。</li>
+    <li><span class="check-icon"></span>素材匯入後立即依段落、場景分類命名歸檔，避免剪輯過程中在大量檔案中反覆搜尋，浪費時間。</li>
+    <li><span class="check-icon"></span>重要的訪談或口白，建議當場確認收音品質是否可用，避免事後才發現需要補錄（第三章詳述）。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📋 第一章測驗</span><span class="quiz-title">前期規劃檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">前期規劃檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 剪輯時對某段素材「留或不留」猶豫不決，最實用的判斷方式是？</div>
     <div class="quiz-options">
@@ -428,7 +428,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -444,7 +444,7 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>文字與字卡設計<br>用詞、字體、時機與停留秒數公式</h1>
   <p class="desc">字卡是影片中最直接的訊息載體，這一章教你如何設計字卡內容，以及最實用的「停留秒數公式」。</p>
 </div>
@@ -452,10 +452,10 @@ return `
 <div class="section">
   <div class="section-title">字卡內容設計原則</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>用詞精簡有力，一眼看懂重點，避免長句與複雜句構。</li>
-    <li><span class="check-icon">✅</span>字體選擇要符合影片調性：專業內容適合較穩重的無襯線字體，活潑內容可以搭配較有個性的字體，但整支影片字體種類不宜過多（建議1-2種為主）。</li>
-    <li><span class="check-icon">✅</span>文字出現時機要對應畫面與語意，不要搶在畫面或旁白之前，也不要嚴重延遲。</li>
-    <li><span class="check-icon">✅</span>重點字詞可用顏色或動畫強調，但每句話都強調等於沒有強調，建議整支影片挑選最重要的2-3個關鍵詞使用強調效果即可。</li>
+    <li><span class="check-icon"></span>用詞精簡有力，一眼看懂重點，避免長句與複雜句構。</li>
+    <li><span class="check-icon"></span>字體選擇要符合影片調性：專業內容適合較穩重的無襯線字體，活潑內容可以搭配較有個性的字體，但整支影片字體種類不宜過多（建議1-2種為主）。</li>
+    <li><span class="check-icon"></span>文字出現時機要對應畫面與語意，不要搶在畫面或旁白之前，也不要嚴重延遲。</li>
+    <li><span class="check-icon"></span>重點字詞可用顏色或動畫強調，但每句話都強調等於沒有強調，建議整支影片挑選最重要的2-3個關鍵詞使用強調效果即可。</li>
   </ul>
 </div>
 
@@ -463,7 +463,7 @@ return `
   <div class="section-title">字卡停留秒數公式</div>
   <div class="formula">文字停留秒數 = (字數 ÷ 4) + 1秒緩衝</div>
   <div class="box box-info">
-    <div class="box-title">💡 公式邏輯</div>
+    <div class="box-title">公式邏輯</div>
     <p>一般人默讀速度約每秒4-5字，用字數除以4（取較保守的閱讀速度），再加1秒作為視覺辨識與反應的緩衝時間，能得出一個大致合理的停留秒數。</p>
   </div>
   <div class="table-wrap">
@@ -478,13 +478,13 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實際案例演算</div>
+    <div class="box-title">實際案例演算</div>
     <p>「你家長輩上下車還在用人力搬嗎？」共14字：14 ÷ 4 = 3.5，加上1秒緩衝 = <b>約4.5秒</b>。這個數字可以作為初始設定，實際上片前仍建議請他人試看，確認是否來得及讀完、或反而覺得停留過久。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📝 第二章測驗</span><span class="quiz-title">文字與字卡設計檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">文字與字卡設計檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 依公式計算，一句10字的字卡建議停留幾秒？</div>
     <div class="quiz-options">
@@ -504,7 +504,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -520,7 +520,7 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔊 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>聲音與音樂設計<br>人聲、配樂、音效、收音品質</h1>
   <p class="desc">聲音常被視為「畫面的配角」，但研究與實務經驗都顯示，聲音品質對觀眾的觀看體驗與信任感影響極大，甚至常常比畫面品質更關鍵。</p>
 </div>
@@ -528,7 +528,7 @@ return `
 <div class="section">
   <div class="section-title">人聲清晰是第一優先</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見錯誤：背景音樂蓋過旁白</div>
+    <div class="box-title">常見錯誤：背景音樂蓋過旁白</div>
     <p>背景音樂音量絕對不能蓋過人聲旁白，這是最基本、卻也最常被忽略的規則。實務上可以在人聲出現的段落，適度調降背景音樂音量（稱為「閃避」Ducking），等人聲結束後再讓音樂音量回升，維持整體的動態層次感。</p>
   </div>
 </div>
@@ -565,7 +565,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🔊 第三章測驗</span><span class="quiz-title">聲音與音樂設計檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">聲音與音樂設計檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「閃避（Ducking）」技巧指的是什麼？</div>
     <div class="quiz-options">
@@ -585,7 +585,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -601,7 +601,7 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💬 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>字幕製作規範<br>字數、位置、對比、同步時機</h1>
   <p class="desc">字幕與字卡不同：字卡是設計過的重點文字，字幕則是對應口白內容的逐句呈現，兩者的設計邏輯與規範也不完全相同。</p>
 </div>
@@ -624,20 +624,20 @@ return `
 <div class="section">
   <div class="section-title">字幕位置與可讀性</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>字幕位置應固定（通常在畫面下方），避免忽上忽下造成視覺干擾，讓觀眾養成固定視線落點的習慣。</li>
-    <li><span class="check-icon">✅</span>文字顏色與底色（畫面背景）的對比要足夠，常見做法是白字加上半透明黑色底色，確保在各種畫面背景下都清楚可讀。</li>
-    <li><span class="check-icon">✅</span>字幕出現時間應與語速同步，語速快的段落字幕切換也要跟上，避免字幕與口白明顯脫節。</li>
-    <li><span class="check-icon">✅</span>避免字幕被畫面中的其他文字元素（如字卡、Logo）重疊遮擋，上片前應完整檢視每個畫面的文字堆疊狀況。</li>
+    <li><span class="check-icon"></span>字幕位置應固定（通常在畫面下方），避免忽上忽下造成視覺干擾，讓觀眾養成固定視線落點的習慣。</li>
+    <li><span class="check-icon"></span>文字顏色與底色（畫面背景）的對比要足夠，常見做法是白字加上半透明黑色底色，確保在各種畫面背景下都清楚可讀。</li>
+    <li><span class="check-icon"></span>字幕出現時間應與語速同步，語速快的段落字幕切換也要跟上，避免字幕與口白明顯脫節。</li>
+    <li><span class="check-icon"></span>避免字幕被畫面中的其他文字元素（如字卡、Logo）重疊遮擋，上片前應完整檢視每個畫面的文字堆疊狀況。</li>
   </ul>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 字幕在無聲觀看情境下的重要性</div>
+  <div class="box-title">字幕在無聲觀看情境下的重要性</div>
   <p>許多社群平台用戶習慣在無聲狀態下滑動瀏覽影片（詳見第九章），這代表字幕往往是這些觀眾唯一能接收到的語言訊息來源。若字幕品質不佳（跑掉、對不上、來不及讀完），對這群觀眾而言等同於「完全看不懂這支影片在說什麼」，字幕品質的重要性因此大幅提高，不只是輔助功能而已。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💬 第四章測驗</span><span class="quiz-title">字幕製作規範檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">字幕製作規範檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一行字幕（約15-20字）建議的停留時間是？</div>
     <div class="quiz-options">
@@ -657,7 +657,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -673,7 +673,7 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎨 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>顏色與調色<br>色調一致性、CI規範、重點色控制</h1>
   <p class="desc">顏色在影片中的角色，與平面設計的邏輯一脈相承（可搭配「顏色心理學與商業模式指南」深入了解）。這一章聚焦在影片剪輯情境下的具體應用規範。</p>
 </div>
@@ -681,7 +681,7 @@ return `
 <div class="section">
   <div class="section-title">整支影片的色調一致性</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼需要調色（Color Grading）</div>
+    <div class="box-title">為什麼需要調色（Color Grading）</div>
     <p>不同拍攝時段、不同鏡頭、不同裝置拍出的素材，即使是同一場景，色溫與色彩表現也可能有落差。調色的目的是讓整支影片的色調風格統一，避免觀眾在鏡頭切換之間感受到不自然的色彩跳動，同時也能透過整體色調（如偏暖、偏冷、高對比、低對比）強化影片想傳達的情緒氛圍。</p>
   </div>
 </div>
@@ -696,7 +696,7 @@ return `
 <div class="section">
   <div class="section-title">文字與字幕顏色的凸顯原則</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見錯誤：文字顏色被畫面顏色吃掉</div>
+    <div class="box-title">常見錯誤：文字顏色被畫面顏色吃掉</div>
     <p>白色文字疊在明亮天空背景上、深色文字疊在暗色場景上，都會導致可讀性大幅下降。除了第四章提到的半透明底色做法，也可以依畫面主色調動態調整文字顏色（如亮色場景用深色文字、暗色場景用亮色文字），但這會增加後製工作量，實務上更常見的做法仍是固定使用高對比的文字加底色組合，簡化製作流程並確保穩定的可讀性。</p>
   </div>
 </div>
@@ -704,13 +704,13 @@ return `
 <div class="section">
   <div class="section-title">重點色的節制使用</div>
   <div class="box box-success">
-    <div class="box-title">✅ 建議：重點色不超過2-3種</div>
+    <div class="box-title">建議：重點色不超過2-3種</div>
     <p>整支影片除了基礎的黑白灰與品牌主色，用來強調重點的「特殊色」（如紅色警示、黃色強調）建議控制在2-3種以內。色彩過於雜亂會分散觀眾注意力，也會讓影片顯得缺乏設計感與專業度，這與第五章顏色心理學指南中「品牌色彩系統」的節制原則是一致的邏輯。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎨 第五章測驗</span><span class="quiz-title">顏色與調色檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">顏色與調色檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「調色（Color Grading）」在影片剪輯中的主要目的是？</div>
     <div class="quiz-options">
@@ -730,7 +730,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -746,7 +746,7 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⏱️ 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>節奏掌控與剪輯點<br>開場鉤子、資訊密度、音樂節拍</h1>
   <p class="desc">節奏是剪輯中最難量化、卻最直接影響觀眾是否會滑走的因素。這一章提供具體的秒數參考，幫助你建立節奏感的基本框架。</p>
 </div>
@@ -774,11 +774,11 @@ return `
 <section class="section">
   <div class="section-title">短影音的「每2-3秒視覺變化」原則</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 短影音特有的高頻率變化需求</div>
+    <div class="box-title">短影音特有的高頻率變化需求</div>
     <p>短影音平台的用戶滑動速度極快，建議每2-3秒就要有一次明顯的視覺變化（換鏡頭、加入新字卡、加入音效轉場），維持畫面的新鮮感，避免觀眾在單一畫面停留過久而失去耐心滑走。這個頻率遠高於傳統長影片的剪輯節奏，是短影音特有的製作邏輯。</p>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 常見錯誤：開頭放太久的品牌介紹</div>
+    <div class="box-title">常見錯誤：開頭放太久的品牌介紹</div>
     <p>開頭不要放Logo或品牌介紹超過1秒，應該先讓內容本身抓住觀眾注意力，品牌識別可以留到片尾或以較不搶戲的方式呈現在畫面角落，而非一開場就用大篇幅的品牌動畫消耗掉最寶貴的前3秒黃金時間。</p>
   </div>
 </section>
@@ -786,21 +786,21 @@ return `
 <div class="section">
   <div class="section-title">資訊密度的節奏調整</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🐢</div><div class="card-title">資訊量大的段落：放慢</div><div class="card-body">需要觀眾理解、記憶的關鍵資訊（如數據、步驟說明），應放慢節奏，給予足夠的字卡停留時間（回顧第二章公式），避免資訊來不及吸收就切換畫面。</div></div>
-    <div class="card"><div class="card-icon">🐇</div><div class="card-title">情緒/動作段落：加快</div><div class="card-body">單純傳達氛圍、情緒轉換或動作過程的畫面，可以用較快的剪輯節奏（短鏡頭快速切換）維持能量感與張力，不需要每個畫面都停留太久。</div></div>
+    <div class="card"><div class="card-title">資訊量大的段落：放慢</div><div class="card-body">需要觀眾理解、記憶的關鍵資訊（如數據、步驟說明），應放慢節奏，給予足夠的字卡停留時間（回顧第二章公式），避免資訊來不及吸收就切換畫面。</div></div>
+    <div class="card"><div class="card-title">情緒/動作段落：加快</div><div class="card-body">單純傳達氛圍、情緒轉換或動作過程的畫面，可以用較快的剪輯節奏（短鏡頭快速切換）維持能量感與張力，不需要每個畫面都停留太久。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">音樂節拍與剪輯點</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼要對齊音樂節拍</div>
+    <div class="box-title">為什麼要對齊音樂節拍</div>
     <p>剪輯點盡量配合音樂節拍或語句的自然停頓進行切換，畫面的節奏會與聽覺節奏產生共振，觀感明顯更加流暢。淡入淡出（fade in/out）轉場建議控制在0.5-1秒，太快顯得突兀，太慢則會拖沓，削弱整體節奏感。冗長、重複的畫面應該果斷刪除，這是維持觀眾留存率最直接有效的做法之一。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⏱️ 第六章測驗</span><span class="quiz-title">節奏掌控檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">節奏掌控檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 短影音建議每隔多久就要有一次明顯的視覺變化？</div>
     <div class="quiz-options">
@@ -820,7 +820,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -836,7 +836,7 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗣️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>敘事表達與結構<br>起承轉合、單一核心訊息、結尾設計</h1>
   <p class="desc">再好的節奏與畫面，如果敘事邏輯混亂、訊息模糊，觀眾看完仍然不知道影片想說什麼。這一章聚焦在「說清楚」這件事。</p>
 </div>
@@ -854,7 +854,7 @@ return `
 <div class="section">
   <div class="section-title">訊息傳達單一化</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見錯誤：一支影片塞太多重點</div>
+    <div class="box-title">常見錯誤：一支影片塞太多重點</div>
     <p>「一支影片一個核心重點」是最容易被忽略、卻影響最大的原則。當影片試圖同時傳達「產品功能很多」「價格很優惠」「服務很貼心」「品牌歷史悠久」等多個訊息，觀眾反而什麼都記不住。建議每支影片明確設定「希望觀眾看完後記住的一句話」，其餘所有內容都應該服務於這句話，而非平均分散焦點。</p>
   </div>
 </div>
@@ -862,12 +862,12 @@ return `
 <div class="section">
   <div class="section-title">結尾設計：三種常見收尾方式</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📢</div><div class="card-title">呼籲行動（CTA）</div><div class="card-body">明確告訴觀眾下一步該做什麼，如「加LINE諮詢」「立即預約」「點擊連結了解更多」，適合宣傳、導購型影片。</div></div>
-    <div class="card"><div class="card-icon">📝</div><div class="card-title">總結重點</div><div class="card-body">重述影片核心訊息，幫助觀眾鞏固記憶，適合教學、知識型影片。</div></div>
-    <div class="card"><div class="card-icon">💗</div><div class="card-title">感性收尾</div><div class="card-body">用情感共鳴作結，留下情緒餘韻，適合品牌形象、故事型影片。</div></div>
+    <div class="card"><div class="card-title">呼籲行動（CTA）</div><div class="card-body">明確告訴觀眾下一步該做什麼，如「加LINE諮詢」「立即預約」「點擊連結了解更多」，適合宣傳、導購型影片。</div></div>
+    <div class="card"><div class="card-title">總結重點</div><div class="card-body">重述影片核心訊息，幫助觀眾鞏固記憶，適合教學、知識型影片。</div></div>
+    <div class="card"><div class="card-title">感性收尾</div><div class="card-body">用情感共鳴作結，留下情緒餘韻，適合品牌形象、故事型影片。</div></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 提醒</div>
+    <div class="box-title">提醒</div>
     <p>不論採用哪種收尾方式，「結尾要明確」都是共同原則，避免影片戛然而止或拖泥帶水，讓觀眾在結束的當下感到困惑「所以呢？」。</p>
   </div>
 </div>
@@ -875,14 +875,14 @@ return `
 <div class="section">
   <div class="section-title">換位思考：避免自說自話</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>用詞是否是觀眾熟悉的語言，而非內部行話或過度專業的術語？</li>
-    <li><span class="check-icon">✅</span>資訊量是否符合觀眾在這個平台、這個情境下願意消化的程度？</li>
-    <li><span class="check-icon">✅</span>是否從「觀眾能得到什麼好處」的角度敘事，而非單純陳述「我們做了什麼」？</li>
+    <li><span class="check-icon"></span>用詞是否是觀眾熟悉的語言，而非內部行話或過度專業的術語？</li>
+    <li><span class="check-icon"></span>資訊量是否符合觀眾在這個平台、這個情境下願意消化的程度？</li>
+    <li><span class="check-icon"></span>是否從「觀眾能得到什麼好處」的角度敘事，而非單純陳述「我們做了什麼」？</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🗣️ 第七章測驗</span><span class="quiz-title">敘事表達檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">敘事表達檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「一支影片一個核心重點」原則的主要目的是什麼？</div>
     <div class="quiz-options">
@@ -902,7 +902,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -918,7 +918,7 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎬 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>轉場銜接與構圖穩定度<br>跳接、鏡頭邏輯、畫面裁切</h1>
   <p class="desc">這一章談的是比較技術面的細節：畫面與畫面之間怎麼接才自然、構圖上有哪些常見的錯誤需要避免。</p>
 </div>
@@ -926,15 +926,15 @@ return `
 <div class="section">
   <div class="section-title">轉場與銜接</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🔀</div><div class="card-title">避免違和的跳接（Jump Cut）</div><div class="card-body">同一個鏡頭角度、同一個主體只做微小變化的直接剪接，容易產生「畫面突然跳動」的違和感。可透過切換鏡頭角度、加入B-roll畫面、或刻意運用跳接作為風格手法（如短影音常見的口播跳接）來化解。</div></div>
-    <div class="card"><div class="card-icon">✨</div><div class="card-title">轉場特效的節制使用</div><div class="card-body">轉場特效（如翻頁、旋轉、粒子效果）適度使用能增加趣味，但過多花俏轉場反而顯得業餘、分散觀眾對內容本身的注意力。多數專業影片其實大量使用簡單的「切」（straight cut）或基本的淡入淡出，而非依賴華麗特效。</div></div>
+    <div class="card"><div class="card-title">避免違和的跳接（Jump Cut）</div><div class="card-body">同一個鏡頭角度、同一個主體只做微小變化的直接剪接，容易產生「畫面突然跳動」的違和感。可透過切換鏡頭角度、加入B-roll畫面、或刻意運用跳接作為風格手法（如短影音常見的口播跳接）來化解。</div></div>
+    <div class="card"><div class="card-title">轉場特效的節制使用</div><div class="card-body">轉場特效（如翻頁、旋轉、粒子效果）適度使用能增加趣味，但過多花俏轉場反而顯得業餘、分散觀眾對內容本身的注意力。多數專業影片其實大量使用簡單的「切」（straight cut）或基本的淡入淡出，而非依賴華麗特效。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">鏡頭與鏡頭之間的邏輯連貫</div>
   <div class="box box-info">
-    <div class="box-title">💡 動作與視線的匹配</div>
+    <div class="box-title">動作與視線的匹配</div>
     <p>剪接時應留意前後鏡頭的「動作連續性」（如人物伸手拿東西，下一顆鏡頭應該從動作的合理接續點開始）與「視線方向」（如人物看向畫面右側，下一顆鏡頭呈現的內容或反應，方向應該對得上），這些細節雖然觀眾不一定能明確指出問題所在，但邏輯不連貫時會產生一種難以言喻的「怪怪的」感受，累積起來會降低整體專業度與可信度。</p>
   </div>
 </div>
@@ -942,14 +942,14 @@ return `
 <div class="section">
   <div class="section-title">構圖與畫面穩定度</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>確保畫面中的主體完整呈現，避免重要資訊（如人臉、關鍵物件、字幕）被畫面邊緣裁切。</li>
-    <li><span class="check-icon">✅</span>手震、抖動嚴重的鏡頭，應優先考慮用後製穩定功能修正；若修正後仍明顯不自然，建議直接捨棄該鏡頭，而非勉強使用影響整體觀感。</li>
-    <li><span class="check-icon">✅</span>構圖比例（橫式16:9、直式9:16、方形1:1）需要在拍攝前依平台需求確定，避免後製時被迫裁切導致重要畫面內容遺失或構圖失衡。</li>
+    <li><span class="check-icon"></span>確保畫面中的主體完整呈現，避免重要資訊（如人臉、關鍵物件、字幕）被畫面邊緣裁切。</li>
+    <li><span class="check-icon"></span>手震、抖動嚴重的鏡頭，應優先考慮用後製穩定功能修正；若修正後仍明顯不自然，建議直接捨棄該鏡頭，而非勉強使用影響整體觀感。</li>
+    <li><span class="check-icon"></span>構圖比例（橫式16:9、直式9:16、方形1:1）需要在拍攝前依平台需求確定，避免後製時被迫裁切導致重要畫面內容遺失或構圖失衡。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎬 第八章測驗</span><span class="quiz-title">轉場與構圖檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">轉場與構圖檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 關於轉場特效的使用，較合理的原則是？</div>
     <div class="quiz-options">
@@ -969,7 +969,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -985,7 +985,7 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📱 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>平台適配與版本管理<br>直橫式、無聲觀看、多版本規劃</h1>
   <p class="desc">同一支影片內容，在不同平台可能需要完全不同的規格與呈現方式。這一章討論如何有效率地管理多平台、多版本的需求。</p>
 </div>
@@ -1003,7 +1003,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 規格是會變動的參考值</div>
+    <div class="box-title">規格是會變動的參考值</div>
     <p>各平台的介面設計、演算法偏好會隨時間調整，上述長度與比例僅為近期常見的參考範圍，實際製作前建議查詢平台當下的最新規格建議，並留意平台是否針對特定長度或格式提供額外的流量扶植。</p>
   </div>
 </div>
@@ -1011,7 +1011,7 @@ return `
 <div class="section">
   <div class="section-title">「無聲也能看懂」的設計思維</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼要為無聲觀看設計</div>
+    <div class="box-title">為什麼要為無聲觀看設計</div>
     <p>大量用戶在滑手機瀏覽社群內容時習慣不開啟聲音（可能因為身處公共場合、或單純瀏覽習慣），這代表若影片的核心訊息完全依賴旁白口述、卻沒有對應的字幕或字卡呈現，這群觀眾將完全無法理解內容，等同於流失了一大部分潛在觀眾。因此第四章強調的字幕品質，以及第二章的字卡設計，在這個情境下不只是「輔助」，而是決定影片能否被理解的關�键因素。</p>
   </div>
 </div>
@@ -1027,7 +1027,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📱 第九章測驗</span><span class="quiz-title">平台適配與版本管理檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">平台適配與版本管理檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼「無聲也能看懂」的設計對社群平台影片特別重要？</div>
     <div class="quiz-options">
@@ -1047,7 +1047,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1063,7 +1063,7 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>實戰數值速查與總複習<br>公式彙整、上片前檢查清單</h1>
   <p class="desc">最後一章把整套課程的所有秒數公式與規範整合成一份速查表，並附上完整的上片前檢查清單。</p>
 </div>
@@ -1096,20 +1096,20 @@ return `
 <div class="section">
   <div class="section-title">上片前最後檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>有無錯字、字幕跑掉、音畫不同步的問題？</li>
-    <li><span class="check-icon">✅</span>有無版權問題（音樂、素材授權是否合法取得）？</li>
-    <li><span class="check-icon">✅</span>匯出格式、解析度是否符合目標平台要求？</li>
-    <li><span class="check-icon">✅</span>整體節奏是否流暢，有無冗長畫面尚未刪除？</li>
-    <li><span class="check-icon">✅</span>開場3秒是否有足夠的吸引力？</li>
-    <li><span class="check-icon">✅</span>結尾是否有明確的收尾方式（CTA、總結或感性收尾）？</li>
-    <li><span class="check-icon">✅</span>是否找他人試看，確認邏輯與節奏是否順暢，而非只憑自己反覆觀看的主觀判斷？</li>
+    <li><span class="check-icon"></span>有無錯字、字幕跑掉、音畫不同步的問題？</li>
+    <li><span class="check-icon"></span>有無版權問題（音樂、素材授權是否合法取得）？</li>
+    <li><span class="check-icon"></span>匯出格式、解析度是否符合目標平台要求？</li>
+    <li><span class="check-icon"></span>整體節奏是否流暢，有無冗長畫面尚未刪除？</li>
+    <li><span class="check-icon"></span>開場3秒是否有足夠的吸引力？</li>
+    <li><span class="check-icon"></span>結尾是否有明確的收尾方式（CTA、總結或感性收尾）？</li>
+    <li><span class="check-icon"></span>是否找他人試看，確認邏輯與節奏是否順暢，而非只憑自己反覆觀看的主觀判斷？</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">全內容總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">影片剪輯完全指南總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">影片剪輯完全指南總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 依公式「(字數÷4)+1秒緩衝」，一句18字的字卡建議停留幾秒？</div>
       <div class="quiz-options">
@@ -1147,17 +1147,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 說明：本課程內容整合自使用者提供的剪輯注意事項文件，並加入額外的解說、案例與教學設計（如秒數公式推導、圖解時間軸、章節測驗）。文中的秒數、長度等數值為業界常見的實務參考範圍，實際最適數值會因內容類型、目標受眾、平台演算法變化而有所不同，建議搭配實際數據回饋（如平台後台的觀看留存率）持續調整優化，而非機械套用固定公式。
+ 說明：本課程內容整合自使用者提供的剪輯注意事項文件，並加入額外的解說、案例與教學設計（如秒數公式推導、圖解時間軸、章節測驗）。文中的秒數、長度等數值為業界常見的實務參考範圍，實際最適數值會因內容類型、目標受眾、平台演算法變化而有所不同，建議搭配實際數據回饋（如平台後台的觀看留存率）持續調整優化，而非機械套用固定公式。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

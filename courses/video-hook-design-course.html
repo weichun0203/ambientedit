@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🪝 HOOK 設計課</div>
+    <div class="sidebar-logo">HOOK 設計課</div>
     <div class="sidebar-title">短影音開場鉤子<br>從心理原理到108種公式</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -390,17 +390,17 @@ function renderHookTable(rows){
 // 章節資料
 // ============================================================
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'鉤子設計地圖', icon:'🗺️', time:'8 分鐘', level:'所有程度', content: renderCh0 },
-  { id:1, title:'Hook核心定義與三大任務', subtitle:'留住注意力的關鍵1-3秒', icon:'🎯', time:'15 分鐘', level:'入門', content: renderCh1 },
-  { id:2, title:'好奇心驅動鉤子', subtitle:'14種公式：利用資訊缺口', icon:'❓', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'痛點/恐懼驅動鉤子', subtitle:'14種公式：戳中焦慮與損失規避', icon:'😰', time:'18 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'利益/價值驅動鉤子', subtitle:'14種公式：先給好處再談內容', icon:'💰', time:'18 分鐘', level:'基礎', content: renderCh4 },
-  { id:5, title:'反差/衝突驅動鉤子', subtitle:'13種公式：打破既有認知', icon:'⚡', time:'18 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'情緒共鳴驅動鉤子', subtitle:'14種公式：故事與同理心', icon:'💗', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'社會認同與視覺感官鉤子', subtitle:'21種公式：從眾效應與畫面衝擊', icon:'👥', time:'20 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'互動參與與緊迫稀缺鉤子', subtitle:'18種公式：留言互動與時間壓力', icon:'⏳', time:'20 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'跨平台應用與AI提示詞工作坊', subtitle:'把Hook改寫成可直接使用的AI指令', icon:'🤖', time:'20 分鐘', level:'專家', content: renderCh9 },
-  { id:10, title:'常見陷阱與風險管理', subtitle:'Hook設計最容易踩的坑', icon:'⚠️', time:'15 分鐘', level:'專家', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'鉤子設計地圖', icon:'', time:'8 分鐘', level:'所有程度', content: renderCh0 },
+  { id:1, title:'Hook核心定義與三大任務', subtitle:'留住注意力的關鍵1-3秒', icon:'', time:'15 分鐘', level:'入門', content: renderCh1 },
+  { id:2, title:'好奇心驅動鉤子', subtitle:'14種公式：利用資訊缺口', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'痛點/恐懼驅動鉤子', subtitle:'14種公式：戳中焦慮與損失規避', icon:'', time:'18 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'利益/價值驅動鉤子', subtitle:'14種公式：先給好處再談內容', icon:'', time:'18 分鐘', level:'基礎', content: renderCh4 },
+  { id:5, title:'反差/衝突驅動鉤子', subtitle:'13種公式：打破既有認知', icon:'', time:'18 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'情緒共鳴驅動鉤子', subtitle:'14種公式：故事與同理心', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'社會認同與視覺感官鉤子', subtitle:'21種公式：從眾效應與畫面衝擊', icon:'', time:'20 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'互動參與與緊迫稀缺鉤子', subtitle:'18種公式：留言互動與時間壓力', icon:'', time:'20 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'跨平台應用與AI提示詞工作坊', subtitle:'把Hook改寫成可直接使用的AI指令', icon:'', time:'20 分鐘', level:'專家', content: renderCh9 },
+  { id:10, title:'常見陷阱與風險管理', subtitle:'Hook設計最容易踩的坑', icon:'', time:'15 分鐘', level:'專家', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -476,7 +476,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -490,13 +490,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>短影音開場鉤子(HOOK)設計完全指南<br>從心理原理到108種公式</h1>
   <p class="desc">9大心理驅動分類 × 108種鉤子公式 × 30組AI提示詞範本 × 互動測驗，帶你建立一套可複製、可套用的開場鉤子設計系統。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合創作者、小編、行銷企劃</div>
+    <div class="meta-item">總學習時間：約 2.5 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合創作者、小編、行銷企劃</div>
   </div>
 </div>
 
@@ -516,28 +516,28 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🎯 核心觀念（第1章）</div>
+        <div class="step-title">核心觀念（第1章）</div>
         <div class="step-desc">Hook的定義、三大任務（好奇/相關/價值）、視覺型與文字型兩大類、三個檢查要素，建立判斷基準。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">🧩 九宮格公式庫（第2-8章）</div>
+        <div class="step-title">九宮格公式庫（第2-8章）</div>
         <div class="step-desc">依心理驅動力分類的108種鉤子公式：好奇心、痛點/恐懼、利益/價值、反差/衝突、情緒共鳴、社會認同、視覺/感官、互動參與、緊迫/稀缺。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🤖 跨平台與AI實作（第9章）</div>
+        <div class="step-title">跨平台與AI實作（第9章）</div>
         <div class="step-desc">把同一個Hook構想改寫成短影音/圖文/長影音三種版本，並用AI提示詞快速產出、快速自我檢查。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">⚠️ 風險管理（第10章）</div>
+        <div class="step-title">風險管理（第10章）</div>
         <div class="step-desc">Hook設計最常見的六大陷阱：標題黨反噬、無法兌現承諾、公式濫用失去真實感等，任何一項都可能讓內容口碑翻車。</div>
       </div>
     </div>
@@ -549,16 +549,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1章的三大任務與三個檢查要素，是後面所有公式的判斷基準。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊套用：每章結束後，挑2-3種公式套用到你手邊的主題上。</li>
-        <li><span class="check-icon">✅</span>善用AI提示詞：第9章的提示詞可直接複製貼給ChatGPT/Claude使用。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1章的三大任務與三個檢查要素，是後面所有公式的判斷基準。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊套用：每章結束後，挑2-3種公式套用到你手邊的主題上。</li>
+        <li><span class="check-icon"></span>善用AI提示詞：第9章的提示詞可直接複製貼給ChatGPT/Claude使用。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 給有經驗的創作者</div>
+    <div class="box-title">給有經驗的創作者</div>
     <p>如果你已經很熟悉基本公式，可以直接跳到第9章（跨平台與AI提示詞）或第10章（常見陷阱），課程支援任意跳章。</p>
   </div>
 </div>
@@ -576,12 +576,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>Hook核心定義與三大任務<br>留住注意力的關鍵1-3秒</h1>
   <p class="desc">在學任何公式之前，你必須先搞懂Hook到底要做什麼。本章建立判斷「這是不是一個好Hook」的基準，後面8章的公式都是為了完成這三大任務。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>入門</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">入門</div>
   </div>
 </div>
 
@@ -599,17 +599,17 @@ return `
   <div class="section-title">好Hook必須同時做到的三大任務</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">❓</div>
+      
       <div class="card-title">① 引發好奇</div>
       <div class="card-body">留下一個未解的懸念或好奇點，讓觀眾產生「我想知道接下來會怎樣」的衝動。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">② 建立相關性</div>
       <div class="card-body">讓受眾在一秒內判斷「這跟我有關」，如果內容跟自己無關，再有趣也會被滑走。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💎</div>
+      
       <div class="card-title">③ 暗示價值</div>
       <div class="card-body">清楚暗示看下去能得到什麼具體好處或情緒價值，讓觀眾覺得「花時間看值得」。</div>
     </div>
@@ -620,18 +620,18 @@ return `
   <div class="section-title">Hook的兩大類型</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎬</div>
+      
       <div class="card-title">視覺型Hook</div>
       <div class="card-body">利用畫面、動作、剪輯節奏在極短時間內抓住眼球，常見於短影音。例如：突然的動作、反差畫面、快速變焦、文字動畫強調。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✍️</div>
+      
       <div class="card-title">文字型Hook</div>
       <div class="card-body">透過標題、旁白或字幕的語句設計來引發好奇或情緒共鳴，適用於文章、圖文貼文、影片旁白開場。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實務上如何搭配</div>
+    <div class="box-title">實務上如何搭配</div>
     <p>短影音通常是「視覺型Hook做第一擊，文字型Hook做補刀」——畫面先抓住眼球，緊接著的字幕/旁白再把懸念和價值講清楚，兩者缺一不可。</p>
   </div>
 </div>
@@ -641,14 +641,14 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">相關性檢查</strong>：受眾能不能在一秒內判斷「這跟我有關」</li>
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">懸念檢查</strong>：內容是否留下一個未解的懸念或好奇點</li>
-        <li><span class="check-icon">✅</span><strong style="color:var(--text)">價值檢查</strong>：是否清楚暗示看下去能得到什麼具體好處或情緒價值</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">相關性檢查</strong>：受眾能不能在一秒內判斷「這跟我有關」</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">懸念檢查</strong>：內容是否留下一個未解的懸念或好奇點</li>
+        <li><span class="check-icon"></span><strong style="color:var(--text)">價值檢查</strong>：是否清楚暗示看下去能得到什麼具體好處或情緒價值</li>
       </ul>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤區</div>
+    <div class="box-title">常見誤區</div>
     <ul>
       <li>只顧著製造噱頭或懸念，卻沒有暗示任何價值，觀眾看完覺得被騙、產生負面觀感</li>
       <li>Hook跟正文內容脫節（標題黨），短期拉高點擊率但長期傷害帳號信任度</li>
@@ -694,7 +694,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第一章測驗</span><span class="quiz-title">核心觀念檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">核心觀念檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 好的Hook必須同時做到哪三件事？</div>
     <div class="quiz-options">
@@ -723,7 +723,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -739,12 +739,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">❓ 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>好奇心驅動鉤子<br>14種公式：利用資訊缺口</h1>
   <p class="desc">心理學上的「資訊缺口理論（Information Gap Theory）」指出：當人們意識到自己知識中有一個缺口時，會產生想填補的衝動。這是最經典、也最百搭的Hook驅動力。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -763,12 +763,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 使用技巧</div>
+  <div class="box-title">使用技巧</div>
   <p>好奇心鉤子最怕「懸念太大、內容太小」——開場吊足胃口，內文卻沒有相應的份量，觀眾會覺得浪費時間。建議懸念的「重量」要跟內文的「份量」成正比。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">❓ 第二章測驗</span><span class="quiz-title">好奇心驅動鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">好奇心驅動鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 好奇心驅動鉤子的共同原理是什麼？</div>
     <div class="quiz-options">
@@ -788,7 +788,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -804,12 +804,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">😰 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>痛點/恐懼驅動鉤子<br>14種公式：戳中焦慮與損失規避</h1>
   <p class="desc">行為經濟學中的「損失規避（Loss Aversion）」告訴我們：人們對「失去」的敏感度，遠高於對「獲得」的敏感度。這類鉤子直接點出觀眾的困擾、焦慮或風險，讓人產生「這在講我」的強烈代入感。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -819,7 +819,7 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 使用時的分寸拿捏</div>
+  <div class="box-title">使用時的分寸拿捏</div>
   <ul>
     <li>痛點要「戳」但不要「傷」——描述困擾是為了引發共鳴，不是為了羞辱或製造過度焦慮</li>
     <li>恐懼訴求若過度誇大或無根據，容易引發觀眾反感，甚至被檢舉為誇大不實</li>
@@ -828,7 +828,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">😰 第三章測驗</span><span class="quiz-title">痛點/恐懼驅動鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">痛點/恐懼驅動鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 痛點/恐懼驅動鉤子背後的行為經濟學原理是？</div>
     <div class="quiz-options">
@@ -848,7 +848,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -864,12 +864,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💰 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>利益/價值驅動鉤子<br>14種公式：先給好處再談內容</h1>
   <p class="desc">這類鉤子直接把「看下去能得到什麼」講清楚，降低觀眾判斷「值不值得花時間」的門檻，特別適合教學型、乾貨型、產品推薦類內容。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌱</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -879,12 +879,12 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 與好奇心鉤子的差異</div>
+  <div class="box-title">與好奇心鉤子的差異</div>
   <p>好奇心鉤子讓觀眾「想知道答案」，利益鉤子讓觀眾「知道會有收穫」——兩者可以疊加使用，例如先用數字/清單式告訴觀眾「有5個技巧」，同時保留「哪5個」的懸念。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💰 第四章測驗</span><span class="quiz-title">利益/價值驅動鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">利益/價值驅動鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 利益/價值驅動鉤子的核心目的是？</div>
     <div class="quiz-options">
@@ -904,7 +904,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -920,12 +920,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚡ 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>反差/衝突驅動鉤子<br>13種公式：打破既有認知</h1>
   <p class="desc">大腦對「符合預期」的資訊會自動忽略，對「打破預期」的資訊才會停下來多看一眼。反差/衝突鉤子的本質，就是製造認知落差（Pattern Interrupt）。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -935,12 +935,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 爭議/挑釁式的風險提醒</div>
+  <div class="box-title">爭議/挑釁式的風險提醒</div>
   <p>爭議式鉤子能有效帶動留言互動，但過度使用容易引發不必要的攻擊或誤解，且長期使用會讓帳號調性變得情緒化。建議搭配清楚的論證，而非單純為了製造衝突而衝突。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚡ 第五章測驗</span><span class="quiz-title">反差/衝突驅動鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">反差/衝突驅動鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 反差/衝突驅動鉤子的核心心理機制是？</div>
     <div class="quiz-options">
@@ -960,7 +960,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -976,12 +976,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💗 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>情緒共鳴驅動鉤子<br>14種公式：故事與同理心</h1>
   <p class="desc">人是情感的動物，比起數據和邏輯，一段能引發情緒連結的故事或一句「說中心聲」的話，往往更能讓人停下來、看完、甚至分享。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -991,12 +991,12 @@ return `
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 使用技巧</div>
+  <div class="box-title">使用技巧</div>
   <p>情緒共鳴鉤子最忌諱「為賦新詞強說愁」——刻意煽情但缺乏真實細節，觀眾很容易察覺。建議搭配具體的場景、時間、對話，讓故事有畫面感，情緒才會真實。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💗 第六章測驗</span><span class="quiz-title">情緒共鳴驅動鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">情緒共鳴驅動鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「心聲代言式」鉤子的作用是？</div>
     <div class="quiz-options">
@@ -1016,7 +1016,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1032,12 +1032,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">👥 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>社會認同與視覺/感官驅動鉤子<br>21種公式：從眾效應與畫面衝擊</h1>
   <p class="desc">本章合併兩種驅動力：一種利用「別人都在做/都認可」的從眾心理降低嘗試門檻；另一種則是純粹靠畫面、聲音、剪輯節奏在0.5秒內抓住眼球，兩者常常需要搭配使用。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1052,12 +1052,12 @@ return `
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 兩者如何搭配</div>
+  <div class="box-title">兩者如何搭配</div>
   <p>視覺/感官鉤子通常負責「前0.5-1秒的第一擊」，社會認同鉤子則常出現在緊接著的字幕或旁白中（例如畫面先用動作/聲音抓住眼球，字幕再補上「這款一上架就秒殺」）。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">👥 第七章測驗</span><span class="quiz-title">社會認同與視覺感官鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">社會認同與視覺感官鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 社會認同驅動鉤子的核心心理機制是？</div>
     <div class="quiz-options">
@@ -1077,7 +1077,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1093,12 +1093,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⏳ 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>互動參與與緊迫/稀缺驅動鉤子<br>18種公式：留言互動與時間壓力</h1>
   <p class="desc">本章合併兩種驅動力：互動參與鉤子透過提問/邀請提高留言與停留時間；緊迫/稀缺鉤子則利用「時間或名額有限」的心理，刺激立即行動。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🌿</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1113,12 +1113,12 @@ return `
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 緊迫/稀缺鉤子的誠信提醒</div>
+  <div class="box-title">緊迫/稀缺鉤子的誠信提醒</div>
   <p>「僅剩名額」「限時優惠」若不是真的，長期會嚴重傷害觀眾信任。稀缺性訴求務必對應真實情況，虛假的急迫感一旦被拆穿，反噬力道會比沒有Hook更強。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⏳ 第八章測驗</span><span class="quiz-title">互動與緊迫稀缺鉤子檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">互動與緊迫稀缺鉤子檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 互動參與驅動鉤子的主要目的是？</div>
     <div class="quiz-options">
@@ -1138,7 +1138,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1154,12 +1154,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🤖 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>跨平台應用與AI提示詞工作坊<br>把Hook改寫成可直接使用的AI指令</h1>
   <p class="desc">學會108種公式後，這一章教你把同一個構想快速改寫成不同平台的版本，並用現成的AI提示詞加速產出與自我檢查。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>專家</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1228,12 +1228,12 @@ Hook文案：【貼上你寫好的Hook】
 </div>
 
 <div class="box box-success">
-  <div class="box-title">✅ 工作坊練習建議</div>
+  <div class="box-title">工作坊練習建議</div>
   <p>拿你目前正在經營的一個主題，依序套用「提示詞①→③」跑一次完整流程，親自體驗從0到3個可用版本的產出速度，會比單純閱讀公式更快內化。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🤖 第九章測驗</span><span class="quiz-title">跨平台與AI應用檢核</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">跨平台與AI應用檢核</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 把Hook改寫成長影音版本時，最需要補足的是？</div>
     <div class="quiz-options">
@@ -1253,7 +1253,7 @@ Hook文案：【貼上你寫好的Hook】
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1269,12 +1269,12 @@ Hook文案：【貼上你寫好的Hook】
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>常見陷阱與風險管理<br>Hook設計最容易踩的坑</h1>
   <p class="desc">公式學再多，若忽略誠信與後續內容的兌現，Hook反而會變成傷害帳號的地雷。本章整理六大常見陷阱與對策。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>專家</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">專家</div>
   </div>
 </div>
 
@@ -1333,7 +1333,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">⚠️ 第十章測驗</span><span class="quiz-title">風險管理總複習</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第十章測驗</span><span class="quiz-title">風險管理總複習</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「標題黨反噬」最根本的預防方式是？</div>
     <div class="quiz-options">
@@ -1362,12 +1362,12 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

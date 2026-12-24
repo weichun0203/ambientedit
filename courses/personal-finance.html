@@ -204,7 +204,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🧩 個人理財補充篇</div>
+    <div class="sidebar-logo">個人理財補充篇</div>
     <div class="sidebar-title">個人理財補充篇<br>投資之外，你還需要知道的事</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>閱讀進度</span><span id="progress-pct">0%</span></div>
@@ -233,16 +233,16 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'總覽', subtitle:'為什麼投資不是理財的全部', icon:'🗺️', content: renderCh0 },
-  { id:1, title:'預算與現金流管理', subtitle:'抓漏、50/30/20法則、緊急預備金', icon:'💰', content: renderCh1 },
-  { id:2, title:'信用與債務管理', subtitle:'好債vs壞債、信用評分、還債策略', icon:'💳', content: renderCh2 },
-  { id:3, title:'保險與風險轉移', subtitle:'保險vs投資、常見誤區、需要哪些保障', icon:'🛡️', content: renderCh3 },
-  { id:4, title:'房地產決策', subtitle:'買房vs租房、房貸壓力測試', icon:'🏠', content: renderCh4 },
-  { id:5, title:'退休規劃與提領策略', subtitle:'4%法則、報酬順序風險、三大退休金來源', icon:'🌅', content: renderCh5 },
+  { id:0, title:'總覽', subtitle:'為什麼投資不是理財的全部', icon:'', content: renderCh0 },
+  { id:1, title:'預算與現金流管理', subtitle:'抓漏、50/30/20法則、緊急預備金', icon:'', content: renderCh1 },
+  { id:2, title:'信用與債務管理', subtitle:'好債vs壞債、信用評分、還債策略', icon:'', content: renderCh2 },
+  { id:3, title:'保險與風險轉移', subtitle:'保險vs投資、常見誤區、需要哪些保障', icon:'', content: renderCh3 },
+  { id:4, title:'房地產決策', subtitle:'買房vs租房、房貸壓力測試', icon:'', content: renderCh4 },
+  { id:5, title:'退休規劃與提領策略', subtitle:'4%法則、報酬順序風險、三大退休金來源', icon:'', content: renderCh5 },
   { id:6, title:'認識加密貨幣', subtitle:'區塊鏈基礎、與傳統資產的本質差異', icon:'₿', content: renderCh6 },
-  { id:7, title:'遺產規劃基礎', subtitle:'遺囑、受益人指定、常見迷思', icon:'📜', content: renderCh7 },
-  { id:8, title:'ESG與永續投資', subtitle:'概念、常見爭議與評估方式', icon:'🌱', content: renderCh8 },
-  { id:9, title:'打造完整財務藍圖', subtitle:'總整合與總複習', icon:'🗺️', content: renderCh9 }
+  { id:7, title:'遺產規劃基礎', subtitle:'遺囑、受益人指定、常見迷思', icon:'', content: renderCh7 },
+  { id:8, title:'ESG與永續投資', subtitle:'概念、常見爭議與評估方式', icon:'', content: renderCh8 },
+  { id:9, title:'打造完整財務藍圖', subtitle:'總整合與總複習', icon:'', content: renderCh9 }
 ];
 
 let currentChapter = 0;
@@ -318,7 +318,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本節核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本節核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 
@@ -328,27 +328,27 @@ function showQuizResult(card){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 總覽</div>
+  <div class="chapter-badge">總覽</div>
   <h1>個人理財補充篇<br>投資之外，你還需要知道的事</h1>
   <p class="desc">前面五個等級的投資課程，聚焦在「如何讓資產成長」；但完整的財務健康，還包含現金流管理、風險轉移（保險）、負債管理、居住決策、退休提領、資產傳承等同樣重要、卻常被忽略的主題。這份補充篇專門填補這些空缺。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總閱讀時間：約 2 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
+    <div class="meta-item">總閱讀時間：約 2 小時</div>
+    <div class="meta-item">10 個章節</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">為什麼「只會投資」不等於「理財健全」</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">💧</div><div class="card-title">現金流是地基</div><div class="card-body">再好的投資策略，都建立在「你每個月確實有結餘可以投入」的前提上，預算與現金流管理是所有投資行為的上游。</div></div>
-    <div class="card"><div class="card-icon">🛡️</div><div class="card-title">保險是投資的防護網</div><div class="card-body">投資是為了讓資產成長，保險則是為了在意外發生時，避免資產被迫大幅縮水甚至歸零，兩者角色互補而非取代。</div></div>
-    <div class="card"><div class="card-icon">🏠</div><div class="card-title">房地產是多數人最大的單一決策</div><div class="card-body">買房與否、房貸結構，對多數家庭的資產負債表影響，往往超過股票投資組合本身。</div></div>
-    <div class="card"><div class="card-icon">🌅</div><div class="card-title">退休不只是「存夠錢」</div><div class="card-body">累積期學的是「怎麼存」，退休後進入提領期，面對的是完全不同的風險結構，需要另一套思維。</div></div>
+    <div class="card"><div class="card-title">現金流是地基</div><div class="card-body">再好的投資策略，都建立在「你每個月確實有結餘可以投入」的前提上，預算與現金流管理是所有投資行為的上游。</div></div>
+    <div class="card"><div class="card-title">保險是投資的防護網</div><div class="card-body">投資是為了讓資產成長，保險則是為了在意外發生時，避免資產被迫大幅縮水甚至歸零，兩者角色互補而非取代。</div></div>
+    <div class="card"><div class="card-title">房地產是多數人最大的單一決策</div><div class="card-body">買房與否、房貸結構，對多數家庭的資產負債表影響，往往超過股票投資組合本身。</div></div>
+    <div class="card"><div class="card-title">退休不只是「存夠錢」</div><div class="card-body">累積期學的是「怎麼存」，退休後進入提領期，面對的是完全不同的風險結構，需要另一套思維。</div></div>
   </div>
 </div>
 
 <div class="box box-warning">
-  <div class="box-title">⚠️ 使用提醒</div>
+  <div class="box-title">使用提醒</div>
   <p>本篇內容涉及保險、房貸、稅務、遺產等主題，各國與地區法規、稅制、金融商品規則差異很大，且經常修改。本篇僅提供概念性、原則性的教育內容，不構成保險、法律、稅務或投資建議，實際規劃請務必諮詢當地合格的保險經紀人、律師、會計師或理財顧問。</p>
 </div>
 `;
@@ -360,7 +360,7 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💰 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>預算與現金流管理<br>抓漏、50/30/20法則、緊急預備金</h1>
   <p class="desc">投資的前提是「有錢可以投」。這一章回到最根本的問題：如何確保每個月都有穩定結餘。</p>
 </div>
@@ -378,7 +378,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 這只是起點，不是鐵律</div>
+    <div class="box-title">這只是起點，不是鐵律</div>
     <p>生活成本高的地區，必要支出占比可能遠超過50%；剛開始有紀律存錢的人，也可以先從5-10%的儲蓄比例開始，逐步提高，而非因為做不到20%就直接放棄整套預算習慣。</p>
   </div>
 </div>
@@ -386,10 +386,10 @@ return `
 <div class="section">
   <div class="section-title">抓漏：找出「無感消耗」</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>檢查所有訂閱服務（串流、雲端空間、App訂閱），取消長期沒在用的項目。</li>
-    <li><span class="check-icon">✅</span>檢視信用卡／銀行帳單至少3個月，標出「忘記自己有訂閱」或「重複購買」的項目。</li>
-    <li><span class="check-icon">✅</span>比較手機資費、保險費、房貸利率等固定支出，是否有更划算的方案。</li>
-    <li><span class="check-icon">✅</span>用記帳App或試算表追蹤1-2個月的實際花費，很多人會發現實際支出與自己想像有明顯落差。</li>
+    <li><span class="check-icon"></span>檢查所有訂閱服務（串流、雲端空間、App訂閱），取消長期沒在用的項目。</li>
+    <li><span class="check-icon"></span>檢視信用卡／銀行帳單至少3個月，標出「忘記自己有訂閱」或「重複購買」的項目。</li>
+    <li><span class="check-icon"></span>比較手機資費、保險費、房貸利率等固定支出，是否有更划算的方案。</li>
+    <li><span class="check-icon"></span>用記帳App或試算表追蹤1-2個月的實際花費，很多人會發現實際支出與自己想像有明顯落差。</li>
   </ul>
 </div>
 
@@ -397,13 +397,13 @@ return `
   <div class="section-title">緊急預備金：重新校準公式</div>
   <div class="formula">緊急預備金目標 = 每月必要支出 × 3～6個月</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 依工作穩定性調整月數</div>
+    <div class="box-title">依工作穩定性調整月數</div>
     <p>收入穩定的受僱者，3個月的必要支出可能已經足夠；自雇者、業務性質收入波動大者、或家中唯一收入來源者，建議拉長到6個月甚至更長。緊急預備金應放在高流動性、低波動的工具（如定存、貨幣市場基金），而非投入股市。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💰 第一章測驗</span><span class="quiz-title">預算與現金流檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">預算與現金流檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 50/30/20法則中，「20%」對應的類別是？</div>
     <div class="quiz-options">
@@ -423,7 +423,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -439,7 +439,7 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💳 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>信用與債務管理<br>好債vs壞債、信用評分、還債策略</h1>
   <p class="desc">不是所有負債都一樣。這一章教你分辨值得留著的債務，以及如何有效清償應該優先解決的負債。</p>
 </div>
@@ -447,11 +447,11 @@ return `
 <div class="section">
   <div class="section-title">好債 vs 壞債</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">✅</div><div class="card-title">相對「好」的債務</div><div class="card-body">利率較低、且用於能創造長期價值或提升賺錢能力的用途，例如合理範圍的房貸、學貸（視就業前景而定）。這類負債通常有較長還款期限，壓力相對可控。</div></div>
-    <div class="card"><div class="card-icon">🚨</div><div class="card-title">相對「壞」的債務</div><div class="card-body">利率極高、用於消費性支出而非創造價值，例如信用卡循環利息、高利率的個人信貸。這類負債會快速侵蝕財務健康，通常應列為優先清償對象。</div></div>
+    <div class="card"><div class="card-title">相對「好」的債務</div><div class="card-body">利率較低、且用於能創造長期價值或提升賺錢能力的用途，例如合理範圍的房貸、學貸（視就業前景而定）。這類負債通常有較長還款期限，壓力相對可控。</div></div>
+    <div class="card"><div class="card-title">相對「壞」的債務</div><div class="card-body">利率極高、用於消費性支出而非創造價值，例如信用卡循環利息、高利率的個人信貸。這類負債會快速侵蝕財務健康，通常應列為優先清償對象。</div></div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 信用卡循環利息的威力（反向的複利）</div>
+    <div class="box-title">信用卡循環利息的威力（反向的複利）</div>
     <p>信用卡循環利息的年化利率在許多地區可能高達15%甚至更高，遠超過多數投資工具的長期預期報酬率。這代表「先把高利率負債還清」，本身就是一種報酬率極高、幾乎無風險的「投資」，通常應優先於任何新的投資行為。</p>
   </div>
 </div>
@@ -459,7 +459,7 @@ return `
 <div class="section">
   <div class="section-title">信用評分的基本概念</div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼信用評分重要</div>
+    <div class="box-title">為什麼信用評分重要</div>
     <p>信用評分反映你過去的還款紀錄與負債狀況，會影響未來申請貸款（如房貸、車貸）能否核准，以及核准的利率高低。維持良好信用評分的基本原則：準時繳款、不過度使用信用額度、避免短時間內申請過多信貸。</p>
   </div>
 </div>
@@ -476,13 +476,13 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 選擇原則</div>
+    <div class="box-title">選擇原則</div>
     <p>雪崩法理論上更「划算」，但雪球法在心理層面可能更容易堅持。如果你過去曾多次半途而廢，雪球法帶來的初期成就感可能更適合你；如果你對數字敏感、能靠理性維持紀律，雪崩法能省下更多利息。兩者都遠比「沒有策略、隨意還款」來得有效。</p>
   </div>
 </section>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💳 第二章測驗</span><span class="quiz-title">信用與債務管理檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">信用與債務管理檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼「先清償信用卡循環利息」通常應優先於新的投資行為？</div>
     <div class="quiz-options">
@@ -502,7 +502,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -518,7 +518,7 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🛡️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>保險與風險轉移<br>保險vs投資、常見誤區、需要哪些保障</h1>
   <p class="desc">保險與投資的目的完全不同：投資是為了讓資產成長，保險是為了把「你無法承受的極端風險」轉移給保險公司。兩者常被混淆使用，反而讓保障與報酬都打了折扣。</p>
 </div>
@@ -526,7 +526,7 @@ return `
 <div class="section">
   <div class="section-title">保險的核心邏輯：轉移「無法承受」的風險</div>
   <div class="box box-info">
-    <div class="box-title">💡 判斷是否該買保險的原則</div>
+    <div class="box-title">判斷是否該買保險的原則</div>
     <p>保險最適合用來因應「機率低、但一旦發生後果嚴重到自己難以承受」的風險（如重大疾病、身故、房屋全毀）；而「機率高但影響輕微」的小額損失（如手機摔壞），用自己的緊急預備金承擔通常更划算，因為保費長期而言必然包含保險公司的成本與利潤，替你承擔小額風險並不划算。</p>
   </div>
 </div>
@@ -534,16 +534,16 @@ return `
 <div class="section">
   <div class="section-title">常見保險類型與角色</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">❤️</div><div class="card-title">壽險（人壽保險）</div><div class="card-body">保障身故後留給家人的經濟支柱，特別是家中有房貸、子女教育金等長期財務責任、且收入主要依賴自己的人，需求通常較高。</div></div>
-    <div class="card"><div class="card-icon">🏥</div><div class="card-title">醫療險／重大疾病險</div><div class="card-body">因應醫療費用與重大疾病可能帶來的收入中斷風險，即使有公共健保，自費項目與看護、收入中斷的缺口，往往仍需要商業保險補足。</div></div>
-    <div class="card"><div class="card-icon">🚗</div><div class="card-title">責任險（如汽機車第三人責任險）</div><div class="card-body">保障因自己的行為對他人造成損害時的賠償責任，這類風險金額可能極高（如車禍導致他人重傷），特別需要透過保險轉移。</div></div>
+    <div class="card"><div class="card-title">壽險（人壽保險）</div><div class="card-body">保障身故後留給家人的經濟支柱，特別是家中有房貸、子女教育金等長期財務責任、且收入主要依賴自己的人，需求通常較高。</div></div>
+    <div class="card"><div class="card-title">醫療險／重大疾病險</div><div class="card-body">因應醫療費用與重大疾病可能帶來的收入中斷風險，即使有公共健保，自費項目與看護、收入中斷的缺口，往往仍需要商業保險補足。</div></div>
+    <div class="card"><div class="card-title">責任險（如汽機車第三人責任險）</div><div class="card-body">保障因自己的行為對他人造成損害時的賠償責任，這類風險金額可能極高（如車禍導致他人重傷），特別需要透過保險轉移。</div></div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">常見誤區：投資型保單</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 為什麼「保險＋投資合一」的商品常被質疑</div>
+    <div class="box-title">為什麼「保險＋投資合一」的商品常被質疑</div>
     <p>投資型保單把保障與投資功能包裝在同一張保單中，但通常伴隨較高的內含費用（保單管理費、保險成本、解約費用等），使得實際用於投資的資金比例降低，長期投資效率可能不如「分開規劃」：用低成本的定期壽險取得足夠保障，剩餘資金依前面課程學到的方式自行投資於ETF等低成本工具。這並非適用所有情況的絕對定律，但「保險歸保險、投資歸投資」這個原則，值得在購買複雜保單前仔細思考與比較。</p>
   </div>
 </div>
@@ -558,7 +558,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🛡️ 第三章測驗</span><span class="quiz-title">保險與風險轉移檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">保險與風險轉移檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 保險最適合用來因應什麼類型的風險？</div>
     <div class="quiz-options">
@@ -578,7 +578,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -594,7 +594,7 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏠 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>房地產決策<br>買房vs租房、房貸壓力測試</h1>
   <p class="desc">買房是多數家庭一生中金額最大的財務決策，這一章提供一個相對中立的思考框架，而非直接鼓吹買房或租房。</p>
 </div>
@@ -602,7 +602,7 @@ return `
 <div class="section">
   <div class="section-title">自住房：資產還是負債？</div>
   <div class="box box-info">
-    <div class="box-title">💡 一個常被忽略的角度</div>
+    <div class="box-title">一個常被忽略的角度</div>
     <p>自住房雖然是「資產」（有市場價值），但它不像股票、債券能產生現金流入，反而持續產生房貸利息、房屋稅、保險、修繕等現金流出，直到出售變現前，這些帳面增值都無法用來支應生活開銷。把自住房視為「消費」（換取居住需求的滿足）而非「投資」，有助於做出更清晰的財務決策，不會因為「房子在增值」而忽略了持有期間的實際現金流負擔。</p>
   </div>
 </div>
@@ -620,7 +620,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 沒有放諸四海皆準的答案</div>
+    <div class="box-title">沒有放諸四海皆準的答案</div>
     <p>「買房比租房划算」或「租房比買房划算」都不是絕對真理，實際結果高度依賴當地房價租金比、房貸利率、持有期間長短、以及機會成本（若不買房，省下的頭期款與月付差額，長期投資能創造多少報酬）。建議實際試算你所在地區的具體數字，而非套用單一結論。</p>
   </div>
 </div>
@@ -636,7 +636,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏠 第四章測驗</span><span class="quiz-title">房地產決策檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">房地產決策檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼有觀點認為自住房更接近「消費」而非「投資」？</div>
     <div class="quiz-options">
@@ -656,7 +656,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -672,7 +672,7 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌅 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>退休規劃與提領策略<br>4%法則、報酬順序風險、三大退休金來源</h1>
   <p class="desc">前面所有課程幾乎都聚焦在「累積期」——怎麼存、怎麼投資。這一章要談的是「提領期」：退休後，你該怎麼把累積的資產，安全地轉換成生活費，而不會太早花光。</p>
 </div>
@@ -680,12 +680,12 @@ return `
 <div class="section">
   <div class="section-title">4%法則（4% Rule）</div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>4%法則源自一項針對美國歷史股債報酬的研究：退休第一年提領退休資產總額的4%作為生活費，之後每年依通膨調整提領金額，在該研究考察的歷史情境中，這樣的提領速度多數情況下能讓資產維持30年不至於提前耗盡。這個法則常被用來反推「退休所需總資產」：</p>
   </div>
   <div class="formula">退休所需資產 ≈ 預計年度生活費 ÷ 4%（即年度生活費的25倍）</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 4%法則的重要侷限</div>
+    <div class="box-title">4%法則的重要侷限</div>
     <p>這項研究基於特定歷史時期（主要是美國市場）的股債報酬數據，不保證未來重複相同結果，也不一定適用於其他國家市場的報酬特性。此外，4%只是一個歷史回測下的參考起點，實際退休規劃應該視個人退休年齡（越早退休，需要資產撐得越久，可能需要更保守的提領率）、資產配置方式、通膨環境、是否有其他固定收入來源等因素綜合調整，而非機械式套用單一數字。</p>
   </div>
 </div>
@@ -701,7 +701,7 @@ return `
     </svg>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 為什麼「退休時機」比「平均報酬率」更關鍵</div>
+    <div class="box-title">為什麼「退休時機」比「平均報酬率」更關鍵</div>
     <p>假設兩個人退休時的資產金額相同、且往後30年的「平均」股市報酬率也相同，但其中一人退休頭幾年剛好遇上市場大跌，這段期間又持續提領生活費，會導致資產在低點被迫賣出更多單位，即使後續市場反彈，也很難完全彌補回來；另一人若退休初期剛好遇上市場上漲，資產成長的基礎更穩固，即使後期出現下跌，也有更大的緩衝空間。這種「提領期間報酬出現的先後順序」造成的巨大差異，就是報酬順序風險，也是退休規劃與累積期思維最大的不同之處。</p>
   </div>
 </div>
@@ -709,10 +709,10 @@ return `
 <div class="section">
   <div class="section-title">因應報酬順序風險的常見做法</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>退休前幾年逐步提高現金與債券比例，降低退休初期遭遇股災的衝擊。</li>
-    <li><span class="check-icon">✅</span>保留2-3年生活費的現金緩衝，市場大跌時優先從現金支應，避免被迫賣股變現。</li>
-    <li><span class="check-icon">✅</span>採用彈性提領策略：市場表現不佳的年度，適度減少提領金額（如延後非必要支出）。</li>
-    <li><span class="check-icon">✅</span>盡可能保留部分工作彈性或延後退休，降低完全依賴投資資產提領的壓力。</li>
+    <li><span class="check-icon"></span>退休前幾年逐步提高現金與債券比例，降低退休初期遭遇股災的衝擊。</li>
+    <li><span class="check-icon"></span>保留2-3年生活費的現金緩衝，市場大跌時優先從現金支應，避免被迫賣股變現。</li>
+    <li><span class="check-icon"></span>採用彈性提領策略：市場表現不佳的年度，適度減少提領金額（如延後非必要支出）。</li>
+    <li><span class="check-icon"></span>盡可能保留部分工作彈性或延後退休，降低完全依賴投資資產提領的壓力。</li>
   </ul>
 </div>
 
@@ -729,13 +729,13 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 提醒</div>
+    <div class="box-title">提醒</div>
     <p>不同國家的退休金制度差異極大，具體規則、請領年齡、給付金額請務必查詢所在地區的官方最新資訊，本章僅提供概念性架構參考。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌅 第五章測驗</span><span class="quiz-title">退休規劃檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">退休規劃檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「報酬順序風險」指的是什麼現象？</div>
     <div class="quiz-options">
@@ -755,7 +755,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -779,7 +779,7 @@ return `
 <div class="section">
   <div class="section-title">區塊鏈與加密貨幣的基本概念</div>
   <div class="box box-info">
-    <div class="box-title">💡 概念說明</div>
+    <div class="box-title">概念說明</div>
     <p>區塊鏈是一種分散式帳本技術，交易紀錄由網路上眾多節點共同驗證與儲存，而非依賴單一中心化機構（如銀行）維護，具備難以竄改、公開透明等特性。加密貨幣則是建立在區塊鏈技術上的數位資產，最早的比特幣設計初衷是作為一種去中心化的點對點電子現金系統，後續也發展出各種不同用途與技術特性的加密貨幣。</p>
   </div>
 </div>
@@ -798,7 +798,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 估值方法的根本差異</div>
+    <div class="box-title">估值方法的根本差異</div>
     <p>中級課程介紹的本益比、股價淨值比、DCF等估值方法，其基礎都建立在「公司會產生可預期的獲利或現金流」這個前提上。多數加密貨幣不具備這樣的現金流基礎，價格主要由市場供需、投機情緒、技術採用度預期等因素驅動，這是加密貨幣與傳統證券在分析方法論上最根本的差異，也是為什麼傳統估值工具難以直接套用在加密貨幣上。</p>
   </div>
 </div>
@@ -806,13 +806,13 @@ return `
 <div class="section">
   <div class="section-title">參與加密貨幣需要額外考量的風險</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>極端價格波動：短期內大幅漲跌是常態，需要能承受本金大幅波動甚至歸零的心理與財務準備。</li>
-    <li><span class="check-icon">✅</span>監理不確定性：各國法規仍在演變，政策變化可能對價格與可及性造成重大影響。</li>
-    <li><span class="check-icon">✅</span>資安與保管風險：私鑰遺失、交易所遭駭、詐騙平台等，都可能導致資產永久性損失，且求償機制通常不如傳統金融體系完善。</li>
-    <li><span class="check-icon">✅</span>詐騙盛行：新手課程提到的投資詐騙警訊（保證高報酬、拉人頭等），在加密貨幣領域格外常見，需要格外提高警覺。</li>
+    <li><span class="check-icon"></span>極端價格波動：短期內大幅漲跌是常態，需要能承受本金大幅波動甚至歸零的心理與財務準備。</li>
+    <li><span class="check-icon"></span>監理不確定性：各國法規仍在演變，政策變化可能對價格與可及性造成重大影響。</li>
+    <li><span class="check-icon"></span>資安與保管風險：私鑰遺失、交易所遭駭、詐騙平台等，都可能導致資產永久性損失，且求償機制通常不如傳統金融體系完善。</li>
+    <li><span class="check-icon"></span>詐騙盛行：新手課程提到的投資詐騙警訊（保證高報酬、拉人頭等），在加密貨幣領域格外常見，需要格外提高警覺。</li>
   </ul>
   <div class="box box-danger">
-    <div class="box-title">🚨 提醒</div>
+    <div class="box-title">提醒</div>
     <p>如果考慮參與加密貨幣，建議將其視為投資組合中風險係數最高的「衛星部位」，只投入你即使全部損失也不影響生活的資金比例，並在核心配置（第三、四、六級課程介紹的股債等傳統資產）已經穩固的前提下再考慮，而非將其作為主要資產配置的核心。</p>
   </div>
 </div>
@@ -838,7 +838,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -854,7 +854,7 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📜 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>遺產規劃基礎<br>遺囑、受益人指定、常見迷思</h1>
   <p class="desc">遺產規劃常被誤認為「有錢人才需要考慮」，但只要你擁有任何資產、或有想照顧的家人，都值得認識這些基本概念。</p>
 </div>
@@ -862,7 +862,7 @@ return `
 <div class="section">
   <div class="section-title">為什麼遺產規劃不只是「有錢人的事」</div>
   <div class="box box-info">
-    <div class="box-title">💡 核心價值</div>
+    <div class="box-title">核心價值</div>
     <p>遺產規劃的核心目的，是確保你的資產在你身故後，能依照你的意願分配給你想照顧的人，並盡可能減少家人在悲傷之餘，還要處理繁瑣法律程序、甚至因分配爭議產生家庭衝突的負擔。即使資產不多，若沒有任何規劃，法定繼承程序未必符合你真正的意願。</p>
   </div>
 </div>
@@ -870,15 +870,15 @@ return `
 <section class="section">
   <div class="section-title">遺囑的基本功能</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📝</div><div class="card-title">明確表達分配意願</div><div class="card-body">若沒有遺囑，資產分配通常依照法定繼承順序與比例處理，可能與你實際的意願不同，例如想特別照顧某位家人，或指定非法定繼承人的對象。</div></div>
-    <div class="card"><div class="card-icon">👶</div><div class="card-title">指定未成年子女的監護人</div><div class="card-body">若有未成年子女，遺囑也是表達「萬一父母都不在，希望由誰擔任監護人」意願的重要工具。</div></div>
+    <div class="card"><div class="card-title">明確表達分配意願</div><div class="card-body">若沒有遺囑，資產分配通常依照法定繼承順序與比例處理，可能與你實際的意願不同，例如想特別照顧某位家人，或指定非法定繼承人的對象。</div></div>
+    <div class="card"><div class="card-title">指定未成年子女的監護人</div><div class="card-body">若有未成年子女，遺囑也是表達「萬一父母都不在，希望由誰擔任監護人」意願的重要工具。</div></div>
   </div>
 </section>
 
 <div class="section">
   <div class="section-title">受益人指定：容易被忽略的細節</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見疏漏</div>
+    <div class="box-title">常見疏漏</div>
     <p>保險保單、退休帳戶等金融商品，通常允許（甚至要求）指定「受益人」，這類指定的效力有時會優先於遺囑內容。許多人在人生階段改變後（如結婚、離婚、子女出生），忘記更新這些受益人指定，導致最終給付對象與自己當下真正的意願不符，這是遺產規劃中最容易被忽略、卻影響重大的細節，建議定期（如每隔幾年或重大人生事件後）檢視並更新。</p>
   </div>
 </div>
@@ -896,13 +896,13 @@ return `
   </table>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚨 重要提醒</div>
+    <div class="box-title">重要提醒</div>
     <p>遺產相關的法律要件（如遺囑的法定形式、繼承順位、特留分規則、遺產稅制度）因國家與地區而有極大差異，且規則複雜、經常修法。本章僅提供最基礎的概念性認識，實際遺產規劃務必諮詢當地合格的律師或專業人士，依你的家庭狀況與所在地法規量身規劃，切勿僅依本章內容自行處理正式法律文件。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">📜 第七章測驗</span><span class="quiz-title">遺產規劃基礎檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">遺產規劃基礎檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 為什麼定期檢視保險與退休帳戶的「受益人指定」很重要？</div>
     <div class="quiz-options">
@@ -922,7 +922,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -938,7 +938,7 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🌱 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>ESG與永續投資<br>概念、常見爭議與評估方式</h1>
   <p class="desc">近年ESG（環境、社會、治理）投資聲量很大，這一章用中立的角度介紹其概念，也如實呈現市場上對其效果與定義的實際爭議。</p>
 </div>
@@ -946,9 +946,9 @@ return `
 <div class="section">
   <div class="section-title">ESG的三個構面</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🌍</div><div class="card-title">環境（Environmental）</div><div class="card-body">如碳排放、能源使用效率、污染防治、氣候變遷應對策略等企業對環境的影響。</div></div>
-    <div class="card"><div class="card-icon">🤝</div><div class="card-title">社會（Social）</div><div class="card-body">如勞工權益、產品安全、供應鏈人權、多元共融等企業對利害關係人的影響。</div></div>
-    <div class="card"><div class="card-icon">🏛️</div><div class="card-title">治理（Governance）</div><div class="card-body">如董事會獨立性、高管薪酬結構、股東權益保護、反貪腐機制等公司治理品質。</div></div>
+    <div class="card"><div class="card-title">環境（Environmental）</div><div class="card-body">如碳排放、能源使用效率、污染防治、氣候變遷應對策略等企業對環境的影響。</div></div>
+    <div class="card"><div class="card-title">社會（Social）</div><div class="card-body">如勞工權益、產品安全、供應鏈人權、多元共融等企業對利害關係人的影響。</div></div>
+    <div class="card"><div class="card-title">治理（Governance）</div><div class="card-body">如董事會獨立性、高管薪酬結構、股東權益保護、反貪腐機制等公司治理品質。</div></div>
   </div>
 </div>
 
@@ -970,26 +970,26 @@ return `
 <div class="section">
   <div class="section-title">市場上對ESG投資的真實爭議</div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 爭議一：評分標準不一致</div>
+    <div class="box-title">爭議一：評分標準不一致</div>
     <p>不同ESG評分機構對同一家公司的評分，可能出現顯著差異，因為各機構採用的資料來源、權重設定、方法論並不統一，這使得「ESG評分」的客觀性與可比較性受到質疑，投資人在使用時應了解評分背後的方法論，而非直接假設分數具備絕對客觀性。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 爭議二：「漂綠」（Greenwashing）疑慮</div>
+    <div class="box-title">爭議二：「漂綠」（Greenwashing）疑慮</div>
     <p>部分企業或基金可能透過行銷包裝誇大自身的永續作為，實際落實程度與揭露內容之間可能存在落差，「漂綠」一詞即用來描述這種現象。監理機構與市場近年對永續相關的資訊揭露要求逐漸增加，但落實程度仍因地區與產業而異。</p>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 爭議三：ESG投資是否會犧牲財務報酬</div>
+    <div class="box-title">爭議三：ESG投資是否會犧牲財務報酬</div>
     <p>學術與業界對「ESG因素是否會影響長期財務報酬」尚無一致定論，不同研究依採用的樣本期間、地區、方法論，得出正面、負面或無顯著影響的結論都有，不宜簡化地認為ESG投資「一定」會提升或犧牲報酬。</p>
   </div>
 </div>
 
 <div class="box box-info">
-  <div class="box-title">💡 給投資人的實用建議</div>
+  <div class="box-title">給投資人的實用建議</div>
   <p>若你重視永續議題並希望納入投資決策，建議：了解你選擇的ESG基金或指數採用的具體篩選方法論與排除標準是否符合你的價值觀；不要僅憑基金名稱含有「永續」「ESG」字樣就假設其做法必然符合預期；並將ESG視為額外的篩選維度，而非取代第二至六級課程學到的財報、估值等基本分析工具。</p>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🌱 第八章測驗</span><span class="quiz-title">ESG與永續投資檢測</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">ESG與永續投資檢測</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 不同ESG評分機構對同一家公司給出差異顯著的評分，主要原因是？</div>
     <div class="quiz-options">
@@ -1009,7 +1009,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1025,7 +1025,7 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>打造完整財務藍圖<br>總整合與總複習</h1>
   <p class="desc">恭喜你完成這份補充篇！這一章把本篇九個主題，與前面五階段投資課程整合成一張完整的財務地圖。</p>
 </div>
@@ -1064,7 +1064,7 @@ return `
 <div class="section">
   <div class="section-title">全內容總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">個人理財補充篇總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">個人理財補充篇總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 為什麼建議優先清償信用卡循環利息，再進行投資？</div>
       <div class="quiz-options">
@@ -1102,17 +1102,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本補充篇內容僅為一般性個人理財教育之用，涵蓋預算管理、債務管理、保險、房地產、退休規劃、加密貨幣、遺產規劃與ESG投資等主題概念，不構成保險、法律、稅務、房地產或投資建議。各國與地區的金融商品規則、保險制度、房貸規範、退休金制度與遺產法規差異極大，且經常修改。實際規劃請務必依你所在地區的最新法規，並諮詢合格的保險經紀人、律師、會計師、理財顧問或其他專業人士，以你的個人與家庭狀況為準。
+ 免責聲明：本補充篇內容僅為一般性個人理財教育之用，涵蓋預算管理、債務管理、保險、房地產、退休規劃、加密貨幣、遺產規劃與ESG投資等主題概念，不構成保險、法律、稅務、房地產或投資建議。各國與地區的金融商品規則、保險制度、房貸規範、退休金制度與遺產法規差異極大，且經常修改。實際規劃請務必依你所在地區的最新法規，並諮詢合格的保險經紀人、律師、會計師、理財顧問或其他專業人士，以你的個人與家庭狀況為準。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到總覽</button>
 </div>
 `;
 }

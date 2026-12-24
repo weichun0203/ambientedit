@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📐 專案管理實戰課</div>
+    <div class="sidebar-logo">專案管理實戰課</div>
     <div class="sidebar-title">專案管理實戰課程<br>從零打造你的第一個專案管理系統</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,16 +248,16 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'專案管理入門', subtitle:'專案是什麼？和日常營運差在哪', icon:'🧭', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'生命週期與方法論', subtitle:'五大階段、瀑布式 vs 敏捷式', icon:'🔄', time:'18 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'啟動：章程與利害關係人', subtitle:'把專案「立案」，搞清楚誰是誰', icon:'📋', time:'18 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'規劃：範疇與WBS', subtitle:'把大目標拆成做得完的小任務', icon:'🗂️', time:'20 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'規劃：時程、預算與資源', subtitle:'甘特圖、關鍵路徑與人力分配', icon:'📊', time:'20 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'執行：團隊溝通與領導', subtitle:'RACI矩陣、站立會議、狀態回報', icon:'🤝', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'監控：風險管理', subtitle:'風險矩陣與應對策略', icon:'⚠️', time:'18 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'新手常犯的錯誤', subtitle:'範疇蔓延、溝通失靈、過度承諾', icon:'🚫', time:'15 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'收尾與總複習', subtitle:'結案報告、經驗萃取、行動計畫', icon:'🏁', time:'15 分鐘', level:'總複習', content: renderCh9 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'專案管理入門', subtitle:'專案是什麼？和日常營運差在哪', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'生命週期與方法論', subtitle:'五大階段、瀑布式 vs 敏捷式', icon:'', time:'18 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'啟動：章程與利害關係人', subtitle:'把專案「立案」，搞清楚誰是誰', icon:'', time:'18 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'規劃：範疇與WBS', subtitle:'把大目標拆成做得完的小任務', icon:'', time:'20 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'規劃：時程、預算與資源', subtitle:'甘特圖、關鍵路徑與人力分配', icon:'', time:'20 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'執行：團隊溝通與領導', subtitle:'RACI矩陣、站立會議、狀態回報', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'監控：風險管理', subtitle:'風險矩陣與應對策略', icon:'', time:'18 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'新手常犯的錯誤', subtitle:'範疇蔓延、溝通失靈、過度承諾', icon:'', time:'15 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'收尾與總複習', subtitle:'結案報告、經驗萃取、行動計畫', icon:'', time:'15 分鐘', level:'總複習', content: renderCh9 }
 ];
 
 let currentChapter = 0;
@@ -333,7 +333,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -347,13 +347,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>專案管理實戰課程<br>從零打造你的第一個專案管理系統</h1>
   <p class="desc">這是一套為第一次擔任專案負責人、或想把工作系統化的人設計的入門課程。不談艱澀的證照理論，專注在「馬上能用」的觀念與工具：如何啟動專案、拆解任務、抓時程與預算、管理風險，並在結案時萃取經驗。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 2.5-3 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>10 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合第一次帶專案、或想補齊系統化流程的人</div>
+    <div class="meta-item">總學習時間：約 2.5-3 小時</div>
+    <div class="meta-item">10 個章節</div>
+    <div class="meta-item">適合第一次帶專案、或想補齊系統化流程的人</div>
   </div>
 </div>
 
@@ -373,35 +373,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🧭 核心觀念（第1-2章）</div>
+        <div class="step-title">核心觀念（第1-2章）</div>
         <div class="step-desc">搞懂什麼是專案、專案管理的價值，以及專案生命週期五大階段，還有瀑布式與敏捷式方法論該怎麼選。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">📋 啟動與規劃（第3-5章）</div>
+        <div class="step-title">啟動與規劃（第3-5章）</div>
         <div class="step-desc">學會撰寫專案章程、分析利害關係人、界定範疇並用WBS拆解任務，再排出時程、預算與資源分配。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🤝 執行與監控（第6-7章）</div>
+        <div class="step-title">執行與監控（第6-7章）</div>
         <div class="step-desc">用RACI矩陣分工、開好站立會議，並建立風險矩陣，提前準備應對策略而不是等問題爆炸才處理。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🚫 避開陷阱（第8章）</div>
+        <div class="step-title">避開陷阱（第8章）</div>
         <div class="step-desc">認識新手最常踩的地雷：範疇蔓延、溝通斷層、過度承諾，並學會提早預防的做法。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🏁 收尾與總複習（第9章）</div>
+        <div class="step-title">收尾與總複習（第9章）</div>
         <div class="step-desc">學會怎麼把專案漂亮收尾、寫結案報告、萃取經驗，並完成全課程總複習測驗。</div>
       </div>
     </div>
@@ -413,16 +413,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>按順序學習：第1-2章的基礎觀念，是後面所有工具與技巧的判斷基準。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊套用：讀完每章後，試著把工具套用在你手上正在做的專案。</li>
-        <li><span class="check-icon">✅</span>方法論要因地制宜：本課程介紹的架構請依團隊文化與專案性質彈性調整，不必照單全收。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>按順序學習：第1-2章的基礎觀念，是後面所有工具與技巧的判斷基準。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊套用：讀完每章後，試著把工具套用在你手上正在做的專案。</li>
+        <li><span class="check-icon"></span>方法論要因地制宜：本課程介紹的架構請依團隊文化與專案性質彈性調整，不必照單全收。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>專案管理沒有放諸四海皆準的唯一做法，本課程提供的是一套經過實務驗證的通用框架，實際導入時請依團隊規模、產業與公司文化調整輕重。</p>
   </div>
 </div>
@@ -440,12 +440,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧭 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>專案管理入門<br>專案是什麼？和日常營運差在哪</h1>
   <p class="desc">在學工具和技巧之前，先搞懂「專案」到底是什麼、為什麼需要專門的管理方式，以及專案經理的角色究竟在做什麼。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -453,18 +453,18 @@ return `
   <div class="section-title">專案 vs 日常營運：差在哪裡</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔁</div>
+      
       <div class="card-title">日常營運</div>
       <div class="card-body">持續、重複進行的工作，例如客服接聽、每月請款、產線生產。目標是「維持穩定運作」，沒有明確的結束日期。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">專案</div>
       <div class="card-body">有明確目標、起訖時間、一次性的工作，例如開發一款新App、舉辦一場活動、搬遷辦公室。做完就結束，且通常有獨特的產出。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>專案是「有開始、有結束、產出獨一無二成果」的暫時性工作；只要符合這三個條件，不管規模大小，都值得用專案管理的方式來處理。</p>
   </div>
 </div>
@@ -484,7 +484,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>「範疇、時間、成本」不能同時都固定不變還要求品質最高——這三者動一個，另外兩個通常也要跟著調整，這是專案經理每天都在做的權衡判斷。</p>
   </div>
 </div>
@@ -492,18 +492,18 @@ return `
 <div class="section">
   <div class="section-title">專案經理到底在做什麼</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>釐清目標與範疇，確保團隊方向一致。</li>
-    <li><span class="check-icon">✅</span>規劃時程、預算與資源，並持續追蹤進度。</li>
-    <li><span class="check-icon">✅</span>協調跨部門溝通，排除團隊執行時的障礙。</li>
-    <li><span class="check-icon">✅</span>提前識別風險，準備應對方案。</li>
-    <li><span class="check-icon">✅</span>在專案結束後，帶領團隊回顧與萃取經驗。</li>
+    <li><span class="check-icon"></span>釐清目標與範疇，確保團隊方向一致。</li>
+    <li><span class="check-icon"></span>規劃時程、預算與資源，並持續追蹤進度。</li>
+    <li><span class="check-icon"></span>協調跨部門溝通，排除團隊執行時的障礙。</li>
+    <li><span class="check-icon"></span>提前識別風險，準備應對方案。</li>
+    <li><span class="check-icon"></span>在專案結束後，帶領團隊回顧與萃取經驗。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第一章：專案管理入門</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第一章：專案管理入門</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 下列何者最符合「專案」的定義？</div>
       <div class="quiz-options">
@@ -523,7 +523,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -540,12 +540,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔄 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>專案生命週期與方法論<br>五大階段、瀑布式 vs 敏捷式</h1>
   <p class="desc">不論用什麼方法論，幾乎每個專案都會經過五個階段。這一章帶你認識這五個階段，並比較兩大主流方法論的適用時機。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -605,7 +605,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實務建議</div>
+    <div class="box-title">實務建議</div>
     <p>很多團隊採用「混合式」：大方向與里程碑用瀑布式管控，但細部工作切成短週期用敏捷方式執行。方法論是工具，選擇標準是「哪一種能讓團隊順利交付」，而不是追求流行。</p>
   </div>
 </div>
@@ -625,7 +625,7 @@ return `
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第二章：生命週期與方法論</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第二章：生命週期與方法論</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 專案生命週期中，「監控」階段通常與哪個階段同步進行？</div>
       <div class="quiz-options">
@@ -645,7 +645,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -662,12 +662,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📋 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>啟動階段：章程與利害關係人<br>把專案「立案」，搞清楚誰是誰</h1>
   <p class="desc">啟動階段的任務，是在投入大量資源前先確認「這個專案該做、且做的方向是對的」，並釐清所有會影響或被影響的人。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -675,38 +675,38 @@ return `
   <div class="section-title">專案章程該包含什麼</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎯</div>
+      
       <div class="card-title">目標與理由</div>
       <div class="card-body">為什麼要做這個專案、要解決什麼問題、預期帶來什麼價值。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📦</div>
+      
       <div class="card-title">主要交付項目</div>
       <div class="card-body">專案結束時要產出什麼具體成果（產品、報告、活動等）。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚧</div>
+      
       <div class="card-title">範疇邊界</div>
       <div class="card-body">明確寫出「這次不做什麼」，避免後續認知落差。</div>
     </div>
     <div class="card">
-      <div class="card-icon">👤</div>
+      
       <div class="card-title">關鍵角色</div>
       <div class="card-body">誰是專案發起人（Sponsor）、專案經理、核心成員。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📅</div>
+      
       <div class="card-title">高層次時程與預算</div>
       <div class="card-body">大致的起訖日期與預算量級，細節留給規劃階段。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✍️</div>
+      
       <div class="card-title">核准機制</div>
       <div class="card-body">誰有權簽署核准這份章程，讓專案正式取得授權啟動。</div>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼章程重要</div>
+    <div class="box-title">為什麼章程重要</div>
     <p>章程是專案經理向團隊與利害關係人取得授權的依據。沒有章程，遇到爭議時很難證明「這件事本來就在範圍內」或「這不是我們原本答應的」。</p>
   </div>
 </div>
@@ -726,7 +726,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 新手常犯的錯</div>
+    <div class="box-title">新手常犯的錯</div>
     <p>只跟「好相處」的利害關係人溝通，卻忽略了某個平常沉默、但關鍵時刻能一票否決專案的高權力人物。啟動階段就該把這類人找出來、排進溝通計畫。</p>
   </div>
 </div>
@@ -734,7 +734,7 @@ return `
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第三章：啟動：章程與利害關係人</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第三章：啟動：章程與利害關係人</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 專案章程最重要的功能是什麼？</div>
       <div class="quiz-options">
@@ -754,7 +754,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -771,12 +771,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗂️ 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>規劃：範疇與WBS<br>把大目標拆成做得完的小任務</h1>
   <p class="desc">章程確立了大方向，接下來要把範疇界定清楚，並透過工作分解結構（WBS）把龐大的專案拆成一個個可以指派、可以估算的具體任務。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -784,23 +784,23 @@ return `
   <div class="section-title">範疇說明書：做什麼、不做什麼</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">✅</div>
+      
       <div class="card-title">範疇內（In Scope）</div>
       <div class="card-body">明確列出本次專案會交付的功能、產出與服務項目。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚫</div>
+      
       <div class="card-title">範疇外（Out of Scope）</div>
       <div class="card-body">刻意寫出「這次不包含」的項目，避免利害關係人日後預期落差。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📐</div>
+      
       <div class="card-title">驗收標準</div>
       <div class="card-body">交付成果要符合哪些具體條件，才算「完成」。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 範疇蔓延（Scope Creep）</div>
+    <div class="box-title">範疇蔓延（Scope Creep）</div>
     <p>範疇沒寫清楚，最常見的後果就是「範疇蔓延」——需求不斷被追加卻沒有對應調整時程或預算，是專案delay與團隊過勞最常見的成因，第八章會深入討論。</p>
   </div>
 </div>
@@ -853,7 +853,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 實務原則：100%法則</div>
+    <div class="box-title">實務原則：100%法則</div>
     <p>WBS的黃金原則是「100%法則」——每一層的子項目加起來必須等於上一層的100%工作量，不多也不少，才能確保沒有工作被遺漏。</p>
   </div>
 </div>
@@ -861,7 +861,7 @@ return `
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第四章：規劃：範疇與WBS</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第四章：規劃：範疇與WBS</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「範疇外（Out of Scope）」的用途是什麼？</div>
       <div class="quiz-options">
@@ -881,7 +881,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -898,12 +898,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📊 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>規劃：時程、預算與資源<br>甘特圖、關鍵路徑與人力分配</h1>
   <p class="desc">拆好任務後，接著要幫每個任務排時間、估成本、分配人力，並找出真正決定專案完工日期的「關鍵路徑」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -928,18 +928,18 @@ return `
   <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">甘特圖是把每項任務畫成時間軸上的橫條，方便一眼看出先後順序與重疊情形。「關鍵路徑」則是指從專案開始到結束、耗時最長的那一串相依任務——只要路徑上任何一項延誤，整個專案就會delay。</p>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📅</div>
+      
       <div class="card-title">甘特圖的用途</div>
       <div class="card-body">視覺化任務先後順序、負責人與時間長度，是團隊對齊時程最常用的溝通工具。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔑</div>
+      
       <div class="card-title">關鍵路徑的意義</div>
       <div class="card-body">找出真正影響完工日期的任務鏈，這些任務的緩衝時間（浮時）通常為零，需要優先盯緊。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見誤解</div>
+    <div class="box-title">常見誤解</div>
     <p>不是「最花時間」的單一任務就叫關鍵路徑，而是「首尾相連、彼此依賴」且總耗時最長的任務鏈。非關鍵路徑上的任務有緩衝時間，稍微delay不一定影響總工期。</p>
   </div>
 </div>
@@ -947,17 +947,17 @@ return `
 <div class="section">
   <div class="section-title">預算與資源分配</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>依WBS的每個工作包估算人力、材料、外包等成本項目，再加總為總預算。</li>
-    <li><span class="check-icon">✅</span>預留應變準備金（Contingency Reserve），通常抓總預算的5-15%，用來因應已識別但未確定會發生的風險。</li>
-    <li><span class="check-icon">✅</span>確認關鍵資源（人力、設備、場地）在需要的時間點確實可用，避免多個專案搶同一批人。</li>
-    <li><span class="check-icon">✅</span>建立預算追蹤機制，定期比對「實際花費」與「預計花費」的落差。</li>
+    <li><span class="check-icon"></span>依WBS的每個工作包估算人力、材料、外包等成本項目，再加總為總預算。</li>
+    <li><span class="check-icon"></span>預留應變準備金（Contingency Reserve），通常抓總預算的5-15%，用來因應已識別但未確定會發生的風險。</li>
+    <li><span class="check-icon"></span>確認關鍵資源（人力、設備、場地）在需要的時間點確實可用，避免多個專案搶同一批人。</li>
+    <li><span class="check-icon"></span>建立預算追蹤機制，定期比對「實際花費」與「預計花費」的落差。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第五章：時程、預算與資源</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第五章：時程、預算與資源</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「關鍵路徑」指的是什麼？</div>
       <div class="quiz-options">
@@ -977,7 +977,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -994,12 +994,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🤝 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>執行：團隊溝通與領導<br>RACI矩陣、站立會議、狀態回報</h1>
   <p class="desc">計畫做得再好，執行時若溝通與分工不清楚，一樣會亂成一團。這一章介紹幾個能讓團隊順暢運作的實用工具。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1018,7 +1018,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用技巧</div>
+    <div class="box-title">使用技巧</div>
     <p>每一項任務都應該恰好有「一位」Accountable，如果一項任務有兩個人都是A，代表責任沒有真正釐清，遇到問題時容易互踢皮球。</p>
   </div>
 </div>
@@ -1027,23 +1027,23 @@ return `
   <div class="section-title">建立溝通節奏</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🗣️</div>
+      
       <div class="card-title">每日/每週站立會議</div>
       <div class="card-body">簡短同步「昨天做了什麼、今天要做什麼、遇到什麼障礙」，控制在15分鐘內，避免變成冗長的進度報告會。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
+      
       <div class="card-title">定期狀態回報</div>
       <div class="card-body">向利害關係人固定週期回報進度、風險與待決事項，格式一致有助於快速掌握重點。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🧩</div>
+      
       <div class="card-title">障礙排除機制</div>
       <div class="card-body">建立明確管道，讓團隊成員能立即提出卡關的問題，並指定專人跟進到解決為止。</div>
     </div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見溝通地雷</div>
+    <div class="box-title">常見溝通地雷</div>
     <p>只靠單一管道（例如只用email）溝通所有事情，容易讓緊急事項被淹沒。建議依「緊急程度」與「需不需要討論」分流：緊急用即時通訊，需要討論用會議，存查用書面紀錄。</p>
   </div>
 </div>
@@ -1051,17 +1051,17 @@ return `
 <div class="section">
   <div class="section-title">執行階段的領導重點</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>主動巡視進度，而不是被動等成員回報問題。</li>
-    <li><span class="check-icon">✅</span>把「壞消息」當成優先事項處理，越早知道問題，越有時間應對。</li>
-    <li><span class="check-icon">✅</span>肯定團隊的努力與小勝利，維持士氣。</li>
-    <li><span class="check-icon">✅</span>對外統一發言窗口，避免利害關係人收到不一致的訊息。</li>
+    <li><span class="check-icon"></span>主動巡視進度，而不是被動等成員回報問題。</li>
+    <li><span class="check-icon"></span>把「壞消息」當成優先事項處理，越早知道問題，越有時間應對。</li>
+    <li><span class="check-icon"></span>肯定團隊的努力與小勝利，維持士氣。</li>
+    <li><span class="check-icon"></span>對外統一發言窗口，避免利害關係人收到不一致的訊息。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第六章：執行：團隊溝通與領導</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第六章：執行：團隊溝通與領導</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 在RACI矩陣中，一項任務理想上應該有幾位「Accountable（當責者）」？</div>
       <div class="quiz-options">
@@ -1081,7 +1081,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1098,12 +1098,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">⚠️ 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>監控：風險管理<br>風險矩陣與應對策略</h1>
   <p class="desc">好的專案經理不是「沒有遇到問題」，而是「提前想過可能出問題，並準備好對策」。這一章帶你建立風險管理的基本流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1111,22 +1111,22 @@ return `
   <div class="section-title">風險識別：先把可能出錯的事寫下來</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🧑‍🤝‍🧑</div>
+      
       <div class="card-title">人力風險</div>
       <div class="card-body">關鍵人員離職、請假、跨部門支援不到位。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔧</div>
+      
       <div class="card-title">技術風險</div>
       <div class="card-body">關鍵技術尚未驗證可行、第三方系統整合失敗。</div>
     </div>
     <div class="card">
-      <div class="card-icon">💰</div>
+      
       <div class="card-title">財務風險</div>
       <div class="card-body">匯率變動、供應商漲價、預算被砍。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌐</div>
+      
       <div class="card-title">外部風險</div>
       <div class="card-body">法規變動、市場競爭、天災或不可抗力事件。</div>
     </div>
@@ -1146,7 +1146,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 使用方式</div>
+    <div class="box-title">使用方式</div>
     <p>把每個風險項目依「發生機率」與「一旦發生的衝擊大小」定位到矩陣中，落在右上角（高機率、高衝擊）的風險，就是要優先投入資源處理的對象。</p>
   </div>
 </div>
@@ -1165,7 +1165,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 常見疏漏</div>
+    <div class="box-title">常見疏漏</div>
     <p>很多團隊只在專案初期做一次風險盤點，之後就束之高閣。風險管理應該是持續的動作——每次進度會議都該花幾分鐘檢視風險清單是否有變化。</p>
   </div>
 </div>
@@ -1173,7 +1173,7 @@ return `
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第七章：監控：風險管理</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第七章：監控：風險管理</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 風險矩陣中，「高可能性、高衝擊」的風險應該如何處理？</div>
       <div class="quiz-options">
@@ -1193,7 +1193,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1210,12 +1210,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚫 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>新手最容易犯的專案管理錯誤<br>範疇蔓延、溝通失靈、過度承諾</h1>
   <p class="desc">這一章整理第一次帶專案的人最容易踩到的陷阱，以及對應的預防做法，幫助你少走一些彎路。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1223,27 +1223,27 @@ return `
   <div class="section-title">五大常見陷阱</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">範疇蔓延 Scope Creep</div>
       <div class="card-body">需求不斷被追加，卻沒有同步調整時程或預算。<br><b style="color:var(--success);">預防：</b>任何新增需求都要走「變更請求」流程，明確評估對時程與成本的影響再核准。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔇</div>
+      
       <div class="card-title">溝通斷層</div>
       <div class="card-body">重要決策沒有同步給關鍵利害關係人，導致資訊落差引發衝突。<br><b style="color:var(--success);">預防：</b>建立固定的回報節奏與管道，重大決策務必留下書面紀錄。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🙋</div>
+      
       <div class="card-title">過度承諾</div>
       <div class="card-body">為了討好上級或客戶，答應不切實際的時程或範疇。<br><b style="color:var(--success);">預防：</b>用數據（過去經驗、WBS估算）支持你的判斷，敢於誠實提出風險。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🕵️</div>
+      
       <div class="card-title">忽略風險管理</div>
       <div class="card-body">只在專案初期盤點一次風險，之後從未更新，問題爆發時措手不及。<br><b style="color:var(--success);">預防：</b>把風險檢視排進每次進度會議的固定議程。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📋</div>
+      
       <div class="card-title">沒有明確的驗收標準</div>
       <div class="card-body">「完成」的定義因人而異，導致交付後反覆修改、爭議不斷。<br><b style="color:var(--success);">預防：</b>在規劃階段就與利害關係人明確定義每項交付物的驗收條件。</div>
     </div>
@@ -1253,11 +1253,11 @@ return `
 <div class="section">
   <div class="section-title">案例：一個典型的範疇蔓延情境</div>
   <div class="box box-danger">
-    <div class="box-title">🚨 情境</div>
+    <div class="box-title">情境</div>
     <p>行銷部門要求開發一個活動報名頁面，開發過程中陸續被加入「順便加個抽獎功能」「順便串一下會員系統」「順便做行動版優化」，時程卻沒有跟著延後，最後團隊被迫熬夜趕工，品質也打了折扣。</p>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 較好的做法</div>
+    <div class="box-title">較好的做法</div>
     <p>每次收到「順便」的新需求，專案經理應立即評估對WBS、時程與預算的影響，並提出具體選項讓利害關係人決定：「這個功能可以加，但需要延後兩週」或「這次先不做，列入下一階段」。</p>
   </div>
 </div>
@@ -1265,7 +1265,7 @@ return `
 <div class="section">
   <div class="section-title">章節小測驗</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 小測驗</span><span class="quiz-title">第八章：新手常犯的錯誤</span></div>
+    <div class="quiz-header"><span class="quiz-badge">小測驗</span><span class="quiz-title">第八章：新手常犯的錯誤</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 預防範疇蔓延最有效的做法是？</div>
       <div class="quiz-options">
@@ -1285,7 +1285,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1302,23 +1302,23 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏁 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>收尾與總複習<br>結案報告、經驗萃取、行動計畫</h1>
   <p class="desc">恭喜你完成整套課程！這一章帶你了解如何把專案漂亮收尾、留下有價值的經驗紀錄，並完成總複習測驗，確認觀念是否穩固。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">結案階段該做的事</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>確認所有交付項目都已依驗收標準通過確認，並取得正式簽核。</li>
-    <li><span class="check-icon">✅</span>整理並歸檔專案文件（章程、WBS、風險登記冊、會議紀錄等），方便未來查詢。</li>
-    <li><span class="check-icon">✅</span>結清預算，比對實際花費與原始預算的差異並記錄原因。</li>
-    <li><span class="check-icon">✅</span>釋放團隊成員與資源，讓他們能順利轉往下一個任務。</li>
-    <li><span class="check-icon">✅</span>召開專案回顧會議，公開肯定團隊貢獻，一起慶祝完成的成果。</li>
+    <li><span class="check-icon"></span>確認所有交付項目都已依驗收標準通過確認，並取得正式簽核。</li>
+    <li><span class="check-icon"></span>整理並歸檔專案文件（章程、WBS、風險登記冊、會議紀錄等），方便未來查詢。</li>
+    <li><span class="check-icon"></span>結清預算，比對實際花費與原始預算的差異並記錄原因。</li>
+    <li><span class="check-icon"></span>釋放團隊成員與資源，讓他們能順利轉往下一個任務。</li>
+    <li><span class="check-icon"></span>召開專案回顧會議，公開肯定團隊貢獻，一起慶祝完成的成果。</li>
   </ul>
 </div>
 
@@ -1336,7 +1336,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>把回顧會議的結論整理成一頁式「經驗教訓」文件，存放在團隊共用的知識庫中，讓下一個專案的負責人能直接參考，而不是每次都從零犯錯。</p>
   </div>
 </div>
@@ -1344,17 +1344,17 @@ return `
 <div class="section">
   <div class="section-title">你的第一份專案管理行動清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>我已經能清楚說明「專案」與「日常營運」的差異。</li>
-    <li><span class="check-icon">✅</span>我知道自己的專案適合偏瀑布式、偏敏捷式、還是混合式。</li>
-    <li><span class="check-icon">✅</span>我會在啟動前寫一份簡單的專案章程，並做利害關係人分析。</li>
-    <li><span class="check-icon">✅</span>我能用WBS把大目標拆成可指派、可估算的任務。</li>
-    <li><span class="check-icon">✅</span>我知道如何用RACI矩陣釐清分工，並建立固定的溝通節奏。</li>
-    <li><span class="check-icon">✅</span>我會建立風險矩陣，並持續更新風險清單。</li>
-    <li><span class="check-icon">✅</span>我知道範疇蔓延、過度承諾等常見陷阱，並有對應的預防做法。</li>
-    <li><span class="check-icon">✅</span>我會在專案結束後，帶團隊做正式的回顧與經驗萃取。</li>
+    <li><span class="check-icon"></span>我已經能清楚說明「專案」與「日常營運」的差異。</li>
+    <li><span class="check-icon"></span>我知道自己的專案適合偏瀑布式、偏敏捷式、還是混合式。</li>
+    <li><span class="check-icon"></span>我會在啟動前寫一份簡單的專案章程，並做利害關係人分析。</li>
+    <li><span class="check-icon"></span>我能用WBS把大目標拆成可指派、可估算的任務。</li>
+    <li><span class="check-icon"></span>我知道如何用RACI矩陣釐清分工，並建立固定的溝通節奏。</li>
+    <li><span class="check-icon"></span>我會建立風險矩陣，並持續更新風險清單。</li>
+    <li><span class="check-icon"></span>我知道範疇蔓延、過度承諾等常見陷阱，並有對應的預防做法。</li>
+    <li><span class="check-icon"></span>我會在專案結束後，帶團隊做正式的回顧與經驗萃取。</li>
   </ul>
   <div class="box box-success">
-    <div class="box-title">🎉 下一步建議</div>
+    <div class="box-title">下一步建議</div>
     <p>把以上清單套用到你手邊正在進行、或即將啟動的專案，不需要一次到位，可以先從「寫一份簡單的專案章程」與「畫出WBS」這兩步驟開始。</p>
   </div>
 </div>
@@ -1362,7 +1362,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">專案管理實戰課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">專案管理實戰課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 下列何者最能說明「專案」與「日常營運」的差異？</div>
       <div class="quiz-options">
@@ -1400,17 +1400,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ℹ️ 說明：本課程內容為一般性的專案管理教育材料，介紹的框架與工具屬於業界常見的通用做法，實際應用時請依你所屬團隊的規模、產業特性與公司文化彈性調整，沒有必要照單全收。
+ 說明：本課程內容為一般性的專案管理教育材料，介紹的框架與工具屬於業界常見的通用做法，實際應用時請依你所屬團隊的規模、產業特性與公司文化彈性調整，沒有必要照單全收。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(8)">← 第八章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

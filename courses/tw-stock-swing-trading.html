@@ -219,7 +219,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">📊 台股波段操作課</div>
+    <div class="sidebar-logo">台股波段操作課</div>
     <div class="sidebar-title">台股波段操作 Know-how<br>趨勢・籌碼・進出場・資金控管</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -248,17 +248,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'總覽', content: renderCh0 },
-  { id:1, title:'波段操作的本質與台股規則', subtitle:'持有週期、交易成本、市場結構', icon:'🏛️', time:'18 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'大盤與趨勢判斷', subtitle:'先看天氣再出門：多空環境濾網', icon:'🧭', time:'20 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'技術面：K線、均線、量價', subtitle:'讀懂價格行為與型態', icon:'🕯️', time:'25 分鐘', level:'核心', content: renderCh3 },
-  { id:4, title:'籌碼面：台股的獨門功課', subtitle:'三大法人、融資券、大戶分點', icon:'🧮', time:'25 分鐘', level:'核心', content: renderCh4 },
-  { id:5, title:'基本面與題材輪動', subtitle:'月營收、財報、法說與產業循環', icon:'🏭', time:'20 分鐘', level:'核心', content: renderCh5 },
-  { id:6, title:'選股漏斗與進場策略', subtitle:'突破、拉回、底部轉強三種劇本', icon:'🎯', time:'22 分鐘', level:'實戰', content: renderCh6 },
-  { id:7, title:'出場：停損、停利與移動停利', subtitle:'決定你能不能活下來的一章', icon:'🚪', time:'22 分鐘', level:'實戰', content: renderCh7 },
-  { id:8, title:'資金與部位管理', subtitle:'單筆風險、部位計算、融資槓桿', icon:'💰', time:'20 分鐘', level:'實戰', content: renderCh8 },
-  { id:9, title:'交易心理與台股特有陷阱', subtitle:'攤平、明牌、處置股、老師群', icon:'🧠', time:'18 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'建立交易系統與復盤', subtitle:'日誌、例行流程、台股行事曆', icon:'📝', time:'20 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'總覽', content: renderCh0 },
+  { id:1, title:'波段操作的本質與台股規則', subtitle:'持有週期、交易成本、市場結構', icon:'', time:'18 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'大盤與趨勢判斷', subtitle:'先看天氣再出門：多空環境濾網', icon:'', time:'20 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'技術面：K線、均線、量價', subtitle:'讀懂價格行為與型態', icon:'', time:'25 分鐘', level:'核心', content: renderCh3 },
+  { id:4, title:'籌碼面：台股的獨門功課', subtitle:'三大法人、融資券、大戶分點', icon:'', time:'25 分鐘', level:'核心', content: renderCh4 },
+  { id:5, title:'基本面與題材輪動', subtitle:'月營收、財報、法說與產業循環', icon:'', time:'20 分鐘', level:'核心', content: renderCh5 },
+  { id:6, title:'選股漏斗與進場策略', subtitle:'突破、拉回、底部轉強三種劇本', icon:'', time:'22 分鐘', level:'實戰', content: renderCh6 },
+  { id:7, title:'出場：停損、停利與移動停利', subtitle:'決定你能不能活下來的一章', icon:'', time:'22 分鐘', level:'實戰', content: renderCh7 },
+  { id:8, title:'資金與部位管理', subtitle:'單筆風險、部位計算、融資槓桿', icon:'', time:'20 分鐘', level:'實戰', content: renderCh8 },
+  { id:9, title:'交易心理與台股特有陷阱', subtitle:'攤平、明牌、處置股、老師群', icon:'', time:'18 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'建立交易系統與復盤', subtitle:'日誌、例行流程、台股行事曆', icon:'', time:'20 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 
@@ -335,7 +335,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -350,13 +350,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>台股波段操作 Domain Know-how<br>從看懂市場到建立自己的交易系統</h1>
   <p class="desc">這套課程整理台股波段交易（持有數天到數週、數月）需要的領域知識：台股特有的交易規則與成本、大盤濾網、技術面與籌碼面判讀、財報與題材節奏，以及真正決定成敗的出場、部位管理與交易心理。目標不是給你明牌，而是讓你擁有一套可檢驗、可修正的交易流程。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3.5 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合已會下單、想系統化做波段的交易者</div>
+    <div class="meta-item">總學習時間：約 3.5 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合已會下單、想系統化做波段的交易者</div>
   </div>
 </div>
 
@@ -374,23 +374,23 @@ return `
   <div class="section-title">完整學習路線圖</div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-content">
-      <div class="step-title">🏛️ 規則與環境（第1-2章）</div>
+      <div class="step-title">規則與環境（第1-2章）</div>
       <div class="step-desc">波段交易的定位、台股漲跌幅、交割、稅費等硬規則，以及如何用大盤濾網判斷「現在適不適合出手」。</div>
     </div></div>
     <div class="step"><div class="step-num">2</div><div class="step-content">
-      <div class="step-title">🔍 三大分析面向（第3-5章）</div>
+      <div class="step-title">三大分析面向（第3-5章）</div>
       <div class="step-desc">技術面看「價格在說什麼」，籌碼面看「誰在買賣」，基本面與題材看「為什麼會漲」。三者疊加，勝率與信心都更高。</div>
     </div></div>
     <div class="step"><div class="step-num">3</div><div class="step-content">
-      <div class="step-title">🎯 進出場實戰（第6-7章）</div>
+      <div class="step-title">進出場實戰（第6-7章）</div>
       <div class="step-desc">從選股漏斗到具體的進場劇本，再到停損、停利、移動停利的設計，把分析轉成可執行的交易計畫。</div>
     </div></div>
     <div class="step"><div class="step-num">4</div><div class="step-content">
-      <div class="step-title">💰 資金與心理（第8-9章）</div>
+      <div class="step-title">資金與心理（第8-9章）</div>
       <div class="step-desc">部位大小怎麼算、融資槓桿的真實風險，以及攤平、報明牌、處置股、投資詐騙等台股常見陷阱。</div>
     </div></div>
     <div class="step"><div class="step-num">5</div><div class="step-content">
-      <div class="step-title">📝 系統化與復盤（第10章）</div>
+      <div class="step-title">系統化與復盤（第10章）</div>
       <div class="step-desc">交易日誌、每日與每週例行流程、台股重要行事曆，把零散知識整合成屬於自己的交易系統。</div>
     </div></div>
   </div>
@@ -400,15 +400,15 @@ return `
   <div class="section-title">如何使用本課程</div>
   <div class="card"><div class="card-body">
     <ul class="checklist">
-      <li><span class="check-icon">✅</span>第7、8章（出場與部位管理）是整套課最重要的兩章，若時間有限，優先精讀這兩章。</li>
-      <li><span class="check-icon">✅</span>每學完一章，打開看盤軟體找 2-3 檔股票實際對照，把觀念套在真實線圖上。</li>
-      <li><span class="check-icon">✅</span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
-      <li><span class="check-icon">✅</span>先用模擬單或極小部位驗證你的規則，累積至少 20-30 筆紀錄再評估是否放大。</li>
-      <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+      <li><span class="check-icon"></span>第7、8章（出場與部位管理）是整套課最重要的兩章，若時間有限，優先精讀這兩章。</li>
+      <li><span class="check-icon"></span>每學完一章，打開看盤軟體找 2-3 檔股票實際對照，把觀念套在真實線圖上。</li>
+      <li><span class="check-icon"></span>做完每章測驗，60 分以上才算過關；答錯的題目回頭重讀對應段落。</li>
+      <li><span class="check-icon"></span>先用模擬單或極小部位驗證你的規則，累積至少 20-30 筆紀錄再評估是否放大。</li>
+      <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
     </ul>
   </div></div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 開始前的提醒</div>
+    <div class="box-title">開始前的提醒</div>
     <p>本課程為個人學習用的交易知識整理，不構成任何個股或商品的投資建議，文中的數字範例僅為說明概念。波段交易有虧損本金的風險，使用融資等槓桿時虧損可能被放大。台股交易規則（稅費、漲跌幅、信用交易成數等）可能隨主管機關公告調整，實際以證交所、櫃買中心與你的券商最新規定為準。</p>
   </div>
 </div>
@@ -426,12 +426,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏛️ 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>波段操作的本質與台股規則<br>先搞懂遊戲規則，再談怎麼贏</h1>
   <p class="desc">波段操作是「抓一段趨勢」：在趨勢啟動或延續時進場，在趨勢轉弱時出場。它介於當沖與長期投資之間，需要的技能組合也不同。這一章先釐清定位，再把台股的硬規則一次整理清楚。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -450,7 +450,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 波段交易的核心假設</div>
+    <div class="box-title">波段交易的核心假設</div>
     <p>價格一旦形成趨勢，傾向延續一段時間（趨勢慣性）。波段交易者不追求買在最低、賣在最高，而是吃「中間最肥的那一段」。因此你要練的是：辨識趨勢、在風險可控的位置進場、在趨勢破壞時果斷離場。</p>
   </div>
 </div>
@@ -458,10 +458,10 @@ return `
 <div class="section">
   <div class="section-title">台股必懂的交易規則</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">⏰</div><div class="card-title">交易時間</div><div class="card-body">一般交易 9:00–13:30（開盤前 8:30 起可掛單，13:25–13:30 收盤集合競價）。盤後定價交易 14:00–14:30。盤中零股與一般盤同時段，可小額分批。</div></div>
-    <div class="card"><div class="card-icon">📏</div><div class="card-title">漲跌幅限制 10%</div><div class="card-body">以前一日收盤價為基準，單日最多漲跌 10%。遇到利空時可能連續跌停「想賣賣不掉」，這是波段交易停損無法保證成交的重要原因。新上市前五日等特殊情況另有規定。</div></div>
-    <div class="card"><div class="card-icon">🔁</div><div class="card-title">T+2 交割</div><div class="card-body">成交後第二個營業日才實際扣款、交付股票。務必確保交割戶在 T+2 當天早上有足夠款項，違約交割會留下紀錄並有法律責任。</div></div>
-    <div class="card"><div class="card-icon">📦</div><div class="card-title">張與零股</div><div class="card-body">1 張 = 1,000 股。高價股可用零股（1-999 股）精準控制部位大小，這對第8章的部位計算非常實用，但零股流動性較差，大量進出時要留意滑價。</div></div>
+    <div class="card"><div class="card-title">交易時間</div><div class="card-body">一般交易 9:00–13:30（開盤前 8:30 起可掛單，13:25–13:30 收盤集合競價）。盤後定價交易 14:00–14:30。盤中零股與一般盤同時段，可小額分批。</div></div>
+    <div class="card"><div class="card-title">漲跌幅限制 10%</div><div class="card-body">以前一日收盤價為基準，單日最多漲跌 10%。遇到利空時可能連續跌停「想賣賣不掉」，這是波段交易停損無法保證成交的重要原因。新上市前五日等特殊情況另有規定。</div></div>
+    <div class="card"><div class="card-title">T+2 交割</div><div class="card-body">成交後第二個營業日才實際扣款、交付股票。務必確保交割戶在 T+2 當天早上有足夠款項，違約交割會留下紀錄並有法律責任。</div></div>
+    <div class="card"><div class="card-title">張與零股</div><div class="card-body">1 張 = 1,000 股。高價股可用零股（1-999 股）精準控制部位大小，這對第8章的部位計算非常實用，但零股流動性較差，大量進出時要留意滑價。</div></div>
   </div>
 </div>
 
@@ -480,7 +480,7 @@ return `
   <div class="formula">一次來回成本（無折扣）≈ 0.1425% × 2 + 0.3% ≈ 0.585%
 手續費 6 折時            ≈ 0.171% + 0.3%   ≈ 0.47%</div>
   <div class="box box-success">
-    <div class="box-title">✅ 重點結論</div>
+    <div class="box-title">重點結論</div>
     <p>每做一次交易，股價至少要漲約 0.5% 才打平。如果你一個月進出 10 次，光成本就吃掉約 5% 的周轉資金。這就是為什麼波段交易要「少而精」：每筆交易都應該有清楚理由與足夠的預期空間，而不是頻繁進出。</p>
   </div>
 </div>
@@ -506,7 +506,7 @@ return `
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏛️ 第一章測驗</span><span class="quiz-title">波段定位與台股規則</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第一章測驗</span><span class="quiz-title">波段定位與台股規則</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 以無折扣手續費計算，台股現股一次買進再賣出，總成本大約是多少？</div>
     <div class="quiz-options">
@@ -526,7 +526,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -542,24 +542,24 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧭 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>大盤與趨勢判斷<br>先看天氣，再決定要不要出門</h1>
   <p class="desc">多數個股會跟著大盤方向走。多頭市場裡，普通的選股也容易賺錢；空頭市場裡，再好的型態也常常失敗。這一章教你建立「大盤濾網」，決定現在該積極、保守，還是休息。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">用高低點定義趨勢（道氏理論精神）</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📈</div><div class="card-title">上升趨勢</div><div class="card-body">高點一次比一次高、低點一次比一次高（頭頭高、底底高）。只要最近一個波段低點沒被跌破，趨勢就視為延續。</div></div>
-    <div class="card"><div class="card-icon">📉</div><div class="card-title">下降趨勢</div><div class="card-body">高點一次比一次低、低點一次比一次低（頭頭低、底底低）。反彈沒有突破前一個高點前，都只視為反彈。</div></div>
-    <div class="card"><div class="card-icon">↔️</div><div class="card-title">盤整（區間）</div><div class="card-body">高低點大致在一個箱型內來回。波段交易在盤整期最容易被來回雙巴，應降低出手頻率或只做區間邊緣。</div></div>
+    <div class="card"><div class="card-title">上升趨勢</div><div class="card-body">高點一次比一次高、低點一次比一次高（頭頭高、底底高）。只要最近一個波段低點沒被跌破，趨勢就視為延續。</div></div>
+    <div class="card"><div class="card-title">下降趨勢</div><div class="card-body">高點一次比一次低、低點一次比一次低（頭頭低、底底低）。反彈沒有突破前一個高點前，都只視為反彈。</div></div>
+    <div class="card"><div class="card-icon">↔</div><div class="card-title">盤整（區間）</div><div class="card-body">高低點大致在一個箱型內來回。波段交易在盤整期最容易被來回雙巴，應降低出手頻率或只做區間邊緣。</div></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 趨勢反轉的定義</div>
+    <div class="box-title">趨勢反轉的定義</div>
     <p>上升趨勢中，價格「跌破前一個波段低點」是第一個警訊；接著反彈「無法過前高」並再次破低，才確認轉為下降趨勢。實務上不需要等到完全確認才減碼，但要知道自己處在哪個階段。</p>
   </div>
 </div>
@@ -594,7 +594,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 濾網是規則，不是預測</div>
+    <div class="box-title">濾網是規則，不是預測</div>
     <p>濾網的價值不在於預測頂部底部，而是讓你在不利環境中「少做」。規則要寫清楚、盤後判斷，避免盤中被情緒影響臨時改變。你可以依自己的回測調整條件，但一旦定好就要一致執行。</p>
   </div>
 </div>
@@ -602,25 +602,25 @@ return `
 <div class="section">
   <div class="section-title">大盤的輔助觀察指標</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>📊 成交量（大盤成交值）</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>成交量（大盤成交值）</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">上漲時成交值放大、回檔時縮量，是健康的多頭；高檔爆出天量卻漲不動，要提高警覺。比較的基準是「近期平均」，不是某個絕對數字，因為市場規模會隨時間成長。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🏢 櫃買指數與中小型股</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>櫃買指數與中小型股</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">加權指數容易被權值股拉動，櫃買指數更能反映中小型股與內資的氣氛。若加權創高但櫃買走弱，代表行情集中在少數權值股，做中小型股波段要更小心。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🌎 國際盤與匯率</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>國際盤與匯率</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">費半指數、那斯達克、台積電 ADR 溢價、美元指數與新台幣匯率，都能幫助你理解台股的外部環境。它們適合當作「情境背景」，不建議直接當作單一買賣訊號。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🧾 外資台指期未平倉</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>外資台指期未平倉</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">外資在台指期的淨多單或淨空單口數變化，常被視為對大盤方向的態度之一。但外資也可能用期貨避險現貨部位，解讀時要搭配現貨買賣超一起看，不宜單獨下結論。</p></div>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧭 第二章測驗</span><span class="quiz-title">趨勢與大盤濾網</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第二章測驗</span><span class="quiz-title">趨勢與大盤濾網</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 上升趨勢中，第一個值得警覺的轉弱訊號是？</div>
     <div class="quiz-options">
@@ -640,7 +640,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -656,29 +656,29 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🕯️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>技術面：K線、均線、量價<br>價格是所有資訊的最終投票結果</h1>
   <p class="desc">技術分析不是算命，而是用結構化的方式閱讀「買賣雙方的力量變化」。波段交易者最常用的是 K 線、均線、量價關係與型態，這四樣掌握好，就足以應付大部分情境。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">K 線：讀一根棒子裡的攻防</div>
   <div class="box box-info">
-    <div class="box-title">💡 台股顏色慣例</div>
+    <div class="box-title">台股顏色慣例</div>
     <p>台股以「紅 K 代表收盤高於開盤（上漲）、綠/黑 K 代表收盤低於開盤（下跌）」，和歐美習慣相反。看國外軟體或文章時別搞混。</p>
   </div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🟥</div><div class="card-title">長紅 K</div><div class="card-body">實體長、上下影線短，代表買方全天主導。出現在盤整區上緣並伴隨放量時，常是突破訊號。</div></div>
-    <div class="card"><div class="card-icon">📍</div><div class="card-title">長上影線</div><div class="card-body">盤中衝高後被賣壓打回，代表上方有賣壓。高檔連續出現長上影線，要留意追價力道衰退。</div></div>
-    <div class="card"><div class="card-icon">🔻</div><div class="card-title">長下影線</div><div class="card-body">盤中殺低後被買盤拉回，代表下方有承接。出現在支撐位或波段低點時較有意義。</div></div>
-    <div class="card"><div class="card-icon">➕</div><div class="card-title">十字線</div><div class="card-body">開收盤接近，多空勢均力敵。在長趨勢末端出現時可能是變盤前兆，但需要隔日 K 棒確認。</div></div>
+    <div class="card"><div class="card-title">長紅 K</div><div class="card-body">實體長、上下影線短，代表買方全天主導。出現在盤整區上緣並伴隨放量時，常是突破訊號。</div></div>
+    <div class="card"><div class="card-title">長上影線</div><div class="card-body">盤中衝高後被賣壓打回，代表上方有賣壓。高檔連續出現長上影線，要留意追價力道衰退。</div></div>
+    <div class="card"><div class="card-title">長下影線</div><div class="card-body">盤中殺低後被買盤拉回，代表下方有承接。出現在支撐位或波段低點時較有意義。</div></div>
+    <div class="card"><div class="card-title">十字線</div><div class="card-body">開收盤接近，多空勢均力敵。在長趨勢末端出現時可能是變盤前兆，但需要隔日 K 棒確認。</div></div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 單根 K 線的極限</div>
+    <div class="box-title">單根 K 線的極限</div>
     <p>單一 K 線的意義高度取決於「位置」。同樣是長紅 K，在底部盤整突破與在連漲後的高檔，意義完全不同。永遠搭配趨勢、位置與成交量一起看。</p>
   </div>
 </div>
@@ -704,7 +704,7 @@ return `
   <div class="section-title">支撐、壓力與角色互換</div>
   <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">支撐是買盤過去願意承接的價位，壓力是過去套牢賣壓的價位。常見的支撐壓力來源包括：前波高低點、盤整區上下緣、重要均線、跳空缺口、整數關卡與大量成交區。</p>
   <div class="box box-success">
-    <div class="box-title">✅ 角色互換原則</div>
+    <div class="box-title">角色互換原則</div>
     <p>壓力一旦被有效突破，常會轉為支撐；支撐一旦被有效跌破，常會轉為壓力。這是「突破後回測進場」與「跌破後反彈減碼」兩種操作的理論基礎。所謂「有效」通常指收盤站穩、而且不是只突破一點點就縮回去。</p>
   </div>
 </div>
@@ -712,23 +712,23 @@ return `
 <div class="section">
   <div class="section-title">波段常見型態</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>📦 箱型整理與突破</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>箱型整理與突破</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">股價在一個區間內來回整理，量能逐漸收斂。當帶量長紅突破箱頂，是最經典的波段進場訊號。箱型的高度常被用來粗估突破後的目標空間（量測幅度），但只是參考，不是保證。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>〽️ W 底（雙重底）與頭肩底</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>W 底（雙重底）與頭肩底</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">兩次或三次測試低點都守住，第二隻腳量能通常比第一隻腳小。真正的確認點是「突破頸線」。在頸線突破前進場，屬於提早卡位，勝率較低但成本較好。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🔺 M 頭（雙重頂）與頭肩頂</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>M 頭（雙重頂）與頭肩頂</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">高檔兩次或三次攻不過前高，第二次上攻量能不足。跌破頸線通常是持股者的重要出場訊號，也常是下一段跌勢的起點。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🚩 旗形與三角收斂</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>旗形與三角收斂</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">強勢股急漲一段後，以小幅度、量縮的方式整理（旗形），或高低點逐漸收斂（三角形），代表籌碼在換手沉澱。往原趨勢方向突破時，常是第二段行情的起點。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🕳️ 跳空缺口</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>跳空缺口</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">突破型缺口（整理區後跳空突破）通常代表強勢，不易被回補；竭盡缺口出現在長漲之後，隨後很快被回補則是轉弱訊號。缺口本身也是重要的支撐壓力位置。</p></div>
   </div>
 </div>
@@ -736,18 +736,18 @@ return `
 <div class="section">
   <div class="section-title">輔助指標：少而精</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">〰️</div><div class="card-title">KD / RSI</div><div class="card-body">震盪指標，在盤整區較有用；在強勢趨勢中會長期「鈍化」在高檔，若因 KD 高檔就賣出，常錯過大段行情。</div></div>
-    <div class="card"><div class="card-icon">📶</div><div class="card-title">MACD</div><div class="card-body">趨勢型指標，看柱狀體翻正翻負與背離。反應較慢，適合確認中期方向而非抓精準進場點。</div></div>
-    <div class="card"><div class="card-icon">📐</div><div class="card-title">ATR（平均真實波幅）</div><div class="card-body">衡量股票「平常一天會晃多少」。第7、8章會用它來設定停損距離與部位大小，對波段交易非常實用。</div></div>
+    <div class="card"><div class="card-title">KD / RSI</div><div class="card-body">震盪指標，在盤整區較有用；在強勢趨勢中會長期「鈍化」在高檔，若因 KD 高檔就賣出，常錯過大段行情。</div></div>
+    <div class="card"><div class="card-title">MACD</div><div class="card-body">趨勢型指標，看柱狀體翻正翻負與背離。反應較慢，適合確認中期方向而非抓精準進場點。</div></div>
+    <div class="card"><div class="card-title">ATR（平均真實波幅）</div><div class="card-body">衡量股票「平常一天會晃多少」。第7、8章會用它來設定停損距離與部位大小，對波段交易非常實用。</div></div>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚫 常見錯誤</div>
+    <div class="box-title">常見錯誤</div>
     <p>把十幾個指標疊在同一張圖上，等所有指標同時出現訊號才進場。這會讓你永遠慢半拍，而且指標彼此大多來自同一組價量資料，並不是獨立證據。選 1-2 個你真正理解的就好。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🕯️ 第三章測驗</span><span class="quiz-title">K線、量價與型態</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第三章測驗</span><span class="quiz-title">K線、量價與型態</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一檔股票在高檔爆出大量，但股價卻漲不上去，較合理的解讀是？</div>
     <div class="quiz-options">
@@ -767,7 +767,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -783,19 +783,19 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧮 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>籌碼面：台股的獨門功課<br>看懂「誰在買、誰在賣」</h1>
   <p class="desc">台股的資訊揭露非常細緻：每天公布三大法人買賣超、融資融券餘額、券商分點進出，每週公布集保股權分散。這讓「籌碼分析」成為台股波段交易者的重要優勢來源。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>25 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">25 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">籌碼分析的核心邏輯</div>
   <div class="box box-info">
-    <div class="box-title">💡 一句話理解</div>
+    <div class="box-title">一句話理解</div>
     <p>籌碼「集中」到資金雄厚、看得比較遠的人手上，股價容易上漲；籌碼「分散」到短線散戶手上，股價容易震盪或下跌。你要追蹤的，是籌碼流向的「趨勢」，而不是某一天的單日數字。</p>
   </div>
 </div>
@@ -813,7 +813,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ ETF 對籌碼的影響</div>
+    <div class="box-title">ETF 對籌碼的影響</div>
     <p>高股息 ETF、主題型 ETF 規模龐大，其定期調整成分股時會集中買進或賣出特定股票，造成投信買賣超數字大幅跳動。看到投信大買時，先確認是否為 ETF 換股，這類買盤通常是一次性的，不一定代表看好。</p>
   </div>
 </div>
@@ -821,10 +821,10 @@ return `
 <div class="section">
   <div class="section-title">信用交易：融資與融券</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📈</div><div class="card-title">融資（借錢買股）</div><div class="card-body">多為散戶使用。股價上漲、融資同步暴增，代表籌碼流向散戶、變得凌亂；股價下跌時融資大減（斷頭或停損），反而是籌碼清洗的過程。</div></div>
-    <div class="card"><div class="card-icon">📉</div><div class="card-title">融券（借股放空）</div><div class="card-body">放空者未來必須買回。融券餘額高、股價卻持續上漲時，空方回補可能推升股價，形成「軋空」。</div></div>
-    <div class="card"><div class="card-icon">⚖️</div><div class="card-title">券資比</div><div class="card-body">融券餘額 ÷ 融資餘額。比率越高，潛在回補買盤越多。但融券增加也可能是看空者有依據，需搭配股價走勢判斷。</div></div>
-    <div class="card"><div class="card-icon">📅</div><div class="card-title">融券強制回補</div><div class="card-body">股東常會、除權息前，融券須在規定期限前強制回補，券資比高的個股在此前後常有波動，可列入行事曆觀察。</div></div>
+    <div class="card"><div class="card-title">融資（借錢買股）</div><div class="card-body">多為散戶使用。股價上漲、融資同步暴增，代表籌碼流向散戶、變得凌亂；股價下跌時融資大減（斷頭或停損），反而是籌碼清洗的過程。</div></div>
+    <div class="card"><div class="card-title">融券（借股放空）</div><div class="card-body">放空者未來必須買回。融券餘額高、股價卻持續上漲時，空方回補可能推升股價，形成「軋空」。</div></div>
+    <div class="card"><div class="card-title">券資比</div><div class="card-body">融券餘額 ÷ 融資餘額。比率越高，潛在回補買盤越多。但融券增加也可能是看空者有依據，需搭配股價走勢判斷。</div></div>
+    <div class="card"><div class="card-title">融券強制回補</div><div class="card-body">股東常會、除權息前，融券須在規定期限前強制回補，券資比高的個股在此前後常有波動，可列入行事曆觀察。</div></div>
   </div>
   <div class="table-wrap">
   <table>
@@ -842,15 +842,15 @@ return `
 <div class="section">
   <div class="section-title">大戶與分點：更細的籌碼透視</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🏦 集保股權分散表（千張大戶）</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>集保股權分散表（千張大戶）</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">集保結算所每週公布各股依持股張數分級的人數與比例。常見觀察法是追蹤「400 張或 1000 張以上大戶持股比例」連續數週上升，同時「股東總人數」下降，代表籌碼往大戶集中。缺點是一週一次，資料有落後性。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🔎 券商分點進出</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>券商分點進出</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">每日可查詢個股在各券商分點的買賣張數。若某些分點在股價發動前持續、低調地累積，或在突破時大量買進，可能是主力或特定大戶。但分點背後可能是多位客戶合計，也有人刻意分散在不同分點，解讀時要保守，不要當作「跟單神器」。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🧾 借券賣出</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>借券賣出</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">主要由法人使用的放空方式，和融券分開統計。借券賣出餘額大增可能代表法人看空，但也可能是套利或避險。和融券不同，借券通常沒有股東會前強制回補的限制。</p></div>
   </div>
 </div>
@@ -858,16 +858,16 @@ return `
 <div class="section">
   <div class="section-title">籌碼判讀檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>看「連續性」：法人買超是否連續多日、幾週，而不是單日爆量。</li>
-    <li><span class="check-icon">✅</span>看「比例」：買超張數相對於該股成交量與股本是大還是小。</li>
-    <li><span class="check-icon">✅</span>看「價量配合」：法人買、股價卻跌，要找原因（例如被其他賣壓抵銷）。</li>
-    <li><span class="check-icon">✅</span>看「是否一次性」：排除 ETF 換股、指數調整等特殊事件。</li>
-    <li><span class="check-icon">✅</span>看「散戶動向」：融資、股東人數變化，判斷籌碼是集中還是渙散。</li>
+    <li><span class="check-icon"></span>看「連續性」：法人買超是否連續多日、幾週，而不是單日爆量。</li>
+    <li><span class="check-icon"></span>看「比例」：買超張數相對於該股成交量與股本是大還是小。</li>
+    <li><span class="check-icon"></span>看「價量配合」：法人買、股價卻跌，要找原因（例如被其他賣壓抵銷）。</li>
+    <li><span class="check-icon"></span>看「是否一次性」：排除 ETF 換股、指數調整等特殊事件。</li>
+    <li><span class="check-icon"></span>看「散戶動向」：融資、股東人數變化，判斷籌碼是集中還是渙散。</li>
   </ul>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧮 第四章測驗</span><span class="quiz-title">籌碼面判讀</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第四章測驗</span><span class="quiz-title">籌碼面判讀</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 股價上漲，但同時融資餘額大幅增加，通常代表什麼？</div>
     <div class="quiz-options">
@@ -887,7 +887,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -903,12 +903,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🏭 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>基本面與題材輪動<br>波段行情的燃料從哪裡來</h1>
   <p class="desc">技術與籌碼告訴你「什麼時候」，基本面與題材則告訴你「為什麼」。波段交易不需要像長期投資一樣算出精準內在價值，但要掌握「營運動能的變化」與「市場正在追逐什麼故事」。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>核心</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">核心</div>
   </div>
 </div>
 
@@ -928,7 +928,7 @@ return `
   </table>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實戰觀點</div>
+    <div class="box-title">實戰觀點</div>
     <p>市場交易的是「預期的變化」。營收從衰退轉為成長（拐點）、或成長率開始加速，通常比「一直很好」更能推動股價。反過來說，營收很好但股價不漲，可能代表利多已經被市場提前反映。</p>
   </div>
 </div>
@@ -936,9 +936,9 @@ return `
 <div class="section">
   <div class="section-title">財報與獲利指標</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📑</div><div class="card-title">三率（毛利率、營益率、淨利率）</div><div class="card-body">營收成長但毛利率下滑，可能是削價競爭；三率同步提升（三率三升）代表產品組合或定價力改善，是市場喜歡的訊號。</div></div>
-    <div class="card"><div class="card-icon">💵</div><div class="card-title">EPS 與本益比（P/E）</div><div class="card-body">本益比 = 股價 ÷ EPS。比較同一檔股票歷史本益比區間與同業水準，判斷目前評價是偏貴還是偏便宜。成長股可享較高本益比。</div></div>
-    <div class="card"><div class="card-icon">🎤</div><div class="card-title">法說會</div><div class="card-body">公司對下一季或全年的展望（營收指引、毛利率指引、產能規劃），常比已公布的財報更能影響股價。</div></div>
+    <div class="card"><div class="card-title">三率（毛利率、營益率、淨利率）</div><div class="card-body">營收成長但毛利率下滑，可能是削價競爭；三率同步提升（三率三升）代表產品組合或定價力改善，是市場喜歡的訊號。</div></div>
+    <div class="card"><div class="card-title">EPS 與本益比（P/E）</div><div class="card-body">本益比 = 股價 ÷ EPS。比較同一檔股票歷史本益比區間與同業水準，判斷目前評價是偏貴還是偏便宜。成長股可享較高本益比。</div></div>
+    <div class="card"><div class="card-title">法說會</div><div class="card-body">公司對下一季或全年的展望（營收指引、毛利率指引、產能規劃），常比已公布的財報更能影響股價。</div></div>
   </div>
   <div class="formula">本益比 = 股價 ÷ 近四季 EPS（或預估 EPS）
 合理價位（粗估）= 預估 EPS × 歷史本益比區間</div>
@@ -976,7 +976,7 @@ return `
     </div></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 族群思維</div>
+    <div class="box-title">族群思維</div>
     <p>台股題材行情通常以「族群」形式出現。觀察同族群的龍頭、二線與落後股：龍頭先動且最強，二線跟漲；若龍頭已經轉弱、只剩落後股補漲，往往代表題材接近尾聲。</p>
   </div>
 </div>
@@ -984,21 +984,21 @@ return `
 <div class="section">
   <div class="section-title">季節性與事件行情</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>💰 除權息旺季（約 6-9 月）</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>除權息旺季（約 6-9 月）</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">除息後股價會扣除股利，股利也要併入所得稅與二代健保補充保費計算。「除息前買進領股利」並不會憑空賺錢，重點是能否填息。對波段交易者來說，除權息更多是影響價格計算（還原權值）與融券回補的事件。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>📊 季底作帳與 ETF 調整</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>季底作帳與 ETF 調整</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">投信在季底、年底可能拉抬重押持股以美化績效；大型指數（例如 MSCI、富時）與國內大型 ETF 定期調整成分股，會帶來被動買賣盤。這些事件可預先列入行事曆。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🌐 國際科技大會與大廠財報</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>國際科技大會與大廠財報</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">國際大型科技展會、美國科技巨頭財報與資本支出展望，常牽動台灣供應鏈族群。消息公布前常有「預期行情」，公布後則可能「利多出盡」。</p></div>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🏭 第五章測驗</span><span class="quiz-title">基本面與題材節奏</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第五章測驗</span><span class="quiz-title">基本面與題材節奏</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 台灣上市櫃公司的月營收，原則上在什麼時候公布？</div>
     <div class="quiz-options">
@@ -1018,7 +1018,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1034,12 +1034,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎯 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>選股漏斗與進場策略<br>從一千多檔股票到今晚的觀察名單</h1>
   <p class="desc">台股上市櫃加起來近兩千檔，不可能每檔都看。這一章建立「由上而下」的選股漏斗，再介紹三種波段最常用的進場劇本，並示範如何寫出一份完整的交易計畫。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 
@@ -1064,7 +1064,7 @@ return `
     </div></div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 流動性門檻</div>
+    <div class="box-title">流動性門檻</div>
     <p>波段交易至少要確保「想賣就賣得掉」。建議設定日均成交量或成交值門檻，避開成交量稀少的冷門股。冷門股的價差大、容易被少數人操控，停損時也可能大幅滑價。</p>
   </div>
 </div>
@@ -1099,22 +1099,22 @@ return `
   <div class="section-title">寫下你的交易計畫（進場前就要完成）</div>
   <div class="card"><div class="card-body">
     <ul class="checklist">
-      <li><span class="check-icon">📌</span><b>標的與理由：</b>為什麼是這檔？技術、籌碼、基本面各有什麼證據？</li>
-      <li><span class="check-icon">📌</span><b>進場條件：</b>什麼價位或什麼 K 棒出現才買？沒出現就不買。</li>
-      <li><span class="check-icon">📌</span><b>停損價：</b>哪裡代表「我錯了」？這個價位要有技術意義。</li>
-      <li><span class="check-icon">📌</span><b>部位大小：</b>依第八章公式計算，確保虧損在可接受範圍。</li>
-      <li><span class="check-icon">📌</span><b>出場計畫：</b>第一目標價、移動停利方式、時間停損。</li>
-      <li><span class="check-icon">📌</span><b>失效條件：</b>什麼情況下整個計畫作廢（例如大盤轉紅燈、營收大幅衰退）。</li>
+      <li><span class="check-icon"></span><b>標的與理由：</b>為什麼是這檔？技術、籌碼、基本面各有什麼證據？</li>
+      <li><span class="check-icon"></span><b>進場條件：</b>什麼價位或什麼 K 棒出現才買？沒出現就不買。</li>
+      <li><span class="check-icon"></span><b>停損價：</b>哪裡代表「我錯了」？這個價位要有技術意義。</li>
+      <li><span class="check-icon"></span><b>部位大小：</b>依第八章公式計算，確保虧損在可接受範圍。</li>
+      <li><span class="check-icon"></span><b>出場計畫：</b>第一目標價、移動停利方式、時間停損。</li>
+      <li><span class="check-icon"></span><b>失效條件：</b>什麼情況下整個計畫作廢（例如大盤轉紅燈、營收大幅衰退）。</li>
     </ul>
   </div></div>
   <div class="box box-success">
-    <div class="box-title">✅ 盤後計畫、盤中執行</div>
+    <div class="box-title">盤後計畫、盤中執行</div>
     <p>所有判斷在盤後冷靜時完成，盤中只負責「照表操課」。盤中臨時起意的交易，往往是被即時漲跌牽動的情緒決策，也是多數虧損的來源。可以善用券商的條件單或觸價單，減少盤中盯盤的衝動。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🎯 第六章測驗</span><span class="quiz-title">選股與進場</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第六章測驗</span><span class="quiz-title">選股與進場</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 由上而下的選股漏斗，第一步應該是什麼？</div>
     <div class="quiz-options">
@@ -1134,7 +1134,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1150,12 +1150,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚪 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>出場：停損、停利與移動停利<br>進場決定你能不能賺，出場決定你能不能活</h1>
   <p class="desc">多數交易者花 90% 的時間研究買點，卻只花 10% 想怎麼賣。事實上，長期績效主要取決於「虧的時候虧多少、賺的時候賺多少」。這一章把出場拆成停損、停利、移動停利與時間停損四個部分。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>22 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">22 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 
@@ -1175,7 +1175,7 @@ return `
   </div>
   <div class="formula">回本所需漲幅 = 1 ÷ (1 − 虧損%) − 1</div>
   <div class="box box-danger">
-    <div class="box-title">🚫 虧損是非線性的</div>
+    <div class="box-title">虧損是非線性的</div>
     <p>小虧很容易賺回來，大虧則需要數倍的努力。停損不是認輸，而是保留繼續交易的資本。一筆沒有停損的交易，只要遇到一次大黑天鵝，就可能抹掉過去一整年的獲利。</p>
   </div>
 </div>
@@ -1183,13 +1183,13 @@ return `
 <div class="section">
   <div class="section-title">四種停損設定方法</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🧱</div><div class="card-title">技術停損（首選）</div><div class="card-body">設在「進場理由失效」的位置：跌破整理區、跌破前波低點、跌破頸線。停損價有市場意義，最不容易被隨機波動掃出場。</div></div>
-    <div class="card"><div class="card-icon">📏</div><div class="card-title">均線停損</div><div class="card-body">收盤跌破月線或 10 日線出場。簡單好執行，但在盤整時容易被來回洗。</div></div>
-    <div class="card"><div class="card-icon">📐</div><div class="card-title">ATR 停損</div><div class="card-body">停損 = 進場價 − N × ATR（常見 N = 1.5～3）。依個股波動度調整，避免波動大的股票停損設太近。</div></div>
+    <div class="card"><div class="card-title">技術停損（首選）</div><div class="card-body">設在「進場理由失效」的位置：跌破整理區、跌破前波低點、跌破頸線。停損價有市場意義，最不容易被隨機波動掃出場。</div></div>
+    <div class="card"><div class="card-title">均線停損</div><div class="card-body">收盤跌破月線或 10 日線出場。簡單好執行，但在盤整時容易被來回洗。</div></div>
+    <div class="card"><div class="card-title">ATR 停損</div><div class="card-body">停損 = 進場價 − N × ATR（常見 N = 1.5～3）。依個股波動度調整，避免波動大的股票停損設太近。</div></div>
     <div class="card"><div class="card-icon">％</div><div class="card-title">固定百分比停損</div><div class="card-body">例如虧損 7-8% 就出場。容易執行，但沒考慮個股特性，適合作為「最後防線」搭配其他方法。</div></div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 停損的執行細節</div>
+    <div class="box-title">停損的執行細節</div>
     <p>決定用「盤中觸價」還是「收盤確認」停損，並寫進規則。盤中觸價較保守但容易被假跌破掃出；收盤確認可避免盤中洗盤，但遇到急殺時虧損可能擴大。另外，台股有 10% 跌停限制，遇到跳空跌停時可能無法在停損價成交，所以部位大小才是真正的風險控制（見第八章）。</p>
   </div>
 </div>
@@ -1197,19 +1197,19 @@ return `
 <div class="section">
   <div class="section-title">停利與移動停利：讓獲利奔跑</div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>🎯 目標價停利</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>目標價停利</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">依型態量測幅度、前波高點壓力或評價區間設定目標價。優點是明確，缺點是可能賣在主升段的起點。常見做法是到達第一目標先出一部分。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>📉 移動停利（Trailing Stop）</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>移動停利（Trailing Stop）</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">隨股價上漲把停利點往上移。常見方式：收盤跌破 10 日線或月線出場；跌破前一個波段低點出場；從最高收盤價回落 N 倍 ATR 出場。它的精神是「不預測頂部，讓市場告訴你趨勢結束了」。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>✂️ 分批出場</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>分批出場</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">例如到達 2R（獲利為風險的兩倍）先出 1/3 至 1/2，並把剩下部位的停損上移到成本價，其餘用移動停利抱住。這樣兼顧落袋與參與大行情，也能減輕心理壓力。</p></div>
   </div>
   <div class="accordion">
-    <div class="acc-header" onclick="accToggle(this)"><span>⏳ 時間停損</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-header" onclick="accToggle(this)"><span>時間停損</span><span class="acc-arrow">▼</span></div>
     <div class="acc-body"><p style="font-size:13px;color:var(--text-muted);">進場後若超過預定時間（例如 10-15 個交易日）股價仍原地不動，即使沒觸及停損也出場。資金被卡住也是成本，強勢股通常很快就會表態。</p></div>
   </div>
 </div>
@@ -1223,13 +1223,13 @@ return `
   </div></div>
   <div class="formula">期望值（每筆）= 勝率 × 平均獲利(R) − (1 − 勝率) × 平均虧損(R)</div>
   <div class="box box-success">
-    <div class="box-title">✅ 勝率不是一切</div>
+    <div class="box-title">勝率不是一切</div>
     <p>勝率 40%、平均獲利 2.5R、平均虧損 1R 的系統，期望值 = 0.4 × 2.5 − 0.6 × 1 = +0.4R，長期是賺錢的。反之勝率 70%、但賺 0.5R、虧 2R，期望值 = 0.35 − 0.6 = −0.25R，勝率再高也會虧錢。波段交易的關鍵是「截斷虧損、讓獲利奔跑」。（期望值計算尚未扣除交易成本，實際應再扣除。）</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🚪 第七章測驗</span><span class="quiz-title">停損停利與期望值</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第七章測驗</span><span class="quiz-title">停損停利與期望值</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 一筆交易虧損 50% 後，需要上漲多少才能回本？</div>
     <div class="quiz-options">
@@ -1249,7 +1249,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1265,12 +1265,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">💰 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>資金與部位管理<br>決定你「買多少」，比決定「買什麼」更重要</h1>
   <p class="desc">同樣的進出場訊號，部位大小不同，結果可能是穩定成長或一次爆倉。這一章教你用固定風險法計算部位、控制整體曝險，並看清楚融資槓桿在台股的真實風險。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>實戰</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">實戰</div>
   </div>
 </div>
 
@@ -1291,11 +1291,11 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 關鍵洞察</div>
+    <div class="box-title">關鍵洞察</div>
     <p>部位大小是由「停損距離」反推出來的，不是憑感覺決定「這檔買兩張」。停損距離遠的股票（波動大），自動買少一點；停損距離近的股票，可以買多一點，但每筆虧損金額都一樣。實際虧損可能因跳空、跌停而超過預設，所以 1% 已經內含了緩衝空間。</p>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 為什麼是 1-2%</div>
+    <div class="box-title">為什麼是 1-2%</div>
     <p>即使連續停損 10 次（任何系統都會遇到），以 1% 風險計算，帳戶大約只回檔 10%，心理與資金上都還能承受。若每筆風險 10%，連虧 5 次就可能腰斬。</p>
   </div>
 </div>
@@ -1303,10 +1303,10 @@ return `
 <div class="section">
   <div class="section-title">整體曝險控制</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">🧺</div><div class="card-title">持股檔數</div><div class="card-body">波段交易一般同時持有 3-8 檔較容易管理。太少風險集中，太多則無法好好追蹤每一檔的計畫。</div></div>
-    <div class="card"><div class="card-icon">🏭</div><div class="card-title">產業集中度</div><div class="card-body">同一族群的股票常同漲同跌，持有 4 檔 AI 伺服器股，風險其實接近 1 檔重壓。可設定單一族群的風險上限。</div></div>
-    <div class="card"><div class="card-icon">🔥</div><div class="card-title">總風險上限（Portfolio Heat）</div><div class="card-body">所有持股同時觸及停損時的總虧損，例如不超過總資金 6-8%。大盤轉黃燈、紅燈時再調低。</div></div>
-    <div class="card"><div class="card-icon">➕</div><div class="card-title">加碼原則</div><div class="card-body">只在「已經獲利」的部位上加碼，並在加碼時同步上移停損；絕不在虧損的部位上攤平（見第九章）。</div></div>
+    <div class="card"><div class="card-title">持股檔數</div><div class="card-body">波段交易一般同時持有 3-8 檔較容易管理。太少風險集中，太多則無法好好追蹤每一檔的計畫。</div></div>
+    <div class="card"><div class="card-title">產業集中度</div><div class="card-body">同一族群的股票常同漲同跌，持有 4 檔 AI 伺服器股，風險其實接近 1 檔重壓。可設定單一族群的風險上限。</div></div>
+    <div class="card"><div class="card-title">總風險上限（Portfolio Heat）</div><div class="card-body">所有持股同時觸及停損時的總虧損，例如不超過總資金 6-8%。大盤轉黃燈、紅燈時再調低。</div></div>
+    <div class="card"><div class="card-title">加碼原則</div><div class="card-body">只在「已經獲利」的部位上加碼，並在加碼時同步上移停損；絕不在虧損的部位上攤平（見第九章）。</div></div>
   </div>
 </div>
 
@@ -1326,13 +1326,13 @@ return `
   <div class="formula">融資維持率 = 股票市值 ÷ 融資金額 × 100%
 以 6 成融資、初始維持率約 166% 計算，股價下跌約 20-22% 即可能跌破 130%</div>
   <div class="box box-danger">
-    <div class="box-title">🚫 融資的三個隱藏成本</div>
+    <div class="box-title">融資的三個隱藏成本</div>
     <p>一、槓桿讓同樣的跌幅對本金傷害放大約 2.5 倍；二、利息持續侵蝕獲利；三、被追繳或斷頭往往發生在市場最恐慌、最不想賣的低點。如果你的部位計算和停損紀律還沒穩定，融資只會加速虧損。實際成數與維持率規定以證交所、櫃買中心及券商公告為準。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">💰 第八章測驗</span><span class="quiz-title">部位與資金管理</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第八章測驗</span><span class="quiz-title">部位與資金管理</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 總資金 50 萬、單筆風險 1%、進場 50 元、停損 45 元，約可買多少股？</div>
     <div class="quiz-options">
@@ -1352,7 +1352,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1368,12 +1368,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🧠 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>交易心理與台股特有陷阱<br>最大的對手，常常是自己</h1>
   <p class="desc">大多數交易者並不是不懂技術，而是在壓力下做不到自己訂的規則。這一章整理最常見的心理偏誤，以及台股環境特有的制度性陷阱與詐騙手法。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1415,7 +1415,7 @@ return `
   </table>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 台股上的「利多」陷阱</div>
+    <div class="box-title">台股上的「利多」陷阱</div>
     <p>中小型股常出現「高檔發布利多新聞＋主力趁機出貨」的情況。當你從新聞、社群第一次聽到某檔股票的利多時，最好先問：股價已經漲多少？籌碼是在集中還是分散？</p>
   </div>
 </div>
@@ -1423,18 +1423,18 @@ return `
 <div class="section">
   <div class="section-title">投資詐騙與「老師群」</div>
   <div class="card-grid">
-    <div class="card"><div class="card-icon">📱</div><div class="card-title">免費飆股群組</div><div class="card-body">假冒名人、財經專家的廣告，引導加入 LINE 群組，初期報幾檔真的有漲的股票建立信任，之後要求儲值、下載不明 App 或匯款到私人帳戶。</div></div>
-    <div class="card"><div class="card-icon">🎭</div><div class="card-title">拉高出貨的散戶接盤</div><div class="card-body">群組集體推薦冷門小型股，其實是有人要出貨，讓群組成員在高點承接。</div></div>
-    <div class="card"><div class="card-icon">🏦</div><div class="card-title">假投資平台</div><div class="card-body">要求在非合法券商的平台操作，帳面顯示大賺，但想出金時要求繳「稅金、保證金」，最後完全無法出金。</div></div>
+    <div class="card"><div class="card-title">免費飆股群組</div><div class="card-body">假冒名人、財經專家的廣告，引導加入 LINE 群組，初期報幾檔真的有漲的股票建立信任，之後要求儲值、下載不明 App 或匯款到私人帳戶。</div></div>
+    <div class="card"><div class="card-title">拉高出貨的散戶接盤</div><div class="card-body">群組集體推薦冷門小型股，其實是有人要出貨，讓群組成員在高點承接。</div></div>
+    <div class="card"><div class="card-title">假投資平台</div><div class="card-body">要求在非合法券商的平台操作，帳面顯示大賺，但想出金時要求繳「稅金、保證金」，最後完全無法出金。</div></div>
   </div>
   <div class="box box-danger">
-    <div class="box-title">🚫 辨識原則</div>
+    <div class="box-title">辨識原則</div>
     <p>合法證券交易只會在你本人開立、受金管會監管的券商帳戶中進行；沒有人能保證獲利；任何要求把錢匯到個人帳戶或陌生平台的都是警訊。疑似詐騙可撥打 165 反詐騙諮詢專線查證。</p>
   </div>
 </div>
 
 <div class="quiz-card">
-  <div class="quiz-header"><span class="quiz-badge">🧠 第九章測驗</span><span class="quiz-title">心理偏誤與台股陷阱</span></div>
+  <div class="quiz-header"><span class="quiz-badge">第九章測驗</span><span class="quiz-title">心理偏誤與台股陷阱</span></div>
   <div class="quiz-q">
     <div class="quiz-q-text">Q1. 「賺錢的股票急著賣，虧錢的股票死抱等解套」是哪一種偏誤？</div>
     <div class="quiz-options">
@@ -1454,7 +1454,7 @@ return `
     </div>
   </div>
   <div class="quiz-result"></div>
-  <button class="btn-quiz">🔄 重新測驗</button>
+  <button class="btn-quiz">重新測驗</button>
 </div>
 
 <div class="chapter-nav">
@@ -1470,12 +1470,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📝 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>建立交易系統與復盤<br>把知識變成可重複、可檢驗的流程</h1>
   <p class="desc">恭喜走到最後一章！交易系統就是一套寫下來的規則：什麼環境做、做什麼股票、怎麼進、怎麼出、買多少。再透過日誌與復盤不斷修正。這一章幫你把前面所學組裝起來。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1539,15 +1539,15 @@ return `
 <div class="section">
   <div class="section-title">交易日誌要記什麼</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>日期、標的、劇本類型（突破／拉回／底部轉強）、進場時的大盤燈號。</li>
-    <li><span class="check-icon">✅</span>進場價、停損價、1R 金額、部位股數。</li>
-    <li><span class="check-icon">✅</span>進場理由：技術、籌碼、基本面各一句話，並附當時的線圖截圖。</li>
-    <li><span class="check-icon">✅</span>出場價、出場原因、結果（R 值）、持有天數。</li>
-    <li><span class="check-icon">✅</span>是否遵守規則？若沒有，當時的情緒是什麼？</li>
-    <li><span class="check-icon">✅</span>每累積 20-30 筆，統計各劇本的勝率、平均獲利與虧損 R、期望值，淘汰表現差的劇本。</li>
+    <li><span class="check-icon"></span>日期、標的、劇本類型（突破／拉回／底部轉強）、進場時的大盤燈號。</li>
+    <li><span class="check-icon"></span>進場價、停損價、1R 金額、部位股數。</li>
+    <li><span class="check-icon"></span>進場理由：技術、籌碼、基本面各一句話，並附當時的線圖截圖。</li>
+    <li><span class="check-icon"></span>出場價、出場原因、結果（R 值）、持有天數。</li>
+    <li><span class="check-icon"></span>是否遵守規則？若沒有，當時的情緒是什麼？</li>
+    <li><span class="check-icon"></span>每累積 20-30 筆，統計各劇本的勝率、平均獲利與虧損 R、期望值，淘汰表現差的劇本。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>先把六個模組各寫成 2-3 行規則，存成一頁筆記。接下來一個月用小部位照規則操作並詳實記錄，一個月後再依數據修改規則，而不是依感覺修改。</p>
   </div>
 </div>
@@ -1555,7 +1555,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">台股波段操作總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">台股波段操作總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 大盤位於季線之下、季線下彎時，大盤濾網通常建議？</div>
       <div class="quiz-options">
@@ -1602,17 +1602,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 免責聲明：本課程內容為個人學習用的交易知識整理，不構成對任何個股、ETF 或金融商品的投資建議，亦不保證任何報酬。文中數字與案例僅用於說明概念，過去的價格型態與統計不代表未來表現。波段交易與信用交易均有虧損本金的風險，融資等槓桿可能使虧損超過預期。台股稅費、漲跌幅、信用交易成數、處置機制等規定可能變動，請以臺灣證券交易所、證券櫃檯買賣中心、金管會及往來券商之最新公告為準。
+ 免責聲明：本課程內容為個人學習用的交易知識整理，不構成對任何個股、ETF 或金融商品的投資建議，亦不保證任何報酬。文中數字與案例僅用於說明概念，過去的價格型態與統計不代表未來表現。波段交易與信用交易均有虧損本金的風險，融資等槓桿可能使虧損超過預期。台股稅費、漲跌幅、信用交易成數、處置機制等規定可能變動，請以臺灣證券交易所、證券櫃檯買賣中心、金管會及往來券商之最新公告為準。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }

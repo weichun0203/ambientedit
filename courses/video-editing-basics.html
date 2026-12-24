@@ -283,7 +283,7 @@ tr:hover td{background:rgba(255,255,255,.03);}
 <nav id="sidebar">
   <div class="cw-back-bar"><a href="/courses/">← 常溫學苑課程入口</a><a href="/">工具首頁</a></div>
   <div class="sidebar-header">
-    <div class="sidebar-logo">🎬 影片剪輯入門課</div>
+    <div class="sidebar-logo">影片剪輯入門課</div>
     <div class="sidebar-title">影片剪輯入門課程<br>從邏輯到手感的剪接思維</div>
     <div class="progress-bar-wrap">
       <div class="progress-label"><span>課程進度</span><span id="progress-pct">0%</span></div>
@@ -312,17 +312,17 @@ tr:hover td{background:rgba(255,255,255,.03);}
 
 <script>
 const chapters = [
-  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'🗺️', time:'5 分鐘', level:'入門', content: renderCh0 },
-  { id:1, title:'剪輯的核心思維', subtitle:'庫勒雪夫效應與剪接如何說故事', icon:'🎬', time:'15 分鐘', level:'基礎', content: renderCh1 },
-  { id:2, title:'認識剪輯工作環境', subtitle:'時間軸、軌道與素材面板', icon:'🖥️', time:'15 分鐘', level:'基礎', content: renderCh2 },
-  { id:3, title:'剪接點與運鏡邏輯', subtitle:'配對剪接、插入鏡頭與180度線', icon:'✂️', time:'20 分鐘', level:'基礎', content: renderCh3 },
-  { id:4, title:'轉場手法全解析', subtitle:'卡接、疊化、划接與J/L-Cut', icon:'🔀', time:'18 分鐘', level:'進階', content: renderCh4 },
-  { id:5, title:'節奏與時間感', subtitle:'鏡頭長度如何決定「爽感」', icon:'🥁', time:'18 分鐘', level:'進階', content: renderCh5 },
-  { id:6, title:'敘事結構與蒙太奇', subtitle:'三幕劇與蒙太奇序列剪輯', icon:'📖', time:'18 分鐘', level:'進階', content: renderCh6 },
-  { id:7, title:'調色與影像風格', subtitle:'從校色到風格化的調色思維', icon:'🎨', time:'15 分鐘', level:'進階', content: renderCh7 },
-  { id:8, title:'聲音設計與混音基礎', subtitle:'音量、層次與音效的搭配', icon:'🔊', time:'15 分鐘', level:'進階', content: renderCh8 },
-  { id:9, title:'常見剪輯錯誤與避雷', subtitle:'跳接、越軸與過度剪輯', icon:'🚫', time:'15 分鐘', level:'進階', content: renderCh9 },
-  { id:10, title:'匯出規格與剪輯計畫', subtitle:'總複習：從時間軸到成品輸出', icon:'📤', time:'18 分鐘', level:'總複習', content: renderCh10 }
+  { id:0, title:'課程總覽', subtitle:'學習地圖與使用說明', icon:'', time:'5 分鐘', level:'入門', content: renderCh0 },
+  { id:1, title:'剪輯的核心思維', subtitle:'庫勒雪夫效應與剪接如何說故事', icon:'', time:'15 分鐘', level:'基礎', content: renderCh1 },
+  { id:2, title:'認識剪輯工作環境', subtitle:'時間軸、軌道與素材面板', icon:'', time:'15 分鐘', level:'基礎', content: renderCh2 },
+  { id:3, title:'剪接點與運鏡邏輯', subtitle:'配對剪接、插入鏡頭與180度線', icon:'', time:'20 分鐘', level:'基礎', content: renderCh3 },
+  { id:4, title:'轉場手法全解析', subtitle:'卡接、疊化、划接與J/L-Cut', icon:'', time:'18 分鐘', level:'進階', content: renderCh4 },
+  { id:5, title:'節奏與時間感', subtitle:'鏡頭長度如何決定「爽感」', icon:'', time:'18 分鐘', level:'進階', content: renderCh5 },
+  { id:6, title:'敘事結構與蒙太奇', subtitle:'三幕劇與蒙太奇序列剪輯', icon:'', time:'18 分鐘', level:'進階', content: renderCh6 },
+  { id:7, title:'調色與影像風格', subtitle:'從校色到風格化的調色思維', icon:'', time:'15 分鐘', level:'進階', content: renderCh7 },
+  { id:8, title:'聲音設計與混音基礎', subtitle:'音量、層次與音效的搭配', icon:'', time:'15 分鐘', level:'進階', content: renderCh8 },
+  { id:9, title:'常見剪輯錯誤與避雷', subtitle:'跳接、越軸與過度剪輯', icon:'', time:'15 分鐘', level:'進階', content: renderCh9 },
+  { id:10, title:'匯出規格與剪輯計畫', subtitle:'總複習：從時間軸到成品輸出', icon:'', time:'18 分鐘', level:'總複習', content: renderCh10 }
 ];
 
 let currentChapter = 0;
@@ -398,7 +398,7 @@ function showQuizResult(card){
   const res = card.querySelector('.quiz-result');
   const pass = correct/total>=0.6;
   res.innerHTML = `<div class="quiz-score">${correct}/${total} 題正確</div>
-    <div>${pass?'🎉 恭喜通過！你已掌握本章核心概念。':'💪 再複習一下，重新挑戰！'}</div>`;
+    <div>${pass?'恭喜通過！你已掌握本章核心概念。':'再複習一下，重新挑戰！'}</div>`;
   res.classList.add('show', pass?'pass':'fail');
 }
 function accToggle(el){
@@ -412,13 +412,13 @@ function accToggle(el){
 function renderCh0(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🗺️ 課程總覽</div>
+  <div class="chapter-badge">課程總覽</div>
   <h1>影片剪輯入門課程<br>從邏輯到手感的剪接思維</h1>
   <p class="desc">剪輯用嘴巴講很抽象——「節奏」「跳接」「J-Cut」到底長什麼樣子？這套課程幾乎每一章都會用時間軸、影格序列、波形圖等視覺化元件，讓你「看到」剪輯的邏輯，再回頭操作軟體時就不會鴨子聽雷。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>總學習時間：約 3 小時</div>
-    <div class="meta-item"><span class="meta-icon">📚</span>11 個章節</div>
-    <div class="meta-item"><span class="meta-icon">🎯</span>適合完全沒學過剪輯的新手</div>
+    <div class="meta-item">總學習時間：約 3 小時</div>
+    <div class="meta-item">11 個章節</div>
+    <div class="meta-item">適合完全沒學過剪輯的新手</div>
   </div>
 </div>
 
@@ -438,35 +438,35 @@ return `
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-content">
-        <div class="step-title">🎬 核心思維與工作環境（第1-2章）</div>
+        <div class="step-title">核心思維與工作環境（第1-2章）</div>
         <div class="step-desc">先搞懂「剪輯為什麼能說故事」，再認識時間軸、軌道長什麼樣子，之後所有操作都建立在這個畫面上。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-content">
-        <div class="step-title">✂️ 剪接邏輯與轉場（第3-4章）</div>
+        <div class="step-title">剪接邏輯與轉場（第3-4章）</div>
         <div class="step-desc">用影格序列圖解剪接點怎麼選、180度線是什麼，以及卡接、疊化、J/L-Cut 等轉場實際發生了什麼事。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-content">
-        <div class="step-title">🥁 節奏與敘事（第5-6章）</div>
+        <div class="step-title">節奏與敘事（第5-6章）</div>
         <div class="step-desc">用長條圖直接「看見」鏡頭長度如何影響節奏感，並學習三幕劇、蒙太奇序列怎麼組織一整段故事。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-content">
-        <div class="step-title">🎨 調色與聲音（第7-8章）</div>
+        <div class="step-title">調色與聲音（第7-8章）</div>
         <div class="step-desc">用前後對比圖理解調色的方向，用音量表看懂混音的層次關係。</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">5</div>
       <div class="step-content">
-        <div class="step-title">🚫 避雷與輸出（第9-10章）</div>
+        <div class="step-title">避雷與輸出（第9-10章）</div>
         <div class="step-desc">認識新手最常犯的跳接、越軸錯誤，最後學會依平台選擇正確的比例與匯出規格，完成第一份剪輯練習計畫。</div>
       </div>
     </div>
@@ -478,16 +478,16 @@ return `
   <div class="card">
     <div class="card-body">
       <ul class="checklist">
-        <li><span class="check-icon">✅</span>每一章的視覺化圖表都是重點：先看懂圖，再讀文字說明，理解會快很多。</li>
-        <li><span class="check-icon">✅</span>按順序學習：第1-2章的基本邏輯，是後面所有剪接手法的判斷基礎。</li>
-        <li><span class="check-icon">✅</span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
-        <li><span class="check-icon">✅</span>邊學邊練：讀完每章後，打開任何剪輯軟體（CapCut、Premiere、DaVinci 都可以），實際找一段素材試著剪一次。</li>
-        <li><span class="check-icon">✅</span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
+        <li><span class="check-icon"></span>每一章的視覺化圖表都是重點：先看懂圖，再讀文字說明，理解會快很多。</li>
+        <li><span class="check-icon"></span>按順序學習：第1-2章的基本邏輯，是後面所有剪接手法的判斷基礎。</li>
+        <li><span class="check-icon"></span>做完每章測驗：60分以上才算過關，幫助你鞏固知識。</li>
+        <li><span class="check-icon"></span>邊學邊練：讀完每章後，打開任何剪輯軟體（CapCut、Premiere、DaVinci 都可以），實際找一段素材試著剪一次。</li>
+        <li><span class="check-icon"></span>進度自動記錄：本課程會記住你讀過的章節，可隨時繼續。</li>
       </ul>
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 關於視覺化圖表</div>
+    <div class="box-title">關於視覺化圖表</div>
     <p>課程中的時間軸、波形、影格序列都是示意圖，用來說明「概念關係」（例如哪段先、哪段後、音量高低），並非實際軟體截圖。實際軟體介面依你使用的剪輯工具而有所不同，但邏輯是通用的。</p>
   </div>
 </div>
@@ -505,12 +505,12 @@ return `
 function renderCh1(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎬 第一章</div>
+  <div class="chapter-badge">第一章</div>
   <h1>剪輯的核心思維<br>庫勒雪夫效應與剪接如何說故事</h1>
   <p class="desc">剪輯不是「把素材接起來」而已，而是用鏡頭之間的關係製造意義。這一章用最經典的實驗告訴你：同一顆鏡頭，接在不同畫面後面，觀眾會解讀出完全不同的故事。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -519,54 +519,54 @@ return `
   <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;">1910年代蘇聯導演庫勒雪夫做了一個實驗：把「同一顆」演員面無表情的臉，分別接在三種不同畫面後面，觀眾卻說出了三種完全不同的解讀。</p>
   <div class="filmstrip">
     <div class="frame">
-      <div class="frame-thumb">🍲</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">畫面A：一碗湯</div>
     </div>
     <div class="frame-arrow">＋</div>
     <div class="frame">
-      <div class="frame-thumb hl">😐</div>
+      <div class="frame-thumb hl"></div>
       <div class="frame-label">同一張臉</div>
     </div>
     <div class="frame-arrow">→</div>
     <div class="frame">
-      <div class="frame-thumb">💭</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">觀眾解讀：<br>他很「餓」</div>
     </div>
   </div>
   <div class="filmstrip">
     <div class="frame">
-      <div class="frame-thumb">⚰️</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">畫面B：一具棺材</div>
     </div>
     <div class="frame-arrow">＋</div>
     <div class="frame">
-      <div class="frame-thumb hl">😐</div>
+      <div class="frame-thumb hl"></div>
       <div class="frame-label">同一張臉</div>
     </div>
     <div class="frame-arrow">→</div>
     <div class="frame">
-      <div class="frame-thumb">💭</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">觀眾解讀：<br>他很「悲傷」</div>
     </div>
   </div>
   <div class="filmstrip">
     <div class="frame">
-      <div class="frame-thumb">🧸</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">畫面C：小孩玩耍</div>
     </div>
     <div class="frame-arrow">＋</div>
     <div class="frame">
-      <div class="frame-thumb hl">😐</div>
+      <div class="frame-thumb hl"></div>
       <div class="frame-label">同一張臉</div>
     </div>
     <div class="frame-arrow">→</div>
     <div class="frame">
-      <div class="frame-thumb">💭</div>
+      <div class="frame-thumb"></div>
       <div class="frame-label">觀眾解讀：<br>他很「溫暖」</div>
     </div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 這告訴我們什麼</div>
+    <div class="box-title">這告訴我們什麼</div>
     <p>意義不是來自單一鏡頭本身，而是來自鏡頭「與鏡頭之間」的關係。這就是為什麼剪輯師常被說是「用鏡頭寫作」的人——你排列的順序，決定了觀眾感受到的情緒與故事。</p>
   </div>
 </div>
@@ -575,12 +575,12 @@ return `
   <div class="section-title">連戲剪輯 vs 蒙太奇剪輯</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🔗</div>
+      
       <div class="card-title">連戲剪輯 Continuity Editing</div>
       <div class="card-body">目標是讓觀眾「感覺不到剪接的存在」——時間、空間、動作都要銜接順暢，像是一鏡到底。常見於對話戲、日常敘事。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🧩</div>
+      
       <div class="card-title">蒙太奇剪輯 Montage Editing</div>
       <div class="card-body">刻意用鏡頭的碰撞、對比或並列來製造情緒與意義，觀眾會「感覺到」剪接的存在。常見於情緒堆疊、時間流逝、訓練片段。</div>
     </div>
@@ -590,15 +590,15 @@ return `
 <div class="section">
   <div class="section-title">剪輯師心中的三個提問</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span><b>這顆鏡頭要留多久？</b>——太短觀眾看不清楚，太長觀眾會覺得拖。</li>
-    <li><span class="check-icon">✅</span><b>下一顆鏡頭要接什麼？</b>——是延續動作、切換角度，還是跳到別的時空？</li>
-    <li><span class="check-icon">✅</span><b>觀眾此刻應該感覺到什麼？</b>——剪輯的每個選擇，最終都是為了服務情緒與節奏。</li>
+    <li><span class="check-icon"></span><b>這顆鏡頭要留多久？</b>——太短觀眾看不清楚，太長觀眾會覺得拖。</li>
+    <li><span class="check-icon"></span><b>下一顆鏡頭要接什麼？</b>——是延續動作、切換角度，還是跳到別的時空？</li>
+    <li><span class="check-icon"></span><b>觀眾此刻應該感覺到什麼？</b>——剪輯的每個選擇，最終都是為了服務情緒與節奏。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第一章：剪輯的核心思維</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第一章：剪輯的核心思維</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 庫勒雪夫效應主要說明了什麼？</div>
       <div class="quiz-options">
@@ -618,7 +618,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -635,12 +635,12 @@ return `
 function renderCh2(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🖥️ 第二章</div>
+  <div class="chapter-badge">第二章</div>
   <h1>認識剪輯工作環境<br>時間軸、軌道與素材面板</h1>
   <p class="desc">不管你用 Premiere、DaVinci Resolve 還是 CapCut，畫面配置的邏輯都差不多。這一章用一張視覺化時間軸，帶你認識「軌道」「片段」「播放頭」這些核心元素。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -683,7 +683,7 @@ return `
     </div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 怎麼讀這張圖</div>
+    <div class="box-title">怎麼讀這張圖</div>
     <p>橫軸代表時間，越往右代表越後面發生。同一時刻、不同軌道的內容會「同時播放」——例如上圖中 A1 的同步收音，會跟 V1 對應的畫面同步發聲；A2 的背景音樂則從中段開始，疊加在整段影片上。</p>
   </div>
 </div>
@@ -692,22 +692,22 @@ return `
   <div class="section-title">軌道的分工邏輯</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🎥</div>
+      
       <div class="card-title">影像軌（V1、V2…）</div>
       <div class="card-body">數字越大通常疊在越上層。V1 放主要畫面，V2 常拿來放字幕、Logo、覆蓋畫面（B-roll）或轉場素材。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔊</div>
+      
       <div class="card-title">聲音軌（A1、A2…）</div>
       <div class="card-body">通常 A1 放對白／同步收音，A2、A3 分別放背景音樂與音效，分開放才方便個別調整音量。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📍</div>
+      
       <div class="card-title">播放頭 Playhead</div>
       <div class="card-body">目前預覽畫面對應的時間點，剪接、分割、加轉場等操作大多是「以播放頭為基準」進行的。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🗂️</div>
+      
       <div class="card-title">素材庫 / 專案面板</div>
       <div class="card-body">存放所有匯入的影片、音樂、圖片素材，剪輯時把素材從這裡拖到時間軸的軌道上。</div>
     </div>
@@ -730,7 +730,7 @@ return `
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第二章：認識剪輯工作環境</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第二章：認識剪輯工作環境</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 在時間軸中，「播放頭」代表的是？</div>
       <div class="quiz-options">
@@ -750,7 +750,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -767,12 +767,12 @@ return `
 function renderCh3(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">✂️ 第三章</div>
+  <div class="chapter-badge">第三章</div>
   <h1>剪接點與運鏡邏輯<br>配對剪接、插入鏡頭與180度線</h1>
   <p class="desc">「在哪裡剪」比「怎麼剪」更重要。這一章用影格序列圖解幾種最常用的剪接點選擇方式，以及新手最容易犯的「越軸」問題。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>20 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>基礎</div>
+    <div class="meta-item">20 分鐘</div>
+    <div class="meta-item">基礎</div>
   </div>
 </div>
 
@@ -780,14 +780,14 @@ return `
   <div class="section-title">動作剪接 Action Cut：在動作進行中剪</div>
   <p style="color:var(--text-muted);font-size:13px;margin-bottom:8px;">在一個連續動作「進行到一半」時切換鏡頭角度，觀眾的注意力會被動作本身吸引，而察覺不到剪接點。</p>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🧍</div><div class="frame-label">遠景：起身動作開始</div></div>
-    <div class="frame-arrow">✂️</div>
-    <div class="frame"><div class="frame-thumb hl">🚶</div><div class="frame-label">中景：<br>動作進行到一半時切</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">遠景：起身動作開始</div></div>
+    <div class="frame-arrow"></div>
+    <div class="frame"><div class="frame-thumb hl"></div><div class="frame-label">中景：<br>動作進行到一半時切</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb">🚪</div><div class="frame-label">中景：起身動作完成</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">中景：起身動作完成</div></div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 剪接時機</div>
+    <div class="box-title">剪接時機</div>
     <p>剪接點選在動作「正在進行」的中段，而不是動作開始前或結束後的靜止畫面——這是最基本、最好用的隱藏剪接點技巧。</p>
   </div>
 </div>
@@ -795,14 +795,14 @@ return `
 <div class="section">
   <div class="section-title">插入鏡頭 Cutaway：用B-roll補救與豐富畫面</div>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🗣️</div><div class="frame-label">A：受訪者說話</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">A：受訪者說話</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb hl">🖐️</div><div class="frame-label">插入：手部特寫<br>（B-roll）</div></div>
+    <div class="frame"><div class="frame-thumb hl"></div><div class="frame-label">插入：手部特寫<br>（B-roll）</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb">🗣️</div><div class="frame-label">A：受訪者繼續說話</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">A：受訪者繼續說話</div></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 為什麼要用</div>
+    <div class="box-title">為什麼要用</div>
     <p>插入鏡頭除了讓畫面更豐富，也是剪輯師最常用的「遮蓋工具」：如果兩段訪談之間有跳動感（跳接），插入一顆相關的畫面就能自然地蓋過去。</p>
   </div>
 </div>
@@ -812,18 +812,18 @@ return `
   <p style="color:var(--text-muted);font-size:13px;margin-bottom:8px;">想像兩個人對話，中間畫一條假想線。攝影機只要一直待在線的「同一側」拍攝，兩人在畫面上的左右位置就會保持一致，觀眾才不會搞混方向。</p>
   <div class="grid-overlay" style="max-width:420px;">
     <div class="gline h1" style="top:50%;background:rgba(239,68,68,.7);height:2px;"></div>
-    <div class="subject" style="left:15%;top:38%;">🧍</div>
-    <div class="subject" style="right:15%;top:38%;">🧍‍♀️</div>
+    <div class="subject" style="left:15%;top:38%;"></div>
+    <div class="subject" style="right:15%;top:38%;"></div>
     <div style="position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:var(--text-muted);">紅線＝180度假想線，攝影機需固定在線的同一側</div>
   </div>
   <div class="compare-wrap">
     <div class="compare-box">
-      <div class="compare-frame" style="background:rgba(16,185,129,.12);">🧍　🧍‍♀️</div>
-      <div class="compare-tag" style="color:#6ee7b7;">✅ 正確：機位都在線同側，左右位置一致</div>
+      <div class="compare-frame" style="background:rgba(16,185,129,.12);">　</div>
+      <div class="compare-tag" style="color:#6ee7b7;">正確：機位都在線同側，左右位置一致</div>
     </div>
     <div class="compare-box">
-      <div class="compare-frame" style="background:rgba(239,68,68,.12);">🧍‍♀️　🧍</div>
-      <div class="compare-tag" style="color:#fca5a5;">❌ 越軸：跨過線拍攝，左右突然對調，觀眾會困惑</div>
+      <div class="compare-frame" style="background:rgba(239,68,68,.12);">　</div>
+      <div class="compare-tag" style="color:#fca5a5;">越軸：跨過線拍攝，左右突然對調，觀眾會困惑</div>
     </div>
   </div>
 </div>
@@ -845,7 +845,7 @@ return `
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第三章：剪接點與運鏡邏輯</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第三章：剪接點與運鏡邏輯</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「動作剪接」建議把剪接點放在哪裡？</div>
       <div class="quiz-options">
@@ -865,7 +865,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -882,12 +882,12 @@ return `
 function renderCh4(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔀 第四章</div>
+  <div class="chapter-badge">第四章</div>
   <h1>轉場手法全解析<br>卡接、疊化、划接與J/L-Cut</h1>
   <p class="desc">轉場不是「特效」，而是敘事工具。這一章逐一圖解最常見的畫面轉場，以及進階的聲音先行 J-Cut / L-Cut 技巧。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -895,32 +895,32 @@ return `
   <div class="section-title">畫面轉場三兄弟</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">✂️</div>
+      
       <div class="card-title">卡接 Hard Cut</div>
       <div class="card-body">直接切換，沒有過渡效果。最常用、最不容易讓觀眾出戲，佔全片剪接點的絕大多數。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌫️</div>
+      
       <div class="card-title">疊化 Dissolve</div>
       <div class="card-body">前一畫面淡出、後一畫面淡入，兩者短暫重疊。常用來表示時間流逝或情緒過渡。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🚪</div>
+      
       <div class="card-title">划接 Wipe</div>
       <div class="card-body">用一條線或形狀把畫面「推」走，露出下一個畫面。風格感強烈，常見於復古片或特定節目包裝。</div>
     </div>
   </div>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🅰️</div><div class="frame-label">畫面A</div></div>
-    <div class="frame-arrow">✂️</div>
-    <div class="frame"><div class="frame-thumb">🅱️</div><div class="frame-label">卡接：直接切換</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">畫面A</div></div>
+    <div class="frame-arrow"></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">卡接：直接切換</div></div>
   </div>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🅰️</div><div class="frame-label">畫面A</div></div>
-    <div class="frame-arrow">🌫️</div>
-    <div class="frame"><div class="frame-thumb hl" style="opacity:.5;">🅰️🅱️</div><div class="frame-label">疊化：兩畫面重疊淡入淡出</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">畫面A</div></div>
+    <div class="frame-arrow"></div>
+    <div class="frame"><div class="frame-thumb hl" style="opacity:.5;"></div><div class="frame-label">疊化：兩畫面重疊淡入淡出</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb">🅱️</div><div class="frame-label">畫面B</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">畫面B</div></div>
   </div>
 </div>
 
@@ -962,7 +962,7 @@ return `
     </div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 實際用途</div>
+    <div class="box-title">實際用途</div>
     <p>訪談類影片最常用：受訪者B的聲音先進來（J-Cut），觀眾耳朵先聽到「下一個人要說話了」，畫面才切到B的臉，銜接會比「畫面聲音同時切」自然很多。</p>
   </div>
 </div>
@@ -970,16 +970,16 @@ return `
 <div class="section">
   <div class="section-title">轉場選擇原則</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>預設用卡接：九成情況下，觀眾根本不需要「被提醒」有轉場發生。</li>
-    <li><span class="check-icon">✅</span>疊化留給時間跳躍：例如「一天過去了」「多年後」。</li>
-    <li><span class="check-icon">✅</span>划接、翻頁等花俏轉場要謹慎：風格強烈，用多了會分散觀眾對內容的注意力。</li>
-    <li><span class="check-icon">✅</span>J-Cut / L-Cut 是對話與訪談剪輯的必備技巧，值得刻意練習。</li>
+    <li><span class="check-icon"></span>預設用卡接：九成情況下，觀眾根本不需要「被提醒」有轉場發生。</li>
+    <li><span class="check-icon"></span>疊化留給時間跳躍：例如「一天過去了」「多年後」。</li>
+    <li><span class="check-icon"></span>划接、翻頁等花俏轉場要謹慎：風格強烈，用多了會分散觀眾對內容的注意力。</li>
+    <li><span class="check-icon"></span>J-Cut / L-Cut 是對話與訪談剪輯的必備技巧，值得刻意練習。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第四章：轉場手法全解析</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第四章：轉場手法全解析</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 在 J-Cut 中，聲音與畫面的關係是？</div>
       <div class="quiz-options">
@@ -999,7 +999,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1016,12 +1016,12 @@ return `
 function renderCh5(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🥁 第五章</div>
+  <div class="chapter-badge">第五章</div>
   <h1>節奏與時間感<br>鏡頭長度如何決定「爽感」</h1>
   <p class="desc">為什麼有些影片看起來很「有節奏感」，有些卻讓人昏昏欲睡？答案往往藏在「每顆鏡頭留多久」這件事裡。這一章用長條圖直接視覺化鏡頭長度的變化模式。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1062,7 +1062,7 @@ return `
     <div class="wave-bar" style="height:22%;"></div><div class="wave-bar" style="height:92%;"></div><div class="wave-bar" style="height:38%;"></div><div class="wave-bar" style="height:15%;"></div>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 卡點的實作方式</div>
+    <div class="box-title">卡點的實作方式</div>
     <p>大部分剪輯軟體可以顯示音樂波形——波形突然變高的地方通常就是鼓點或重拍，把剪接點對齊這些位置，就是最基本的卡點剪輯手法。</p>
   </div>
 </div>
@@ -1071,22 +1071,22 @@ return `
   <div class="section-title">影響節奏的四個變因</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">⏱️</div>
+      
       <div class="card-title">平均鏡頭長度</div>
       <div class="card-body">短鏡頭多＝節奏快、刺激；長鏡頭多＝從容、有沉浸感。</div>
     </div>
     <div class="card">
-      <div class="card-icon">📈</div>
+      
       <div class="card-title">長度變化的趨勢</div>
       <div class="card-body">鏡頭「越來越短」會製造緊張堆疊；忽長忽短則帶來不安定感。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎵</div>
+      
       <div class="card-title">音樂與音效的節拍</div>
       <div class="card-body">剪接點對齊節拍，會讓觀眾潛意識覺得「順」。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🤫</div>
+      
       <div class="card-title">留白與停頓</div>
       <div class="card-body">刻意的長鏡頭或安靜片刻，能讓後面的快剪更有對比張力。</div>
     </div>
@@ -1095,7 +1095,7 @@ return `
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第五章：節奏與時間感</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第五章：節奏與時間感</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「加速剪輯」通常用來製造什麼效果？</div>
       <div class="quiz-options">
@@ -1115,7 +1115,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1132,12 +1132,12 @@ return `
 function renderCh6(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📖 第六章</div>
+  <div class="chapter-badge">第六章</div>
   <h1>敘事結構與蒙太奇<br>三幕劇與蒙太奇序列剪輯</h1>
   <p class="desc">剪輯不只是逐句處理素材，更是在組織一段「有結構」的故事。這一章用視覺化圖表拆解最基本的三幕劇架構，以及蒙太奇序列如何濃縮時間。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1156,17 +1156,17 @@ return `
   </div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">1️⃣</div>
+      
       <div class="card-title">第一幕：建置</div>
       <div class="card-body">介紹主角、情境與目標，讓觀眾知道「這是誰的故事、他想要什麼」。剪輯上通常節奏較從容。</div>
     </div>
     <div class="card">
-      <div class="card-icon">2️⃣</div>
+      
       <div class="card-title">第二幕：對抗</div>
       <div class="card-body">占全片篇幅最長，主角遭遇一連串阻礙。剪輯節奏會隨衝突升高逐漸加快，鏡頭趨向變短。</div>
     </div>
     <div class="card">
-      <div class="card-icon">3️⃣</div>
+      
       <div class="card-title">第三幕：解決</div>
       <div class="card-body">衝突到達高潮後收束，給觀眾情緒上的釋放。剪輯節奏在高潮後通常會慢下來。</div>
     </div>
@@ -1177,16 +1177,16 @@ return `
   <div class="section-title">蒙太奇序列：把「一段時間」濃縮成幾顆鏡頭</div>
   <p style="color:var(--text-muted);font-size:13px;margin-bottom:8px;">例如「主角苦練三個月」，不可能真的拍三個月，而是用幾顆代表性的畫面＋音樂，濃縮出「時間流逝」的感覺。</p>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🌅</div><div class="frame-label">Day 1<br>清晨開始練習</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">Day 1<br>清晨開始練習</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb">💦</div><div class="frame-label">Week 2<br>汗流浹背</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">Week 2<br>汗流浹背</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb">📈</div><div class="frame-label">Month 1<br>進度紀錄板</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">Month 1<br>進度紀錄板</div></div>
     <div class="frame-arrow">→</div>
-    <div class="frame"><div class="frame-thumb hl">🏆</div><div class="frame-label">Month 3<br>成果展現</div></div>
+    <div class="frame"><div class="frame-thumb hl"></div><div class="frame-label">Month 3<br>成果展現</div></div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 蒙太奇序列的組成公式</div>
+    <div class="box-title">蒙太奇序列的組成公式</div>
     <p>幾個「有代表性」的瞬間（不需要按順序發生的真實時間）＋ 一致的音樂或節奏 ＋ 淡入淡出或疊化轉場，就能營造出「時間快速流逝」的感覺。</p>
   </div>
 </div>
@@ -1220,7 +1220,7 @@ return `
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第六章：敘事結構與蒙太奇</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第六章：敘事結構與蒙太奇</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 三幕劇中，通常篇幅最長、剪輯節奏會逐漸加快的是？</div>
       <div class="quiz-options">
@@ -1240,7 +1240,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1257,12 +1257,12 @@ return `
 function renderCh7(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🎨 第七章</div>
+  <div class="chapter-badge">第七章</div>
   <h1>調色與影像風格<br>從校色到風格化的調色思維</h1>
   <p class="desc">調色分成兩個階段：先「校色」讓畫面正常，再「風格化」建立情緒與氛圍。這一章用前後對比圖，直接看出兩個階段各自在做什麼。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1270,11 +1270,11 @@ return `
   <div class="section-title">Step 1：校色 Color Correction — 先「修正」</div>
   <div class="compare-wrap">
     <div class="compare-box">
-      <div class="compare-frame" style="background:linear-gradient(135deg,#5b6b7a,#3a4552);">🌫️</div>
+      <div class="compare-frame" style="background:linear-gradient(135deg,#5b6b7a,#3a4552);"></div>
       <div class="compare-tag" style="color:var(--text-muted);">原始素材：偏灰、對比不足、白平衡偏冷</div>
     </div>
     <div class="compare-box">
-      <div class="compare-frame" style="background:linear-gradient(135deg,#87a3bd,#e8dcc8);">☀️</div>
+      <div class="compare-frame" style="background:linear-gradient(135deg,#87a3bd,#e8dcc8);"></div>
       <div class="compare-tag" style="color:#a5f3fc;">校色後：白平衡校正、對比與曝光正常化</div>
     </div>
   </div>
@@ -1285,27 +1285,27 @@ return `
   <div class="section-title">Step 2：風格化 Color Grading — 再「塑造情緒」</div>
   <div class="compare-wrap">
     <div class="compare-box">
-      <div class="compare-frame" style="background:linear-gradient(135deg,#87a3bd,#e8dcc8);">☀️</div>
+      <div class="compare-frame" style="background:linear-gradient(135deg,#87a3bd,#e8dcc8);"></div>
       <div class="compare-tag" style="color:var(--text-muted);">校色後的中性畫面</div>
     </div>
     <div class="compare-box">
-      <div class="compare-frame" style="background:linear-gradient(135deg,#ea9749,#3a5a6b);">🎞️</div>
+      <div class="compare-frame" style="background:linear-gradient(135deg,#ea9749,#3a5a6b);"></div>
       <div class="compare-tag" style="color:#fcd34d;">風格化：橙青色調（Teal & Orange），常見於商業片</div>
     </div>
   </div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🧡</div>
+      
       <div class="card-title">橙青色調 Teal &amp; Orange</div>
       <div class="card-body">膚色偏暖橙、陰影與背景偏青藍，對比強烈、商業感十足，是最常見的好萊塢風格。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🎞️</div>
+      
       <div class="card-title">復古膠片感</div>
       <div class="card-body">降低對比、加一點暖黃或褪色感，帶出懷舊、溫暖的情緒。</div>
     </div>
     <div class="card">
-      <div class="card-icon">🌙</div>
+      
       <div class="card-title">冷調／賽博感</div>
       <div class="card-body">整體偏藍紫，高對比、暗角，常用於科幻、懸疑或夜景題材。</div>
     </div>
@@ -1315,15 +1315,15 @@ return `
 <div class="section">
   <div class="section-title">調色三個基本觀念</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>先校色、再風格化：地基沒打好，風格化只會放大瑕疵。</li>
-    <li><span class="check-icon">✅</span>色調要服務故事：恐怖片壓青綠、溫馨片加暖黃，色調本身就在說故事。</li>
-    <li><span class="check-icon">✅</span>膚色是最後防線：不管套用什麼風格化 LUT，記得檢查人物膚色是否還自然，太誇張的色偏會讓觀眾出戲。</li>
+    <li><span class="check-icon"></span>先校色、再風格化：地基沒打好，風格化只會放大瑕疵。</li>
+    <li><span class="check-icon"></span>色調要服務故事：恐怖片壓青綠、溫馨片加暖黃，色調本身就在說故事。</li>
+    <li><span class="check-icon"></span>膚色是最後防線：不管套用什麼風格化 LUT，記得檢查人物膚色是否還自然，太誇張的色偏會讓觀眾出戲。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第七章：調色與影像風格</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第七章：調色與影像風格</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「校色」與「風格化」的正確先後順序是？</div>
       <div class="quiz-options">
@@ -1343,7 +1343,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1360,12 +1360,12 @@ return `
 function renderCh8(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🔊 第八章</div>
+  <div class="chapter-badge">第八章</div>
   <h1>聲音設計與混音基礎<br>音量、層次與音效的搭配</h1>
   <p class="desc">觀眾對畫面瑕疵的容忍度，遠比對聲音瑕疵的容忍度高。這一章用音量表視覺化「對白、音樂、音效」三層聲音該怎麼分配空間。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1389,7 +1389,7 @@ return `
     </div>
   </div>
   <div class="box box-success">
-    <div class="box-title">✅ 黃金原則</div>
+    <div class="box-title">黃金原則</div>
     <p>對白永遠是主角，音量最高、最清楚；音效次之，用來強化動作與臨場感；背景音樂音量最低，負責烘托情緒而不搶戲。這個順序反過來，觀眾就會覺得「聽不清楚在講什麼」。</p>
   </div>
 </div>
@@ -1420,16 +1420,16 @@ return `
 <div class="section">
   <div class="section-title">聲音設計檢查清單</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>每個場景轉換都有環境音（Room Tone），避免忽然變成死寂的靜音。</li>
-    <li><span class="check-icon">✅</span>關鍵動作（開門、腳步、點擊）都有對應音效，畫面會更「扎實」。</li>
-    <li><span class="check-icon">✅</span>音樂在對白出現時自動閃避降低。</li>
-    <li><span class="check-icon">✅</span>整體音量做過響度標準化，避免忽大忽小或跟平台建議值差太多。</li>
+    <li><span class="check-icon"></span>每個場景轉換都有環境音（Room Tone），避免忽然變成死寂的靜音。</li>
+    <li><span class="check-icon"></span>關鍵動作（開門、腳步、點擊）都有對應音效，畫面會更「扎實」。</li>
+    <li><span class="check-icon"></span>音樂在對白出現時自動閃避降低。</li>
+    <li><span class="check-icon"></span>整體音量做過響度標準化，避免忽大忽小或跟平台建議值差太多。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第八章：聲音設計與混音基礎</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第八章：聲音設計與混音基礎</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 在對白、音效、背景音樂三者中，音量通常應該最高的是？</div>
       <div class="quiz-options">
@@ -1449,7 +1449,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1466,12 +1466,12 @@ return `
 function renderCh9(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">🚫 第九章</div>
+  <div class="chapter-badge">第九章</div>
   <h1>常見剪輯錯誤與避雷<br>跳接、越軸與過度剪輯</h1>
   <p class="desc">學會怎麼剪之前，先學會辨認「哪裡剪錯了」。這一章整理新手最容易踩的幾個雷區，並用圖解說明問題出在哪裡。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>15 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>進階</div>
+    <div class="meta-item">15 分鐘</div>
+    <div class="meta-item">進階</div>
   </div>
 </div>
 
@@ -1479,12 +1479,12 @@ return `
   <div class="section-title">跳接 Jump Cut：畫面「跳」了一下</div>
   <p style="color:var(--text-muted);font-size:13px;margin-bottom:8px;">同一機位、同一人物，只是簡單剪掉中間一段話，會讓人物姿勢突然「跳動」一下，觀眾會覺得不自然（除非你是刻意營造這種風格，例如 Vlog 常見手法）。</p>
   <div class="filmstrip">
-    <div class="frame"><div class="frame-thumb">🧍</div><div class="frame-label">同一機位<br>姿勢A</div></div>
-    <div class="frame-arrow">✂️</div>
-    <div class="frame"><div class="frame-thumb hl">🧍‍♂️</div><div class="frame-label">同一機位<br>姿勢突然改變＝跳接</div></div>
+    <div class="frame"><div class="frame-thumb"></div><div class="frame-label">同一機位<br>姿勢A</div></div>
+    <div class="frame-arrow"></div>
+    <div class="frame"><div class="frame-thumb hl"></div><div class="frame-label">同一機位<br>姿勢突然改變＝跳接</div></div>
   </div>
   <div class="box box-warning">
-    <div class="box-title">⚠️ 怎麼避免</div>
+    <div class="box-title">怎麼避免</div>
     <p>三種解法：① 插入一顆 Cutaway 蓋過去、② 加一個輕微的變焦或推鏡製造刻意感、③ 乾脆保留、當作一種風格（許多 YouTuber 的口播就是刻意的跳接節奏）。</p>
   </div>
 </div>
@@ -1493,12 +1493,12 @@ return `
   <div class="section-title">越軸：方向感錯亂（複習）</div>
   <div class="compare-wrap">
     <div class="compare-box">
-      <div class="compare-frame" style="background:rgba(16,185,129,.12);">🚗→</div>
-      <div class="compare-tag" style="color:#6ee7b7;">✅ 車子在前後鏡頭都朝右移動</div>
+      <div class="compare-frame" style="background:rgba(16,185,129,.12);">→</div>
+      <div class="compare-tag" style="color:#6ee7b7;">車子在前後鏡頭都朝右移動</div>
     </div>
     <div class="compare-box">
-      <div class="compare-frame" style="background:rgba(239,68,68,.12);">←🚗</div>
-      <div class="compare-tag" style="color:#fca5a5;">❌ 越軸後突然朝左，觀眾以為車子回頭了</div>
+      <div class="compare-frame" style="background:rgba(239,68,68,.12);">←</div>
+      <div class="compare-tag" style="color:#fca5a5;">越軸後突然朝左，觀眾以為車子回頭了</div>
     </div>
   </div>
 </div>
@@ -1507,17 +1507,17 @@ return `
   <div class="section-title">過度剪輯 Over-editing：塞了太多花招</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">🌀</div>
+      
       <div class="card-title">濫用轉場特效</div>
       <div class="card-body">每個剪接點都用不同花俏轉場，觀眾注意力會被特效搶走，忘記內容本身。</div>
     </div>
     <div class="card">
-      <div class="card-icon">✨</div>
+      
       <div class="card-title">過度使用濾鏡／貼圖</div>
       <div class="card-body">每個畫面都疊加特效、字體動畫，會讓影片顯得雜亂、缺乏重點。</div>
     </div>
     <div class="card">
-      <div class="card-icon">⚡</div>
+      
       <div class="card-title">不必要的加速剪輯</div>
       <div class="card-body">明明是平靜的敘事段落，卻用快速剪接手法，節奏與內容不匹配，觀眾會感到疲乏。</div>
     </div>
@@ -1527,16 +1527,16 @@ return `
 <div class="section">
   <div class="section-title">新手避雷檢查表</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>剪完一段落後，退一步用「觀眾視角」重看一次，而不是一直盯著時間軸。</li>
-    <li><span class="check-icon">✅</span>每一個轉場特效／音效，都問自己「這是為了服務內容，還是只是我覺得酷？」</li>
-    <li><span class="check-icon">✅</span>對話戲先確認180度線，再決定要不要用某顆素材。</li>
-    <li><span class="check-icon">✅</span>跳接不是絕對禁忌，但要「有意識地」選擇要不要留。</li>
+    <li><span class="check-icon"></span>剪完一段落後，退一步用「觀眾視角」重看一次，而不是一直盯著時間軸。</li>
+    <li><span class="check-icon"></span>每一個轉場特效／音效，都問自己「這是為了服務內容，還是只是我覺得酷？」</li>
+    <li><span class="check-icon"></span>對話戲先確認180度線，再決定要不要用某顆素材。</li>
+    <li><span class="check-icon"></span>跳接不是絕對禁忌，但要「有意識地」選擇要不要留。</li>
   </ul>
 </div>
 
 <div class="section">
   <div class="quiz-card">
-    <div class="quiz-header"><span class="quiz-badge">📝 章節測驗</span><span class="quiz-title">第九章：常見剪輯錯誤與避雷</span></div>
+    <div class="quiz-header"><span class="quiz-badge">章節測驗</span><span class="quiz-title">第九章：常見剪輯錯誤與避雷</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 「跳接」最常見的成因是？</div>
       <div class="quiz-options">
@@ -1556,7 +1556,7 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
@@ -1573,12 +1573,12 @@ return `
 function renderCh10(){
 return `
 <div class="chapter-hero">
-  <div class="chapter-badge">📤 第十章</div>
+  <div class="chapter-badge">第十章</div>
   <h1>匯出規格與剪輯計畫<br>總複習：從時間軸到成品輸出</h1>
   <p class="desc">剪完不代表結束——選對比例與匯出設定，作品才能在對的平台正確呈現。這一章整合畫面比例對照表，並帶你做完整套課程的總複習測驗。</p>
   <div class="meta">
-    <div class="meta-item"><span class="meta-icon">⏱️</span>18 分鐘</div>
-    <div class="meta-item"><span class="meta-icon">🏆</span>總複習</div>
+    <div class="meta-item">18 分鐘</div>
+    <div class="meta-item">總複習</div>
   </div>
 </div>
 
@@ -1622,7 +1622,7 @@ return `
   </table>
   </div>
   <div class="box box-info">
-    <div class="box-title">💡 一次拍多比例的技巧</div>
+    <div class="box-title">一次拍多比例的技巧</div>
     <p>拍攝時盡量抓「中間安全範圍」的構圖，剪輯時就能同時裁切出 16:9 與 9:16 兩種版本，不必分開拍兩次。</p>
   </div>
 </div>
@@ -1630,16 +1630,16 @@ return `
 <div class="section">
   <div class="section-title">你的第一份剪輯練習計畫</div>
   <ul class="checklist">
-    <li><span class="check-icon">✅</span>找一段 1-3 分鐘的手機素材（旅遊、日常、訪談都可以）。</li>
-    <li><span class="check-icon">✅</span>先用卡接完成一版粗剪，確認故事順序與長度。</li>
-    <li><span class="check-icon">✅</span>檢查有沒有跳接或越軸問題，需要的話插入 Cutaway 補救。</li>
-    <li><span class="check-icon">✅</span>加上背景音樂，練習把至少一個剪接點對齊節拍。</li>
-    <li><span class="check-icon">✅</span>混音：把對白、音效、音樂音量拉到合理層次，並在對白出現時做閃避。</li>
-    <li><span class="check-icon">✅</span>套用一個簡單的調色風格，記得檢查膚色是否自然。</li>
-    <li><span class="check-icon">✅</span>依你要上傳的平台，匯出正確比例與解析度。</li>
+    <li><span class="check-icon"></span>找一段 1-3 分鐘的手機素材（旅遊、日常、訪談都可以）。</li>
+    <li><span class="check-icon"></span>先用卡接完成一版粗剪，確認故事順序與長度。</li>
+    <li><span class="check-icon"></span>檢查有沒有跳接或越軸問題，需要的話插入 Cutaway 補救。</li>
+    <li><span class="check-icon"></span>加上背景音樂，練習把至少一個剪接點對齊節拍。</li>
+    <li><span class="check-icon"></span>混音：把對白、音效、音樂音量拉到合理層次，並在對白出現時做閃避。</li>
+    <li><span class="check-icon"></span>套用一個簡單的調色風格，記得檢查膚色是否自然。</li>
+    <li><span class="check-icon"></span>依你要上傳的平台，匯出正確比例與解析度。</li>
   </ul>
   <div class="box box-info">
-    <div class="box-title">💡 建議行動</div>
+    <div class="box-title">建議行動</div>
     <p>不用一次追求完美，先完整跑過一次「粗剪 → 檢查 → 配樂 → 混音 → 調色 → 匯出」的流程，比研究更多理論更能快速累積手感。</p>
   </div>
 </div>
@@ -1647,7 +1647,7 @@ return `
 <div class="section">
   <div class="section-title">全課程總複習</div>
   <div class="quiz-card" style="margin-top:0;">
-    <div class="quiz-header"><span class="quiz-badge">📝 總複習測驗</span><span class="quiz-title">影片剪輯入門課程總複習</span></div>
+    <div class="quiz-header"><span class="quiz-badge">總複習測驗</span><span class="quiz-title">影片剪輯入門課程總複習</span></div>
     <div class="quiz-q">
       <div class="quiz-q-text">Q1. 庫勒雪夫效應告訴我們，意義主要來自於？</div>
       <div class="quiz-options">
@@ -1694,17 +1694,17 @@ return `
       </div>
     </div>
     <div class="quiz-result"></div>
-    <button class="btn-quiz">🔄 重新測驗</button>
+    <button class="btn-quiz">重新測驗</button>
   </div>
 </div>
 
 <div class="disclaimer">
-  ⚠️ 提醒：本課程內容為一般性的剪輯教育，旨在建立基礎觀念與視覺化理解，實際操作介面與功能名稱會因所使用的剪輯軟體（如 Premiere Pro、DaVinci Resolve、Final Cut Pro、CapCut 等）而有所不同，建議搭配你慣用的軟體實際操作練習。
+ 提醒：本課程內容為一般性的剪輯教育，旨在建立基礎觀念與視覺化理解，實際操作介面與功能名稱會因所使用的剪輯軟體（如 Premiere Pro、DaVinci Resolve、Final Cut Pro、CapCut 等）而有所不同，建議搭配你慣用的軟體實際操作練習。
 </div>
 
 <div class="chapter-nav">
   <button class="btn btn-ghost" onclick="goChapter(9)">← 第九章</button>
-  <button class="btn btn-primary" onclick="goChapter(0)">🔁 回到課程總覽</button>
+  <button class="btn btn-primary" onclick="goChapter(0)">回到課程總覽</button>
 </div>
 `;
 }
